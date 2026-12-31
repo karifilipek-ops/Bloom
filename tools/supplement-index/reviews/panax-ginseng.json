@@ -178,7 +178,7 @@
    "mine": "Unclear",
    "my_effect": "unclear",
    "my_studies": 0,
-   "why_if_different": "Ours holds. I had no trial of harm in mind and gave Unclear. Two of 28 women bled in one trial, and there are published cases, including one of massive bleeding in heart surgery. That is Caution."
+   "why_if_different": "Ours holds. I counted no controlled trial of harm and gave Unclear. Two of 28 women bled in one trial, and there are published cases, including one of massive bleeding in heart surgery. That is Caution."
   },
   {
    "claim": "Heart Rhythm",
@@ -228,8 +228,8 @@
    "id": "F3",
    "severity": "high",
    "where": "rows/liver-injury (studies_basis, grade_reason, plain_english)",
-   "problem": "The row says all the liver reports were in people taking another medicine and that 'Mixing is the worry, not ginseng alone.' That's untrue. A healthy 45-year-old woman taking only ginseng tea and supplements for about 3 months had an AST of 717 and ALT of 343, with a biopsy. Her tests were normal at 6 weeks after. The report names the genus Panax, not the species.",
-   "fix": "Say four reports, three with medicines and one with ginseng alone. Cut 'not ginseng alone'. Checks c10 to c12.",
+   "problem": "The row says all the liver reports were in people taking another medicine and that 'Mixing is the worry, not ginseng alone.' That's untrue. A healthy 45-year-old woman, with no other medicine mentioned, took ginseng tea and supplements for almost 3 months and had an AST of 717 and ALT of 343, with a biopsy. Her liver enzymes were back to normal 6 weeks later. The report names the genus Panax, not the species.",
+   "fix": "Say four reports, three with medicines and one with no other medicine mentioned. Cut 'not ginseng alone'. Checks c10 to c12.",
    "evidence_pmids": [
     "30186097"
    ]

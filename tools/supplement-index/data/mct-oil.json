@@ -4,7 +4,7 @@
  "updated": "2026-12-31",
  "rubric": "1.3",
  "status": "draft",
- "one_liner": "A fat your body burns fast and partly turns into ketones. Swapped for other oils, it can trim a pound or two over a few months. It won't make you faster, and it isn't a reliable brain booster. Start with a teaspoon, because diarrhea is common.",
+ "one_liner": "MCT stands for medium-chain triglycerides, a fat your body burns fast and partly turns into ketones. Swapped for other oils, it can trim a pound or two over a few months. It won't make you faster, and it isn't a reliable brain booster. Start with a teaspoon, because diarrhea is common.",
  "rows": [
   {
    "type": "benefit",
@@ -133,7 +133,7 @@
      "finding": "Here it did the opposite, in a good way. 6 g a day for 3 months added about 2 lb."
     }
    ],
-   "dose": "5 to 24 g a day in place of other fat, up to about 2 tablespoons",
+   "dose": "5 to 24 g a day in most trials, in place of other fat (24 g is under 2 tablespoons)",
    "duration": "4 to 16 weeks",
    "plain_english": "Swap MCT oil for other fats and you may lose an extra pound or so over a few months. That only works as a swap. Pour it on top of what you already eat and you're just adding calories.",
    "sources": [
@@ -228,7 +228,7 @@
      "first_author": "Ezaki O",
      "year": 2023,
      "journal": "Front Nutr",
-     "type": "RCT",
+     "type": "other",
      "read": "abstract",
      "finding_quote": "significantly increased body weight (adjusted mean change from baseline: MCTs 1.2 vs. LCTs 0.2 kg",
      "funding_or_coi": null
@@ -327,7 +327,7 @@
      "finding": "No clear benefit. In thin, older adults who walked for exercise, 12 weeks of MCT oil didn't change body fat."
     }
    ],
-   "dose": "5 to 24 g a day in place of other fat",
+   "dose": "5 to 24 g a day in most trials, in place of other fat",
    "duration": "4 to 16 weeks",
    "plain_english": "It can trim a little body fat when it replaces other oils, about 2 lb on average. You'd have a hard time seeing that in the mirror. It isn't a fat burner you can add to your day.",
    "sources": [
@@ -470,7 +470,7 @@
    "direction": "improves",
    "consistency": "moderate",
    "grade": "B",
-   "studies_basis": "Counted by hand: randomized trials that compared MCT oil with another fat and measured hunger or how much people ate. 4 found people ate less, 6 found it only in some people, at some meals or for a while, 4 found nothing. St-Onge 2014 ran two separate studies, so it counts twice. The two Kovacs trials gave only 3 g of MCT along with another supplement. The pooled number comes from Maher 2021, which covered 11 trials.",
+   "studies_basis": "Counted by hand: randomized trials that compared MCT oil with another fat and measured hunger or how much people ate. 4 found people ate less, 6 found it only in some people, at some meals or for a while, 5 found nothing. St-Onge 2014 ran two separate studies, so it counts twice. The two Kovacs trials gave only 3 g of MCT along with another supplement. The pooled number comes from Maher 2021, which covered 11 trials.",
    "counted_trials": [
     {
      "pmid": "8696422",
@@ -839,7 +839,7 @@
    ],
    "dose": "5 to 30 g a day in place of other fat",
    "duration": "One meal to 4 weeks",
-   "plain_english": "MCT oil makes you burn a few more calories than other fats do. The boost is small, and your body may get used to it within weeks. A tablespoon has more calories in it than you'd burn off this way.",
+   "plain_english": "MCT oil makes you burn a few more calories than other fats do. The boost is small, and your body may get used to it within weeks. If you add it on top of your meals, the calories in the oil cancel out most or all of it.",
    "sources": [
     {
      "pmid": "8654328",
@@ -1076,8 +1076,8 @@
     }
    ],
    "grade_reason": "About half the trials found a gain, but they're small. The largest one, in 413 people with Alzheimer's, found nothing. Pooled results range from too small to matter to fairly big.",
-   "effect_number": "MCT trials pooled in a 2026 review: standardized effect 0.15 (95% CI 0.06 to 0.25), very small. In memory problems or Alzheimer's: 0.29 (0.03 to 0.55) in one review, 0.64 (0.05 to 1.24) in another. Largest single trial: 0.8 points on a 70-point scale, not clear of chance.",
-   "real_life": "In healthy people, a few points on a test at best. Nobody has shown sharper days at work or school.",
+   "effect_number": "MCT trials pooled in a 2026 review: standardized effect 0.15 (95% CI 0.06 to 0.25), very small. In memory problems or Alzheimer's: 0.29 (0.03 to 0.55) in one review, 0.64 (0.05 to 1.24) in another. Largest single trial: 0.8 points on the standard Alzheimer's test, not clear of chance.",
+   "real_life": "In healthy people, slightly better scores on some lab tests at best. None of the trials we read showed sharper days at work or school.",
    "groups": [
     {
      "group": "Healthy young adults",
@@ -1097,7 +1097,7 @@
     },
     {
      "group": "Frail nursing home residents",
-     "finding": "In 64 people, 6 g a day for 3 months left scores about 5 points higher on a 30-point memory and thinking test than regular oil did. One team ran these trials, so they need repeating."
+     "finding": "In 64 people, 6 g a day for 3 months left scores about 5 points higher on a standard memory and thinking test than regular oil did (21.0 vs 16.3). One team ran these trials, so they need repeating."
     }
    ],
    "dose": "12 to 30 g a day; 6 g in frail older adults",
@@ -1273,7 +1273,7 @@
      "result": "split"
     }
    ],
-   "grade_reason": "All three trials lean the same way, but three is few. Two came from one team and the third from a company that sells MCT oil. Nobody has tested it in people who lift.",
+   "grade_reason": "All three trials lean the same way, but three is few. Two came from one team and the third from a company that sells MCT oil. We found no test in people who lift.",
    "effect_number": "Two nursing home trials combined, 56 people: right-hand grip up 1.6 kg (3.5 lb) vs 0.3 kg (0.7 lb) with regular oil. Leg open-and-close test: 2.28 more reps in 10 seconds vs 0.59 fewer.",
    "real_life": "Frail people in their mid-80s gripped about 3 lb harder than those given regular oil, and walked faster too.",
    "groups": [
@@ -1292,7 +1292,7 @@
    ],
    "dose": "2 to 6 g a day, up to about half a tablespoon",
    "duration": "12 weeks",
-   "plain_english": "This is one for frail older people, not for your bench press. A small daily dose helped nursing home residents get a bit stronger. If you're young and training, there's no evidence it does anything for strength.",
+   "plain_english": "This is one for frail older people, not for your bench press. A small daily dose helped nursing home residents get a bit stronger. If you're young and training, we found no trial showing it makes you stronger.",
    "sources": [
     {
      "pmid": "38111605",
@@ -1301,7 +1301,7 @@
      "first_author": "Ezaki O",
      "year": 2023,
      "journal": "Front Nutr",
-     "type": "RCT",
+     "type": "other",
      "read": "abstract",
      "finding_quote": "right-hand grip strength (MCTs 1.6 vs. LCTs 0.3 kg, p = 0.017)",
      "funding_or_coi": null
@@ -1469,7 +1469,7 @@
    ],
    "dose": "5 to 70 g a day in place of other fat",
    "duration": "2 weeks to 6 months",
-   "plain_english": "Don't take it to lower your triglycerides. The reviews disagree on whether it nudges them up or down, and big doses raised them. If yours are already high, get them checked again after a couple of months on it.",
+   "plain_english": "Don't take it to lower your triglycerides. The reviews disagree on whether it nudges them up or down, and big doses raised them. If yours are already high, ask your doctor before taking it daily.",
    "sources": [
     {
      "pmid": "34255085",
@@ -2154,7 +2154,7 @@
   }
  ],
  "dosing": {
-  "typical": "Start with 5 g, about a teaspoon, and build up over a week or two. Most weight and brain trials used 12 to 30 g a day. One tablespoon is about 14 g. Use it in place of other fat, not on top.",
+  "typical": "Start with 5 g, about a teaspoon, and build up slowly as your stomach allows. Weight trials mostly used 5 to 24 g a day, and brain trials 12 to 30 g. One tablespoon is about 14 g. Use it in place of other fat, not on top.",
   "timing": "For weight, have it at breakfast in place of another fat. For ketones, a morning dose after an overnight fast works best, because carbs blunt the rise. Skip it right before or during hard exercise.",
   "with_food": "Mix it into food or a drink rather than taking it straight. A review couldn't settle whether taking it with carbs is easier on the stomach. Split bigger amounts over 3 to 5 meals.",
   "sources": [
@@ -2229,6 +2229,18 @@
     "read": "full_text",
     "finding_quote": "no consistent benefit of carbohydrate co-administration can currently be concluded",
     "funding_or_coi": "Authors report no conflicts"
+   },
+   {
+    "pmid": "39027784",
+    "doi": "10.7759/cureus.62556",
+    "title": "The Effects of Medium-Chain Triglyceride Oil and Butter on Lipid Profiles.",
+    "first_author": "Hoang TD",
+    "year": 2024,
+    "journal": "Cureus",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "MCT oil (two tablespoons added daily, equaling 28 g fat)",
+    "funding_or_coi": "Authors report no outside funding or conflicts"
    }
   ]
  },
@@ -2659,11 +2671,13 @@
   "SAFETY: the diabetes medicine warning comes from a review of ketogenic diets, not MCT oil. No trial or case report of ketoacidosis from MCT oil alone turned up.",
   "SAFETY: MCAD deficiency. The source is the GeneReviews chapter as indexed (PMID 20301597). The index gives 1993 as its year, which is the start of the GeneReviews collection. The chapter has been updated since, but the page itself was not opened.",
   "Triglycerides could be an F: McKenzie 2021's pooled rise is 12 mg/dL and just clear of zero. Kept as mixed because He 2024 reports a drop, Mumme 2015 and Panth 2018 report no change, and 8 of 10 trials found nothing clear.",
-  "LDL could be argued as worsens: against unsaturated oils McKenzie 2021's subgroup shows a rise, and most buyers would be replacing unsaturated oils. The size of that subgroup is not in the abstract. McKenzie 2021 could only be read as an abstract (academic.oup.com full text not free), so its trial list was not checked against ours.",
+  "LDL could be argued as worsens: against unsaturated oils McKenzie 2021's subgroup shows a rise, and most buyers would be replacing unsaturated oils. The size of that subgroup is not in the abstract. McKenzie 2021 could only be read as an abstract (full text not reachable here), so its trial list was not checked against ours.",
   "Appetite B: it rests on calories eaten in lab meals. Hunger ratings did not change. If hunger is the claim, this would be mixed (C). Maher and Clegg 2021 was read as an abstract only.",
   "Body Weight and Body Fat: Mumme 2015, Bueno 2015, He 2024 and Minamida 2026 were read as abstracts only, so which of their trials used structured oils is not confirmed.",
   "Cognition: Bonnechère 2026's MCT number (0.15) is below the trivial line of 0.2, while two reviews in people with memory problems are above it. The effect is set to small with low consistency. Trivial would give the same letter.",
+  "Tablespoon size: Heidt 2026 says 6 g is one tablespoon, but Hoang 2024 gives 2 tablespoons as 28 g. The page uses 14 g, which fits a 15 ml spoon.",
   "White 1999 and Papamandjaris 1999 are treated as one group of women from matching lab, diets, length and body-weight measures. Neither abstract says so.",
+  "Panth 2018 has a published erratum (PMID 30418506) whose content was not read. It supports only a no-change line here.",
   "Endurance: two trials improved time to exhaustion and two did not, so the time-to-exhaustion rule (mixed) was not applied.",
   "Henderson 2009 is marked split: scores were better at day 45 for everyone, and mainly in people without APOE4 by day 90.",
   "Hosts blocked in this session: eutils.ncbi.nlm.nih.gov, api.crossref.org, sciencedirect.com, ahajournals.org, mskcc.org, fda.gov, medlineplus.gov, drugs.com. An FDA GRAS notice for MCT (GRN 1049) might give an official daily intake."

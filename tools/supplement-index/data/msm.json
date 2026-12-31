@@ -1,0 +1,1251 @@
+{
+ "slug": "msm",
+ "name": "MSM",
+ "updated": "2026-12-31",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Maybe worth a 12-week try if you have knee arthritis: most of the small trials found less pain. For soreness after lifting, skip it. The trials so far mostly can't tell it from placebo.",
+ "rows": [
+  {
+   "id": "joint-pain",
+   "claim": "Joint Pain",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Counted by hand: randomized trials that gave MSM by itself and scored joint pain against placebo or no supplement. 4 found less pain, 2 were split, 1 found no difference. Trials of mixes with glucosamine, chondroitin or herbs are left out.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Four of 7 trials found less pain and two gave a mixed answer. But the arthritis trials had only 50 to 120 people each, and one had no placebo. In people without diagnosed arthritis, overall knee pain was no better than on placebo.",
+   "safety_label": null,
+   "effect_number": "Knee arthritis, difference from placebo on a 0 to 100 scale: Debbi 2011 12.4 points (95% CI 0.0 to 24.8; adjusted p = 0.08); Kim 2006 14.6 points. Mild knee pain: Toguchi 2023 0.7 points (-9.0 to 10.5; p = 0.88). Prevention in army trainees: no difference.",
+   "real_life": "In the two knee arthritis trials that gave clear numbers, people on MSM ended up about 12 to 15 points better than placebo on a 100-point pain scale. It takes about 10 to notice. In people with milder knee pain, the gap was less than 1 point.",
+   "groups": [
+    {
+     "group": "People with knee or hip arthritis",
+     "finding": "Four of 5 trials found less pain. In the fifth, the drop was 12 points out of 100, but that could still have been luck."
+    },
+    {
+     "group": "Mild knee pain, no arthritis diagnosis",
+     "finding": "In 88 Japanese adults, 2 g a day didn't lower overall knee pain. Pain in the morning and while standing did ease more than on placebo, and a wider knee score came out about 3 points out of 100 better."
+    },
+    {
+     "group": "Healthy and training hard",
+     "finding": "In 180 army trainees, 3 g a day for 8 weeks didn't prevent knee pain."
+    }
+   ],
+   "dose": "1.5 to 6 g a day",
+   "duration": "8 to 26 weeks",
+   "plain_english": "If you have knee arthritis, MSM might take the edge off. Most of the trials say so, but they're small, and the authors of one called their own gains small. If your knees are healthy or just a bit achy, don't expect much. It didn't prevent knee pain in army trainees.",
+   "sources": [
+    {
+     "pmid": "17516722",
+     "doi": "10.2165/00044011-200424060-00005",
+     "title": "Randomised, Double-Blind, Parallel, Placebo-Controlled Study of Oral Glucosamine, Methylsulfonylmethane and their Combination in Osteoarthritis.",
+     "first_author": "Usha PR",
+     "year": 2004,
+     "journal": "Clinical drug investigation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Glu, MSM and their combination significantly improved signs and symptoms of osteoarthritis compared with placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16309928",
+     "doi": "10.1016/j.joca.2005.10.003",
+     "title": "Efficacy of methylsulfonylmethane (MSM) in osteoarthritis pain of the knee: a pilot clinical trial.",
+     "first_author": "Kim LS",
+     "year": 2006,
+     "journal": "Osteoarthritis and cartilage",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Compared to placebo, MSM produced significant decreases in WOMAC pain and physical function impairment (P<0.05). No notable changes were found in WOMAC stiffness and aggregated total symptoms scores.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21708034",
+     "doi": "10.1186/1472-6882-11-50",
+     "title": "Efficacy of methylsulfonylmethane supplementation on osteoarthritis of the knee: a randomized controlled study.",
+     "first_author": "Debbi EM",
+     "year": 2011,
+     "journal": "BMC complementary and alternative medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "These improvements, however, are small and it is yet to be determined if they are of clinical significance.",
+     "funding_or_coi": "The pills were donated by a supplement company, Taam Teva."
+    },
+    {
+     "pmid": null,
+     "doi": "10.6051/ijo.v1i1.745",
+     "title": "The Effect of Methylsulfonylmethane on Osteoarthritic Large Joints and Mobility",
+     "first_author": "Pagonis TA",
+     "year": 2014,
+     "journal": "International Journal of Orthopaedics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Compared to placebo the MSM group presented significant decreases in all subscales of WOMAC (P < 0.05) with improved performance of daily living activities on the SF-36 evaluation (P < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.18203/2320-6012.ijrms20215059",
+     "title": "Study of oral glucosamine, methylsulfonylmethane and their combination in osteoarthritis of the knee",
+     "first_author": "Eda S",
+     "year": 2021,
+     "journal": "International Journal of Research in Medical Sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was significant decrease in mean WOMAC pain scores (27.29-39.13) and total aggregate scores (23.53-37.14%) in study groups (p<0.01-p<0.001) as compared to control group (14.28 % and 8.82% respectively)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29018060",
+     "doi": "10.1136/bjsports-2016-097333",
+     "title": "Dietary supplements for treating osteoarthritis: a systematic review and meta-analysis.",
+     "first_author": "Liu X",
+     "year": 2018,
+     "journal": "British journal of sports medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Another six (undenatured type II collagen, avocado soybean unsaponifiables, methylsulfonylmethane, diacerein, glucosamine and chondroitin) revealed statistically significant improvements on pain, but were of unclear clinical importance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40425393",
+     "doi": "10.1016/j.joim.2025.04.008",
+     "title": "Effects of dietary supplements on patients with osteoarthritis: A systematic review and network meta-analysis.",
+     "first_author": "Chen CS",
+     "year": 2025,
+     "journal": "Journal of integrative medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "However, the GRADE revealed low evidence quality.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In people with mild knee pain, overall pain was no different from placebo, and in healthy army trainees nothing changed. A large review rated the pain relief as real on paper but of unclear importance to patients.",
+   "counter_sources": [
+    {
+     "pmid": "37447322",
+     "doi": "10.3390/nu15132995",
+     "title": "Methylsulfonylmethane Improves Knee Quality of Life in Participants with Mild Knee Pain: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Toguchi A",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The total scores at 12 weeks in the MSM and placebo groups as the primary outcome were significantly different (p = 0.046).",
+     "funding_or_coi": "Three of the authors work at a supplement company, Chlorella Industry. The MSM was OptiMSM, made by Bergstrom Nutrition."
+    },
+    {
+     "pmid": "29214616",
+     "doi": null,
+     "title": "A randomized controlled trial evaluating methylsulfonylmethane versus placebo to prevent knee pain in military initial entry trainees.",
+     "first_author": "Tennent DJ",
+     "year": 2017,
+     "journal": "U.S",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Three grams of MSM administered daily did not provide significant improvements in the 5 KOOS subscales or the 6 POMS subscales at 30 days or 60 days.",
+     "funding_or_coi": "MSM came from Bergstrom Nutrition, which makes the OptiMSM brand."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "17516722",
+     "who": "Usha 2004, knee arthritis, 12 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16309928",
+     "who": "Kim 2006, 50 people with knee arthritis, 12 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Pagonis 2014, 100 people with hip or knee arthritis, 26 weeks (DOI 10.6051/ijo.v1i1.745)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Eda 2021, knee arthritis, 12 weeks, no placebo (DOI 10.18203/2320-6012.ijrms20215059)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "21708034",
+     "who": "Debbi 2011, 50 people with knee arthritis, 12 weeks",
+     "result": "split"
+    },
+    {
+     "pmid": "37447322",
+     "who": "Toguchi 2023, 88 people with mild knee pain, 12 weeks: overall pain no different, morning and standing pain better",
+     "result": "split"
+    },
+    {
+     "pmid": "29214616",
+     "who": "Tennent 2017, 180 healthy army trainees, 8 weeks",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "physical-function",
+   "claim": "Physical Function",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo-controlled trials that gave MSM by itself and scored how well people move or manage daily tasks. 2 found a gain, 1 found it on a questionnaire but not on timed tests, 2 found no difference. Usha 2004 timed a 15-meter walk, but its summary gives no clear result for MSM by itself, so it is left out.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Three small arthritis trials found that daily tasks got easier, at least by people's own rating. When one of them timed people moving, the gain could have been luck. Two trials in people without diagnosed arthritis found no difference.",
+   "safety_label": null,
+   "effect_number": "WOMAC function, 0 to 100, difference from placebo: Debbi 2011 14.6 points (95% CI 4.3 to 25.0; p = 0.04); Kim 2006 15.7 points. Timed movement tests in Debbi 2011: 7.6 seconds (2.9 to 12.2; adjusted p = 0.09). Toguchi 2023, daily life score: -0.6 (p = 0.30).",
+   "real_life": "In two knee arthritis trials, people rated their daily tasks about 15 points easier than the placebo group did, on a 100-point scale. It takes about 10 points to notice.",
+   "groups": [
+    {
+     "group": "People with knee or hip arthritis",
+     "finding": "All 3 trials found that people rated daily tasks as easier. The one with timed tests couldn't show for sure that they moved faster."
+    },
+    {
+     "group": "People without diagnosed arthritis",
+     "finding": "No clear gain in 88 adults with mild knee pain or in 180 army trainees."
+    }
+   ],
+   "dose": "2 to 6 g a day",
+   "duration": "8 to 26 weeks",
+   "plain_english": "If knee arthritis makes daily tasks hard, MSM might make them feel a bit easier. That comes from people's own ratings in three small trials. If you don't have arthritis, don't expect to move better.",
+   "sources": [
+    {
+     "pmid": "16309928",
+     "doi": "10.1016/j.joca.2005.10.003",
+     "title": "Efficacy of methylsulfonylmethane (MSM) in osteoarthritis pain of the knee: a pilot clinical trial.",
+     "first_author": "Kim LS",
+     "year": 2006,
+     "journal": "Osteoarthritis and cartilage",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Compared to placebo, MSM produced significant decreases in WOMAC pain and physical function impairment (P<0.05). No notable changes were found in WOMAC stiffness and aggregated total symptoms scores.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21708034",
+     "doi": "10.1186/1472-6882-11-50",
+     "title": "Efficacy of methylsulfonylmethane supplementation on osteoarthritis of the knee: a randomized controlled study.",
+     "first_author": "Debbi EM",
+     "year": 2011,
+     "journal": "BMC complementary and alternative medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "These improvements, however, are small and it is yet to be determined if they are of clinical significance.",
+     "funding_or_coi": "The pills were donated by a supplement company, Taam Teva."
+    },
+    {
+     "pmid": null,
+     "doi": "10.6051/ijo.v1i1.745",
+     "title": "The Effect of Methylsulfonylmethane on Osteoarthritic Large Joints and Mobility",
+     "first_author": "Pagonis TA",
+     "year": 2014,
+     "journal": "International Journal of Orthopaedics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Compared to placebo the MSM group presented significant decreases in all subscales of WOMAC (P < 0.05) with improved performance of daily living activities on the SF-36 evaluation (P < 0.05).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two trials in people without diagnosed arthritis found no difference in daily tasks, and the timed movement tests in one arthritis trial weren't clearly better.",
+   "counter_sources": [
+    {
+     "pmid": "37447322",
+     "doi": "10.3390/nu15132995",
+     "title": "Methylsulfonylmethane Improves Knee Quality of Life in Participants with Mild Knee Pain: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Toguchi A",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no significant between-group differences in the amount of change before and after other JKOM items.",
+     "funding_or_coi": "Three of the authors work at a supplement company, Chlorella Industry. The MSM was OptiMSM, made by Bergstrom Nutrition."
+    },
+    {
+     "pmid": "29214616",
+     "doi": null,
+     "title": "A randomized controlled trial evaluating methylsulfonylmethane versus placebo to prevent knee pain in military initial entry trainees.",
+     "first_author": "Tennent DJ",
+     "year": 2017,
+     "journal": "U.S",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Three grams of MSM administered daily did not provide significant improvements in the 5 KOOS subscales or the 6 POMS subscales at 30 days or 60 days.",
+     "funding_or_coi": "MSM came from Bergstrom Nutrition, which makes the OptiMSM brand."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "16309928",
+     "who": "Kim 2006, 50 people with knee arthritis",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Pagonis 2014, 100 people with hip or knee arthritis (DOI 10.6051/ijo.v1i1.745)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "21708034",
+     "who": "Debbi 2011, 50 people with knee arthritis: questionnaire better, timed tests not",
+     "result": "split"
+    },
+    {
+     "pmid": "37447322",
+     "who": "Toguchi 2023, 88 people with mild knee pain",
+     "result": "none"
+    },
+    {
+     "pmid": "29214616",
+     "who": "Tennent 2017, 180 healthy army trainees",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo-controlled trials that gave MSM by itself and scored muscle soreness after hard exercise. 1 found less soreness, 3 found no clear difference. A trial of 8 men that compared two MSM doses without a placebo is left out.",
+   "participants": 98,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Three of 4 trials found no clear difference from placebo. The one that did saw it 2 hours after the workout, and we could read only a short conference summary of it. All four were small, with 12 to 40 people.",
+   "safety_label": null,
+   "effect_number": "Kalman 2013, 0 to 10 scale, rise from baseline to 2 hours: 1.55 vs 3.75 (p = 0.012). Withee 2017, 0 to 100 scale, difference from placebo: -19.8 at 15 minutes (95% CI -43.7 to 4.1; p = 0.063), -10.0 at 1 day (-33.5 to 13.7), -0.7 at 2 days (-20.4 to 19.1). Melcher 2017: 15 to 20% lower, not significant.",
+   "real_life": "After a half marathon, runners on MSM rated their muscle pain about 10 points lower out of 100 the next day, a gap that could easily be luck. Two days after the race there was no gap at all.",
+   "groups": [
+    {
+     "group": "After heavy leg work",
+     "finding": "One trial of 24 trained men found less pain 2 hours later. Another in 40 men saw 15 to 20% less soreness, too little to rule out luck."
+    },
+    {
+     "group": "After running",
+     "finding": "No clear difference in 22 half-marathon runners or in 12 people who ran downhill."
+    }
+   ],
+   "dose": "3 g a day",
+   "duration": "2 to 4 weeks before the hard session",
+   "plain_english": "Don't buy MSM for sore legs after training. Three of the four trials couldn't show that it beats placebo. The numbers often lean its way, so a bigger trial might find something small. For now it's a guess.",
+   "sources": [
+    {
+     "pmid": "28736511",
+     "doi": "10.1186/s12970-017-0181-z",
+     "title": "Effects of Methylsulfonylmethane (MSM) on exercise-induced oxidative stress, muscle damage, and pain following a half-marathon: a double-blind, randomized, placebo-controlled trial.",
+     "first_author": "Withee ED",
+     "year": 2017,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Muscle and joint pain levels were lower in the MSM group at all post-race time points for both muscles and joints, although overall group comparisons were non-significant.",
+     "funding_or_coi": "MSM and placebo came from Bergstrom Nutrition, which makes the OptiMSM brand."
+    },
+    {
+     "pmid": null,
+     "doi": "10.23736/s0393-3660.16.03346-5",
+     "title": "Effects of methylsulfonylmethane supplementation on oxidative stress, muscle soreness, and performance variables following eccentric exercise",
+     "first_author": "Melcher DA",
+     "year": 2017,
+     "journal": "Gazzetta Medica Italiana Archivio per le Scienze Mediche",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Although not of statistical significance, MSM supplementation attenuated muscle soreness by approximately 15-20% and allowed for a more rapid recovery of isometric quadriceps force.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40757568",
+     "doi": "10.3390/muscles2020015",
+     "title": "MSM Supplementation Is Associated with Reduced Inflammation and Improved Innate Immune Response following In Vitro LPS-Stimulation in Humans after a Bout of Downhill Running.",
+     "first_author": "McFarlin BK",
+     "year": 2023,
+     "journal": "Muscles (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "While neither subjective soreness nor CK response reached significance, there was a trend toward the MSM group producing lower results than placebo.",
+     "funding_or_coi": "MSM came from Bergstrom Nutrition, which makes the OptiMSM brand."
+    }
+   ],
+   "counter_evidence": "One trial in 24 trained men, known from a conference summary, found less pain 2 hours after heavy leg extensions.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.1096/fasebj.27.1_supplement.1076.7",
+     "title": "A Randomized Double Blind Placebo Controlled Evaluation of MSM for Exercise Induced Discomfort/Pain.",
+     "first_author": "Kalman DS",
+     "year": 2013,
+     "journal": "The FASEB Journal",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "MSM intervention resulted in significantly less pain/discomfort vs. PLA from baseline to 2 hrs (1.55±0.82 vs 3.75±2.58, p=0.012).",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Kalman 2013, 24 trained men, leg extensions (DOI 10.1096/fasebj.27.1_supplement.1076.7)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28736511",
+     "who": "Withee 2017, 22 half-marathon runners",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Melcher 2017, 40 active men, leg extensions (DOI 10.23736/s0393-3660.16.03346-5)",
+     "result": "none"
+    },
+    {
+     "pmid": "40757568",
+     "who": "McFarlin 2023, 12 adults, downhill running",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "muscle-damage",
+   "claim": "Muscle Damage",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo-controlled trials that gave MSM by itself and measured muscle damage in the blood after exercise. 1 found less damage, 3 found no difference.",
+   "participants": 68,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Three of 4 trials saw no difference in blood signs of muscle damage. The one that did had 18 people. All four were small.",
+   "safety_label": null,
+   "effect_number": "Barmaki 2012: CK rose more on placebo 24 hours after a 14 km run (p = 0.041). Withee 2017: no difference in CK or LDH. McFarlin 2023: no significant difference in CK. Nakhostin-Roohi 2009: no difference in LDH.",
+   "real_life": "In 22 half-marathon runners, two blood markers of muscle damage shot up after the race, and they rose about the same with MSM as with placebo.",
+   "groups": [
+    {
+     "group": "Taken daily for 10 days",
+     "finding": "In 18 men, a marker of muscle damage was lower than on placebo the day after a 14 km (8.7 mile) run."
+    },
+    {
+     "group": "Taken daily for 3 to 4 weeks",
+     "finding": "In 22 half-marathon runners and 12 downhill runners, blood markers of muscle damage weren't clearly different."
+    },
+    {
+     "group": "One big dose before a run",
+     "finding": "No difference in 16 untrained men."
+    }
+   ],
+   "dose": "3 g a day, or about 23 to 45 mg per pound of body weight",
+   "duration": "One dose, or 10 to 30 days",
+   "plain_english": "MSM probably won't protect your muscles from a hard session. After long or downhill runs, blood signs of muscle damage rose about as much with it as without it. One small trial disagrees.",
+   "sources": [
+    {
+     "pmid": "28736511",
+     "doi": "10.1186/s12970-017-0181-z",
+     "title": "Effects of Methylsulfonylmethane (MSM) on exercise-induced oxidative stress, muscle damage, and pain following a half-marathon: a double-blind, randomized, placebo-controlled trial.",
+     "first_author": "Withee ED",
+     "year": 2017,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Time-by-treatment results did not reach statistical significance for any outcome measure",
+     "funding_or_coi": "MSM and placebo came from Bergstrom Nutrition, which makes the OptiMSM brand."
+    },
+    {
+     "pmid": "40757568",
+     "doi": "10.3390/muscles2020015",
+     "title": "MSM Supplementation Is Associated with Reduced Inflammation and Improved Innate Immune Response following In Vitro LPS-Stimulation in Humans after a Bout of Downhill Running.",
+     "first_author": "McFarlin BK",
+     "year": 2023,
+     "journal": "Muscles (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "While neither subjective soreness nor CK response reached significance, there was a trend toward the MSM group producing lower results than placebo.",
+     "funding_or_coi": "MSM came from Bergstrom Nutrition, which makes the OptiMSM brand."
+    }
+   ],
+   "counter_evidence": "One trial in 18 young men found that a blood marker of muscle damage rose less with MSM 24 hours after a 14 km run.",
+   "counter_sources": [
+    {
+     "pmid": "22525653",
+     "doi": null,
+     "title": "Effect of methylsulfonylmethane supplementation on exercise - Induced muscle damage and total antioxidant capacity.",
+     "first_author": "Barmaki S",
+     "year": 2012,
+     "journal": "The Journal of sports medicine and physical fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CK and bilirubin significantly increased in P group 24 h after exercise compared to M group (P=0.041 and P=0.002, respectively).",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "22525653",
+     "who": "Barmaki 2012, 18 men, 14 km run",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28736511",
+     "who": "Withee 2017, 22 half-marathon runners",
+     "result": "none"
+    },
+    {
+     "pmid": "40757568",
+     "who": "McFarlin 2023, 12 adults, downhill running",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Nakhostin-Roohi 2009, 16 untrained men, one dose, 45-minute run (university report, no DOI)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "recovery",
+   "claim": "Recovery",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: placebo-controlled trials that gave MSM by itself and tested how fast strength came back. Kalman 2013 also tested leg strength again after 48 hours, but its summary gives no result for it, so it is left out.",
+   "participants": 40,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "We found one trial of 40 men that reported how fast strength came back. MSM looked a bit faster, but the gap was too small to rule out luck.",
+   "safety_label": null,
+   "effect_number": "Melcher 2017: leg strength was back to normal by 72 hours on MSM and still 8% down on placebo; not statistically significant.",
+   "real_life": "Three days after 100 hard leg extensions, men on MSM had their normal leg strength back. The placebo group was still about 8% short. With 40 men, that could be luck.",
+   "groups": [
+    {
+     "group": "Active young men",
+     "finding": "Leg strength seemed to come back sooner after 4 weeks of 3 g a day, but the difference could be chance."
+    }
+   ],
+   "dose": "3 g a day",
+   "duration": "4 weeks",
+   "plain_english": "We can't say if MSM helps you bounce back faster. One small trial hints that leg strength may return a little sooner, but it couldn't rule out luck. Don't buy it for this yet.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.23736/s0393-3660.16.03346-5",
+     "title": "Effects of methylsulfonylmethane supplementation on oxidative stress, muscle soreness, and performance variables following eccentric exercise",
+     "first_author": "Melcher DA",
+     "year": 2017,
+     "journal": "Gazzetta Medica Italiana Archivio per le Scienze Mediche",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Although not of statistical significance, MSM supplementation attenuated muscle soreness by approximately 15-20% and allowed for a more rapid recovery of isometric quadriceps force.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: methylsulfonylmethane AND (recovery OR strength OR performance)",
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Melcher 2017, 40 active men, 100 hard leg extensions (DOI 10.23736/s0393-3660.16.03346-5)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "inflammation",
+   "claim": "Inflammation",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo-controlled trials that gave MSM by itself and measured inflammation in the blood. 4 found no benefit. In 1, CRP ended lower than on placebo, but because the placebo group went up. Tests on blood cells in a dish and on gene activity are left out.",
+   "participants": 182,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Four of 5 trials found no benefit in the blood. In the fifth, the MSM group didn't change and the placebo group got worse. All of them were small.",
+   "safety_label": null,
+   "effect_number": "CRP: no difference in Toguchi 2023 (0.2 vs 0.1 mg/dL; p = 0.31), Kalman 2013 or Nakhostin-Roohi 2009. Miller 2021: lower than placebo at 16 weeks (p = 0.04), with no change inside the MSM group. IL-6 after exercise in Kalman 2013: +0.54 on MSM vs -0.58 on placebo (p = 0.006).",
+   "real_life": "After 12 weeks of 2 g a day, adults with mild knee pain had about the same level of CRP, a standard blood test for inflammation, as people on placebo.",
+   "groups": [
+    {
+     "group": "Adults with mild knee pain",
+     "finding": "Three blood markers of inflammation were no different from placebo after 12 weeks."
+    },
+    {
+     "group": "Adults with extra weight",
+     "finding": "In 22 people, CRP ended lower than on placebo after 16 weeks. It went up on placebo and stayed flat on MSM."
+    },
+    {
+     "group": "After hard exercise",
+     "finding": "No benefit in three small trials. In one, a marker called IL-6 did better on placebo."
+    }
+   ],
+   "dose": "2 to 3 g a day, or one dose of about 45 mg per pound of body weight",
+   "duration": "One dose to 16 weeks",
+   "plain_english": "MSM is sold as an anti-inflammatory, but that mostly comes from cells and animals. In people, blood tests for inflammation barely budged. If it eases a sore knee, these tests don't show how.",
+   "sources": [
+    {
+     "pmid": "27844051",
+     "doi": "10.1155/2016/7498359",
+     "title": "The Influence of Methylsulfonylmethane on Inflammation-Associated Cytokine Release before and following Strenuous Exercise.",
+     "first_author": "van der Merwe M",
+     "year": 2016,
+     "journal": "Journal of sports medicine (Hindawi Publishing Corporation)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "In vivo inflammatory markers were not different between MSM and placebo, with a great deal of variability across subjects in most measures",
+     "funding_or_coi": "MSM came from Bergstrom Nutrition, which makes the OptiMSM brand."
+    },
+    {
+     "pmid": "37447322",
+     "doi": "10.3390/nu15132995",
+     "title": "Methylsulfonylmethane Improves Knee Quality of Life in Participants with Mild Knee Pain: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Toguchi A",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the study found no difference in Hs-CRP levels between the MSM and placebo groups",
+     "funding_or_coi": "Three of the authors work at a supplement company, Chlorella Industry. The MSM was OptiMSM, made by Bergstrom Nutrition."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1096/fasebj.27.1_supplement.1076.7",
+     "title": "A Randomized Double Blind Placebo Controlled Evaluation of MSM for Exercise Induced Discomfort/Pain.",
+     "first_author": "Kalman DS",
+     "year": 2013,
+     "journal": "The FASEB Journal",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences between MSM & PLA noted for the other biomarkers.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42941743",
+     "doi": "10.3390/ijms27208967",
+     "title": "Methylsulfonylmethane as a Bioactive Nutraceutical: Molecular Mechanisms, Clinical Evidence, Combination Therapy, Dosing, and Safety.",
+     "first_author": "Yoon Y",
+     "year": 2026,
+     "journal": "International journal of molecular sciences",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "MSM should therefore be considered an adjunct with indication-dependent evidence rather than a broadly applicable anti-inflammatory or detoxification supplement.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One 16-week trial in 22 adults with extra weight ended with lower CRP on MSM than on placebo, because the placebo group went up.",
+   "counter_sources": [
+    {
+     "pmid": "34684621",
+     "doi": "10.3390/nu13103620",
+     "title": "The Effect of Daily Methylsulfonylmethane (MSM) Consumption on High-Density Lipoprotein Cholesterol in Healthy Overweight and Obese Adults: A Randomized Controlled Trial.",
+     "first_author": "Miller L",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "CRP was unchanged in the MSM group",
+     "funding_or_coi": "MSM came from Bergstrom Nutrition, which makes the OptiMSM brand."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "37447322",
+     "who": "Toguchi 2023, 80 adults with mild knee pain",
+     "result": "none"
+    },
+    {
+     "pmid": "27844051",
+     "who": "van der Merwe 2016, 40 active men",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Kalman 2013, 24 trained men (DOI 10.1096/fasebj.27.1_supplement.1076.7)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Nakhostin-Roohi 2009, 16 untrained men, one dose (university report, no DOI)",
+     "result": "none"
+    },
+    {
+     "pmid": "34684621",
+     "who": "Miller 2021, 22 adults with extra weight",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "skin-aging",
+   "claim": "Skin Aging",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "studies_basis": "Counted by hand: placebo-controlled trials of MSM pills by themselves on wrinkles or skin texture. A 2015 report by the same company also describes 20 people on 3 g a day for 16 weeks and looks like the same trial, so it counts once. Part 2 (63 people) had no placebo. A mix with hyaluronic acid and carnosine is left out.",
+   "participants": 20,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "There is one placebo trial, with 20 people, and the company that makes the MSM helped write it. The larger follow-up had no placebo group, so it can't show that MSM did the work.",
+   "safety_label": null,
+   "effect_number": "Muizzuddin 2022, 3 g a day for 16 weeks: fewer wrinkles (p < 0.05) and less roughness (p < 0.05) than placebo. The summary gives no sizes.",
+   "real_life": "Twenty people took 3 g a day or a placebo for 16 weeks. The MSM group ended up with fewer wrinkles and smoother skin, but the summary we read doesn't say by how much.",
+   "groups": [
+    {
+     "group": "1 g or 3 g a day, no placebo",
+     "finding": "In 63 people, wrinkles, firmness and skin moisture all improved over 16 weeks. With no placebo group, some of that could be the season, new habits or hope."
+    }
+   ],
+   "dose": "3 g a day",
+   "duration": "16 weeks",
+   "plain_english": "One tiny trial found fewer wrinkles after 4 months. That's a nice hint, not proof. It had 20 people, and the maker's own staff worked on it, so wait for an independent trial before you buy it for your skin.",
+   "sources": [
+    {
+     "pmid": "32083522",
+     "doi": "10.1024/0300-9831/a000643",
+     "title": "Beauty from within: Oral administration of a sulfur-containing supplement methylsulfonylmethane improves signs of skin ageing.",
+     "first_author": "Muizzuddin N",
+     "year": 2022,
+     "journal": "International journal for vitamin and nutrition research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "oral ingestion of MSM (3 g/d) reduces signs of ageing like facial wrinkles (p < 0.05) and skin roughness (p < 0.05) as compared to placebo",
+     "funding_or_coi": "A co-author worked at Bergstrom Nutrition, which makes the OptiMSM brand."
+    }
+   ],
+   "counter_evidence": "none found after searching: methylsulfonylmethane AND (skin OR wrinkles OR photoaging)",
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "32083522",
+     "who": "Muizzuddin 2022, part 1: 20 people, 16 weeks",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "hdl-cholesterol",
+   "claim": "HDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: placebo-controlled trials that gave MSM by itself and measured HDL.",
+   "participants": 22,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "We found one placebo trial, and 22 people finished it. HDL went up inside the MSM group, but not clearly more than on placebo.",
+   "safety_label": null,
+   "effect_number": "Miller 2021: HDL 44.9 to 51.8 mg/dL on MSM, 42.7 to 48.0 on placebo over 16 weeks; no significant difference between groups. LDL, triglycerides and glucose also no different.",
+   "real_life": "HDL, the \"good\" cholesterol, rose about 7 points on MSM and about 5 on placebo. That 2-point gap is too small to matter.",
+   "groups": [
+    {
+     "group": "Other blood tests",
+     "finding": "LDL, triglycerides, blood sugar, weight and blood pressure weren't different from placebo either."
+    }
+   ],
+   "dose": "3 g a day",
+   "duration": "16 weeks",
+   "plain_english": "You may see MSM sold as a way to raise \"good\" cholesterol. In the one trial we found, it rose on placebo too, by almost as much. Don't take it for your cholesterol.",
+   "sources": [
+    {
+     "pmid": "34684621",
+     "doi": "10.3390/nu13103620",
+     "title": "The Effect of Daily Methylsulfonylmethane (MSM) Consumption on High-Density Lipoprotein Cholesterol in Healthy Overweight and Obese Adults: A Randomized Controlled Trial.",
+     "first_author": "Miller L",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "in the experimental group HDL was increased at 8 and 16 weeks compared with baseline (p = 0.008, p = 0.013), although there were no significant differences between groups",
+     "funding_or_coi": "MSM came from Bergstrom Nutrition, which makes the OptiMSM brand."
+    }
+   ],
+   "counter_evidence": "none found after searching: methylsulfonylmethane AND (cholesterol OR HDL OR lipids)",
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "34684621",
+     "who": "Miller 2021, 22 adults with extra weight, 16 weeks",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "eye-pressure",
+   "claim": "Eye Pressure",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "No controlled trial that we found measured eye pressure on MSM. The warning comes from 1 published case.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Doctors reported one woman whose eyes stopped draining properly, which is an emergency, a week after she started several supplements. They suspected the MSM, but one case can't prove it.",
+   "safety_label": "One eye emergency reported",
+   "effect_number": "1 case report: acute angle closure in both eyes, resolved 4 days after stopping.",
+   "real_life": "The woman was 35, and it hit both eyes a week after she started several supplements, one with MSM. Four days after she stopped them all, it had cleared and her sight was back to 20/20.",
+   "groups": [
+    {
+     "group": "If you react to sulfa drugs",
+     "finding": "Sulfa drugs are known to cause this eye problem. The doctors thought MSM might do it the same way, but nobody has tested that."
+    }
+   ],
+   "dose": "Not given in the summary we read",
+   "duration": "1 week in the one case",
+   "plain_english": "One woman had an eye emergency soon after starting MSM and other supplements. It's the one case we found, but it's worth knowing the signs. If you get sudden eye pain, a red eye, blurry vision or nausea, stop taking it and go to a doctor or an emergency room right away. If you've had angle-closure glaucoma, ask your eye doctor first.",
+   "sources": [
+    {
+     "pmid": "24240884",
+     "doi": "10.1097/IJG.0000000000000027",
+     "title": "Methyl-sulfonyl-methane (MSM)-induced acute angle closure.",
+     "first_author": "Hwang JC",
+     "year": 2015,
+     "journal": "Journal of glaucoma",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Four days after discontinuation of the supplements, her angle closure and uveal effusion resolved, and her best-corrected vision recovered to 20/20 bilaterally.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: methylsulfonylmethane AND (glaucoma OR eye pressure OR angle closure)",
+   "counter_sources": []
+  }
+ ],
+ "dosing": {
+  "typical": "No best dose has been worked out. The knee arthritis trials used about 1.5 to 6 g a day. If you want to try it, 1.5 to 3 g a day is the low end of what was tested. That's still above the 1.2 g a day Norway's health institute calls safe. Give it 12 weeks, then stop if you can't tell the difference. More isn't clearly better.",
+  "timing": "Trials usually split it into two or three doses a day. We found no study comparing morning with evening. It isn't something you feel after one pill: the joint trials ran for 8 to 26 weeks.",
+  "with_food": "We found no study that compared taking it with and without food. In two knee trials, people took it with meals. That's a sensible start if it bothers your stomach.",
+  "sources": [
+   {
+    "pmid": "42941743",
+    "doi": "10.3390/ijms27208967",
+    "title": "Methylsulfonylmethane as a Bioactive Nutraceutical: Molecular Mechanisms, Clinical Evidence, Combination Therapy, Dosing, and Safety.",
+    "first_author": "Yoon Y",
+    "year": 2026,
+    "journal": "International journal of molecular sciences",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Human studies have used approximately 1–6 g/day, commonly divided into two or three doses, with most interventions lasting 4–16 weeks",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21708034",
+    "doi": "10.1186/1472-6882-11-50",
+    "title": "Efficacy of methylsulfonylmethane supplementation on osteoarthritis of the knee: a randomized controlled study.",
+    "first_author": "Debbi EM",
+    "year": 2011,
+    "journal": "BMC complementary and alternative medicine",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "These improvements, however, are small and it is yet to be determined if they are of clinical significance.",
+    "funding_or_coi": "The pills were donated by a supplement company, Taam Teva."
+   },
+   {
+    "pmid": null,
+    "doi": "10.6051/ijo.v1i1.745",
+    "title": "The Effect of Methylsulfonylmethane on Osteoarthritic Large Joints and Mobility",
+    "first_author": "Pagonis TA",
+    "year": 2014,
+    "journal": "International Journal of Orthopaedics",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Compared to placebo the MSM group presented significant decreases in all subscales of WOMAC (P < 0.05) with improved performance of daily living activities on the SF-36 evaluation (P < 0.05).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37447322",
+    "doi": "10.3390/nu15132995",
+    "title": "Methylsulfonylmethane Improves Knee Quality of Life in Participants with Mild Knee Pain: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+    "first_author": "Toguchi A",
+    "year": 2023,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Both groups of participants took 10 tablets per day, five tablets each at breakfast and dinner for 12 weeks.",
+    "funding_or_coi": "Three of the authors work at a supplement company, Chlorella Industry. The MSM was OptiMSM, made by Bergstrom Nutrition."
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Plain MSM powder or pills",
+   "what_we_know": "This is what the trials used. Doses are in grams, so powder can save you a handful of pills. In one trial, 2 g a day meant 10 tablets.",
+   "sources": [
+    {
+     "pmid": "37447322",
+     "doi": "10.3390/nu15132995",
+     "title": "Methylsulfonylmethane Improves Knee Quality of Life in Participants with Mild Knee Pain: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Toguchi A",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Both groups of participants took 10 tablets, each containing 200 mg MSM or lactose, per day for 12 weeks.",
+     "funding_or_coi": "Three of the authors work at a supplement company, Chlorella Industry. The MSM was OptiMSM, made by Bergstrom Nutrition."
+    }
+   ]
+  },
+  {
+   "form": "OptiMSM and other distilled MSM",
+   "what_we_know": "MSM is cleaned up by distilling it or by growing crystals. A review co-written by the maker of OptiMSM prefers distilling. We found no trial comparing the two in people, so don't pay a lot extra for the name.",
+   "sources": [
+    {
+     "pmid": "28300758",
+     "doi": "10.3390/nu9030290",
+     "title": "Methylsulfonylmethane: Applications and Safety of a Novel Dietary Supplement.",
+     "first_author": "Butawan M",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "While distillation is more energy intensive, it is recognized as the preferred method",
+     "funding_or_coi": "One of the authors worked at Bergstrom Nutrition, which makes the OptiMSM brand."
+    }
+   ]
+  },
+  {
+   "form": "With glucosamine and chondroitin",
+   "what_we_know": "In a 12-week trial of 147 people with early knee arthritis, the mix with MSM beat placebo, and glucosamine with chondroitin alone didn't. It had just 500 mg of MSM. That's one trial, so treat it as a maybe.",
+   "sources": [
+    {
+     "pmid": "28790224",
+     "doi": null,
+     "title": "Comparison of Glucosamine-Chondroitin Sulfate with and without Methylsulfonylmethane in Grade I-II Knee Osteoarthritis: A Double Blind Randomized Controlled Trial.",
+     "first_author": "Lubis AMT",
+     "year": 2017,
+     "journal": "Acta medica Indonesiana",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "GC did not make clinical improvement in overall groups of patients with knee OA Kellgren Lawrence grade I-II.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "With curcumin and boswellia",
+   "what_we_know": "A 2026 trial tested 1.5 g of MSM with curcumin, boswellia and pine bark in 84 people with knee arthritis. After 12 weeks, pain had dropped 20 points on the mix and 20 points on placebo.",
+   "sources": [
+    {
+     "pmid": "42331134",
+     "doi": "10.1016/j.joca.2026.06.008",
+     "title": "Effect of an oral complementary medicine combination for symptomatic knee osteoarthritis: A double-blind, randomized, placebo-controlled trial.",
+     "first_author": "Yuan S",
+     "year": 2026,
+     "journal": "Osteoarthritis and cartilage",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The complementary medicine combination was not superior to placebo for improving pain over 12 weeks, and the evidence does not support the use of this combination to treat people with symptomatic knee osteoarthritis.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "\"Natural\" or plant-based MSM",
+   "what_we_know": "Food has only tiny traces of MSM, so what's in supplements is made in a factory. The end product is the same molecule. Don't pay more for a label that says natural.",
+   "sources": [
+    {
+     "pmid": "28300758",
+     "doi": "10.3390/nu9030290",
+     "title": "Methylsulfonylmethane: Applications and Safety of a Novel Dietary Supplement.",
+     "first_author": "Butawan M",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Biochemically, this manufactured MSM would have no detectable structural or safety differences from the naturally produced product",
+     "funding_or_coi": "One of the authors worked at Bergstrom Nutrition, which makes the OptiMSM brand."
+    }
+   ]
+  },
+  {
+   "form": "MSM eye drops",
+   "what_we_know": "Don't use them. In August 2023 the FDA told people to stop using two brands because of bacteria, fungus or both. It also said no legally sold eye medicine in the US has MSM as its active ingredient.",
+   "sources": []
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official US upper limit. Trials went up to 6 g a day for as long as 26 weeks. Norway's public health institute is more careful. In 2025 it worked out about 1.2 g a day as the highest dose it could call safe for adults, for up to 4 months. It wasn't sure either way about 1.5 to 3 g. We found no good data on years of use.",
+  "side_effects": "Mostly mild: nausea, bloating, an upset stomach, diarrhea, and now and then a headache or trouble sleeping. In one trial they were about as common on placebo. Blood tests for the liver, kidneys and blood cells were no different from placebo after 16 weeks of 6 g a day.",
+  "interactions": "No trial has tested MSM with common medicines. Be careful with blood thinners like warfarin: many joint pills pair MSM with glucosamine, and that one has been linked to bleeding. We found no bleeding case pinned on MSM by itself. Cleveland Clinic also lists ibuprofen and naproxen as possible clashes. In a lab test, MSM didn't block seven liver enzymes that break down medicines.",
+  "talk_to_clinician_first": "Ask first if you take a blood thinner, have kidney or liver disease, or have had angle-closure glaucoma. Tell your doctor or dentist you take it before a procedure. If you're pregnant or breastfeeding, skip it: it did no harm in pregnant rats, but we found no studies in pregnant women. Don't give it to kids. Norway's reviewers couldn't settle on a safe dose for anyone under 18. Get help fast for hives, a swollen face or throat, or sudden eye pain with blurry vision.",
+  "sources": [
+   {
+    "pmid": "31331587",
+    "doi": "10.1016/j.ctim.2019.05.022",
+    "title": "Methylsulfonylmethane for treatment of low back pain: A safety analysis of a randomized, controlled trial.",
+    "first_author": "Crawford P",
+    "year": 2019,
+    "journal": "Complementary therapies in medicine",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Analysis of outcome measures showed no significant difference between MSM and placebo (p < 0.05) safety values.",
+    "funding_or_coi": "MSM came from Bergstrom Nutrition, which makes the OptiMSM brand."
+   },
+   {
+    "pmid": "16309928",
+    "doi": "10.1016/j.joca.2005.10.003",
+    "title": "Efficacy of methylsulfonylmethane (MSM) in osteoarthritis pain of the knee: a pilot clinical trial.",
+    "first_author": "Kim LS",
+    "year": 2006,
+    "journal": "Osteoarthritis and cartilage",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Compared to placebo, MSM produced significant decreases in WOMAC pain and physical function impairment (P<0.05). No notable changes were found in WOMAC stiffness and aggregated total symptoms scores.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42941743",
+    "doi": "10.3390/ijms27208967",
+    "title": "Methylsulfonylmethane as a Bioactive Nutraceutical: Molecular Mechanisms, Clinical Evidence, Combination Therapy, Dosing, and Safety.",
+    "first_author": "Yoon Y",
+    "year": 2026,
+    "journal": "International journal of molecular sciences",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Important evidence gaps include prolonged continuous use, pregnancy and lactation, clinically significant renal or hepatic impairment, frailty, and formal drug-interaction studies.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38138558",
+    "doi": "10.3390/molecules28248068",
+    "title": "Investigation of Drug-Interaction Potential for Arthritis Dietary Supplements: Chondroitin Sulfate, Glucosamine, and Methylsulfonylmethane.",
+    "first_author": "Kim SM",
+    "year": 2023,
+    "journal": "Molecules (Basel, Switzerland)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The results revealed no significant inhibitory effects on seven CYPs, consistent with established related research data.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "17258373",
+    "doi": "10.1016/j.fct.2006.12.003",
+    "title": "Oral developmental toxicity study of methylsulfonylmethane in rats.",
+    "first_author": "Magnuson BA",
+    "year": 2007,
+    "journal": "Food and chemical toxicology : an international journal published for the British Industrial Biological Research Association",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "No evidence of fetal mortality, alterations to growth, or structural alterations were observed in the fetuses of dams administered 50-1000 mg/kg/day.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24240884",
+    "doi": "10.1097/IJG.0000000000000027",
+    "title": "Methyl-sulfonyl-methane (MSM)-induced acute angle closure.",
+    "first_author": "Hwang JC",
+    "year": 2015,
+    "journal": "Journal of glaucoma",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Four days after discontinuation of the supplements, her angle closure and uveal effusion resolved, and her best-corrected vision recovered to 20/20 bilaterally.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It works because you need more sulfur",
+   "reality": "Nobody has shown that. In one human study, taking more MSM didn't raise sulfate in the blood in step with the dose. There's no blood test that can show you're low on MSM either.",
+   "sources": [
+    {
+     "pmid": "28300758",
+     "doi": "10.3390/nu9030290",
+     "title": "Methylsulfonylmethane: Applications and Safety of a Novel Dietary Supplement.",
+     "first_author": "Butawan M",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "In humans, no MSM dose-dependent trends are observed between individuals for plasma sulfate and homocysteine changes",
+     "funding_or_coi": "One of the authors worked at Bergstrom Nutrition, which makes the OptiMSM brand."
+    },
+    {
+     "pmid": "42941743",
+     "doi": "10.3390/ijms27208967",
+     "title": "Methylsulfonylmethane as a Bioactive Nutraceutical: Molecular Mechanisms, Clinical Evidence, Combination Therapy, Dosing, and Safety.",
+     "first_author": "Yoon Y",
+     "year": 2026,
+     "journal": "International journal of molecular sciences",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "No validated laboratory biomarker currently identifies an MSM-deficient state, predicts response, or defines an optimal dose.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It detoxes your body",
+   "reality": "No. MSM doesn't have the chemistry to grab onto metals the way real treatments for metal poisoning do. No controlled study in people has shown that it lowers metals in the body.",
+   "sources": [
+    {
+     "pmid": "42941743",
+     "doi": "10.3390/ijms27208967",
+     "title": "Methylsulfonylmethane as a Bioactive Nutraceutical: Molecular Mechanisms, Clinical Evidence, Combination Therapy, Dosing, and Safety.",
+     "first_author": "Yoon Y",
+     "year": 2026,
+     "journal": "International journal of molecular sciences",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "No controlled human study has shown that oral MSM alone lowers blood or tissue metal burden or increases clinically meaningful metal elimination.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It grows thicker hair and stronger nails",
+   "reality": "We found no placebo trial of MSM pills for hair or nails. The study sellers point to gave MSM to all 63 people in it, and the maker's head of research helped write it. Without a placebo group, you can't tell what the MSM did.",
+   "sources": []
+  },
+  {
+   "claim": "It stops hay fever",
+   "reality": "Not shown. Two studies saw nose symptoms ease on MSM, but neither had a placebo group. So neither can show that MSM did it.",
+   "sources": [
+    {
+     "pmid": "12006124",
+     "doi": "10.1089/107555302317371451",
+     "title": "A multicentered, open-label trial on the safety and efficacy of methylsulfonylmethane in the treatment of seasonal allergic rhinitis.",
+     "first_author": "Barrager E",
+     "year": 2002,
+     "journal": "Journal of alternative and complementary medicine (New York, N.Y.)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Day 7 upper and total respiratory symptoms were reduced significantly from baseline",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30497995",
+     "doi": "10.2196/11139",
+     "title": "Evaluating the Impacts of Methylsulfonylmethane on Allergic Rhinitis After a Standard Allergen Challenge: Randomized Double-Blind Exploratory Study.",
+     "first_author": "Hewlings S",
+     "year": 2018,
+     "journal": "JMIR research protocols",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "All MSM treatment courses significantly reduced visual analog scale average nasal symptoms in a longitudinal comparison across all participants",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "You can't drink alcohol with it",
+   "reality": "That comes from stories online. A 2017 review found no study that had looked at MSM and alcohol, so nobody can tell you it's a problem or that it's fine.",
+   "sources": [
+    {
+     "pmid": "28300758",
+     "doi": "10.3390/nu9030290",
+     "title": "Methylsulfonylmethane: Applications and Safety of a Novel Dietary Supplement.",
+     "first_author": "Butawan M",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "there have been no studies to date examining the effects of MSM usage on alcohol metabolism or addiction pathways",
+     "funding_or_coi": "One of the authors worked at Bergstrom Nutrition, which makes the OptiMSM brand."
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Back Pain",
+   "why": "A placebo trial of 100 people with chronic low back pain on 6 g a day (NCT02268305) posted its results on ClinicalTrials.gov in April 2024, but we found no journal paper on the pain result."
+  },
+  {
+   "name": "Hay Fever Symptoms",
+   "why": "Two studies, both without a placebo group (PMID 12006124 and 30497995). It sits in the myths for now."
+  }
+ ],
+ "unsure": [
+  "Back pain trial NCT02268305 (Crawford, 100 people, 6 g/day): pain results are posted on ClinicalTrials.gov but the site was blocked here, so the result is unread. Read it before adding a Back Pain row.",
+  "SAFETY: Norway's 1.2 g/day figure (FHI 2025, hdl.handle.net/11250/5565877, no DOI) is below the dose most trials used. The page gives both. It was read as an abstract only.",
+  "SAFETY: Blood thinner and NSAID caution comes from Cleveland Clinic's MSM page, seen through a search summary, not opened. Yoon 2026 found no warfarin case clearly due to MSM alone.",
+  "FDA eye drop warning, August 22, 2023, opened at fda.gov/drugs/drug-alerts-and-statements (no DOI, so not in a source list). Emergency eye signs are from the National Eye Institute's glaucoma pages, seen through a search summary.",
+  "Hair and nail study (Muizzuddin and Benjamin 2019, Natural Medicine Journal) was seen through search summaries only; the site is blocked and no DOI was found. That it had no placebo comes from its 1 g vs 3 g design.",
+  "Melcher 2017 and van der Merwe 2016 look like the same 40 men (same lab, dose and exercise). They measure different things, so no row counts them twice.",
+  "Melcher 2017 was read as the abstract shown by web search. Summaries differ on whether faster strength recovery was significant; the wording quoted says it wasn't.",
+  "Eda 2021: dose and blinding not stated in the abstract, and the control group took no placebo. Leaving it out gives 3 of 6 and still a C.",
+  "Pagonis 2014 and Kalman 2013 were read as abstracts only. Nakhostin-Roohi 2009 is a university report without a DOI (repository.uma.ac.ir), read as an abstract.",
+  "Kim 2006 point differences (14.6 pain, 15.7 function) are taken from the discussion in Debbi 2011, not from Kim's own abstract.",
+  "Anthonavage 2015 (Natural Medicine Journal) is treated as the same trial as part 1 of Muizzuddin 2022: same company, 20 people, 3 g, 16 weeks. The overlap isn't stated."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "methylsulfonylmethane AND randomized (all synonyms: dimethyl sulfone, MSM, OptiMSM)",
+   "results": "80 titles read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "methylsulfonylmethane AND (adverse event OR toxicity OR case report)",
+   "results": "49 titles read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(methylsulfonylmethane OR \"dimethyl sulfone\" OR MSM supplement) AND (hair loss OR hair growth OR brittle nails)",
+   "results": "8"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "methylsulfonylmethane, many wordings",
+   "results": "135 titles read"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "methylsulfonylmethane AND (hair OR nail OR nails)",
+   "results": "28 titles read"
+  },
+  {
+   "tool": "ClinicalTrials.gov",
+   "query": "methylsulfonylmethane",
+   "results": "32 read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "MSM trials AND (erratum OR retraction)",
+   "results": "none that touch the trials used"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "reference check of 24 key papers",
+   "results": "24 matched, 0 retracted"
+  }
+ ]
+}

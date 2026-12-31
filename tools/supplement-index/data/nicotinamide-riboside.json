@@ -4,7 +4,7 @@
  "updated": "2026-12-31",
  "rubric": "1.3",
  "status": "reviewed",
- "one_liner": "Skip it for now. NR reliably raises NAD+ in your blood, but in trials that hasn't turned into better fitness, strength, blood sugar or memory. In the biggest and longest trial, people with early Parkinson's did slightly worse on it than on placebo.",
+ "one_liner": "Skip it for now. NR reliably raises NAD+ in your blood, but in trials that hasn't turned into better fitness, strength, blood sugar or memory. In the biggest trial, which ran for a year, people with early Parkinson's did slightly worse on it than on placebo.",
  "rows": [
   {
    "id": "nad-levels",
@@ -1170,12 +1170,12 @@
    "effect": "mixed",
    "direction": "neutral",
    "studies": 6,
-   "studies_basis": "Counted by hand: placebo-controlled trials that measured inflammation markers in blood or phlegm. 1 found a benefit, 2 are split (some markers fell, others didn't) and 3 found none. Studies that only tested immune cells in a dish are left out.",
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured inflammation markers in blood, spinal fluid or phlegm. 3 are split (some markers fell, others didn't) and 3 found none. Elhassan 2019 is split because its drops were measured against the start of the study, and the paper reports only one marker beating placebo, in the half who took placebo first. Brakedal 2022 is split because a 2023 review notes that its blood markers also fell in people not on NR. Studies that only tested immune cells in a dish are left out.",
    "counted_trials": [
     {
      "pmid": "35235774",
      "who": "Brakedal 2022",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "31412242",
@@ -1208,9 +1208,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Trials disagree: 1 found lower markers, 2 found some lower and others flat, and 3 found nothing. CRP, the marker doctors usually check, didn't fall in any of the 3 trials that reported it.",
+   "grade_reason": "Trials disagree: 3 found some markers lower and others not, and 3 found nothing. CRP, the marker doctors usually check, didn't fall in any of the 3 trials that reported it.",
    "safety_label": null,
-   "effect_number": "Lung disease (COPD), 6 weeks: IL-8 in phlegm -52.6% vs placebo (95% CI -75.7% to -7.6%), IL-6 in blood unchanged (Norheim 2024). Older men, 3 weeks: IL-6, IL-5, IL-2 and TNF-alpha fell, hsCRP didn't (Elhassan 2019). Kidney disease: no drop in CRP or IL-6, IL-2 rose 0.32 pg/mL (Ahmadi 2025).",
+   "effect_number": "Lung disease (COPD), 6 weeks: IL-8 in phlegm -52.6% vs placebo (95% CI -75.7% to -7.6%), IL-6 in blood unchanged (Norheim 2024). Older men, 3 weeks: IL-6, IL-5, IL-2 and TNF-alpha fell from the start of the study, but TNF-alpha didn't clearly differ from placebo overall, and hsCRP didn't fall (Elhassan 2019). Kidney disease: no drop in CRP or IL-6, IL-2 rose 0.32 pg/mL (Ahmadi 2025).",
    "real_life": "In people with COPD, one inflammation marker in their phlegm fell by about half. Their lungs worked no better and their symptoms didn't change.",
    "groups": [
     {
@@ -1304,6 +1304,18 @@
      "read": "full_text",
      "finding_quote": "NR supplementation did not affect fasting plasma glucose, triglycerides, total cholesterol, HDL cholesterol, LDL cholesterol, or inflammatory markers",
      "funding_or_coi": "Authors report no conflicts of interest."
+    },
+    {
+     "pmid": "37478182",
+     "doi": "10.1126/sciadv.adi4862",
+     "title": "What is really known about the effects of nicotinamide riboside supplementation in humans.",
+     "first_author": "Damgaard MV",
+     "year": 2023,
+     "journal": "Sci Adv",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Serum inflammatory markers were also reduced but not uniquely in NR-treated patients.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -1463,12 +1475,16 @@
    "grade_override": null,
    "grade_reason": "The one big, year-long trial found symptoms slightly worse on NR than on placebo. The gap was about half of what doctors count as a meaningful worsening, which is why this is a D and not an F.",
    "safety_label": null,
-   "effect_number": "Total symptom score (MDS-UPDRS parts I to III, 0 to 236, higher is worse) after 52 weeks at 1,000 mg a day: 2.72 points worse than placebo (95% CI 0.47 to 4.98, P = .02); 5.2 points is a clinically important worsening. Symptoms beyond movement (NMSS, 0 to 360): 4.22 points worse (95% CI 1.07 to 7.37, P = .009) (Brakedal 2026). At 3,000 mg for 4 weeks (parts I to IV): -10.7 on NR vs 0 on placebo (p = 0.02), with a shorter gap since the last levodopa dose on NR (Berven 2023).",
+   "effect_number": "Total symptom score (MDS-UPDRS parts I to III, 0 to 236, higher is worse) after 52 weeks at 1,000 mg a day: 2.72 points worse than placebo (95% CI 0.47 to 4.98, P = .02); 5.2 points is a clinically important worsening. Symptoms beyond movement (NMSS, 0 to 360): 4.22 points worse (95% CI 1.07 to 7.37, P = .009). The other 4 of 5 key secondary measures (parts I, II and III each on its own, and a brain scan of dopamine nerve endings) showed no significant difference; 393 of 410 people analyzed (Brakedal 2026). At 3,000 mg for 4 weeks (parts I to IV): -10.7 on NR vs 0 on placebo (p = 0.02), with a shorter gap since the last levodopa dose on NR (Berven 2023).",
    "real_life": "Over a year, scores got about 2.5 points worse on NR and barely moved on placebo. Doctors count about 5 points as a worsening that matters.",
    "groups": [
     {
      "group": "Symptoms beyond movement",
      "finding": "These also got slightly worse on NR than on placebo in the year-long trial."
+    },
+    {
+     "group": "Single parts of the score, and brain scans",
+     "finding": "In the year-long trial, no single part of the main score differed clearly between NR and placebo, and neither did a brain scan that tracks the disease."
     },
     {
      "group": "The two small trials",
@@ -2216,7 +2232,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "We found no human trial of NR built to see whether people live longer. The longest trial we found ran 52 weeks. A 2026 review in heart failure did count deaths, but it pools NAD+ drips with NR and its abstract doesn't split them, so it isn't counted.",
+   "studies_basis": "We found no human trial of NR built to see whether people live longer. The longest placebo-controlled trial we found ran 52 weeks. A 2026 review in heart failure did count deaths, but it pools NAD+ drips with NR and its abstract doesn't split them, so it isn't counted.",
    "counted_trials": [],
    "participants": null,
    "consistency": "low",
@@ -2302,7 +2318,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "No human trial of NR that we found tracked cancer. The longest ran 52 weeks, too short to see it.",
+   "studies_basis": "No human trial of NR that we found tracked cancer. The longest with a placebo group ran 52 weeks, too short to see it.",
    "counted_trials": [],
    "participants": null,
    "consistency": "low",
@@ -2370,9 +2386,9 @@
    "quality": "serious_concerns",
    "grade": "Unclear",
    "grade_override": null,
-   "grade_reason": "NR raises two vitamin B3 leftovers that were tied to heart trouble in a 2024 study. A 2025 study of people taking nicotinamide, a similar vitamin, found no extra heart trouble. Nobody has measured it for NR itself.",
+   "grade_reason": "NR raises two vitamin B3 leftovers that were tied to heart trouble in a 2024 study. A 2025 study of people taking nicotinamide, a similar vitamin, found no extra heart trouble. No trial was built to check NR itself.",
    "safety_label": "Not measured for NR",
-   "effect_number": "No NR data on heart attacks or strokes. Blood levels in 12 older men, 1,000 mg of NR a day for 21 days vs placebo (Elhassan 2019): 2PY 7.69 vs 1.44 µM, 4PY 3.82 vs 0.48 µM (both p < 0.001). Highest vs lowest quarter of blood levels, death, heart attack or stroke over 3 years (Ferrell 2024): 4PY HR 1.89 (95% CI 1.26 to 2.84) in US patients and 1.99 (1.26 to 3.14) in Europeans; 2PY 1.64 (1.10 to 2.42) and 2.02 (1.29 to 3.18). A gene-based test in the same paper found no sign of cause, but it was too weak to rule one out. Nicotinamide users vs non-users (Wheless 2025): veterans with no earlier event HR 1.07 (0.75 to 1.17), with one 1.04 (0.53 to 2.06); hospital patients 2.02 (0.81 to 5.05) and 0.46 (0.22 to 0.95). Heart failure, NAD+ drips and NR pooled: hospital stays for heart failure RR 0.63 (0.36 to 1.09), 3 trials, 268 people (Hamzah 2026).",
+   "effect_number": "No NR trial built to count heart attacks or strokes. Blood levels in 12 older men, 1,000 mg of NR a day for 21 days vs placebo (Elhassan 2019): 2PY 7.69 vs 1.44 µM, 4PY 3.82 vs 0.48 µM (both p < 0.001). Highest vs lowest quarter of blood levels, death, heart attack or stroke over 3 years (Ferrell 2024): 4PY HR 1.89 (95% CI 1.26 to 2.84) in US patients and 1.99 (1.26 to 3.14) in Europeans; 2PY 1.64 (1.10 to 2.42) and 2.02 (1.29 to 3.18). A gene-based test in the same paper found no sign of cause, but it was too weak to rule one out. Nicotinamide users vs non-users (Wheless 2025): veterans with no earlier event HR 1.07 (0.75 to 1.17), with one 1.04 (0.53 to 2.06); hospital patients 2.02 (0.81 to 5.05) and 0.46 (0.22 to 0.95). Heart failure, NAD+ drips and NR pooled: hospital stays for heart failure RR 0.63 (0.36 to 1.09), 3 trials, 268 people (Hamzah 2026).",
    "real_life": "Nobody can tell you yet whether NR is good, bad or neutral for your heart.",
    "groups": [
     {
@@ -2394,7 +2410,7 @@
    ],
    "dose": "No tested dose in people",
    "duration": "No tested length in people",
-   "plain_english": "Your body breaks down spare NR into two leftovers called 2PY and 4PY, and older men on NR had several times more of both. In one study, heart patients with more of them had more heart attacks, strokes and deaths. A later study of people taking nicotinamide, a similar vitamin, found no extra risk. Nobody has checked NR itself. If you have heart or kidney disease, ask your doctor before taking it.",
+   "plain_english": "Your body breaks down spare NR into two leftovers called 2PY and 4PY, and older men on NR had several times more of both. In one study, heart patients with more of them had more heart attacks, strokes and deaths. A later study of people taking nicotinamide, a similar vitamin, found no extra risk. No trial was built to check NR itself. If you have heart or kidney disease, ask your doctor before taking it.",
    "sources": [
     {
      "pmid": "38374343",
@@ -2634,7 +2650,7 @@
   }
  ],
  "safety": {
-  "upper_limit": "We didn't find an official US limit for NR itself. Europe's food safety agency judged up to 300 mg a day safe for healthy adults, and up to 230 mg if you're pregnant or breastfeeding. Trials have gone up to 3,000 mg a day, but only for 4 weeks. The longest trial gave 1,000 mg a day for a year.",
+  "upper_limit": "We didn't find an official US limit for NR itself. Europe's food safety agency judged up to 300 mg a day safe for healthy adults, and up to 230 mg if you're pregnant or breastfeeding. Trials have gone up to 3,000 mg a day, but only for 4 weeks. The longest trial with a placebo group gave 1,000 mg a day for a year. In a 2-year study with no placebo group, most people with a rare nerve disease tolerated NR well.",
   "side_effects": "Trials look reassuring for healthy adults. In 140 people over 8 weeks, side effects were about as common on NR as on placebo, and nobody got the skin flushing that niacin causes. Some people get mild nausea, stomach upset or headaches. In the year-long Parkinson's trial, serious health problems were less common on NR (8% vs 14%). At 3,000 mg a day, homocysteine (a blood marker tied to heart risk) rose a little. NR also raises two vitamin B3 leftovers that a 2024 study tied to heart trouble, which has its own row: Heart Disease.",
   "interactions": "We found no human study built to test NR with common medicines. Be most careful with cancer treatment: in the lab, NAD boosters helped pancreatic cancer cells survive chemo. It hasn't clearly changed blood pressure or blood sugar in trials, but still tell your doctor if you take medicine for either.",
   "talk_to_clinician_first": "Parkinson's: don't take NR hoping to slow it. In a year-long trial of 410 people, symptoms ended up slightly worse on NR than on placebo. Ask your cancer doctor first if you have cancer or have had it. Check with a doctor if you have clogged arteries, heart or kidney disease, or take daily medicine. Pregnant or breastfeeding: we found no trials of supplements in pregnancy, so leave it out unless your doctor says otherwise.",
@@ -2745,6 +2761,18 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "NR supplementation results in a significant increase in cancer prevalence and metastases of TNBC to the brain",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37899683",
+    "doi": "10.1002/mds.29645",
+    "title": "Long-Term Nicotinamide Riboside Use Improves Coordination and Eye Movements in Ataxia Telangiectasia.",
+    "first_author": "Presterud R",
+    "year": 2024,
+    "journal": "Mov Disord",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "NR supplementation was well tolerated for most participants.",
     "funding_or_coi": null
    }
   ]
@@ -2896,7 +2924,7 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "SAFETY: Parkinson's. NOPARK (PMID 42848371) could only be read as an abstract: PMC sends no full text and the JAMA page stops at a paywall. 2.72 points worse vs placebo (95% CI 0.47 to 4.98) against a 5.2-point cut-off, so the row is a trivial worsening, D. We couldn't see side effects by type, deaths or subgroups. Serious adverse events were fewer on NR (17 vs 29).",
+  "SAFETY: Parkinson's. NOPARK (PMID 42848371) could only be read as an abstract: PMC sends no full text and the JAMA page stops at a paywall. 2.72 points worse vs placebo (95% CI 0.47 to 4.98) against a 5.2-point cut-off, so the row is a trivial worsening, D. Four of its 5 key secondary measures showed no significant difference; non-motor symptoms were worse. We couldn't see side effects by type, deaths or subgroups. Serious adverse events were fewer on NR (17 vs 29).",
   "SAFETY: 2PY and 4PY now have a Heart Disease row, Unclear, same standard as NMN. Ferrell 2024 (PMID 38374343) has a published correction (38448791) that we couldn't read. The mouse study (40215896) found more plaque in the aortic root only, not across the whole aorta, and cites one mouse study with less plaque.",
   "SAFETY: cancer. The NR-specific evidence is one mouse study (Maric, PMID 36371959), read as an abstract. In Nakazzi 2026 (41724424) the mouse work used nicotinamide and NMN; NR was tested in cells. Graded Unclear.",
   "SAFETY: pregnancy. EFSA 2019 says up to 230 mg a day is safe, with no human pregnancy trial behind it. The page gives EFSA's number and still advises leaving it out.",
@@ -2909,11 +2937,12 @@
   "Dolopikou 2020: its abstract doesn't give the dose.",
   "Remie 2020 lean mass and body fat are shares of body weight, and they're the same measurement seen from two sides.",
   "Pooled reviews of 'NAD precursors' (Zhong 2022, Lei 2023, Sohouli 2024) report better blood fats, blood pressure and CRP. Those pools are mostly niacin, so they aren't used for NR.",
-  "Not counted: mixes (Basis, combined metabolic activators, NR with ketones), studies with no control group (Airhart 2017, Trammell 2016, Zhou 2020), and Lapatto 2023, where only 4 twin pairs had a placebo.",
+  "Not counted: mixes (Basis, combined metabolic activators, NR with ketones), studies with no control group (Airhart 2017, Trammell 2016, Zhou 2020), and Lapatto 2023, where only 4 twin pairs had a placebo. Also Schon 2026 (43150163, 8 people, open label), the two ataxia telangiectasia studies (34515380 and 37899683, open label, better scores against the start or against past patients) and Bhandari 2025 (39387327, 20 childhood cancer survivors, exercise with or without NR), whose abstract reports no clear difference but no result per outcome.",
   "NCT03821623, a 94-person blood pressure trial (protocol PMID 35620522), has no published results that we found.",
   "OpenAlex and PubMed showed no retraction notice on the trials we cite. Scite not used.",
-  "Body Fat: 3 of 5 trials null is a little under two thirds, and there is no pooled result. Graded none, not mixed, because the two hints are a 13-person trial and an uncorrected side measure, both tiny. An expert could argue for a C.",
-  "Fatigue: Martens 2018 used the Fatigue Severity Scale, but its paper only says there was no effect on overall motor function. The supplement is blocked here. If it shows a result, the count becomes 3."
+  "Body Fat: 3 of 5 trials null is a little under two thirds, and there is no pooled result. Graded none, not mixed, because the two hints are a 13-person trial and an uncorrected side measure, both tiny. An expert could argue for a C. Second reader agrees with D: Remie's gap is roughly 1 kg by share of body weight, Lin's is under 0.1 kg of belly fat.",
+  "Fatigue: Martens 2018 used the Fatigue Severity Scale, but its paper only says there was no effect on overall motor function. The supplement is blocked here. If it shows a result, the count becomes 3.",
+  "Inflammation: no trial shows a clean win over placebo on most markers (3 split, 3 null, no pooled result), so C, mixed. An expert could argue for a D. Brakedal 2022 was read as an abstract; that its blood markers also fell without NR comes from Damgaard 2023 (37478182)."
  ],
  "search_log": [
   {
@@ -2985,6 +3014,11 @@
    "tool": "PubMed Central",
    "query": "Full texts of Lin 2026, Ferrell 2024 and Wang 2025 (mice)",
    "results": "All three read. NOPARK returned the abstract only."
+  },
+  {
+   "tool": "PubMed",
+   "query": "nicotinamide riboside in the title, 2026; nicotinamide riboside ataxia telangiectasia patients",
+   "results": "Second reader. No further placebo-controlled trial of NR alone. Two open-label ataxia telangiectasia studies, 4 months and 2 years, aren't counted."
   }
  ]
 }

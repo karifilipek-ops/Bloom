@@ -1,0 +1,833 @@
+{
+ "slug": "panax-ginseng",
+ "checked": "2026-12-31",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "33871063",
+   "doi": "10.1002/14651858.CD012654.pub2",
+   "how": "full_text",
+   "for": "Erectile Function",
+   "confirms": true,
+   "note": "9 trials, 3.52 and 2.39 points, 53 vs 21 in 100; bar is 4 points on the 30-point score. Berry excluded as wrong intervention"
+  },
+  {
+   "pmid": "35691259",
+   "doi": "10.1016/j.ctcp.2022.101615",
+   "how": "abstract",
+   "for": "Menopause Symptoms",
+   "confirms": true,
+   "note": "SMD -0.40, 3 trials. B holds, close call"
+  },
+  {
+   "pmid": "35745129",
+   "doi": null,
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": false,
+   "note": "-7.03 mixes species: 5 effect sizes are American ginseng, 13 trials Panax ginseng. Includes Bessell 2020"
+  },
+  {
+   "pmid": "33201232",
+   "doi": "10.1001/jamanetworkopen.2020.23491",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": false,
+   "note": "largest trial, null, not on the page"
+  },
+  {
+   "pmid": "35509826",
+   "doi": "10.1016/j.jgr.2021.10.002",
+   "how": "full_text",
+   "for": "Blood Pressure, LDL, Blood Glucose",
+   "confirms": true,
+   "note": "12 papers for blood pressure and 13 for LDL match; fasting sugar null"
+  },
+  {
+   "pmid": "32951718",
+   "doi": "10.1016/j.ctim.2020.102457",
+   "how": "full_text",
+   "for": "Respiratory Infections",
+   "confirms": true,
+   "note": "RR 0.50 from 4 Panax studies, 5 American: matches the page"
+  },
+  {
+   "pmid": "26045681",
+   "doi": "10.1016/j.jgr.2014.11.005",
+   "how": "full_text",
+   "for": "all case-report warnings",
+   "confirms": true,
+   "note": "backs blood pressure, bleeding, mania and warfarin reports; adds a long QT case and a second AFib case"
+  },
+  {
+   "pmid": "30034348",
+   "doi": "10.3389/fpsyt.2018.00280",
+   "how": "full_text",
+   "for": "Mania",
+   "confirms": false,
+   "note": "five cases, not two"
+  },
+  {
+   "pmid": "30186097",
+   "doi": "10.1159/000490525",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": false,
+   "note": "no other medicine mentioned"
+  },
+  {
+   "pmid": "37652660",
+   "doi": "10.5534/wjmh.230172",
+   "how": "full_text",
+   "for": "Testosterone, Libido",
+   "confirms": false,
+   "note": "missing from both"
+  },
+  {
+   "pmid": "28698154",
+   "doi": "10.1016/j.fct.2017.07.019",
+   "how": "full_text",
+   "for": "phenelzine, warfarin",
+   "confirms": true,
+   "note": "describes the phenelzine cases"
+  },
+  {
+   "pmid": "20888003",
+   "doi": "10.1016/j.jelectrocard.2010.08.007",
+   "how": "abstract",
+   "for": "Heart Rhythm",
+   "confirms": false,
+   "note": "torsades de pointes, not on the page"
+  },
+  {
+   "pmid": "15385077",
+   "doi": "10.1089/jwh.2004.13.830",
+   "how": "abstract",
+   "for": "Heart Rhythm, Bleeding",
+   "confirms": false,
+   "note": "fast irregular pulse and womb bleeding; also smoked and drank coffee"
+  },
+  {
+   "pmid": "41377791",
+   "doi": null,
+   "how": "abstract",
+   "for": "Heart Rhythm",
+   "confirms": true,
+   "note": "29-year-old, AFib"
+  },
+  {
+   "pmid": "11978148",
+   "doi": "10.1345/aph.1A411",
+   "how": "abstract",
+   "for": "Heart Rhythm",
+   "confirms": true,
+   "note": "QTc +0.015 seconds"
+  },
+  {
+   "pmid": "28784871",
+   "doi": "10.1136/bcr-2016-218068",
+   "how": "abstract",
+   "for": "Bleeding",
+   "confirms": false,
+   "note": "surgery case, not on the page"
+  },
+  {
+   "pmid": "30659561",
+   "doi": "10.12740/PP/OnlineFirst/80998",
+   "how": "abstract",
+   "for": "interactions",
+   "confirms": false,
+   "note": "antidepressants and haloperidol, not on the page"
+  },
+  {
+   "pmid": "32379697",
+   "doi": null,
+   "how": "abstract",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "14 trials, 992 people"
+  },
+  {
+   "pmid": "30337818",
+   "doi": "10.1016/j.jgr.2018.07.002",
+   "how": "abstract",
+   "for": "safety",
+   "confirms": true,
+   "note": "1,000 adults, 2 g, 24 weeks"
+  },
+  {
+   "pmid": "34578969",
+   "doi": "10.3390/nu13093090",
+   "how": "abstract",
+   "for": "Fatigue",
+   "confirms": false,
+   "note": "missing trial"
+  },
+  {
+   "pmid": "32172198",
+   "doi": "10.1016/j.ejca.2020.02.018",
+   "how": "abstract",
+   "for": "Fatigue",
+   "confirms": true,
+   "note": "438 people, split is fair"
+  },
+  {
+   "pmid": "41745077",
+   "doi": "10.3390/diseases14020039",
+   "how": "abstract",
+   "for": "Fatigue",
+   "confirms": true,
+   "note": "2026 pool: ginseng not significant for cancer fatigue"
+  },
+  {
+   "pmid": "42943019",
+   "doi": "10.3390/nu18203448",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "2026 trial, larger drop"
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/heart-rhythm/safety_label",
+   "now": "Unsettled, one AFib report",
+   "should_be": "Rare heart rhythm reports",
+   "why": "At least four reports exist, not one.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "20888003",
+     "doi": "10.1016/j.jelectrocard.2010.08.007",
+     "quote": "developed prolonged QT with subsequent torsades de pointes during periods in which she was drinking large amounts of ginseng"
+    },
+    {
+     "pmid": "26045681",
+     "doi": "10.1016/j.jgr.2014.11.005",
+     "quote": "an atrial fibrillation (AF) with slow ventricular rate developed after taking Asian ginseng for 1 wk in 83-yr-old woman with old chronic renal disease"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/heart-rhythm/studies_basis",
+   "now": "Counted by hand: placebo trials that gave Panax ginseng and took heart tracings. The caution comes from one published report of one person.",
+   "should_be": "Counted by hand: placebo trials that gave Panax ginseng and took heart tracings. The caution comes from four published reports of one person each.",
+   "why": "Same.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "20888003",
+     "doi": "10.1016/j.jelectrocard.2010.08.007",
+     "quote": "developed prolonged QT with subsequent torsades de pointes during periods in which she was drinking large amounts of ginseng"
+    },
+    {
+     "pmid": "26045681",
+     "doi": "10.1016/j.jgr.2014.11.005",
+     "quote": "an atrial fibrillation (AF) with slow ventricular rate developed after taking Asian ginseng for 1 wk in 83-yr-old woman with old chronic renal disease"
+    },
+    {
+     "pmid": "15385077",
+     "doi": "10.1089/jwh.2004.13.830",
+     "quote": "Smoking and coffee consumption, along with ginseng use, can be responsible for arrhythmogenic effects."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/heart-rhythm/grade_reason",
+   "now": "One trial saw a tiny change on heart tracings on day 1 that was gone by day 28, and another saw none. But a healthy 29-year-old developed an irregular heartbeat after 2 months of red ginseng, so the question is still open.",
+   "should_be": "One trial saw a tiny change on heart tracings on day 1 that was gone by day 28, and another saw none. But four people have had heart rhythm problems while taking ginseng. One, a healthy 43-year-old who took a lot every day for 6 months, had a dangerous fast heartbeat. Reports like these can't prove the cause.",
+   "why": "The most serious case was left out.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "26045681",
+     "doi": "10.1016/j.jgr.2014.11.005",
+     "quote": "a 43-yr-old healthy woman patient without cardiovascular risk factors who developed prolonged QT with subsequent torsades de pointes"
+    },
+    {
+     "pmid": "26045681",
+     "doi": "10.1016/j.jgr.2014.11.005",
+     "quote": "an atrial fibrillation (AF) with slow ventricular rate developed after taking Asian ginseng for 1 wk in 83-yr-old woman with old chronic renal disease"
+    },
+    {
+     "pmid": "15385077",
+     "doi": "10.1089/jwh.2004.13.830",
+     "quote": "Smoking and coffee consumption, along with ginseng use, can be responsible for arrhythmogenic effects."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/heart-rhythm/groups/People with a heart rhythm problem",
+   "now": "No trial has checked. Ask your doctor first.",
+   "should_be": "No trial has checked. Ask your doctor first, above all if you've been told you have a long QT or take a medicine that can cause it.",
+   "why": "The trial signal and the worst case both concern QT.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "26045681",
+     "doi": "10.1016/j.jgr.2014.11.005",
+     "quote": "a 43-yr-old healthy woman patient without cardiovascular risk factors who developed prolonged QT with subsequent torsades de pointes"
+    },
+    {
+     "pmid": "11978148",
+     "doi": "10.1345/aph.1A411",
+     "quote": "P. ginseng ingestion increased the QTc interval by 0.015 seconds on day 1 at 2 hours compared with the placebo group"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/heart-rhythm/plain_english",
+   "now": "For most healthy people, heart tracings look normal on ginseng. One young woman did get an irregular heartbeat while taking it, which can't prove the cause. If your heart races or flutters, stop and get help.",
+   "should_be": "For most healthy people, heart tracings look normal on ginseng. But a few people have had an irregular or dangerously fast heartbeat while taking it, sometimes at high doses. That can't prove the cause. If your heart races or flutters, or you faint, stop and get help right away.",
+   "why": "Says one young woman; there are more.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "26045681",
+     "doi": "10.1016/j.jgr.2014.11.005",
+     "quote": "a 43-yr-old healthy woman patient without cardiovascular risk factors who developed prolonged QT with subsequent torsades de pointes"
+    },
+    {
+     "pmid": "20888003",
+     "doi": "10.1016/j.jelectrocard.2010.08.007",
+     "quote": "developed prolonged QT with subsequent torsades de pointes during periods in which she was drinking large amounts of ginseng"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/blood-glucose/effect",
+   "now": "small",
+   "should_be": "mixed",
+   "why": "The only Panax-only pool is null on fasting sugar and so is the largest trial; the mixed-species pool is clear. The rubric calls that mixed. C stays.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "35509826",
+     "doi": "10.1016/j.jgr.2021.10.002",
+     "quote": "there was no statistically significant difference in FG, FI, 2-h PG, 2-h PI, or HbA1c between the P. ginseng and placebo supplementation groups"
+    },
+    {
+     "pmid": "33201232",
+     "doi": "10.1001/jamanetworkopen.2020.23491",
+     "quote": "there was no difference in fasting plasma glucose after 6 months (0.0 mg/dL; 95% CI, -1.6 to 1.8 mg/dL; P = .95)"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/blood-glucose/groups/People with prediabetes",
+   "now": "1,000 mg a day of red ginseng extract for 12 weeks lowered fasting sugar in 98 adults.",
+   "should_be": "Split. 1,000 mg a day of red ginseng extract for 12 weeks lowered fasting sugar in 98 adults. But the largest and longest trial, 401 people over 6 months, found no difference from placebo.",
+   "why": "The largest trial contradicts the only one we cite.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "33201232",
+     "doi": "10.1001/jamanetworkopen.2020.23491",
+     "quote": "there was no difference in fasting plasma glucose after 6 months (0.0 mg/dL; 95% CI, -1.6 to 1.8 mg/dL; P = .95)"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/blood-glucose/real_life",
+   "now": "Fasting sugar fell about 7 mg/dL in people with high blood sugar. The 3-month average (HbA1c) barely moved.",
+   "should_be": "Fasting sugar fell about 7 mg/dL in people with high blood sugar, in a review that also included American ginseng. The 3-month average (HbA1c) barely moved.",
+   "why": "The number is not for Panax ginseng alone.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "35509826",
+     "doi": "10.1016/j.jgr.2021.10.002",
+     "quote": "there was no statistically significant difference in FG, FI, 2-h PG, 2-h PI, or HbA1c between the P. ginseng and placebo supplementation groups"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/blood-glucose/counter_evidence",
+   "now": "Two wider reviews found no effect on fasting sugar, though they mixed in healthy people. A small trial found no gain in how the body handles sugar.",
+   "should_be": "The largest trial, 401 people over 6 months, found no change at all in fasting sugar. Two wider reviews, one of them on Panax ginseng only, found no effect either, though they mixed in healthy people.",
+   "why": "Add 33201232 and 35509826 to counter_sources.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "33201232",
+     "doi": "10.1001/jamanetworkopen.2020.23491",
+     "quote": "there was no difference in fasting plasma glucose after 6 months (0.0 mg/dL; 95% CI, -1.6 to 1.8 mg/dL; P = .95)"
+    },
+    {
+     "pmid": "35509826",
+     "doi": "10.1016/j.jgr.2021.10.002",
+     "quote": "there was no statistically significant difference in FG, FI, 2-h PG, 2-h PI, or HbA1c between the P. ginseng and placebo supplementation groups"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows/liver-injury/studies_basis",
+   "now": "Trials in a 2020 review that checked liver blood tests, 992 people. The caution comes from three published reports of one person each, all taking another medicine too.",
+   "should_be": "Trials in a 2020 review that checked liver blood tests, 992 people. The caution comes from four published reports of one person each. Three were taking another medicine too.",
+   "why": "A fourth report has no other medicine.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "30186097",
+     "doi": "10.1159/000490525",
+     "quote": "the idiosyncratic DILI resulted from ingestion of ginseng as herbal supplementation for premenopausal symptoms"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "where": "rows/liver-injury/grade_reason",
+   "now": "Liver tests stayed normal across the trials. But three people had possible liver harm when they mixed ginseng with imatinib, raltegravir or atorvastatin. Mixing is the worry, not ginseng alone.",
+   "should_be": "Liver tests stayed normal across the trials. But three people had possible liver harm when they mixed ginseng with imatinib, raltegravir or atorvastatin. A fourth, a healthy 45-year-old woman, was harmed after almost 3 months of ginseng tea and supplements. Her liver recovered after 6 weeks.",
+   "why": "\"Mixing is the worry, not ginseng alone\" is contradicted.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "30186097",
+     "doi": "10.1159/000490525",
+     "quote": "the idiosyncratic DILI resulted from ingestion of ginseng as herbal supplementation for premenopausal symptoms"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "where": "rows/liver-injury/plain_english",
+   "now": "Ginseng looks fine for a healthy liver at normal doses. The few reports of harm came from people who took it with certain medicines. If you take any daily medicine, run ginseng past your pharmacist first.",
+   "should_be": "Ginseng looks fine for most healthy livers at normal doses. Most of the few reports of harm came from people who took it with certain medicines, but one was a healthy woman. Stop and see a doctor if your skin or eyes turn yellow or your belly hurts. If you take any daily medicine, ask your pharmacist first.",
+   "why": "Same.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "30186097",
+     "doi": "10.1159/000490525",
+     "quote": "the idiosyncratic DILI resulted from ingestion of ginseng as herbal supplementation for premenopausal symptoms"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "where": "safety/interactions",
+   "now": "Warfarin: ginseng may make it weaker, so don't mix them without your doctor. Diabetes medicine or insulin: both can lower blood sugar, so watch for lows. Phenelzine (an antidepressant): the mix has been linked to mania. Imatinib, raltegravir and atorvastatin: one report each of possible liver harm. Water pills: one report says ginseng made them work less well. Digoxin: ginseng can throw off some blood tests for it.",
+   "should_be": "Warfarin: ginseng may make it weaker, and a few reports point the other way, so don't mix them without your doctor. Diabetes medicine or insulin: both can lower blood sugar, so watch for lows. Antidepressants: mixing them with ginseng has been linked to mania, first with phenelzine, and to serotonin syndrome (a drug reaction). Haloperidol: 6 reports of heart rhythm problems with ginseng. Lamotrigine: one report of a severe skin and organ reaction. Imatinib, raltegravir and atorvastatin: one report each of possible liver harm. Digoxin: ginseng can throw off some blood tests for it.",
+   "why": "Adds antidepressants, haloperidol and lamotrigine. Cuts water pills: that report was read only as a title, and no open source describes it (drop source 8773630).",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "10675182",
+     "doi": "10.1016/S0140-6736(99)06457-0",
+     "quote": "induction of mania in depressed patients who mix antidepressants and Panax ginseng"
+    },
+    {
+     "pmid": "30659561",
+     "doi": "10.12740/PP/OnlineFirst/80998",
+     "quote": "including 6 cases of ventricular arrhythmias in combination with haloperidol"
+    },
+    {
+     "pmid": "30659561",
+     "doi": "10.12740/PP/OnlineFirst/80998",
+     "quote": "Another common complication was serotonin syndrome (SS) (11.8%) occurring during the use of ginseng"
+    },
+    {
+     "pmid": "25756365",
+     "doi": null,
+     "quote": "We describe the first case, to our knowledge, of DRESS syndrome that was probably induced by a drug interaction between lamotrigine and ginseng."
+    },
+    {
+     "pmid": "22864323",
+     "doi": "10.5543/tkda.2012.45793",
+     "quote": "two cases with a sudden rise in INR due to using combination of Tribulus terrestris, Avena sativa and Panax ginseng"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "where": "safety/side_effects",
+   "now": "Usually mild: itching, headache, diarrhea, dizziness, upset stomach or trouble sleeping. In the largest trial these were about as common on placebo. Rare reports include allergic reactions, asthma in a ginseng worker, breast swelling in a 12-year-old boy and two cases of mania. Stop and get medical help for any allergic reaction, a racing heart or a sudden, extreme high mood.",
+   "should_be": "Usually mild: itching, headache, diarrhea, dizziness, upset stomach or trouble sleeping. In the largest trial these were about as common on placebo, but in a 6-month trial rash and itching were more common on ginseng. Rare reports include allergic reactions, asthma in a ginseng worker, breast swelling in a 12-year-old boy and five cases of mania. Stop and get medical help for any allergic reaction, a racing heart or a sudden, extreme high mood.",
+   "why": "A 2018 systematic review counts five; the 401-person trial found more rash.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "30034348",
+     "doi": "10.3389/fpsyt.2018.00280",
+     "quote": "There were five case reports of Ginseng-associated mania in our study sample"
+    },
+    {
+     "pmid": "33201232",
+     "doi": "10.1001/jamanetworkopen.2020.23491",
+     "quote": "Use of hydrolyzed ginseng was associated with rash and pruritus (13 participants vs 2 participants; P = .006)."
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "where": "safety/talk_to_clinician_first",
+   "now": "Skip it if you're pregnant or breastfeeding unless your doctor says it's fine: reviewers urge caution, most of all in the first 3 months. Ask first if you take any medicine listed above, have a heart rhythm problem or high blood pressure, or have ever had mania. Tell your surgeon, and stop 2 weeks before an operation. It isn't for kids.",
+   "should_be": "Skip it if you're pregnant or breastfeeding unless your doctor says it's fine: reviewers urge caution, most of all in the first 3 months. Ask first if you take any medicine listed above, have a heart rhythm problem, a long QT or high blood pressure, or have ever had mania, bipolar disorder or depression. Tell your surgeon, and stop 2 weeks before an operation. Don't give it to a child without a doctor.",
+   "why": "Two of the five had past depression; bipolar disorder is never named. The kids line rested on one case, and one 8-week trial in children exists.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "30034348",
+     "doi": "10.3389/fpsyt.2018.00280",
+     "quote": "There were five case reports of Ginseng-associated mania in our study sample"
+    },
+    {
+     "pmid": "12086230",
+     "doi": null,
+     "quote": "A special risk situation seems to be affective patients under antidepressant medication."
+    },
+    {
+     "pmid": "25369174",
+     "doi": null,
+     "quote": "No serious adverse events were reported in either group."
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "where": "rows/mania (new row); proposed_claims/Mania",
+   "now": "No row; proposed_claims calls it too thin",
+   "should_be": "New safety row, claim Mania (add it to claims.json first). Grade Caution, effect too_little_research, direction worsens, studies 0, consistency low, quality serious_concerns, label 'Rare mania reports'. grade_reason: 'No trial has checked. A 2018 review found five published cases of mania in people taking ginseng, from 10 days to 2 months after starting. Two had no history of mental illness. The reviewers say the cause can't be proven.' plain_english: 'Mania is an unusually high or irritable mood with far more energy than normal. Reports are few, but skip ginseng if you have bipolar disorder, and ask first if you take an antidepressant.'",
+   "why": "Five cases, a systematic review and a flagged antidepressant interaction. That is more than Heart Rhythm or Liver Injury rested on.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "30034348",
+     "doi": "10.3389/fpsyt.2018.00280",
+     "quote": "There were five case reports of Ginseng-associated mania in our study sample"
+    },
+    {
+     "pmid": "30034348",
+     "doi": "10.3389/fpsyt.2018.00280",
+     "quote": "Causal attributions are problematic given the limited number of reports"
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "where": "rows/fatigue/studies",
+   "now": 21,
+   "should_be": 22,
+   "why": "Add Chung 2021 to counted_trials: 34578969, \"Chung TH 2021 (after menopause)\", benefit.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "34578969",
+     "doi": "10.3390/nu13093090",
+     "quote": "the fatigue severity scale (KRG group: -7 ± 12, placebo group: -1 ± 11, p = 0.033) decreased significantly more in the KRG group than the placebo group"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "where": "rows/fatigue/grade_reason",
+   "now": "The trials disagree. 9 of 21 found people felt less tired, 7 found no difference and 5 found it only on some scores or in some people. One careful trial in advanced cancer advised against it.",
+   "should_be": "The trials disagree. 10 of 22 found people felt less tired, 7 found no difference and 5 found it only on some scores or in some people. One careful trial in advanced cancer advised against it.",
+   "why": "Same.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "34578969",
+     "doi": "10.3390/nu13093090",
+     "quote": "the fatigue severity scale (KRG group: -7 ± 12, placebo group: -1 ± 11, p = 0.033) decreased significantly more in the KRG group than the placebo group"
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "where": "rows/fatigue/groups/People with cancer",
+   "now": "Split. 250 mg a day helped in a trial of 65 people who'd had a digestive system cancer. 800 mg a day did no better than placebo in 112 people with advanced cancer.",
+   "should_be": "Split. In the largest trial, 438 people on chemotherapy, 2,000 mg a day of red ginseng for 16 weeks eased some parts of tiredness more than placebo. 250 mg a day helped in a trial of 65 people who'd had a digestive system cancer. 800 mg a day did no better than placebo in 112 people with advanced cancer.",
+   "why": "The largest trial is counted but never mentioned.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "32172198",
+     "doi": "10.1016/j.ejca.2020.02.018",
+     "quote": "KRG up to 16 weeks improved CRF by the mean AUC change from baseline of BFI compared to placebo, particularly in \"Mood\" and \"Walking ability\""
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "where": "unsure (Fatigue line)",
+   "now": "12 of 21 trials were null or split",
+   "should_be": "12 of 22 trials were null or split",
+   "why": "Follows c17.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "34578969",
+     "doi": "10.3390/nu13093090",
+     "quote": "the fatigue severity scale (KRG group: -7 ± 12, placebo group: -1 ± 11, p = 0.033) decreased significantly more in the KRG group than the placebo group"
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "where": "rows/erectile-function/studies and studies_basis",
+   "now": "10. 9 placebo trials in a 2021 Cochrane review plus 1 newer one. A 2024 trial in infertile men is left out, because they weren't picked for erection problems.",
+   "should_be": "11. 9 placebo trials in a 2021 Cochrane review plus 2 of ginseng berry extract, which that review left out. A 2024 trial in infertile men is left out, because they weren't picked for erection problems.",
+   "why": "Choi 2013 is a placebo trial in men with erection problems; the row already counts another berry trial.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "23254461",
+     "doi": null,
+     "quote": "119 men with mild-to-moderate ED participated in a multicenter, randomized, double-blind, parallel, placebo-controlled clinical study"
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "where": "rows/testosterone/studies",
+   "now": 5,
+   "should_be": 7,
+   "why": "Add 16855773 de Andrade 2007 and 37652660 Shin 2024, both none.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "16855773",
+     "doi": "10.1111/j.1745-7262.2007.00210.x",
+     "quote": "The levels of serum testosterone, prolactine and cholesterol after the treatment were not statistically significant different between the KRG and the placebo group"
+    },
+    {
+     "pmid": "37652660",
+     "doi": "10.5534/wjmh.230172",
+     "quote": "there were no significant changes in the level of serum testosterone or dihydrotestosterone"
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "where": "rows/testosterone/grade_reason",
+   "now": "4 of 5 trials found no change. One 4-week trial found a small rise in men with several heart risk factors.",
+   "should_be": "6 of 7 trials found no change. One 4-week trial found a small rise in men with several heart risk factors.",
+   "why": "Same. In effect_number change \"The other four\" to \"The other six\".",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "16855773",
+     "doi": "10.1111/j.1745-7262.2007.00210.x",
+     "quote": "The levels of serum testosterone, prolactine and cholesterol after the treatment were not statistically significant different between the KRG and the placebo group"
+    },
+    {
+     "pmid": "37652660",
+     "doi": "10.5534/wjmh.230172",
+     "quote": "there were no significant changes in the level of serum testosterone or dihydrotestosterone"
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "where": "myths/It raises testosterone/reality",
+   "now": "4 of the 5 trials we found that checked saw no change. Any help with sex drive or erections seems to come from something else.",
+   "should_be": "6 of the 7 trials we found that checked saw no change. Any help with sex drive or erections seems to come from something else.",
+   "why": "Same.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "16855773",
+     "doi": "10.1111/j.1745-7262.2007.00210.x",
+     "quote": "The levels of serum testosterone, prolactine and cholesterol after the treatment were not statistically significant different between the KRG and the placebo group"
+    },
+    {
+     "pmid": "37652660",
+     "doi": "10.5534/wjmh.230172",
+     "quote": "there were no significant changes in the level of serum testosterone or dihydrotestosterone"
+    }
+   ]
+  },
+  {
+   "id": "c25",
+   "where": "rows/libido/studies",
+   "now": 7,
+   "should_be": 9,
+   "why": "Add 37652660 Shin 2024 (men with urinary symptoms) and 38333335 Pilehvari 2024 (infertile men), both benefit. They fit the row's own rule.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "37652660",
+     "doi": "10.5534/wjmh.230172",
+     "quote": "Total IIEF and sexual desire were significantly improved in the RXGIN group at week 6 and week 12, respectively"
+    },
+    {
+     "pmid": "38333335",
+     "doi": null,
+     "quote": "The Ginseng group demonstrated a significant improvement in orgasm function (H_2_ = 6.14, p = 0.04) and the total score of the International Index of Erectile Function (IIEF)"
+    }
+   ]
+  },
+  {
+   "id": "c26",
+   "where": "rows/libido/grade_reason",
+   "now": "5 of 7 small trials found a gain, 1 found it only for arousal and 1 found none. The two trials that gave women both ginseng and placebo in turn were the least impressive. When the menopause trials are combined, the gain could still be chance.",
+   "should_be": "7 of 9 small trials found a gain, 1 found it only for arousal and 1 found none. The two trials that gave women both ginseng and placebo in turn were the least impressive. When the menopause trials are combined, the gain could still be chance.",
+   "why": "Same. C stays.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "37652660",
+     "doi": "10.5534/wjmh.230172",
+     "quote": "Total IIEF and sexual desire were significantly improved in the RXGIN group at week 6 and week 12, respectively"
+    },
+    {
+     "pmid": "38333335",
+     "doi": null,
+     "quote": "The Ginseng group demonstrated a significant improvement in orgasm function (H_2_ = 6.14, p = 0.04) and the total score of the International Index of Erectile Function (IIEF)"
+    }
+   ]
+  },
+  {
+   "id": "c27",
+   "where": "rows/bleeding/studies_basis",
+   "now": "Counted by hand: controlled trials that checked for bleeding or reported it. There's also one published report of unexpected vaginal bleeding.",
+   "should_be": "Counted by hand: controlled trials that checked for bleeding or reported it. There are also published reports of unexpected womb bleeding, and one of severe bleeding during heart surgery.",
+   "why": "More than one report exists.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "28784871",
+     "doi": "10.1136/bcr-2016-218068",
+     "quote": "severity of the coagulopathy, which was later attributed to high preoperative intake of ginseng"
+    },
+    {
+     "pmid": "26045681",
+     "doi": "10.1016/j.jgr.2014.11.005",
+     "quote": "Similar case of uterine bleeding episode was reported with the consumption of ginseng-containing preparation"
+    }
+   ]
+  },
+  {
+   "id": "c28",
+   "where": "rows/bleeding/grade_reason",
+   "now": "One trial found no bleeding risk, even with aspirin. But 2 of 28 women bled from the vagina while on red ginseng in another, and there's a separate published report of the same thing.",
+   "should_be": "One trial found no bleeding risk, even with aspirin. But 2 of 28 women bled from the vagina while on red ginseng in another, and there are separate reports of the same thing. One heart surgery patient bled heavily, and the surgeons blamed a high intake of ginseng.",
+   "why": "Same.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "28784871",
+     "doi": "10.1136/bcr-2016-218068",
+     "quote": "severity of the coagulopathy, which was later attributed to high preoperative intake of ginseng"
+    }
+   ]
+  },
+  {
+   "id": "c29",
+   "where": "rows/bleeding/plain_english",
+   "now": "Ginseng doesn't seem to thin the blood. Still, a few women have had unexpected vaginal bleeding on it. If that happens, stop taking it and get checked.",
+   "should_be": "In a trial of healthy people, ginseng didn't thin the blood. Still, a few women have had unexpected vaginal bleeding on it, and one patient bled heavily in surgery after taking a lot. If you bleed, stop taking it and get checked. Tell your surgeon you take it.",
+   "why": "\"Doesn't seem to thin the blood\" is too sure.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "28784871",
+     "doi": "10.1136/bcr-2016-218068",
+     "quote": "severity of the coagulopathy, which was later attributed to high preoperative intake of ginseng"
+    }
+   ]
+  },
+  {
+   "id": "c30",
+   "where": "rows/blood-clots/real_life",
+   "now": "One person taking warfarin and a ginseng product got a blood clot on an artificial heart valve. Their doctors blamed the mix.",
+   "should_be": "One man taking warfarin and a ginseng product got a blood clot on an artificial heart valve. The report on his case calls the mix hazardous.",
+   "why": "Only the title could be read; it supports this and no more.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "12711887",
+     "doi": "10.1159/000069720",
+     "quote": "Thrombosis of a prosthetic aortic valve disclosing a hazardous interaction between warfarin and a commercial ginseng product."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: the warfarin reports (PMID 9075501, 12711887) have no abstract, so we re",
+   "verdict": "matters",
+   "note": "Mostly settled: 26045681 and 28698154 describe the blood pressure, mania, phenelzine and warfarin reports. The atorvastatin case (82-year-old man) was seen only in a search summary. Water pills has no opened source: cut it (c13). Valve clot: worded down (c30)."
+  },
+  {
+   "line": "SAFETY: the NCCIH and European Medicines Agency ginseng pages could not be opene",
+   "verdict": "accept",
+   "note": "NCCIH could not be opened here either. A trial in 70 children exists (25369174), so the kids line is reworded in c15."
+  },
+  {
+   "line": "Fatigue could be argued up to a B: two pooled reviews are clear of no effect (ge",
+   "verdict": "settled",
+   "note": "C is right. With one more trial it is 10 helped, 5 split, 7 none, and a 2026 pool of cancer trials found ginseng not significant."
+  },
+  {
+   "line": "Erectile Function: the Cochrane authors call the 3.5-point change trivial agains",
+   "verdict": "settled",
+   "note": "Both averages (3.52 and 2.39) are over our 2-point line and under 5. Small and B hold; the row says the reviewers call it trivial."
+  },
+  {
+   "line": "Blood Glucose: the 2022 pool mixes Panax ginseng with American ginseng. 13 of it",
+   "verdict": "matters",
+   "note": "The Panax-only pool found nothing on fasting sugar, and the biggest trial is null. Effect becomes mixed (c6 to c9). C stays."
+  },
+  {
+   "line": "LDL Cholesterol and Blood Pressure: the 2022 review lists two Park 2020 reports ",
+   "verdict": "accept",
+   "note": "Both are in the 12 and 13. Same year, size and length. Losing one changes no letter, and the LDL row says it."
+  },
+  {
+   "line": "Yoon 2008 (endurance) and Hwang 2019 (colds) were read only as described in revi",
+   "verdict": "accept",
+   "note": "Neither one decides a letter."
+  },
+  {
+   "line": "Chen 2021 reports time to exhaustion of 15.1 vs 9.9 minutes, which is hard to be",
+   "verdict": "accept",
+   "note": "The row already calls the jump too big to believe."
+  },
+  {
+   "line": "Published corrections exist for Jiang 2004, Scaglione 1996 and Engels 2001. We c",
+   "verdict": "accept",
+   "note": "All three are corrections, not retractions. Jiang: only the units of one drug-clearance number appear to change, so the finding stands. The other two could not be read."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.nccih.nih.gov/health/asian-ginseng",
+   "would_settle": "official advice on pregnancy, children, insomnia and medicines",
+   "matters": "low: other sources cover all but children"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6595312",
+   "would_settle": "details of the atorvastatin case",
+   "matters": "low: the page already says possible"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5612204",
+   "would_settle": "dose and species in the heart surgery bleed",
+   "matters": "medium: abstract only"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10457628",
+   "would_settle": "Li 2023 fatigue pool; the data file says full text, only the abstract came through here",
+   "matters": "low"
+  },
+  {
+   "url": "https://doi.org/10.1001/jama.1996.03540080028021",
+   "would_settle": "the water pill case",
+   "matters": "low once the line is cut"
+  }
+ ],
+ "grades": "All letters hold, including Erectile Function B and Menopause Symptoms B. Blood Glucose stays C but its effect should be mixed. Add one row: Mania, Caution."
+}

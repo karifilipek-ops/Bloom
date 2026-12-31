@@ -146,6 +146,22 @@
    "for": "Upper limit, pregnancy",
    "confirms": true,
    "note": ""
+  },
+  {
+   "pmid": "37899683",
+   "doi": "10.1002/mds.29645",
+   "how": "abstract",
+   "for": "Upper limit, longest study",
+   "confirms": false,
+   "note": "Second reader. Two years, open label."
+  },
+  {
+   "pmid": "37478182",
+   "doi": "10.1126/sciadv.adi4862",
+   "how": "full_text",
+   "for": "Inflammation",
+   "confirms": "partly",
+   "note": "Second reader. Blood markers in Brakedal 2022 fell without NR too."
   }
  ],
  "changes": [
@@ -834,5 +850,181 @@
    "matters": false
   }
  ],
- "grades": "All 20 letters hold. Missing: Parkinson's Symptoms (D, trivial worsening) and Heart Disease (Unclear)."
+ "grades": "All 20 letters hold. Missing: Parkinson's Symptoms (D, trivial worsening) and Heart Disease (Unclear).",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "Row is in. Every number matches the NOPARK abstract. It left out that 4 of 5 key secondary measures showed no significant difference and that 393 of 410 were analyzed; both added. D holds: 2.72 worse, upper limit 4.98, under the 5.2 cut-off.",
+   "evidence_pmids": [
+    "42848371",
+    "38016950",
+    "35235774"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "Row is in, Unclear. Elhassan, Ferrell and the mouse study read in full; Wheless, Salem and Hamzah as abstracts. All numbers match. Same standard as nmn.",
+   "evidence_pmids": [
+    "38374343",
+    "31412242",
+    "40215896",
+    "40009360",
+    "41177359",
+    "43040090"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Two trials, 124 people. Lin 2026 total fatigue score: no difference.",
+   "evidence_pmids": [
+    "42009009",
+    "41357333"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Strength, muscle, fat and NAD counts all include Lin 2026 and match its full text.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "NOPARK enrolled from May 2020, before the small trials were published. The myth no longer says one led to the other.",
+   "evidence_pmids": [
+    "42848371"
+   ]
+  },
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Row belongs and Unclear is right. The mouse claim was rightly narrowed to the aortic root and the gene test described as too weak. I changed \"Nobody has checked NR itself\" to \"No trial was built to check NR itself\", because small heart failure trials did count hospital stays.",
+   "evidence_pmids": [
+    "38374343",
+    "40215896",
+    "43040090"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Shortened, with a pointer to the row.",
+   "evidence_pmids": [
+    "38374343"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "Row confirmed. NADPARK as none, not split, is right: its abstract gives no result against placebo. Added the null secondary measures.",
+   "evidence_pmids": [
+    "42848371",
+    "35235774"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "6.7 and 5.2 are in the abstract and in RUBRIC.md.",
+   "evidence_pmids": [
+    "42848371"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "See F3.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Grip: no difference against control on NR alone.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "3 of 4 null, so none.",
+   "evidence_pmids": [
+    "42009009",
+    "32320006"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "partly",
+   "why": "Shoji 2025 makes it 5 trials (visceral fat p = 0.27, n = 6). 3 of 5 null is just under two thirds and there is no pooled result, so C, mixed, is arguable. Kept none, D: the two positives are a 13-person trial (about 1 kg by share of weight) and an uncorrected side measure of 0.08 kg, and the 40-man trial at 2,000 mg found nothing.",
+   "evidence_pmids": [
+    "32320006",
+    "42009009",
+    "29992272",
+    "29599478",
+    "40459998"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "A holds: 13 of 14 rose, around double at 1,000 mg. Conze +22, 51 and 142%; Christen +49.4 µM; Thomas 2026 null in plasma. Same wording and standard as nmn.",
+   "evidence_pmids": [
+    "31278280",
+    "41540253",
+    "42009009",
+    "38016950"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "Full text read; peak VO2 matches.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "c11",
+   "verdict": "confirmed",
+   "why": "See F5.",
+   "evidence_pmids": [
+    "42848371"
+   ]
+  },
+  {
+   "id": "blind grades",
+   "verdict": "confirmed",
+   "why": "No letter differed. Effect labels differed on LDL and triglycerides (too little research, from fewer trials found); the page counts 5 and 6 null trials, so none is right. Parkinson's was missing and is now D.",
+   "evidence_pmids": [
+    "31278280",
+    "32320006"
+   ]
+  },
+  {
+   "id": "s1",
+   "verdict": "confirmed",
+   "why": "Second reader, Inflammation: Brakedal 2022 moved from benefit to split and Elhassan described as falling from the start, not clearly against placebo. Now 3 split, 3 null. C, mixed, holds; D is arguable.",
+   "evidence_pmids": [
+    "31412242",
+    "35235774",
+    "37478182"
+   ]
+  },
+  {
+   "id": "s2",
+   "verdict": "confirmed",
+   "why": "Second reader: \"longest trial\" was wrong as written. A 2-year open-label study exists, so the page now says the longest with a placebo group and mentions the 2-year one.",
+   "evidence_pmids": [
+    "37899683"
+   ]
+  }
+ ]
 }
