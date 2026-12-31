@@ -290,7 +290,7 @@
     },
     {
      "group": "Adults over 60",
-     "finding": "Don't expect much. Pooled across 11 trials, whey made no difference to lean mass. Frail or very low-muscle people did better in two other reviews."
+     "finding": "Don't expect much. Pooled across 11 trials, whey made no clear difference to lean mass. A review of all milk proteins found about half a pound. Frail or very low-muscle people did better in two other reviews."
     },
     {
      "group": "Women",
@@ -428,7 +428,7 @@
      "pmid": "31480653",
      "doi": "10.3390/nu11092047",
      "title": "Comparative Meta-Analysis of the Effect of Concentrated, Hydrolyzed, and Isolated Whey Protein Supplementation on Body Composition of Physical Activity Practitioners.",
-     "first_author": "A Castro LH",
+     "first_author": "Castro LHA",
      "year": 2019,
      "journal": "Nutrients",
      "type": "meta-analysis",
@@ -739,10 +739,10 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Reviews agree there's a small edge, but it sits right at the line of being too small to matter. One by one, 35 of 45 trials found no clear difference.",
+   "grade_reason": "Reviews agree there's an edge but not on its size. The largest puts it at the line of being too small to matter. One by one, 35 of 45 trials found no clear difference.",
    "safety_label": null,
    "effect_number": "Whey vs placebo with lifting: SMD 0.15 (95% CI 0.03 to 0.27), about +2.21 kg (0.44 to 3.99) on a one-rep max (Drummond 2026). SMD 0.25 (0.11 to 0.38; 21 RCTs, Li 2019). Adults 60+ who trained: lower body SMD 0.25 (0.05 to 0.45; 11 RCTs, Al-Rawhani 2024).",
-   "real_life": "Averaged over the trials, whey added about 5 lb to a one-rep max on top of what training did. Over 2 or 3 months of lifting, that's hard to tell apart from a good night's sleep.",
+   "real_life": "Averaged over the trials, whey added about 5 lb to a one-rep max on top of what training did. Over 2 or 3 months of lifting, that's hard to tell apart from just having a good day in the gym.",
    "groups": [
     {
      "group": "Against the same amount of another protein",
@@ -842,7 +842,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2026 review of young adults reported much bigger gains, about 8 lb on the bench and 23 lb on the squat. But its trials disagreed wildly with each other, and the squat number rests on 6 comparisons. A trial that doubled protein intake with whey, to about 3.5 g/kg a day, found nothing.",
+   "counter_evidence": "A 2026 review of young adults reported much bigger gains, about 8 lb on the bench and 23 lb on the squat. Another review of adults aged 18 to 30 also found clear gains on both lifts. But the trials in the first one disagreed wildly with each other. A trial that doubled protein intake with whey, to about 3.5 g/kg a day, found nothing.",
    "counter_sources": [
     {
      "pmid": "42947921",
@@ -854,6 +854,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "its incremental benefit appears conditional on intervention duration, nutrient timing, training background, and baseline protein status rather than universally applicable",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41454445",
+     "doi": "10.1080/19390211.2025.2604679",
+     "title": "The Impact of Whey and Soy Protein Supplementation on Resistance Training in Young Adults: A Systematic Review and Meta-Analysis.",
+     "first_author": "Davis BE",
+     "year": 2026,
+     "journal": "J Diet Suppl",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "whey protein significantly improved bench press (mean difference [MD] 8.87; 95% CI: 5.95-11.79)",
      "funding_or_coi": null
     },
     {
@@ -1643,7 +1655,7 @@
      "pmid": "31480653",
      "doi": "10.3390/nu11092047",
      "title": "Comparative Meta-Analysis of the Effect of Concentrated, Hydrolyzed, and Isolated Whey Protein Supplementation on Body Composition of Physical Activity Practitioners.",
-     "first_author": "A Castro LH",
+     "first_author": "Castro LHA",
      "year": 2019,
      "journal": "Nutrients",
      "type": "meta-analysis",
@@ -2196,7 +2208,7 @@
      "journal": "Lipids Health Dis",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "homeostasis model assessment-estimated insulin resistance (HOMA-IR) (WMD: -0.20; 95% CI: − 0.36, − 0.05)",
+     "finding_quote": "homeostasis model assessment-estimated insulin resistance (HOMA-IR) (WMD: -0.20; 95% CI: - 0.36, - 0.05)",
      "funding_or_coi": null
     }
    ]
@@ -2425,7 +2437,7 @@
    ],
    "dose": "Usually 20 to 60 g a day",
    "duration": "Weeks to months",
-   "plain_english": "Whey lowers triglycerides, a fat in your blood, by roughly 6 to 12 points. That's small, and it shows up mostly in people who carry extra weight. If yours are high, cutting sugar and alcohol does more.",
+   "plain_english": "Whey lowers triglycerides, a fat in your blood, by roughly 6 to 12 points. That's small, and it shows up mostly in people who carry extra weight. If yours are high, cutting back on sugar and alcohol usually does more.",
    "sources": [
     {
      "pmid": "39939251",
@@ -2460,7 +2472,7 @@
      "journal": "Lipids Health Dis",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "A significant reduction in triglycerides levels (WMD: -17.12; 95% CI: − 26.52, − 7.72)",
+     "finding_quote": "A significant reduction in triglycerides levels (WMD: -17.12; 95% CI: - 26.52, - 7.72)",
      "funding_or_coi": null
     }
    ],
@@ -2899,7 +2911,7 @@
    "grade_reason": "Lab tests keep finding traces of lead, cadmium and arsenic in protein powders. Whey usually has the least. One scoop a day stays under safety limits in the estimates, but several scoops of a bad product may not.",
    "safety_label": "Buy a lab-tested brand",
    "effect_number": "30 powders in China, 2026: lead 0.06 mg/kg in dairy-based powders, 0.18 in plant-based; cadmium 0.01 vs 0.05 mg/kg. Hazard index 0.45 at 30 g a day and 0.90 at 90 g a day for all powders together (1 is the limit), with 1.28 at the high end of heavy use.",
-   "real_life": "By our math, a 30 g scoop of an average dairy-based powder in that test would carry about 2 micrograms of lead. The FDA's benchmark for women who could become pregnant is 8.8 micrograms a day from all food.",
+   "real_life": "By our math, a 30 g scoop of the average dairy-based powder in a 2026 lab test would carry about 2 micrograms of lead. The FDA's benchmark for women who could become pregnant is 8.8 micrograms a day from all food.",
    "groups": [
     {
      "group": "Whey against plant powders",
@@ -3006,7 +3018,7 @@
    "grade_override": null,
    "grade_reason": "Doctors have reported real breakouts after starting whey, including one that came back when the teen restarted it. The only trial found no worsening, but it was small, so the worry isn't settled.",
    "safety_label": "May trigger breakouts",
-   "effect_number": "Trial, 6 months, 30 g a day: change in face spots -5.99 compared with no whey (95% CI -13.18 to 1.19), so no worsening. Case-control study of 201 young men: 47% of those with acne used whey vs 27.7% of those without.",
+   "effect_number": "Trial, 6 months, 30 g a day: change in total spots -5.99 with whey (95% CI -13.18 to 1.19) against -2.18 without it (-11.83 to 7.48), so no worsening. Case-control study of 201 young men: 47% of those with acne used whey vs 27.7% of those without.",
    "real_life": "In a series of five teenage athletes, acne started soon after they began whey. It cleared in most of them once they stopped.",
    "groups": [
     {
@@ -3589,6 +3601,8 @@
   "Consumer Reports and Clean Label Project tests of protein powders could only be read in news summaries, so they aren't used.",
   "FDA's 8.8 microgram lead benchmark is written for women who could become pregnant. No current FDA number for other adults was found.",
   "Several Brazilian trials in older women (Nabuco, Fernandes, Sugihara) come from one research group and make up 4 of the 13 positive muscle trials.",
+  "Two whey trials have been retracted (Rao 2021 on whey before meals, Pins 2006 on whey peptides and blood pressure). None of our counted trials or sources is on the retraction list, but we could not see every trial inside the blood sugar and blood pressure reviews, so those two may be in there.",
+  "Karakus and Akkurt and Burnley 2010 were only seen in a review's table, and Dale 2015 too. The first one's year was not shown.",
   "Scite check pending."
  ],
  "search_log": [

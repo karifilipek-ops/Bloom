@@ -143,5 +143,102 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "The 17% is now described as the average across both groups, with no difference found between them. The size of each group's change is in the numbers line (244 to 288 N·m against 264 to 293 on placebo).",
+   "evidence_pmids": [
+    "28841667"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The 2009 study is now called the one good result for D-aspartic acid on its own, and the testosterone rise on the 2025 mix is told, with no placebo result given. Grade and count stay.",
+   "evidence_pmids": [
+    "40248985",
+    "19860889"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Now 16 men, with normal average levels, so it doesn't test low testosterone. The starting averages (5.85 and 6.95 ng/mL) sit inside the 2.67 to 9.29 range quoted in de Lange 2020, now cited there.",
+   "evidence_pmids": [
+    "25844073",
+    "36818957"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Now 'no rise beyond placebo', and the low-oxygen setting is stated. The paper also shows no difference in total testosterone exposure (AUC) between groups.",
+   "evidence_pmids": [
+    "38201906"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Added that free testosterone ended lower than on placebo at 6 g (363 against 481 pmol/L, p = 0.005).",
+   "evidence_pmids": [
+    "25844073"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "partly",
+   "what": "'Untrained' and 'weren't lifters' are gone as plain facts: the 2009 paper gives no training details. We say later papers describe the men as inactive, because Melville 2015 and Roshanzamir 2017 both call them healthy and sedentary.",
+   "evidence_pmids": [
+    "19860889",
+    "25844073",
+    "28280794"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "53 for strength, with a line that 18 of 19 finishers were tested. Muscle Mass stays 54, because the muscle scans covered all 19.",
+   "evidence_pmids": [
+    "28841667"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Count stays 0. We now say one review treats the study as randomized, that we couldn't confirm it, and that two others mention no control group.",
+   "evidence_pmids": [
+    "35185789",
+    "31484465",
+    "33218144"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Sentence dropped.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Lead: seizure caution",
+   "action": "fixed",
+   "what": "Taken out, with the brain-stimulation trial. A search found no source tying the supplement to seizures; it's kept as an open safety note only.",
+   "evidence_pmids": [
+    "30730244"
+   ]
+  },
+  {
+   "id": "Unsourced advice (house rule)",
+   "action": "fixed",
+   "what": "Low testosterone testing, breast and prostate cancer, under 18s, athlete certification and the L form now each have an opened source. Advice about medicines that act on the brain was dropped.",
+   "evidence_pmids": [
+    "29562364",
+    "28044048",
+    "42639281",
+    "33218144"
+   ]
+  }
+ ]
 }
