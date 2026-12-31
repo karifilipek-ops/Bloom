@@ -8,6 +8,8 @@
   "Fatigue": "Felt tiredness or effort, in or out of exercise.",
   "Muscle Soreness": "Soreness ratings after exercise.",
   "Muscle Damage": "Creatine kinase and similar markers after exercise.",
+  "Muscle Pump": "How full or swollen the muscle gets during a workout, measured or felt. Not blood flow in a vessel (that is Blood Flow).",
+  "Kidney Disease": "Treating people who have kidney disease (a benefit row). Harm to healthy kidneys is Kidney Function.",
   "Muscle Cramps": "Cramp frequency or intensity.",
   "Body Fat": "Fat mass or body fat percentage.",
   "Body Weight": "Scale weight or BMI.",
@@ -1042,6 +1044,7 @@
   ],
   "glycerol": [
    "Hydration",
+   "Muscle Pump",
    "Endurance",
    "Muscle Endurance",
    "Muscle Strength",
@@ -1053,7 +1056,7 @@
    "Muscle Strength",
    "Testosterone",
    "Libido",
-   "Kidney Function",
+   "Kidney Disease",
    "Blood Glucose"
   ],
   "citicoline": [
