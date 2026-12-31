@@ -983,6 +983,25 @@
     "20142570",
     "19066370"
    ]
+  },
+  {
+   "id": "second-reader: preeclampsia count",
+   "verdict": "confirmed",
+   "why": "Negro 2007 was placebo-controlled selenium alone, and Cochrane reports its preeclampsia result (RR 1.44, 0.25 to 8.38). Count 3 to 4: 1 benefit, 3 none. too_little_research stops at 3 trials, so the effect is now none, still a D. Xu's clear pool holds 3 trials, so it can't cover all four. This replaces c15 and the earlier pass on F9 for this row.",
+   "evidence_pmids": [
+    "17284630",
+    "23728666",
+    "26516080"
+   ]
+  },
+  {
+   "id": "second-reader: preeclampsia UK trial wording",
+   "verdict": "confirmed",
+   "why": "Table 6: plain OR 0.42 (0.16 to 1.09); adjusted for baseline selenium and hematocrit 0.35 (0.13 to 0.97), without leaving anyone out for skipped pills. The page wrongly said it only looked better after that exclusion.",
+   "evidence_pmids": [
+    "24708917",
+    "25571960"
+   ]
   }
  ]
 }

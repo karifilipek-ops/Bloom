@@ -3039,28 +3039,28 @@
    "claim": "Preeclampsia",
    "type": "benefit",
    "applies_to": "Pregnant women",
-   "effect": "too_little_research",
-   "direction": "improves",
-   "studies": 3,
-   "studies_basis": "Counted by hand: placebo-controlled trials of selenium by itself that counted preeclampsia or pregnancy high blood pressure. 1 found a benefit and 2 didn't.",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo-controlled trials of selenium by itself that counted preeclampsia or pregnancy high blood pressure. 1 found a benefit and 3 didn't.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Three small trials with few cases can't settle this. A 2023 review set aside 11 reports after checking whether they could be trusted, and still called the evidence limited.",
+   "grade_reason": "Three of four small trials found no clear drop in cases. A review that pooled three trials did find one, but at least one of the four is missing from it. A 2023 review set aside 11 reports after checking whether they could be trusted, and still called the evidence limited.",
    "safety_label": null,
-   "effect_number": "Pooled: RR 0.28 (95% CI 0.09 to 0.84; 3 trials, 439 women; Xu 2016). Tara 2010: 0 cases on selenium and 3 on placebo, not a clear difference. UK trial (230 women): no clear difference, and OR 0.30 (0.09 to 1.00) after leaving out women who skipped pills.",
-   "real_life": "Too early to say.",
+   "effect_number": "Pooled: RR 0.28 (95% CI 0.09 to 0.84; 3 trials, 439 women; Xu 2016). Negro 2007 (169 women): RR 1.44 (0.25 to 8.38), not clear. Tara 2010: 0 cases on selenium and 3 on placebo, not clear. UK trial, preeclampsia or pregnancy high blood pressure: OR 0.42 (0.16 to 1.09), not clear. After adjusting for blood tests at the start: OR 0.35 (0.13 to 0.97).",
+   "real_life": "Don't count on it to prevent preeclampsia.",
    "groups": [
     {
      "group": "Low selenium in early pregnancy",
      "finding": "In a UK trial of 230 women, a blood marker tied to preeclampsia was lower on selenium, but only in the women who started lowest."
     }
    ],
-   "dose": "60 to 100 mcg a day",
-   "duration": "6 to 8 weeks late in pregnancy, or from the first trimester to birth",
-   "plain_english": "A few small trials hint that selenium might lower the risk of preeclampsia, a dangerous rise in blood pressure during pregnancy. There were too few cases to know. Don't add it without asking your doctor or midwife.",
+   "dose": "60 to 200 mcg a day",
+   "duration": "6 to 8 weeks late in pregnancy, up to all of pregnancy and the months after",
+   "plain_english": "Selenium hasn't been shown to prevent preeclampsia, a dangerous rise in blood pressure during pregnancy. Three of four small trials found no clear difference, and there were too few cases to rule out a benefit. Don't add it without asking your doctor or midwife.",
    "sources": [
     {
      "pmid": "7867399",
@@ -3106,12 +3106,36 @@
      "year": 2014,
      "journal": "Br J Nutr",
      "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Se treatment significantly reduced the odds of having either pre-eclampsia or PIH in all participants (OR 0·350, 95 % CI 0·126, 0·974; P= 0·044)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23728666",
+     "doi": "10.1002/14651858.CD007752.pub3",
+     "title": "Interventions for clinical and subclinical hypothyroidism pre-pregnancy and during pregnancy.",
+     "first_author": "Reid SM",
+     "year": 2013,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "needs to be validated in an adequately powered trial",
+     "finding_quote": "no significant differences were seen for either pre-eclampsia (RR 1.44; 95% CI 0.25 to 8.38) or preterm birth",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17284630",
+     "doi": "10.1210/jc.2006-1821",
+     "title": "The influence of selenium supplementation on postpartum thyroid status in pregnant women with thyroid peroxidase autoantibodies.",
+     "first_author": "Negro R",
+     "year": 2007,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "77 TPOAb(+) women received selenomethionine 200 microg/d (group S1), 74 TPOAb(+) women received placebo (group S0)",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In the Iranian trial, 3 women on placebo and none on selenium got preeclampsia, which could be chance. In the UK trial, selenium only looked better after leaving out women who skipped their pills.",
+   "counter_evidence": "The UK trial's plain result wasn't clear: 6 women on selenium and 14 on placebo got preeclampsia or pregnancy high blood pressure. Selenium did look better once the researchers adjusted for blood tests at the start, and also when they left out women who skipped their pills. In an Iranian trial, 3 women on placebo and none on selenium got preeclampsia, which could be chance.",
    "counter_sources": [
     {
      "pmid": "20708525",
@@ -3133,8 +3157,8 @@
      "year": 2014,
      "journal": "Br J Nutr",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "None of the secondary outcome measures was significantly affected by treatment.",
+     "read": "full_text",
+     "finding_quote": "All participants 228 6 14 0·42 0·16, 1·09 0·075",
      "funding_or_coi": null
     },
     {
@@ -3165,6 +3189,11 @@
      "pmid": "7867399",
      "who": "Han 1994 (100 high-risk women)",
      "result": "benefit"
+    },
+    {
+     "pmid": "17284630",
+     "who": "Negro 2007 (169 women with thyroid antibodies; from a review)",
+     "result": "none"
     }
    ]
   },
