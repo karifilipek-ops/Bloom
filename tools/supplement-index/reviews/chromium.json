@@ -1,0 +1,150 @@
+{
+ "slug": "chromium",
+ "reviewed": "2026-12-31",
+ "blind_grades": [
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 28,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cravings",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Insulin Sensitivity",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 20,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Weight",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 19,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Fat",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 12,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 9,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 8,
+   "why_if_different": ""
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 30,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 30,
+   "why_if_different": ""
+  },
+  {
+   "claim": "HDL Cholesterol",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 30,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 11,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Inflammation",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 9,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "PCOS Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 7,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Kidney Function",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "rare case reports",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "rare case report, trials clean",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Low Blood Sugar",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "unsettled signal with diabetes medicine",
+   "my_studies": 0,
+   "why_if_different": ""
+  }
+ ]
+}

@@ -1,0 +1,2723 @@
+{
+ "slug": "mct-oil",
+ "name": "MCT Oil",
+ "updated": "2026-12-31",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "A fat your body burns fast and partly turns into ketones. Swapped for other oils, it can trim a pound or two over a few months. It won't make you faster, and it isn't a reliable brain booster. Start with a teaspoon, because diarrhea is common.",
+ "rows": [
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "quality": "some_concerns",
+   "counter_sources": [
+    {
+     "pmid": "2916452",
+     "doi": "10.1093/ajcn/49.2.326",
+     "title": "Hypocaloric feeding in obese women: metabolic effects of medium-chain triglyceride substitution.",
+     "first_author": "Yost TJ",
+     "year": 1989,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "an 800-kcal diet containing 24% of calories as MCT is safe and enhances insulin action but fails to increase the rate or amount of weight loss",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11571605",
+     "doi": "10.1038/sj.ijo.0801682",
+     "title": "Value of VLCD supplementation with medium chain triglycerides.",
+     "first_author": "Krotkiewski M",
+     "year": 2001,
+     "journal": "Int J Obes Relat Metab Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These differences were observed during the first 2 weeks of treatment and gradually declined during the third and fourth weeks.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37513691",
+     "doi": "10.3390/nu15143275",
+     "title": "A Randomized, Double-Blind, Controlled Trial Assessing If Medium-Chain Triglycerides in Combination with Moderate-Intensity Exercise Increase Muscle Strength in Healthy Middle-Aged and Older Adults.",
+     "first_author": "Kojima K",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant differences were observed between the test food group and the control group in terms of body weight, protein mass, body fat mass, muscle mass, and lean body mass",
+     "funding_or_coi": "Authors worked for Nisshin, a company that makes MCT oil"
+    },
+    {
+     "pmid": "39027784",
+     "doi": "10.7759/cureus.62556",
+     "title": "The Effects of Medium-Chain Triglyceride Oil and Butter on Lipid Profiles.",
+     "first_author": "Hoang TD",
+     "year": 2024,
+     "journal": "Cureus",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No statistically significant differences were found between the two groups at baseline or during the interval from baseline until 12 weeks.",
+     "funding_or_coi": "Authors report no outside funding or conflicts"
+    }
+   ],
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "effect": "trivial",
+   "direction": "improves",
+   "consistency": "moderate",
+   "grade": "C",
+   "studies_basis": "Counted by hand: randomized trials of at least 4 weeks that swapped other fats for MCT oil and gave a weight result against the other fat. 2 found more weight loss with MCT, 3 found it only in some people or for a while, 3 found no difference. Trials of modified cooking oils (MLCT oil) and trials with no comparison group are left out. Nosaka 2003 counts under Body Fat only, because its summary gives no weight result. The oil in St-Onge's trial in men was an MCT blend. The pooled numbers come from Mumme 2015 (13 trials, 749 people) and Bueno 2015 (11 trials), and we couldn't rule out that a few of those used modified oils.",
+   "counted_trials": [
+    {
+     "pmid": "17570262",
+     "who": "Han 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18326600",
+     "who": "St-Onge 2008",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11694608",
+     "who": "Tsuji 2001 (only people with a BMI of 23 or more)",
+     "result": "split"
+    },
+    {
+     "pmid": "12975635",
+     "who": "St-Onge 2003, men (same trial as PMID 12634436)",
+     "result": "split"
+    },
+    {
+     "pmid": "11571605",
+     "who": "Krotkiewski 2001 (first 2 weeks only)",
+     "result": "split"
+    },
+    {
+     "pmid": "12532160",
+     "who": "St-Onge 2003, women",
+     "result": "none"
+    },
+    {
+     "pmid": "2916452",
+     "who": "Yost 1989",
+     "result": "none"
+    },
+    {
+     "pmid": "37513691",
+     "who": "Kojima 2023",
+     "result": "none"
+    }
+   ],
+   "grade_reason": "Two pooled reviews agree that people lose a bit more with MCT oil than with other fats. But the gap is only 1 to 1.5 lb, and one review found signs of company bias. It's real, just too small to matter much.",
+   "effect_number": "Pooled, 13 trials: 0.51 kg (1.1 lb) more weight lost than with other fats (95% CI 0.23 to 0.80 kg). Second review, 11 trials: 0.69 kg (1.5 lb; 0.28 to 1.1 kg). In people with overweight, a 2024 review found 1.62% of body weight with pure MCT (0.46% to 2.78%). Best single trial: 1.67 kg (3.7 lb) over 16 weeks.",
+   "real_life": "On average, about 1 to 1.5 lb more off the scale than people who used other oils. The best trial, a 16-week weight loss program, saw 3.7 lb.",
+   "groups": [
+    {
+     "group": "Swapping it for other fats",
+     "finding": "This is what the trials tested. MCT oil took the place of olive, corn or canola oil, or beef fat, with total fat kept about the same."
+    },
+    {
+     "group": "Adding it on top",
+     "finding": "No good sign it helps. In one 12-week trial, people who added MCT oil and butter to their coffee had no clear change in weight compared with plain coffee."
+    },
+    {
+     "group": "On a very low calorie diet",
+     "finding": "One trial saw faster loss for 2 weeks, then the edge faded. Another, at 800 calories a day, saw no extra loss."
+    },
+    {
+     "group": "Frail people in nursing homes",
+     "finding": "Here it did the opposite, in a good way. 6 g a day for 3 months added about 2 lb."
+    }
+   ],
+   "dose": "5 to 24 g a day in place of other fat, up to about 2 tablespoons",
+   "duration": "4 to 16 weeks",
+   "plain_english": "Swap MCT oil for other fats and you may lose an extra pound or so over a few months. That only works as a swap. Pour it on top of what you already eat and you're just adding calories.",
+   "sources": [
+    {
+     "pmid": "25636220",
+     "doi": "10.1016/j.jand.2014.10.022",
+     "title": "Effects of medium-chain triglycerides on weight loss and body composition: a meta-analysis of randomized controlled trials.",
+     "first_author": "Mumme K",
+     "year": 2015,
+     "journal": "J Acad Nutr Diet",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Compared with LCTs, MCTs decreased body weight (-0.51 kg [95% CI-0.80 to -0.23 kg]; P<0.001; I(2)=35%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25651239",
+     "doi": "10.1080/07315724.2013.879844",
+     "title": "Dietary medium-chain triacylglycerols versus long-chain triacylglycerols for body composition in adults: systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Bueno NB",
+     "year": 2015,
+     "journal": "J Am Coll Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "significantly reduced body weight (WMD, -0.69 kg; 95% confidence interval [CI], -1.1 to -0.28; p = 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38936302",
+     "doi": "10.1016/j.clnu.2024.06.016",
+     "title": "The impact of medium-chain triglycerides on weight loss and metabolic health in individuals with overweight or obesity: A systematic review and meta-analysis.",
+     "first_author": "He H",
+     "year": 2024,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "particularly those containing pure MCTs (WMD: -1.62%; 95% CI: -2.78, -0.46; p < 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18326600",
+     "doi": "10.1093/ajcn/87.3.621",
+     "title": "Weight-loss diet that includes consumption of medium-chain triacylglycerol oil leads to a greater rate of weight and fat mass loss than does olive oil.",
+     "first_author": "St-Onge MP",
+     "year": 2008,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "MCT oil consumption resulted in lower endpoint body weight than did olive oil (-1.67 +/- 0.67 kg, unadjusted P = 0.013).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17570262",
+     "doi": "10.1016/j.metabol.2007.03.005",
+     "title": "Effects of dietary medium-chain triglyceride on weight loss and insulin sensitivity in a group of moderately overweight free-living type 2 diabetic Chinese subjects.",
+     "first_author": "Han JR",
+     "year": 2007,
+     "journal": "Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A between-group comparison also shows reduced body weight, WC, and homeostasis model assessment of insulin resistance in the MCT group compared with the LCT group at the end of the study.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12975635",
+     "doi": "10.1038/sj.ijo.0802467",
+     "title": "Greater rise in fat oxidation with medium-chain triglyceride consumption relative to long-chain triglyceride is associated with lower initial body weight and greater loss of subcutaneous adipose tissue.",
+     "first_author": "St-Onge MP",
+     "year": 2003,
+     "journal": "Int J Obes Relat Metab Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Body weight (BW) decreased (P<0.05) by 1.03+/-0.25 kg with MCT consumption compared to 0.62+/-0.29 kg with LCT consumption.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11694608",
+     "doi": "10.1093/jn/131.11.2853",
+     "title": "Dietary medium-chain triacylglycerols suppress accumulation of body fat in a double-blind, controlled trial in healthy men and women.",
+     "first_author": "Tsuji H",
+     "year": 2001,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "in the subjects with BMI > or = 23 kg/m(2), the extent of the decrease in body weight was significantly greater in the MCT group than in the LCT group",
+     "funding_or_coi": "Authors worked for Nisshin, a company that makes MCT oil"
+    },
+    {
+     "pmid": "38111605",
+     "doi": "10.3389/fnut.2023.1284497",
+     "title": "Medium-chain triglycerides (8:0 and 10:0) increase muscle mass and function in frail older adults: a combined data analysis of clinical trials.",
+     "first_author": "Ezaki O",
+     "year": 2023,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significantly increased body weight (adjusted mean change from baseline: MCTs 1.2 vs. LCTs 0.2 kg",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Three trials found no extra weight loss, including one at 800 calories a day. In another, the early advantage was gone by weeks 3 and 4.",
+   "studies": 8
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "quality": "some_concerns",
+   "counter_sources": [
+    {
+     "pmid": "12532160",
+     "doi": "10.1038/sj.ijo.0802169",
+     "title": "Medium- versus long-chain triglycerides for 27 days increases fat oxidation and energy expenditure without resulting in changes in body composition in overweight women.",
+     "first_author": "St-Onge MP",
+     "year": 2003,
+     "journal": "Int J Obes Relat Metab Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Changes in total and subcutaneous adipose tissue volumes following consumption of MCT and LCT were not different",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37513691",
+     "doi": "10.3390/nu15143275",
+     "title": "A Randomized, Double-Blind, Controlled Trial Assessing If Medium-Chain Triglycerides in Combination with Moderate-Intensity Exercise Increase Muscle Strength in Healthy Middle-Aged and Older Adults.",
+     "first_author": "Kojima K",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant differences were observed between the test food group and the control group in terms of body weight, protein mass, body fat mass, muscle mass, and lean body mass",
+     "funding_or_coi": "Authors worked for Nisshin, a company that makes MCT oil"
+    }
+   ],
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "effect": "trivial",
+   "direction": "improves",
+   "consistency": "moderate",
+   "grade": "C",
+   "studies_basis": "Counted by hand: randomized trials of at least 4 weeks that swapped other fats for MCT oil and measured body fat. 1 found a clear gain, 4 found one only in some people, some body areas or for a while, 2 found no difference. MLCT cooking oils are left out. The oil in St-Onge's trial in men was an MCT blend. The pooled numbers come from Bueno 2015 (11 trials) and Mumme 2015 (13 trials), and we couldn't rule out that a few of those used modified oils.",
+   "counted_trials": [
+    {
+     "pmid": "14718746",
+     "who": "Nosaka 2003",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11694608",
+     "who": "Tsuji 2001 (only people with a BMI of 23 or more)",
+     "result": "split"
+    },
+    {
+     "pmid": "12634436",
+     "who": "St-Onge 2003, men (upper body fat; same trial as PMID 12975635)",
+     "result": "split"
+    },
+    {
+     "pmid": "18326600",
+     "who": "St-Onge 2008 (lower at the end, but the loss itself fell short of clear)",
+     "result": "split"
+    },
+    {
+     "pmid": "11571605",
+     "who": "Krotkiewski 2001 (first 2 weeks only)",
+     "result": "split"
+    },
+    {
+     "pmid": "12532160",
+     "who": "St-Onge 2003, women",
+     "result": "none"
+    },
+    {
+     "pmid": "37513691",
+     "who": "Kojima 2023",
+     "result": "none"
+    }
+   ],
+   "grade_reason": "The pooled drop is steady and clear of zero, but it's about 2 lb, under our line for a change that matters. The clearest single trials came from a company that sells MCT oil.",
+   "effect_number": "Pooled, 11 trials: 0.89 kg (2 lb) more fat lost than with other fats (95% CI 0.51 to 1.27 kg). Waist: 1.78 cm (0.7 in) smaller. Newest review, 7 trials in people with overweight: standardized effect -0.42 (-0.67 to -0.17), low certainty.",
+   "real_life": "About 2 lb less fat and roughly half an inch to three quarters of an inch off the waist, compared with using other oils.",
+   "groups": [
+    {
+     "group": "People carrying extra weight",
+     "finding": "Most of the benefit is here. In one trial, people with a BMI of 23 or more lost 8.5 lb of fat with MCT oil and 6.1 lb with regular oil over 8 weeks."
+    },
+    {
+     "group": "Lean people",
+     "finding": "No clear benefit. In thin, older adults who walked for exercise, 12 weeks of MCT oil didn't change body fat."
+    }
+   ],
+   "dose": "5 to 24 g a day in place of other fat",
+   "duration": "4 to 16 weeks",
+   "plain_english": "It can trim a little body fat when it replaces other oils, about 2 lb on average. You'd have a hard time seeing that in the mirror. It isn't a fat burner you can add to your day.",
+   "sources": [
+    {
+     "pmid": "25651239",
+     "doi": "10.1080/07315724.2013.879844",
+     "title": "Dietary medium-chain triacylglycerols versus long-chain triacylglycerols for body composition in adults: systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Bueno NB",
+     "year": 2015,
+     "journal": "J Am Coll Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "body fat (-0.89 kg; 95% CI, -1.27 to -0.51; p < 0.001), and WC (-1.78 cm; 95% CI, -2.4 to -1.1; p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25636220",
+     "doi": "10.1016/j.jand.2014.10.022",
+     "title": "Effects of medium-chain triglycerides on weight loss and body composition: a meta-analysis of randomized controlled trials.",
+     "first_author": "Mumme K",
+     "year": 2015,
+     "journal": "J Acad Nutr Diet",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Many trials lacked sufficient information for a complete quality assessment, and commercial bias was detected.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42760634",
+     "doi": "10.1111/obr.70230",
+     "title": "Effect of Medium Chain Fatty Acids on Body Composition in Individuals with Overweight and Obesity: A Systematic Review and Meta-Analysis.",
+     "first_author": "Minamida M",
+     "year": 2026,
+     "journal": "Obes Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "MCT intake significantly reduced FM (SMD: -0.42; 95% CI: -0.67 to -0.17)",
+     "funding_or_coi": "Funders include Novo Nordisk Pharma"
+    },
+    {
+     "pmid": "14718746",
+     "doi": "10.5551/jat.10.290",
+     "title": "Effects of margarine containing medium-chain triacylglycerols on body fat reduction in humans.",
+     "first_author": "Nosaka N",
+     "year": 2003,
+     "journal": "J Atheroscler Thromb",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant decreases in body fat weight (- 3.8 +/- 2.4 kg vs - 2.4 +/- 1.7 kg; MCT vs LCT, mean +/- SD)",
+     "funding_or_coi": "Authors worked for Nisshin, a company that makes MCT oil"
+    },
+    {
+     "pmid": "11694608",
+     "doi": "10.1093/jn/131.11.2853",
+     "title": "Dietary medium-chain triacylglycerols suppress accumulation of body fat in a double-blind, controlled trial in healthy men and women.",
+     "first_author": "Tsuji H",
+     "year": 2001,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the loss of body fat in the MCT group (-3.86 +/- 0.3 kg) was significantly greater than that in the LCT group (-2.75 +/- 0.2 kg) at 8 wk",
+     "funding_or_coi": "Authors worked for Nisshin, a company that makes MCT oil"
+    },
+    {
+     "pmid": "18326600",
+     "doi": "10.1093/ajcn/87.3.621",
+     "title": "Weight-loss diet that includes consumption of medium-chain triacylglycerol oil leads to a greater rate of weight and fat mass loss than does olive oil.",
+     "first_author": "St-Onge MP",
+     "year": 2008,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was a trend toward greater loss of fat mass (P = 0.071) and trunk fat mass (P = 0.10) with MCT consumption than with olive oil.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12634436",
+     "doi": "10.1038/oby.2003.53",
+     "title": "Medium-chain triglycerides increase energy expenditure and decrease adiposity in overweight men.",
+     "first_author": "St-Onge MP",
+     "year": 2003,
+     "journal": "Obes Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Upper body adipose tissue (AT) decreased to a greater extent (p < 0.05) with functional oil (FctO) compared with olive oil (OL) consumption",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In 17 women who ate all their meals at a lab, 27 days of MCT oil didn't change body fat compared with beef fat. A 12-week trial in thin older adults found nothing either.",
+   "studies": 7
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "quality": "some_concerns",
+   "counter_sources": [
+    {
+     "pmid": "31690357",
+     "doi": "10.1017/s0007114519002186",
+     "title": "Effect of medium-chain TAG and exercise on satiety, energy intake and energy balance.",
+     "first_author": "Maher T",
+     "year": 2019,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "MCT has no effect on energy intake or satiety but increases EE under resting conditions.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11756059",
+     "doi": "10.1093/ajcn/75.1.47",
+     "title": "Effect of 3 modified fats and a conventional fat on appetite, energy intake, energy expenditure, and substrate oxidation in healthy men.",
+     "first_author": "Bendixen H",
+     "year": 2002,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences in appetite sensations or ad libitum energy intakes were observed between the 4 test fats.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11790414",
+     "doi": "10.1016/s0031-9384(01)00594-7",
+     "title": "Effects of 2-week ingestion of (-)-hydroxycitrate and (-)-hydroxycitrate combined with medium-chain triglycerides on satiety and food intake.",
+     "first_author": "Kovacs EM",
+     "year": 2001,
+     "journal": "Physiol Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not result in increased satiety or decreased energy intake compared to placebo in subjects losing BW",
+     "funding_or_coi": null
+    }
+   ],
+   "id": "appetite",
+   "claim": "Appetite",
+   "effect": "small",
+   "direction": "improves",
+   "consistency": "moderate",
+   "grade": "B",
+   "studies_basis": "Counted by hand: randomized trials that compared MCT oil with another fat and measured hunger or how much people ate. 4 found people ate less, 6 found it only in some people, at some meals or for a while, 4 found nothing. St-Onge 2014 ran two separate studies, so it counts twice. The two Kovacs trials gave only 3 g of MCT along with another supplement. The pooled number comes from Maher 2021, which covered 11 trials.",
+   "counted_trials": [
+    {
+     "pmid": "8696422",
+     "who": "Stubbs 1996",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9701177",
+     "who": "Van Wymelbeke 1998",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28689741",
+     "who": "Kinsella 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25074387",
+     "who": "St-Onge 2014, study 2",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27188898",
+     "who": "Coleman 2016 (less over the day, same lunch)",
+     "result": "split"
+    },
+    {
+     "pmid": "31319633",
+     "who": "Maher 2019 (as a drink, not as solid food)",
+     "result": "split"
+    },
+    {
+     "pmid": "32248292",
+     "who": "Maher 2021 (less over 48 hours, same lunch)",
+     "result": "split"
+    },
+    {
+     "pmid": "3389331",
+     "who": "Rolls 1988 (not in dieters)",
+     "result": "split"
+    },
+    {
+     "pmid": "11684530",
+     "who": "Van Wymelbeke 2001 (against some meals)",
+     "result": "split"
+    },
+    {
+     "pmid": "11571605",
+     "who": "Krotkiewski 2001 (less hunger for 2 weeks)",
+     "result": "split"
+    },
+    {
+     "pmid": "25074387",
+     "who": "St-Onge 2014, study 1",
+     "result": "none"
+    },
+    {
+     "pmid": "31690357",
+     "who": "Maher 2019, with exercise",
+     "result": "none"
+    },
+    {
+     "pmid": "11443511",
+     "who": "Kovacs 2001, 11 men",
+     "result": "none"
+    },
+    {
+     "pmid": "11790414",
+     "who": "Kovacs 2001, 21 people",
+     "result": "none"
+    },
+    {
+     "pmid": "11756059",
+     "who": "Bendixen 2002",
+     "result": "none"
+    }
+   ],
+   "grade_reason": "Pooled lab trials show people eat less after MCT oil than after other fats. It isn't an A because the trials vary, they're short, and hunger ratings barely move.",
+   "effect_number": "Calories eaten, pooled over 11 trials: standardized effect -0.44 (95% CI -0.81 to -0.08). Examples: 778 vs 980 kcal at lunch after an MCT smoothie; about 256 kcal a day less over 14 days on a high-fat diet. Hunger ratings: little sign of any effect.",
+   "real_life": "In one trial of 29 people, lunch was about 200 calories smaller after a breakfast drink with MCT oil than after one with regular oil.",
+   "groups": [
+    {
+     "group": "How much people eat",
+     "finding": "Often less at the next meal or over the day. A breakfast drink worked and solid food didn't when one trial compared them."
+    },
+    {
+     "group": "How hungry people feel",
+     "finding": "Mostly the same. People ate less without noticing they were less hungry."
+    },
+    {
+     "group": "People already dieting",
+     "finding": "In a trial in women, dieters ate the same amount whichever fat they had. Women who weren't dieting ate less after MCT oil."
+    },
+    {
+     "group": "Coconut oil",
+     "finding": "It didn't fill people up as well as MCT oil did in a head-to-head test."
+    }
+   ],
+   "dose": "About 20 to 25 g at breakfast, in a drink or smoothie, in place of other fat",
+   "duration": "One meal, up to 2 weeks",
+   "plain_english": "You may eat a bit less for the rest of the day if your breakfast has MCT oil instead of another fat. You probably won't feel less hungry. Most of these trials lasted a day, and the weight lost over months is small.",
+   "sources": [
+    {
+     "pmid": "32212947",
+     "doi": "10.1080/10408398.2020.1742654",
+     "title": "A systematic review and meta-analysis of medium-chain triglycerides effects on acute satiety and food intake.",
+     "first_author": "Maher T",
+     "year": 2021,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "decrease in ad libitum energy intake after both acute and chronic ingestion of MCT compared to LCT when assessed under laboratory conditions (mean effect size: -0.444, 95% CI -0.808, -0.080",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31319633",
+     "doi": "10.3390/nu11071638",
+     "title": "Food Intake and Satiety Response after Medium-Chain Triglycerides Ingested as Solid or Liquid.",
+     "first_author": "Maher T",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "MCT reduce subsequent intake without affecting subjective sensations of appetite when consumed in liquid form.",
+     "funding_or_coi": "Funded by a university scholarship"
+    },
+    {
+     "pmid": "8696422",
+     "doi": null,
+     "title": "Covert manipulation of the ratio of medium- to long-chain triglycerides in isoenergetically dense diets: effect on food intake in ad libitum feeding men.",
+     "first_author": "Stubbs RJ",
+     "year": 1996,
+     "journal": "Int J Obes Relat Metab Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Energy intakes were significantly lower on the HMCT diet",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28689741",
+     "doi": "10.1016/j.physbeh.2017.07.007",
+     "title": "Coconut oil has less satiating properties than medium chain triglyceride oil.",
+     "first_author": "Kinsella R",
+     "year": 2017,
+     "journal": "Physiol Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the MCT oil reducing food intake compared to the coconut and control oil",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32248292",
+     "doi": "10.1007/s00394-020-02235-y",
+     "title": "A comparison of the satiating properties of medium-chain triglycerides and conjugated linoleic acid in participants with healthy weight and overweight or obesity.",
+     "first_author": "Maher T",
+     "year": 2021,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Neither MCT nor CLA decreased ad libitum intake; however MCT decreased day 1 energy intake (P = 0.031) and the 48-h period (P = 0.005) compared to CON.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3389331",
+     "doi": "10.1093/ajcn/48.1.66",
+     "title": "Food intake in dieters and nondieters after a liquid meal containing medium-chain triglycerides.",
+     "first_author": "Rolls BJ",
+     "year": 1988,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Dieters were unresponsive to the type of dietary fat and tended to eat the same number of calories regardless of the preload.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9701177",
+     "doi": "10.1093/ajcn/68.2.226",
+     "title": "Influence of medium-chain and long-chain triacylglycerols on the control of food intake in men.",
+     "first_author": "Van Wymelbeke V",
+     "year": 1998,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The free-choice lunch eaten after the MCT breakfast was also significantly smaller.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27188898",
+     "doi": "10.1016/j.nutres.2016.01.004",
+     "title": "Medium-chain triglycerides and conjugated linoleic acids in beverage form increase satiety and reduce food intake in humans.",
+     "first_author": "Coleman H",
+     "year": 2016,
+     "journal": "Nutr Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were no differences in intakes at the ad libitum lunch (P>.05)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A trial of 12 people found no change in eating or hunger, with or without exercise. Another in 11 men found no difference between fats.",
+   "studies": 15
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "quality": "some_concerns",
+   "counter_sources": [
+    {
+     "pmid": "10232626",
+     "doi": "10.1093/ajcn/69.5.883",
+     "title": "Enhanced postprandial energy expenditure with medium-chain fatty acid feeding is attenuated after 14 d in premenopausal women.",
+     "first_author": "White MD",
+     "year": 1999,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "short-term feeding of MCT-enriched diets increases TEE, but this effect could be transient with continued feeding",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10348498",
+     "doi": "10.1002/j.1550-8528.1999.tb00406.x",
+     "title": "Components of total energy expenditure in healthy young women are not affected after 14 days of feeding with medium-versus long-chain triglycerides.",
+     "first_author": "Papamandjaris AA",
+     "year": 1999,
+     "journal": "Obes Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The average TEE while consuming the MCT diet (2246+/-98 kcal/day) did not differ from that of the LCT diet (2186+/-138 kcal/day",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17632585",
+     "doi": "10.1139/y07-034",
+     "title": "High-level medium-chain triglyceride feeding and energy expenditure in normal-weight women.",
+     "first_author": "Alexandrou E",
+     "year": 2007,
+     "journal": "Can J Physiol Pharmacol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were no significant differences between diets for resting metabolic rate or mean postprandial EE",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12634436",
+     "doi": "10.1038/oby.2003.53",
+     "title": "Medium-chain triglycerides increase energy expenditure and decrease adiposity in overweight men.",
+     "first_author": "St-Onge MP",
+     "year": 2003,
+     "journal": "Obes Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Average energy expenditure was 0.04 +/- 0.02 kcal/min greater (p < 0.05) on day 2 and 0.03 +/- 0.02 kcal/min (not significant) on day 28",
+     "funding_or_coi": null
+    }
+   ],
+   "id": "metabolic-rate",
+   "claim": "Metabolic Rate",
+   "effect": "small",
+   "direction": "improves",
+   "consistency": "low",
+   "grade": "C",
+   "studies_basis": "Counted by hand: randomized trials that measured calories burned after MCT oil and after another fat. 12 found more calories burned, 2 found it only at first, 3 found no difference. Kasai 2002 ran two separate studies, so it counts twice. White 1999 and Papamandjaris 1999 look like the same group of women, so they count once. Trials of modified MCT cooking oils and trials that only measured fat burning are left out.",
+   "counted_trials": [
+    {
+     "pmid": "8654328",
+     "who": "Dulloo 1996",
+     "result": "benefit"
+    },
+    {
+     "pmid": "3532757",
+     "who": "Seaton 1986",
+     "result": "benefit"
+    },
+    {
+     "pmid": "2739575",
+     "who": "Hill 1989",
+     "result": "benefit"
+    },
+    {
+     "pmid": "2021124",
+     "who": "Scalfi 1991",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12532160",
+     "who": "St-Onge 2003, women",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23179202",
+     "who": "Clegg 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12775122",
+     "who": "Kasai 2002, men",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12775122",
+     "who": "Kasai 2002, women",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31690357",
+     "who": "Maher 2019 (at rest)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39441241",
+     "who": "Kanta 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35268094",
+     "who": "Nosaka 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11756059",
+     "who": "Bendixen 2002",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10232626",
+     "who": "White 1999 (day 7, not day 14; same group as PMID 10348498)",
+     "result": "split"
+    },
+    {
+     "pmid": "12634436",
+     "who": "St-Onge 2003, men (day 2, not day 28)",
+     "result": "split"
+    },
+    {
+     "pmid": "17632585",
+     "who": "Alexandrou 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "11684530",
+     "who": "Van Wymelbeke 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "11443511",
+     "who": "Kovacs 2001",
+     "result": "none"
+    }
+   ],
+   "grade_reason": "Most trials see a small bump in calories burned. It's a C because the size runs from about 30 calories to 120, and in two of the longer trials it had faded by week 2 or week 4.",
+   "effect_number": "Over a full day in a lab room: about 120 kcal more with 15 to 30 g a day (range 64 to 181), 8 men. Over 4 hours: 30 kcal more, 12 people. After 14 days, total daily burn didn't differ (2,246 vs 2,186 kcal).",
+   "real_life": "Perhaps 30 to 120 extra calories on the days you take it. The top of that range came from eight young men in one small study.",
+   "groups": [
+    {
+     "group": "First days",
+     "finding": "People burn a bit more after a meal with MCT oil than after one with other fats. Even 5 to 10 g did it in one lab."
+    },
+    {
+     "group": "After 2 to 4 weeks",
+     "finding": "Mixed. The bump faded by day 14 in one group of women and by day 28 in men. In another group of women it was still there on day 27."
+    }
+   ],
+   "dose": "5 to 30 g a day in place of other fat",
+   "duration": "One meal to 4 weeks",
+   "plain_english": "MCT oil makes you burn a few more calories than other fats do. The boost is small, and your body may get used to it within weeks. A tablespoon has more calories in it than you'd burn off this way.",
+   "sources": [
+    {
+     "pmid": "8654328",
+     "doi": null,
+     "title": "Twenty-four-hour energy expenditure and urinary catecholamines of humans consuming low-to-moderate amounts of medium-chain triglycerides: a dose-response study in a human respiratory chamber.",
+     "first_author": "Dulloo AG",
+     "year": 1996,
+     "journal": "Eur J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "this corresponds to a mean absolute increase in daily EE of approximately 500kJ, with individual values varying between 268 kJ and 756 kJ",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31690357",
+     "doi": "10.1017/s0007114519002186",
+     "title": "Effect of medium-chain TAG and exercise on satiety, energy intake and energy balance.",
+     "first_author": "Maher T",
+     "year": 2019,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "MCT increased resting EE over 4 h compared with long-chain TAG (LCT) (124·8 kJ, 95 % CI 13·5, 236·0; P = 0·031)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12532160",
+     "doi": "10.1038/sj.ijo.0802169",
+     "title": "Medium- versus long-chain triglycerides for 27 days increases fat oxidation and energy expenditure without resulting in changes in body composition in overweight women.",
+     "first_author": "St-Onge MP",
+     "year": 2003,
+     "journal": "Int J Obes Relat Metab Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Average EE and fat oxidation were greater (P<0.05) during MCT than LCT consumption (0.95+/-0.019 vs 0.90+/-0.024 kcal/min",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12775122",
+     "doi": "10.3177/jnsv.48.536",
+     "title": "Comparison of diet-induced thermogenesis of foods containing medium- versus long-chain triacylglycerols.",
+     "first_author": "Kasai M",
+     "year": 2002,
+     "journal": "J Nutr Sci Vitaminol (Tokyo)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the intake of 5-10 g of MCT causes larger diet-induced thermogenesis than that of LCT",
+     "funding_or_coi": "Authors worked for Nisshin, a company that makes MCT oil"
+    },
+    {
+     "pmid": "39441241",
+     "doi": "10.1152/ajpendo.00234.2024",
+     "title": "Metabolic effects of medium-chain triacylglycerol consumption are preserved in obesity.",
+     "first_author": "Kanta JM",
+     "year": 2025,
+     "journal": "Am J Physiol Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "consumption of MCT increased ketogenesis and metabolic rate while lowering blood glucose levels over 5 h",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31389518",
+     "doi": "10.1590/1806-9282.65.7.1022",
+     "title": "Effect of the fatty acid composition of meals on postprandial energy expenditure: a systematic review.",
+     "first_author": "Cisneros LCV",
+     "year": 2019,
+     "journal": "Rev Assoc Med Bras (1992)",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "the consumption of medium-chain fatty acids compared to long-chain fatty acids has been shown to increase DIT",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1093/cdn/nzab049_015",
+     "title": "Investigating the Effects of a High-fat Coffee Beverage Containing Medium-Chain Triglyceride Oil and Ghee on Cognitive Function and Measures of Satiety",
+     "first_author": "Crampton K",
+     "year": 2021,
+     "journal": "Curr Dev Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "15 ml MCT oil, 15 ml grass-fed ghee, ∼250 kcal",
+     "funding_or_coi": "Funded by a Canadian government research council"
+    }
+   ],
+   "counter_evidence": "Two weeks in, the extra burn was no longer clear in a group of women, and total daily calories burned didn't differ. A one-week trial in eight women found no change at rest or after meals.",
+   "studies": 17
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "quality": "some_concerns",
+   "counter_sources": [
+    {
+     "pmid": "32310169",
+     "doi": "10.3233/jad-191302",
+     "title": "A Placebo-Controlled, Parallel-Group, Randomized Clinical Trial of AC-1204 in Mild-to-Moderate Alzheimer's Disease.",
+     "first_author": "Henderson ST",
+     "year": 2020,
+     "journal": "J Alzheimers Dis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The AC-1204 formulation of caprylic triglyceride failed to improve cognition or functional ability in subjects with mild-to-moderate AD.",
+     "funding_or_coi": "Run by Cerecin, the company developing the product"
+    },
+    {
+     "pmid": "31124194",
+     "doi": "10.1002/hup.2694",
+     "title": "The effects of GSK2981710, a medium-chain triglyceride, on cognitive function in healthy older participants: A randomised, placebo-controlled study.",
+     "first_author": "O'Neill BV",
+     "year": 2019,
+     "journal": "Hum Psychopharmacol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "daily administration of GSK2981710 had no effects on neuronal activity or cognitive function",
+     "funding_or_coi": "Funded by GlaxoSmithKline"
+    },
+    {
+     "pmid": "35380356",
+     "doi": "10.1007/s11357-022-00553-z",
+     "title": "Impact of medium-chain triglycerides on gait performance and brain metabolic network in healthy older adults: a double-blind, randomized controlled study.",
+     "first_author": "Mutoh T",
+     "year": 2022,
+     "journal": "Geroscience",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no time × group interaction was observed in cognitive and other gait parameters",
+     "funding_or_coi": "Funders include Nisshin, a company that makes MCT oil"
+    },
+    {
+     "pmid": "30367958",
+     "doi": "10.1016/j.neulet.2018.10.048",
+     "title": "Effects of a medium-chain triglyceride-based ketogenic formula on cognitive function in patients with mild-to-moderate Alzheimer's disease.",
+     "first_author": "Ota M",
+     "year": 2019,
+     "journal": "Neurosci Lett",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was no significant difference in any cognitive test results between the administrations of the ketogenic and placebo formulae",
+     "funding_or_coi": null
+    }
+   ],
+   "id": "cognition",
+   "claim": "Cognition",
+   "effect": "small",
+   "direction": "improves",
+   "consistency": "low",
+   "grade": "C",
+   "studies_basis": "Counted by hand: randomized trials that compared MCT with a placebo or another fat on tests of thinking, in healthy people and in people with memory problems. 8 improved, 4 improved only on some tests or in some people, 4 found no benefit. Left out: Rebello 2015 (6 people, no statistics), Heidt 2023 (no MCT-free comparison), a test of MCT oil and butter in coffee in 6 people, and a 2026 trial in type 1 diabetes that tested people while their blood sugar was held low. The main pooled number is the MCT part of Bonnechère 2026.",
+   "counted_trials": [
+    {
+     "pmid": "33220329",
+     "who": "Ashton 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37394051",
+     "who": "Ashton 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32652024",
+     "who": "Abe 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28552878",
+     "who": "Abe 2017 (with leucine and vitamin D)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27568199",
+     "who": "Ota 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33103819",
+     "who": "Fortier 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31694759",
+     "who": "Xu 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40044083",
+     "who": "Duan 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34206642",
+     "who": "Yomogida 2021 (depended on the test and the person)",
+     "result": "split"
+    },
+    {
+     "pmid": "41443401",
+     "who": "Yuuki 2026 (some tests only)",
+     "result": "split"
+    },
+    {
+     "pmid": "15123336",
+     "who": "Reger 2004 (not in APOE4 carriers)",
+     "result": "split"
+    },
+    {
+     "pmid": "19664276",
+     "who": "Henderson 2009 (mostly in people without APOE4)",
+     "result": "split"
+    },
+    {
+     "pmid": "31124194",
+     "who": "O'Neill 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "35380356",
+     "who": "Mutoh 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "32310169",
+     "who": "Henderson 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "30367958",
+     "who": "Ota 2019 (single dose; no comparison group after that)",
+     "result": "none"
+    }
+   ],
+   "grade_reason": "About half the trials found a gain, but they're small. The largest one, in 413 people with Alzheimer's, found nothing. Pooled results range from too small to matter to fairly big.",
+   "effect_number": "MCT trials pooled in a 2026 review: standardized effect 0.15 (95% CI 0.06 to 0.25), very small. In memory problems or Alzheimer's: 0.29 (0.03 to 0.55) in one review, 0.64 (0.05 to 1.24) in another. Largest single trial: 0.8 points on a 70-point scale, not clear of chance.",
+   "real_life": "In healthy people, a few points on a test at best. Nobody has shown sharper days at work or school.",
+   "groups": [
+    {
+     "group": "Healthy young adults",
+     "finding": "Three small trials found better scores on some tests after 2 to 4 weeks of about 12 to 18 g a day. Attention and reaction time didn't improve in the one that checked."
+    },
+    {
+     "group": "Healthy older adults",
+     "finding": "Split. 30 g a day for 2 weeks and 18 g a day for 3 months did nothing for thinking. Two single-meal trials found gains on some tests."
+    },
+    {
+     "group": "Mild memory problems",
+     "finding": "More promising. In a 6-month trial, 30 g a day beat placebo on several word and memory tests."
+    },
+    {
+     "group": "Alzheimer's disease",
+     "finding": "A small trial found better scores. The largest, with 413 people over 26 weeks, found no benefit. It's not a treatment."
+    },
+    {
+     "group": "Frail nursing home residents",
+     "finding": "In 64 people, 6 g a day for 3 months left scores about 5 points higher on a 30-point memory and thinking test than regular oil did. One team ran these trials, so they need repeating."
+    }
+   ],
+   "dose": "12 to 30 g a day; 6 g in frail older adults",
+   "duration": "2 weeks to 12 months",
+   "plain_english": "MCT oil gives your brain some ketones to use as fuel, but that hasn't turned into a reliable mental boost. If you're healthy, don't expect much. People with mild memory problems have the best case for it, and even there the trials disagree.",
+   "sources": [
+    {
+     "pmid": "42063954",
+     "doi": "10.3389/fnut.2026.1802531",
+     "title": "The effect of exogenous ketone bodies on cognition across health and disease: a systematic review and meta-analysis.",
+     "first_author": "Bonnechère B",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "in comparison with MCT (SMD = 0.15 [0.06–0.25], p = 0.018)",
+     "funding_or_coi": "One author holds equity in a ketone company and patents; two worked for a ketone ester company"
+    },
+    {
+     "pmid": "31870908",
+     "doi": "10.1016/j.arr.2019.101001",
+     "title": "Medium Chain Triglycerides induce mild ketosis and may improve cognition in Alzheimer's disease. A systematic review and meta-analysis of human studies.",
+     "first_author": "Avgerinos KI",
+     "year": 2020,
+     "journal": "Ageing Res Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "significantly improved cognition on a combined measure (ADAS-Cog with MMSE) [SMD = -0.289; 95 % CI (-0.551, -0.027)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37248908",
+     "doi": "10.3233/jad-230406",
+     "title": "The Effects of Medium Chain Triglyceride for Alzheimer's Disease Related Cognitive Impairment: A Systematic Review and Meta-Analysis.",
+     "first_author": "Sun L",
+     "year": 2023,
+     "journal": "J Alzheimers Dis",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis showed cognitive improvements in general (SMD = 0.64; 95% CI [0.05, 1.24]), but not in memory, language, and attention domains",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33103819",
+     "doi": "10.1002/alz.12206",
+     "title": "A ketogenic drink improves cognition in mild cognitive impairment: Results of a 6-month RCT.",
+     "first_author": "Fortier M",
+     "year": 2021,
+     "journal": "Alzheimers Dement",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "improved significantly in the kMCT group compared to placebo",
+     "funding_or_coi": "Some authors worked for Nestlé"
+    },
+    {
+     "pmid": "33220329",
+     "doi": "10.1016/j.physbeh.2020.113252",
+     "title": "The effects of medium chain triglyceride (MCT) supplementation using a C 8 :C 10 ratio of 30:70 on cognitive performance in healthy young adults.",
+     "first_author": "Ashton JS",
+     "year": 2021,
+     "journal": "Physiol Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were also null results in tasks measuring attention and reaction time (ps>0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37394051",
+     "doi": "10.1016/j.physbeh.2023.114284",
+     "title": "Medium chain triglycerides with a C8:C10 ratio of 30:70 enhances cognitive performance and mitigates the cognitive decline associated with prolonged exercise in young and healthy adults.",
+     "first_author": "Ashton JS",
+     "year": 2023,
+     "journal": "Physiol Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Chronic MCT supplementation enhanced before-exercise cognitive performance and offset the cognitive decline caused by a prolonged bout of exercise.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41443401",
+     "doi": "10.1016/j.physbeh.2025.115212",
+     "title": "Both a single dose and a 4-week daily regimen of medium-chain triglycerides boost certain aspects of cognitive function in young adults: A randomized controlled trial.",
+     "first_author": "Yuuki IW",
+     "year": 2026,
+     "journal": "Physiol Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In young adults, a single intake of MCT improves IC but has no long-term effect.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32652024",
+     "doi": "10.1093/jn/nxaa186",
+     "title": "Medium-Chain Triglycerides (8:0 and 10:0) Increase Mini-Mental State Examination (MMSE) Score in Frail Elderly Adults in a Randomized Controlled Trial.",
+     "first_author": "Abe S",
+     "year": 2020,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the difference in MMSE score between the MCT (21.0 points) and LCT (16.3 points) groups became significant (P < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27568199",
+     "doi": "10.1007/s00213-016-4414-7",
+     "title": "Effect of a ketogenic meal on cognitive function in elderly adults: potential for cognitive enhancement.",
+     "first_author": "Ota M",
+     "year": 2016,
+     "journal": "Psychopharmacology (Berl)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "improvements were observed in the digit span test, Trail-Making Test B, and the global score (Z = -2.4, p = 0.017) following the ketogenic meal",
+     "funding_or_coi": "Some authors worked for Meiji, which makes the meal tested"
+    },
+    {
+     "pmid": "31694759",
+     "doi": "10.1016/j.clnu.2019.10.017",
+     "title": "Medium-chain triglycerides improved cognition and lipid metabolomics in mild to moderate Alzheimer's disease patients with APOE4 -/- : A double-blind, randomized, placebo-controlled crossover trial.",
+     "first_author": "Xu Q",
+     "year": 2020,
+     "journal": "Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "MCT had positive effects on cognitive ability in mild to moderate AD patients with APOE4 -/-",
+     "funding_or_coi": "Funders include Nisshin, a company that makes MCT oil"
+    }
+   ],
+   "counter_evidence": "The largest trial, in 413 people with Alzheimer's, found no benefit over 26 weeks, though that formula raised ketones less than planned. In 80 healthy older adults, 30 g a day for 2 weeks didn't help thinking and gave most of them diarrhea.",
+   "studies": 16
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "quality": "some_concerns",
+   "counter_sources": [
+    {
+     "pmid": "37513691",
+     "doi": "10.3390/nu15143275",
+     "title": "A Randomized, Double-Blind, Controlled Trial Assessing If Medium-Chain Triglycerides in Combination with Moderate-Intensity Exercise Increase Muscle Strength in Healthy Middle-Aged and Older Adults.",
+     "first_author": "Kojima K",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no intergroup differences were observed in grip strength",
+     "funding_or_coi": "Authors worked for Nisshin, a company that makes MCT oil"
+    }
+   ],
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "effect": "small",
+   "direction": "improves",
+   "consistency": "moderate",
+   "grade": "C",
+   "studies_basis": "Counted by hand: randomized trials that compared MCT oil with regular oil and measured strength or leg power. 2 found a gain and 1 found one only on some tests or only inside the MCT group. A trial that compared MCT oil at breakfast with dinner had no regular oil group, so it's left out, as are trials of oils that combine MCT with fish oil fats.",
+   "counted_trials": [
+    {
+     "pmid": "31334544",
+     "who": "Abe 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37513691",
+     "who": "Kojima 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27075909",
+     "who": "Abe 2016 (with leucine and vitamin D)",
+     "result": "split"
+    }
+   ],
+   "grade_reason": "All three trials lean the same way, but three is few. Two came from one team and the third from a company that sells MCT oil. Nobody has tested it in people who lift.",
+   "effect_number": "Two nursing home trials combined, 56 people: right-hand grip up 1.6 kg (3.5 lb) vs 0.3 kg (0.7 lb) with regular oil. Leg open-and-close test: 2.28 more reps in 10 seconds vs 0.59 fewer.",
+   "real_life": "Frail people in their mid-80s gripped about 3 lb harder than those given regular oil, and walked faster too.",
+   "groups": [
+    {
+     "group": "Frail people in nursing homes",
+     "finding": "6 g a day at dinner for 3 months improved grip, leg speed and walking speed compared with regular oil."
+    },
+    {
+     "group": "Healthy but inactive older adults",
+     "finding": "With a walking program, 2 to 6 g a day for 12 weeks added knee strength. Muscle size and walking tests didn't differ."
+    },
+    {
+     "group": "Young people who lift",
+     "finding": "We found no trial of plain MCT oil for strength."
+    }
+   ],
+   "dose": "2 to 6 g a day, up to about half a tablespoon",
+   "duration": "12 weeks",
+   "plain_english": "This is one for frail older people, not for your bench press. A small daily dose helped nursing home residents get a bit stronger. If you're young and training, there's no evidence it does anything for strength.",
+   "sources": [
+    {
+     "pmid": "38111605",
+     "doi": "10.3389/fnut.2023.1284497",
+     "title": "Medium-chain triglycerides (8:0 and 10:0) increase muscle mass and function in frail older adults: a combined data analysis of clinical trials.",
+     "first_author": "Ezaki O",
+     "year": 2023,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "right-hand grip strength (MCTs 1.6 vs. LCTs 0.3 kg, p = 0.017)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31334544",
+     "doi": "10.1093/ajcn/nqz138",
+     "title": "Medium-chain triglycerides (8:0 and 10:0) are promising nutrients for sarcopenia: a randomized controlled trial.",
+     "first_author": "Abe S",
+     "year": 2019,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "MCTs (6 g/d) could increase the muscle strength and function of frail elderly individuals and also improve their ADL.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27075909",
+     "doi": "10.3945/jn.115.228965",
+     "title": "Medium-Chain Triglycerides in Combination with Leucine and Vitamin D Increase Muscle Strength and Function in Frail Elderly Adults in a Randomized Controlled Trial.",
+     "first_author": "Abe S",
+     "year": 2016,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "participants in the LD + MCT group had a 13.1% increase in right-hand grip strength (1.2 ± 1.0 kg, P < 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37513691",
+     "doi": "10.3390/nu15143275",
+     "title": "A Randomized, Double-Blind, Controlled Trial Assessing If Medium-Chain Triglycerides in Combination with Moderate-Intensity Exercise Increase Muscle Strength in Healthy Middle-Aged and Older Adults.",
+     "first_author": "Kojima K",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the right or bilateral knee extension strength of all MCT intake groups was higher than that of the control group",
+     "funding_or_coi": "Authors worked for Nisshin, a company that makes MCT oil"
+    }
+   ],
+   "counter_evidence": "Grip strength didn't differ between groups in the trial of healthy older adults, and neither did muscle mass.",
+   "studies": 3
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "quality": "some_concerns",
+   "counter_sources": [
+    {
+     "pmid": "25636220",
+     "doi": "10.1016/j.jand.2014.10.022",
+     "title": "Effects of medium-chain triglycerides on weight loss and body composition: a meta-analysis of randomized controlled trials.",
+     "first_author": "Mumme K",
+     "year": 2015,
+     "journal": "J Acad Nutr Diet",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No differences were seen in blood lipid levels.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30239550",
+     "doi": "10.1093/ajcn/nqy167",
+     "title": "Differential effects of medium- and long-chain saturated fatty acids on blood lipid profile: a systematic review and meta-analysis.",
+     "first_author": "Panth N",
+     "year": 2018,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "with no effect on triglyceride, low-density lipoprotein (LDL) cholesterol, and total cholesterol concentrations",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24172309",
+     "doi": "10.3945/ajcn.113.068767",
+     "title": "Dietary medium-chain triglyceride supplementation has no effect on apolipoprotein B-48 and apolipoprotein B-100 kinetics in insulin-resistant men.",
+     "first_author": "Tremblay AJ",
+     "year": 2014,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Compared with corn oil, MCT supplements had no significant effect on plasma lipoprotein profile",
+     "funding_or_coi": null
+    }
+   ],
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "effect": "mixed",
+   "direction": "neutral",
+   "consistency": "low",
+   "grade": "C",
+   "studies_basis": "Counted by hand: randomized trials of at least 2 weeks that measured fasting triglycerides on MCT oil against another fat. 2 were worse, 8 found no clear difference. Hoang 2024 added MCT oil and butter on top of the usual diet. Left out: a 6-day trial where triglycerides rose 42%, and a trial in 10 people with very high triglycerides that wasn't randomized. The pooled rise comes from McKenzie 2021 (7 trials in all).",
+   "counted_trials": [
+    {
+     "pmid": "15051598",
+     "who": "Tholstrup 2004",
+     "result": "worse"
+    },
+    {
+     "pmid": "10876103",
+     "who": "Kern 2000",
+     "result": "worse"
+    },
+    {
+     "pmid": "8988911",
+     "who": "Cater 1997",
+     "result": "none"
+    },
+    {
+     "pmid": "9323584",
+     "who": "Temme 1997",
+     "result": "none"
+    },
+    {
+     "pmid": "24172309",
+     "who": "Tremblay 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "12353632",
+     "who": "Nosaka 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "14718746",
+     "who": "Nosaka 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "18845704",
+     "who": "St-Onge 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "33906081",
+     "who": "Myette-Côté 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "39027784",
+     "who": "Hoang 2024 (with butter, added on top)",
+     "result": "none"
+    }
+   ],
+   "grade_reason": "Reviews point both ways. One finds a small rise with MCT oil. Another, in people with overweight, finds a drop. Most single trials found no clear change, and the two that did were both worse, at 60 to 70 g a day.",
+   "effect_number": "Pooled, trials of 2 weeks or more: up 0.14 mmol/L, or 12 mg/dL (95% CI 1 to 24 mg/dL). A 2024 review in overweight or obesity found a significant drop, with no size given in its summary. Worst single trials: 22% higher at 70 g a day; 112 vs 87 mg/dL at 60 g a day.",
+   "real_life": "At a normal dose of a tablespoon or two, probably no change you'd see on a blood test. At 60 to 70 g a day, two trials saw a clear rise.",
+   "groups": [
+    {
+     "group": "Very large doses",
+     "finding": "60 to 70 g a day, about 4 to 5 tablespoons, raised triglycerides in two trials of healthy men."
+    },
+    {
+     "group": "Normal doses",
+     "finding": "At 18 to 40 g a day, trials found no clear difference from olive, corn or blended vegetable oil."
+    },
+    {
+     "group": "Right after a meal",
+     "finding": "Different story. Triglycerides climb less after a meal with MCT oil than after one with other fats."
+    }
+   ],
+   "dose": "5 to 70 g a day in place of other fat",
+   "duration": "2 weeks to 6 months",
+   "plain_english": "Don't take it to lower your triglycerides. The reviews disagree on whether it nudges them up or down, and big doses raised them. If yours are already high, get them checked again after a couple of months on it.",
+   "sources": [
+    {
+     "pmid": "34255085",
+     "doi": "10.1093/jn/nxab220",
+     "title": "Medium-Chain Triglyceride Oil and Blood Lipids: A Systematic Review and Meta-Analysis of Randomized Trials.",
+     "first_author": "McKenzie KM",
+     "year": 2021,
+     "journal": "J Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "but did increase triglycerides (0.14 mmol/L; 95% CI, 0.01-0.27; I2 = 42.8%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38936302",
+     "doi": "10.1016/j.clnu.2024.06.016",
+     "title": "The impact of medium-chain triglycerides on weight loss and metabolic health in individuals with overweight or obesity: A systematic review and meta-analysis.",
+     "first_author": "He H",
+     "year": 2024,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "MCTs-enriched diets were associated with significant reductions in blood triglyceride levels and Homeostatic Model Assessment for Insulin Resistance (HOMA-IR) scores",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15051598",
+     "doi": "10.1093/ajcn/79.4.564",
+     "title": "Effects of medium-chain fatty acids and oleic acid on blood lipids, lipoproteins, glucose, insulin, and lipid transfer protein activities.",
+     "first_author": "Tholstrup T",
+     "year": 2004,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "22% higher plasma total triacylglycerol (P = 0.0361)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10876103",
+     "doi": "10.1016/s0955-2863(00)00081-4",
+     "title": "The effect of medium-chain triacylglycerols on the blood lipid profile of male endurance runners.",
+     "first_author": "Kern M",
+     "year": 2000,
+     "journal": "J Nutr Biochem",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "TG (1.26 +/- 0.14 vs. 0.98 +/- 0.12 mmol/L, P = 0.006) were higher following the MCT trial than following the LCT trial",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25074387",
+     "doi": "10.1038/ejcn.2014.145",
+     "title": "Impact of medium and long chain triglycerides consumption on appetite and food intake in overweight men.",
+     "first_author": "St-Onge MP",
+     "year": 2014,
+     "journal": "Eur J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "MCT consumption resulted in a lower rise in triglycerides (P=0.014)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two other pooled reviews found no change in triglycerides at all, and a 4-week trial in 28 men at 20 g a day found no difference from corn oil.",
+   "studies": 10
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "quality": "some_concerns",
+   "counter_sources": [
+    {
+     "pmid": "15051598",
+     "doi": "10.1093/ajcn/79.4.564",
+     "title": "Effects of medium-chain fatty acids and oleic acid on blood lipids, lipoproteins, glucose, insulin, and lipid transfer protein activities.",
+     "first_author": "Tholstrup T",
+     "year": 2004,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "MCT intake resulted in 11% higher plasma total cholesterol (P = 0.0005), 12% higher LDL cholesterol (P = 0.0001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10876103",
+     "doi": "10.1016/s0955-2863(00)00081-4",
+     "title": "The effect of medium-chain triacylglycerols on the blood lipid profile of male endurance runners.",
+     "first_author": "Kern M",
+     "year": 2000,
+     "journal": "J Nutr Biochem",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "LDL-C (1.76 +/- 0.12 vs. 1.51 +/- 0.14 mmol/L, P = 0.033)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8988911",
+     "doi": "10.1093/ajcn/65.1.41",
+     "title": "Comparison of the effects of medium-chain triacylglycerols, palm oil, and high oleic acid sunflower oil on plasma triacylglycerol fatty acids and lipid and lipoprotein concentrations in humans.",
+     "first_author": "Cater NB",
+     "year": 1997,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "this study suggests that medium-chain fatty acids have one-half the potency that palmitic acid has at raising total and LDL-cholesterol concentrations",
+     "funding_or_coi": null
+    }
+   ],
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "effect": "none",
+   "direction": "neutral",
+   "consistency": "moderate",
+   "grade": "D",
+   "studies_basis": "Counted by hand: randomized trials of at least 2 weeks that measured LDL on MCT oil against another fat. 2 were worse, 1 was worse against sunflower oil but matched palm oil, 7 found no clear difference. Hoang 2024 added MCT oil and butter on top of the usual diet. Left out: Asakura 2000 (not randomized, cholesterol rose), Tsai 1999 (compared with the starting diet, LDL rose 11%) and a 6-day trial. The pooled number is from McKenzie 2021 (6 trials for LDL).",
+   "counted_trials": [
+    {
+     "pmid": "15051598",
+     "who": "Tholstrup 2004",
+     "result": "worse"
+    },
+    {
+     "pmid": "10876103",
+     "who": "Kern 2000",
+     "result": "worse"
+    },
+    {
+     "pmid": "8988911",
+     "who": "Cater 1997",
+     "result": "split"
+    },
+    {
+     "pmid": "9323584",
+     "who": "Temme 1997",
+     "result": "none"
+    },
+    {
+     "pmid": "24172309",
+     "who": "Tremblay 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "12353632",
+     "who": "Nosaka 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "14718746",
+     "who": "Nosaka 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "18845704",
+     "who": "St-Onge 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "33906081",
+     "who": "Myette-Côté 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "39027784",
+     "who": "Hoang 2024 (with butter, added on top)",
+     "result": "none"
+    }
+   ],
+   "grade_reason": "On average LDL doesn't move, and 7 of 10 trials found no clear change. The average hides a pattern, though: MCT oil looks worse than olive or sunflower oil and possibly better than butter-type fats.",
+   "effect_number": "Pooled, 6 trials: 0.8 mg/dL higher (95% CI 5 lower to 7 higher), no clear change. Against high-oleic sunflower oil at 70 g a day: LDL 12% higher. Against corn oil at 60 g a day: 68 vs 58 mg/dL.",
+   "real_life": "At a tablespoon or two a day, trials of 4 to 16 weeks saw no clear change in LDL.",
+   "groups": [
+    {
+     "group": "Instead of olive, corn or sunflower oil",
+     "finding": "LDL tends to come out higher with MCT oil, mostly at 60 to 70 g a day. Normal doses showed no clear difference."
+    },
+    {
+     "group": "Instead of palm oil or butter-type fats",
+     "finding": "About the same, or possibly a little lower."
+    },
+    {
+     "group": "Added to coffee with butter",
+     "finding": "In 41 healthy adults who finished a 12-week trial, LDL didn't clearly change. That's a small trial, so a modest rise could have been missed."
+    },
+    {
+     "group": "HDL, the good kind",
+     "finding": "No clear change."
+    }
+   ],
+   "dose": "5 to 70 g a day in place of other fat",
+   "duration": "2 weeks to 6 months",
+   "plain_english": "MCT oil won't lower your LDL, and at normal doses it doesn't seem to raise it either. Don't trade away your olive oil for it if cholesterol is your worry. Next to unsaturated oils, MCT oil comes out worse.",
+   "sources": [
+    {
+     "pmid": "34255085",
+     "doi": "10.1093/jn/nxab220",
+     "title": "Medium-Chain Triglyceride Oil and Blood Lipids: A Systematic Review and Meta-Analysis of Randomized Trials.",
+     "first_author": "McKenzie KM",
+     "year": 2021,
+     "journal": "J Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "LDL cholesterol (0.02 mmol/L; 95% CI, -0.13 to 0.17; I2 = 28.7%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34255085",
+     "doi": "10.1093/jn/nxab220",
+     "title": "Medium-Chain Triglyceride Oil and Blood Lipids: A Systematic Review and Meta-Analysis of Randomized Trials.",
+     "first_author": "McKenzie KM",
+     "year": 2021,
+     "journal": "J Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "with MCT oil increasing total cholesterol and LDL cholesterol when compared to a comparator consisting predominantly of unsaturated fatty acids",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39027784",
+     "doi": "10.7759/cureus.62556",
+     "title": "The Effects of Medium-Chain Triglyceride Oil and Butter on Lipid Profiles.",
+     "first_author": "Hoang TD",
+     "year": 2024,
+     "journal": "Cureus",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No statistically significant differences were found between the two groups at baseline or during the interval from baseline until 12 weeks.",
+     "funding_or_coi": "Authors report no outside funding or conflicts"
+    },
+    {
+     "pmid": "18845704",
+     "doi": "10.1080/07315724.2008.10719737",
+     "title": "Medium chain triglyceride oil consumption as part of a weight loss diet does not lead to an adverse metabolic profile when compared to olive oil.",
+     "first_author": "St-Onge MP",
+     "year": 2008,
+     "journal": "J Am Coll Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Our results suggest that MCT oil can be incorporated into a weight loss program without fear of adversely affecting metabolic risk factors.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12353632",
+     "doi": "10.1271/bbb.66.1713",
+     "title": "Effects of dietary medium-chain triacylglycerols on serum lipoproteins and biochemical parameters in healthy men.",
+     "first_author": "Nosaka N",
+     "year": 2002,
+     "journal": "Biosci Biotechnol Biochem",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the long-term effects of dietary MCTs on serum cholesterol were similar to those of unsaturated fatty acids found abundantly in vegetable oil",
+     "funding_or_coi": "Authors worked for Nisshin, a company that makes MCT oil"
+    },
+    {
+     "pmid": "25636220",
+     "doi": "10.1016/j.jand.2014.10.022",
+     "title": "Effects of medium-chain triglycerides on weight loss and body composition: a meta-analysis of randomized controlled trials.",
+     "first_author": "Mumme K",
+     "year": 2015,
+     "journal": "J Acad Nutr Diet",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No differences were seen in blood lipid levels.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "At 60 to 70 g a day, two trials in men found higher LDL than with corn or sunflower oil. A third found MCT oil no better than palm oil.",
+   "studies": 10
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "quality": "some_concerns",
+   "counter_sources": [
+    {
+     "pmid": "15051598",
+     "doi": "10.1093/ajcn/79.4.564",
+     "title": "Effects of medium-chain fatty acids and oleic acid on blood lipids, lipoproteins, glucose, insulin, and lipid transfer protein activities.",
+     "first_author": "Tholstrup T",
+     "year": 2004,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "and higher plasma glucose (P = 0.033)",
+     "funding_or_coi": null
+    }
+   ],
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "effect": "none",
+   "direction": "neutral",
+   "consistency": "moderate",
+   "grade": "D",
+   "studies_basis": "Counted by hand: randomized trials that measured fasting blood sugar after 5 days or more on MCT oil against another fat or no added fat. 1 was worse, 5 found no difference. Trials that only looked at sugar after a single meal are described in the groups and not counted.",
+   "counted_trials": [
+    {
+     "pmid": "15051598",
+     "who": "Tholstrup 2004",
+     "result": "worse"
+    },
+    {
+     "pmid": "7706596",
+     "who": "Yost 1994 (lower after meals, fasting unchanged)",
+     "result": "none"
+    },
+    {
+     "pmid": "1568535",
+     "who": "Eckel 1992",
+     "result": "none"
+    },
+    {
+     "pmid": "14718746",
+     "who": "Nosaka 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "18845704",
+     "who": "St-Onge 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "39027784",
+     "who": "Hoang 2024 (with butter, added on top)",
+     "result": "none"
+    }
+   ],
+   "grade_reason": "Five of six trials found no change in fasting blood sugar, and one was worse. MCT oil can soften the rise after a meal, but that hasn't lowered the longer-term numbers.",
+   "effect_number": "Fasting, 12-week coffee trial: 88.6 to 87.1 mg/dL with MCT oil and butter vs 89.5 to 91.2 with plain coffee, no clear difference. HbA1c didn't differ either. After breakfast in type 2 diabetes: spike about 17% smaller with 15 g beforehand, but the 24-hour total was unchanged.",
+   "real_life": "Your morning reading and your HbA1c will most likely stay where they are.",
+   "groups": [
+    {
+     "group": "After a meal",
+     "finding": "Smaller spikes. In 32 healthy adults, 12 g stirred into rice lowered blood sugar 45 to 75 minutes after eating."
+    },
+    {
+     "group": "Type 2 diabetes",
+     "finding": "15 g before breakfast cut the breakfast spike by about 17% in 21 people, but blood sugar over the full day didn't change. A 30-day trial in 5 people didn't improve fasting sugar."
+    },
+    {
+     "group": "Insulin",
+     "finding": "There are hints the body responds to insulin better. In 40 people with type 2 diabetes, 18 g a day for 90 days improved an insulin score more than corn oil did."
+    }
+   ],
+   "dose": "12 to 70 g a day",
+   "duration": "5 days to 16 weeks",
+   "plain_english": "MCT oil can take the edge off a blood sugar spike when you have it with or before a meal. It hasn't lowered fasting blood sugar. It's not a stand-in for diabetes treatment.",
+   "sources": [
+    {
+     "pmid": "7706596",
+     "doi": "10.1080/07315724.1994.10718457",
+     "title": "Dietary substitution of medium chain triglycerides in subjects with non-insulin-dependent diabetes mellitus in an ambulatory setting: impact on glycemic control and insulin-mediated glucose metabolism.",
+     "first_author": "Yost TJ",
+     "year": 1994,
+     "journal": "J Am Coll Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "fasting serum glucose, serum fructosamine (a measure of glycemia), fasting insulin, hepatic glucose output, and insulin-mediated glucose metabolism were not improved by the dietary substitution of MCT",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39732398",
+     "doi": "10.1016/j.ajcnut.2024.12.022",
+     "title": "Effect of medium-chain triglycerides and whey protein isolate preloads on glycaemia in type 2 diabetes: a randomized crossover study.",
+     "first_author": "Pabla P",
+     "year": 2025,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not affect diurnal or 24-h glycaemia but lowered PPG and 24-h glycaemic variability in individuals with T2D",
+     "funding_or_coi": "Funded by Nestlé Health Science; some authors worked for Nestlé"
+    },
+    {
+     "pmid": "42147644",
+     "doi": "10.7759/cureus.107143",
+     "title": "Effect of Adding Medium-Chain Triglyceride (MCT) Oil to Rice on Postprandial Glucose Response in Healthy Adults: A Pragmatic Within-Subject Trial.",
+     "first_author": "Kodama K",
+     "year": 2026,
+     "journal": "Cureus",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the MCT meal significantly reduced interstitial glucose concentrations at 45, 60, and 75 minutes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39027784",
+     "doi": "10.7759/cureus.62556",
+     "title": "The Effects of Medium-Chain Triglyceride Oil and Butter on Lipid Profiles.",
+     "first_author": "Hoang TD",
+     "year": 2024,
+     "journal": "Cureus",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The serum glucose values were similar at baseline (89.45 ± 7.51 mg/dL) and at the end of 12 weeks (91.19 ± 9.82 mg/dL) in the control group.",
+     "funding_or_coi": "Authors report no outside funding or conflicts"
+    },
+    {
+     "pmid": "17570262",
+     "doi": "10.1016/j.metabol.2007.03.005",
+     "title": "Effects of dietary medium-chain triglyceride on weight loss and insulin sensitivity in a group of moderately overweight free-living type 2 diabetic Chinese subjects.",
+     "first_author": "Han JR",
+     "year": 2007,
+     "journal": "Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a reduction in homeostasis model assessment of insulin resistance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18845704",
+     "doi": "10.1080/07315724.2008.10719737",
+     "title": "Medium chain triglyceride oil consumption as part of a weight loss diet does not lead to an adverse metabolic profile when compared to olive oil.",
+     "first_author": "St-Onge MP",
+     "year": 2008,
+     "journal": "J Am Coll Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was no time-by-diet interaction for any of the parameters studied",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial in 17 healthy men found higher blood sugar after 3 weeks at 70 g a day than with sunflower oil.",
+   "studies": 6
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "quality": "some_concerns",
+   "counter_sources": [
+    {
+     "pmid": "19436137",
+     "doi": "10.3177/jnsv.55.120",
+     "title": "Effect of ingestion of medium-chain triacylglycerols on moderate- and high-intensity exercise in recreational athletes.",
+     "first_author": "Nosaka N",
+     "year": 2009,
+     "journal": "J Nutr Sci Vitaminol (Tokyo)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "extends the duration of subsequent high-intensity exercise, at levels higher than those achieved by ingestion of LCT-containing food",
+     "funding_or_coi": "Authors worked for Nisshin, a company that makes MCT oil"
+    },
+    {
+     "pmid": "30404966",
+     "doi": "10.5650/jos.ess18112",
+     "title": "Medium-chain Triglycerides with Maltodextrin Increase Fat Oxidation during Moderate-intensity Exercise and Extend the Duration of Subsequent High-intensity Exercise.",
+     "first_author": "Nosaka N",
+     "year": 2018,
+     "journal": "J Oleo Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "extend the duration of subsequent high-intensity exercise in recreational athletes, compared with the ingestion of isoenergic maltodextrin alone",
+     "funding_or_coi": "Authors worked for Nisshin, a company that makes MCT oil"
+    }
+   ],
+   "id": "endurance",
+   "claim": "Endurance",
+   "effect": "none",
+   "direction": "neutral",
+   "consistency": "low",
+   "grade": "D",
+   "studies_basis": "Counted by hand: randomized trials that gave MCT oil before or during exercise, or daily for 2 weeks, and measured a time trial or time to exhaustion. 2 improved, 1 went both ways, 4 found no difference and 2 were worse. Ööpik 2001 is counted from the Chapman-Lopez 2022 review. Oils that combine MCT with other fats, and ketone drinks with MCT added, are left out.",
+   "counted_trials": [
+    {
+     "pmid": "19436137",
+     "who": "Nosaka 2009",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30404966",
+     "who": "Nosaka 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8806933",
+     "who": "Van Zyl 1996 (worse alone, better with carbs)",
+     "result": "split"
+    },
+    {
+     "pmid": "10642370",
+     "who": "Angus 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "10036340",
+     "who": "Goedecke 1999",
+     "result": "none"
+    },
+    {
+     "pmid": "11447364",
+     "who": "Misell 2001",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Ööpik 2001 (from a review; DOI 10.1016/S0271-5317(01)00319-0)",
+     "result": "none"
+    },
+    {
+     "pmid": "9497182",
+     "who": "Jeukendrup 1998",
+     "result": "worse"
+    },
+    {
+     "pmid": "15902986",
+     "who": "Goedecke 2005",
+     "result": "worse"
+    }
+   ],
+   "grade_reason": "Six of nine trials found no benefit or a worse result. Both clear wins came from a company that sells MCT oil, and they measured how long people lasted, not how fast they finished.",
+   "effect_number": "40 km bike time trial, 6 cyclists: 72.1 min with MCT alone, 66.8 min with carbs, 65.1 min with both. 100 km: 169 min with MCT plus carbs vs 166 with carbs alone. Time to exhaustion: 10.2 vs 5.8 min and 23.5 vs 17.6 min in the two trials that improved; 99.8 vs 106.5 min, no clear difference, in 12 trained runners.",
+   "real_life": "In a 40 km bike test, six cyclists were about 5 minutes slower on MCT oil alone than on a carb drink.",
+   "groups": [
+    {
+     "group": "Racing the clock",
+     "finding": "1 of 5 trials got faster, and only when MCT was mixed with carbs. Two found people slower."
+    },
+    {
+     "group": "Going until you can't",
+     "finding": "Two trials of 6 g a day for 2 weeks found people lasted longer. Two trials of runners on bigger doses found nothing."
+    },
+    {
+     "group": "Stomach trouble",
+     "finding": "In a review of exercise studies, 7 of 13 reported gut problems. 85 g during a ride caused cramps and cut power by 17 to 18%."
+    }
+   ],
+   "dose": "6 to 85 g",
+   "duration": "During exercise, or 2 weeks daily",
+   "plain_english": "Skip it as a race fuel. Carbs beat it, and cyclists who took MCT oil on its own went slower. It can also upset your stomach mid-ride, which is the last thing you need.",
+   "sources": [
+    {
+     "pmid": "36096496",
+     "doi": "10.7570/jomes22028",
+     "title": "The Effects of Medium-Chain Triglyceride Oil Supplementation on Endurance Performance and Substrate Utilization in Healthy Populations: A Systematic Review.",
+     "first_author": "Chapman-Lopez TJ",
+     "year": 2022,
+     "journal": "J Obes Metab Syndr",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "MCT oil showed very little to no ergogenic effects on exercise performance and substrate utilization in healthy populations.",
+     "funding_or_coi": "Authors report no conflicts"
+    },
+    {
+     "pmid": "8806933",
+     "doi": "10.1152/jappl.1996.80.6.2217",
+     "title": "Effects of medium-chain triglyceride ingestion on fuel metabolism and cycling performance.",
+     "first_author": "Van Zyl CG",
+     "year": 1996,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "adding MCTs to CHO improved the T-trials from 66.8 +/- 0.4 to 65.1 +/- 0.5 min (P < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10642370",
+     "doi": "10.1152/jappl.2000.88.1.113",
+     "title": "Effect of carbohydrate or carbohydrate plus medium-chain triglyceride ingestion on cycling time trial performance.",
+     "first_author": "Angus DJ",
+     "year": 2000,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the addition of MCT does not provide any further performance enhancement",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9497182",
+     "doi": "10.1093/ajcn/67.3.397",
+     "title": "Effect of medium-chain triacylglycerol and carbohydrate ingestion during exercise on substrate utilization and subsequent cycling performance.",
+     "first_author": "Jeukendrup AE",
+     "year": 1998,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Neither CHO nor CHO + MCT ingestion had any effect on performance compared with placebo ingestion, whereas ingestion of MCT had a negative effect on performance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15902986",
+     "doi": "10.1123/ijsnem.15.1.15",
+     "title": "The effects of medium-chain triacylglycerol and carbohydrate ingestion on ultra-endurance exercise performance.",
+     "first_author": "Goedecke JH",
+     "year": 2005,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significantly compromised sprint performance during prolonged ultra-endurance cycling exercise",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11447364",
+     "doi": null,
+     "title": "Chronic medium-chain triacylglycerol consumption and endurance performance in trained runners.",
+     "first_author": "Misell LM",
+     "year": 2001,
+     "journal": "J Sports Med Phys Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "chronic MCT consumption neither enhances endurance nor significantly alters performance-related metabolism in trained male runners",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10036340",
+     "doi": "10.1123/ijsn.9.1.35",
+     "title": "Effects of medium-chain triaclyglycerol ingested with carbohydrate on metabolism and exercise performance.",
+     "first_author": "Goedecke JH",
+     "year": 1999,
+     "journal": "Int J Sport Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Higher FFA and beta-hydroxybutyrate concentrations with MCT ingestion did not affect fuel oxidation or T-trial performance.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two small trials of recreational athletes found they lasted longer in a hard ride after 2 weeks on 6 g a day. Both were run by a company that sells MCT oil.",
+   "studies": 9
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "quality": "some_concerns",
+   "counter_sources": [
+    {
+     "pmid": "41889721",
+     "doi": "10.3389/fnut.2026.1746245",
+     "title": "Effects of low-dose medium-chain triglycerides on bowel habit outcomes in Japanese adults prone to constipation: a randomized, double-blind, LCT-controlled crossover trial.",
+     "first_author": "Otsubo Y",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the corresponding between-diet differences were not clearly demonstrated",
+     "funding_or_coi": "Funded by Nisshin, a company that makes MCT oil; all authors worked there"
+    }
+   ],
+   "id": "constipation",
+   "claim": "Constipation",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "consistency": "low",
+   "grade": "D",
+   "studies_basis": "Counted by hand: 1 randomized crossover trial of MCT oil against regular oil in adults who tend toward constipation (88 enrolled, 82 analyzed).",
+   "counted_trials": [
+    {
+     "pmid": "41889721",
+     "who": "Otsubo 2026",
+     "result": "benefit"
+    }
+   ],
+   "grade_reason": "There's one short trial, run and paid for by a company that sells MCT oil. The gain was about half a day a week.",
+   "effect_number": "Days a week with a bowel movement after 2 weeks: 4.84 with 2 g of MCT a day vs 4.38 with regular oil.",
+   "real_life": "Roughly one extra day with a bowel movement every two weeks.",
+   "groups": [],
+   "dose": "2 g a day",
+   "duration": "2 weeks",
+   "plain_english": "One small trial says a tiny daily dose may get you going slightly more often. It needs an independent repeat. Loose stools are the main side effect of bigger doses, so don't chase this one by taking more.",
+   "sources": [
+    {
+     "pmid": "41889721",
+     "doi": "10.3389/fnut.2026.1746245",
+     "title": "Effects of low-dose medium-chain triglycerides on bowel habit outcomes in Japanese adults prone to constipation: a randomized, double-blind, LCT-controlled crossover trial.",
+     "first_author": "Otsubo Y",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the change from baseline in the number of days with bowel movements at week 2 was significantly greater during the MCT intake period than during the LCT intake period",
+     "funding_or_coi": "Funded by Nisshin, a company that makes MCT oil; all authors worked there"
+    }
+   ],
+   "counter_evidence": "In the same trial, people's own ratings of how their gut felt didn't clearly differ between the two oils.",
+   "studies": 1
+  }
+ ],
+ "dosing": {
+  "typical": "Start with 5 g, about a teaspoon, and build up over a week or two. Most weight and brain trials used 12 to 30 g a day. One tablespoon is about 14 g. Use it in place of other fat, not on top.",
+  "timing": "For weight, have it at breakfast in place of another fat. For ketones, a morning dose after an overnight fast works best, because carbs blunt the rise. Skip it right before or during hard exercise.",
+  "with_food": "Mix it into food or a drink rather than taking it straight. A review couldn't settle whether taking it with carbs is easier on the stomach. Split bigger amounts over 3 to 5 meals.",
+  "sources": [
+   {
+    "pmid": "34888335",
+    "doi": "10.3389/fnut.2021.747284",
+    "title": "The Ketogenic Effect of Medium-Chain Triacylglycerides.",
+    "first_author": "Lin TY",
+    "year": 2021,
+    "journal": "Front Nutr",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "the starting dose should be either 5 g of octanoic acid [caprylic acid (C8); a component of MCTs] or 5 g of a combination of C8 and decanoic or capric acid (C10; another component of MCTs)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34888335",
+    "doi": "10.3389/fnut.2021.747284",
+    "title": "The Ketogenic Effect of Medium-Chain Triacylglycerides.",
+    "first_author": "Lin TY",
+    "year": 2021,
+    "journal": "Front Nutr",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "MCTs should be consumed after an overnight fast, without an accompanying meal if tolerable, or with a low-carbohydrate meal",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41978079",
+    "doi": "10.3390/nu18071027",
+    "title": "Medium-Chain Triglycerides: Scientific and Regulatory Perspectives from Germany and Japan with a US Context-A Concise Review.",
+    "first_author": "Heidt C",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "the total daily MCT intake is generally divided across several meals (three to five per day)",
+    "funding_or_coi": "Some authors worked for Nisshin, a company that makes MCT oil"
+   },
+   {
+    "pmid": "41978079",
+    "doi": "10.3390/nu18071027",
+    "title": "Medium-Chain Triglycerides: Scientific and Regulatory Perspectives from Germany and Japan with a US Context-A Concise Review.",
+    "first_author": "Heidt C",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Incorporation of MCTs into foods rather than consumption as a pure oil is recommended",
+    "funding_or_coi": "Some authors worked for Nisshin, a company that makes MCT oil"
+   },
+   {
+    "pmid": "41957196",
+    "doi": "10.1038/s41598-026-47702-4",
+    "title": "Effect of glucose on medium chain triglyceride induced ketosis in healthy adults in a randomized, double-blind, controlled study.",
+    "first_author": "Frenser M",
+    "year": 2026,
+    "journal": "Sci Rep",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "ketone body synthesis declines with rising glucose intake",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42688103",
+    "doi": "10.3389/fnut.2026.1829954",
+    "title": "Gastrointestinal issues predominate among side effects of medium-chain triglyceride consumption in humans.",
+    "first_author": "Scheller M",
+    "year": 2026,
+    "journal": "Front Nutr",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "no consistent benefit of carbohydrate co-administration can currently be concluded",
+    "funding_or_coi": "Authors report no conflicts"
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "MCT oil (C8 and C10 mix)",
+   "what_we_know": "The standard product and what most trials used. C8 and C10 are the two fats in it. In one study, the mix caused fewer side effects than either fat alone.",
+   "sources": [
+    {
+     "pmid": "41978079",
+     "doi": "10.3390/nu18071027",
+     "title": "Medium-Chain Triglycerides: Scientific and Regulatory Perspectives from Germany and Japan with a US Context-A Concise Review.",
+     "first_author": "Heidt C",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Commercially available MCTs, however, predominantly comprise octanoic acid (C8:0) and decanoic acid (C10:0)",
+     "funding_or_coi": "Some authors worked for Nisshin, a company that makes MCT oil"
+    },
+    {
+     "pmid": "42688103",
+     "doi": "10.3389/fnut.2026.1829954",
+     "title": "Gastrointestinal issues predominate among side effects of medium-chain triglyceride consumption in humans.",
+     "first_author": "Scheller M",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "nine for C10, and five for a combined C8/C10 formulation",
+     "funding_or_coi": "Authors report no conflicts"
+    }
+   ]
+  },
+  {
+   "form": "C8 oil (caprylic acid)",
+   "what_we_know": "Raises ketones the most. It's the one to pick if ketones are your goal. We found no proof that it beats the mix for weight or for thinking.",
+   "sources": [
+    {
+     "pmid": "29955698",
+     "doi": "10.3945/cdn.116.000257",
+     "title": "Tricaprylin Alone Increases Plasma Ketone Response More Than Coconut Oil or Other Medium-Chain Triglycerides: An Acute Crossover Study in Healthy Adults.",
+     "first_author": "Vandenberghe C",
+     "year": 2017,
+     "journal": "Curr Dev Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "C8 alone had the highest net ketogenic effect over 8 h",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "MCT powder",
+   "what_we_know": "MCT turned into a powder, often with a carrier such as milk protein. In one trial, a milk protein version raised total ketones about as much as plain MCT, and stomach symptoms were no different. Check the label for how many grams of MCT you get per scoop.",
+   "sources": [
+    {
+     "pmid": "42574433",
+     "doi": "10.1371/journal.pone.0355475",
+     "title": "Ketogenic effects of milk protein-coated medium-chain triglycerides in healthy men: A randomized, double-blind, crossover study.",
+     "first_author": "Ito K",
+     "year": 2026,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The coating treatment did not significantly affect the area under the curve of change in blood total ketone bodies (TKB) (primary outcome) (P > 0.05).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Coconut oil",
+   "what_we_know": "Not the same thing. The coconut oil used in one study was only 3% C8 and 5% C10, and it raised ketones to about a quarter of the C8 peak. It also filled people up less.",
+   "sources": [
+    {
+     "pmid": "29955698",
+     "doi": "10.3945/cdn.116.000257",
+     "title": "Tricaprylin Alone Increases Plasma Ketone Response More Than Coconut Oil or Other Medium-Chain Triglycerides: An Acute Crossover Study in Healthy Adults.",
+     "first_author": "Vandenberghe C",
+     "year": 2017,
+     "journal": "Curr Dev Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "coconut oil [CO; 3% tricaprylin (C8), 5% tricaprin (C10)]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28689741",
+     "doi": "10.1016/j.physbeh.2017.07.007",
+     "title": "Coconut oil has less satiating properties than medium chain triglyceride oil.",
+     "first_author": "Kinsella R",
+     "year": 2017,
+     "journal": "Physiol Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "coconut oil cannot be promoted as having similar effects to MCT oil on food intake and satiety",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "MLCT cooking oils",
+   "what_we_know": "Oils that combine medium and long fats in one product. A 2024 review found they didn't clearly help with weight, while pure MCT did. We left them out of our trial counts.",
+   "sources": [
+    {
+     "pmid": "38936302",
+     "doi": "10.1016/j.clnu.2024.06.016",
+     "title": "The impact of medium-chain triglycerides on weight loss and metabolic health in individuals with overweight or obesity: A systematic review and meta-analysis.",
+     "first_author": "He H",
+     "year": 2024,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "our subgroup analysis indicates that an MLCTs-enriched diet did not significantly reduce weight loss",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Butter coffee",
+   "what_we_know": "Coffee blended with MCT oil and butter or ghee. A cup with a tablespoon of each has about 250 calories, against almost none in black coffee. A small early test with 6 people found it more filling than black coffee, but no better for thinking.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1093/cdn/nzab049_015",
+     "title": "Investigating the Effects of a High-fat Coffee Beverage Containing Medium-Chain Triglyceride Oil and Ghee on Cognitive Function and Measures of Satiety",
+     "first_author": "Crampton K",
+     "year": 2021,
+     "journal": "Curr Dev Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Preliminary data suggests that there may be no benefit of Bulletproof coffee over black coffee for improving cognitive performance.",
+     "funding_or_coi": "Funded by a Canadian government research council"
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official limit. Reviews suggest keeping single doses under about 30 g, roughly 2 tablespoons, and building up slowly. A 90 ml day, about 6 tablespoons, had to be stopped in one study because people couldn't tolerate it.",
+  "side_effects": "Stomach trouble is the big one. Diarrhea turned up in 22 of 29 studies, along with cramps, nausea and sometimes vomiting. It usually starts within 2 hours and passes within 6. In one trial of 30 g a day, at least 3 in 4 people got diarrhea. Bigger doses tend to be worse. In the 11 studies where people quit over side effects, about 11% did.",
+  "interactions": "We found no trials that tested MCT oil with common medicines. MCT oil raises ketones, and a review of ketogenic diets urges care with diabetes medicines, including SGLT2 inhibitors, insulin and sulfonylureas. If you take any of those, ask your doctor before you start.",
+  "talk_to_clinician_first": "Never take it if you or your child has MCAD deficiency, an inherited condition that stops the body from breaking down these exact fats. Ask a doctor first if you have cirrhosis or another serious liver disease. MCT goes straight to the liver, and people with cirrhosis and brain symptoms already have high blood levels of C8. Ask first too if you have type 1 diabetes, have ever had ketoacidosis, or have high triglycerides or LDL. Pregnant or breastfeeding: we found no human trials of MCT oil supplements, so leave it out unless your doctor says otherwise. For a child with epilepsy, an MCT diet is a medical treatment. Don't try it at home without the medical team.",
+  "sources": [
+   {
+    "pmid": "42688103",
+    "doi": "10.3389/fnut.2026.1829954",
+    "title": "Gastrointestinal issues predominate among side effects of medium-chain triglyceride consumption in humans.",
+    "first_author": "Scheller M",
+    "year": 2026,
+    "journal": "Front Nutr",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "Symptoms typically occurred within 2 h of intake and resolved within 30 to 360 min.",
+    "funding_or_coi": "Authors report no conflicts"
+   },
+   {
+    "pmid": "42688103",
+    "doi": "10.3389/fnut.2026.1829954",
+    "title": "Gastrointestinal issues predominate among side effects of medium-chain triglyceride consumption in humans.",
+    "first_author": "Scheller M",
+    "year": 2026,
+    "journal": "Front Nutr",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "high-dose administration of 90 ml of MCTs within a single day was discontinued for ethical reasons due to intolerable side effects",
+    "funding_or_coi": "Authors report no conflicts"
+   },
+   {
+    "pmid": "42688103",
+    "doi": "10.3389/fnut.2026.1829954",
+    "title": "Gastrointestinal issues predominate among side effects of medium-chain triglyceride consumption in humans.",
+    "first_author": "Scheller M",
+    "year": 2026,
+    "journal": "Front Nutr",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "the mean dropout rate attributable to side effects was 11.4 ± 6.8%",
+    "funding_or_coi": "Authors report no conflicts"
+   },
+   {
+    "pmid": "42688103",
+    "doi": "10.3389/fnut.2026.1829954",
+    "title": "Gastrointestinal issues predominate among side effects of medium-chain triglyceride consumption in humans.",
+    "first_author": "Scheller M",
+    "year": 2026,
+    "journal": "Front Nutr",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "daily amounts up to 50–100 g and single doses below approximately 30 g",
+    "funding_or_coi": "Authors report no conflicts"
+   },
+   {
+    "pmid": "31124194",
+    "doi": "10.1002/hup.2694",
+    "title": "The effects of GSK2981710, a medium-chain triglyceride, on cognitive function in healthy older participants: A randomised, placebo-controlled study.",
+    "first_author": "O'Neill BV",
+    "year": 2019,
+    "journal": "Hum Psychopharmacol",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The most common adverse event was diarrhoea (100% and 75% of participants in Parts 1 and 2, respectively).",
+    "funding_or_coi": "Funded by GlaxoSmithKline"
+   },
+   {
+    "pmid": "20301597",
+    "doi": null,
+    "title": "Medium-Chain Acyl-Coenzyme A Dehydrogenase Deficiency",
+    "first_author": "Chang IJ",
+    "year": 1993,
+    "journal": "GeneReviews",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "infant formulas, coconut oil, and other manufactured foods containing medium-chain triglycerides as the primary source of fat",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "621424",
+    "doi": null,
+    "title": "Sources of serum [14C]-octanoate in cirrhosis of the liver and hepatic encephalopathy.",
+    "first_author": "Rabinowitz JL",
+    "year": 1978,
+    "journal": "J Lab Clin Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Serum octanoate levels of patients with liver cirrhosis and hepatic encephalopathy have been shown to be three to 15 times higher than those of controls.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41978079",
+    "doi": "10.3390/nu18071027",
+    "title": "Medium-Chain Triglycerides: Scientific and Regulatory Perspectives from Germany and Japan with a US Context-A Concise Review.",
+    "first_author": "Heidt C",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "with most transported via the portal vein to the liver",
+    "funding_or_coi": "Some authors worked for Nisshin, a company that makes MCT oil"
+   },
+   {
+    "pmid": "41486865",
+    "doi": "10.1080/07853890.2025.2603016",
+    "title": "The ketogenic diet is not for everyone: contraindications, side effects, and drug interactions.",
+    "first_author": "Dyńka D",
+    "year": 2026,
+    "journal": "Ann Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Particular caution is warranted in patients with type 1 or type 2 diabetes receiving specific glucose-lowering therapies",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41486865",
+    "doi": "10.1080/07853890.2025.2603016",
+    "title": "The ketogenic diet is not for everyone: contraindications, side effects, and drug interactions.",
+    "first_author": "Dyńka D",
+    "year": 2026,
+    "journal": "Ann Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "including sodium-glucose cotransporter 2 (SGLT2) inhibitors, metformin, glucagon-like peptide-1 (GLP-1) receptor agonists, insulin and sulphonylurea derivatives",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "19054400",
+    "doi": "10.1111/j.1528-1167.2008.01870.x",
+    "title": "A randomized trial of classical and medium-chain triglyceride ketogenic diets in the treatment of childhood epilepsy.",
+    "first_author": "Neal EG",
+    "year": 2009,
+    "journal": "Epilepsia",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "both ways of implementing the diet have their place in the treatment of childhood epilepsy",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Coconut oil is basically MCT oil",
+   "reality": "It isn't. About half of coconut oil is lauric acid, a longer fat. Store-bought MCT oil is mostly C8 and C10. In a head-to-head test, coconut oil raised ketones only about a quarter as high as C8 did, and in another it was less filling than MCT oil.",
+   "sources": [
+    {
+     "pmid": "41978079",
+     "doi": "10.3390/nu18071027",
+     "title": "Medium-Chain Triglycerides: Scientific and Regulatory Perspectives from Germany and Japan with a US Context-A Concise Review.",
+     "first_author": "Heidt C",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "MCFAs are relatively abundant in coconut oil and palm kernel oil, both containing approximately 50% dodecanoic acid (C12:0)",
+     "funding_or_coi": "Some authors worked for Nisshin, a company that makes MCT oil"
+    },
+    {
+     "pmid": "29955698",
+     "doi": "10.3945/cdn.116.000257",
+     "title": "Tricaprylin Alone Increases Plasma Ketone Response More Than Coconut Oil or Other Medium-Chain Triglycerides: An Acute Crossover Study in Healthy Adults.",
+     "first_author": "Vandenberghe C",
+     "year": 2017,
+     "journal": "Curr Dev Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CO plasma ketones peaked at +200 µmol/L, or 25% of the C8 ketone peak.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28689741",
+     "doi": "10.1016/j.physbeh.2017.07.007",
+     "title": "Coconut oil has less satiating properties than medium chain triglyceride oil.",
+     "first_author": "Kinsella R",
+     "year": 2017,
+     "journal": "Physiol Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The MCT also increased fullness over the three hours after breakfast compared to the control and coconut oils.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Adding MCT oil to coffee melts fat",
+   "reality": "The weight trials replaced other fats with MCT oil. They didn't pour it on top. When people added MCT oil and butter to their coffee for 12 weeks, their weight, blood fats and blood sugar didn't clearly change. You'd be drinking about 250 extra calories.",
+   "sources": [
+    {
+     "pmid": "25651239",
+     "doi": "10.1080/07315724.2013.879844",
+     "title": "Dietary medium-chain triacylglycerols versus long-chain triacylglycerols for body composition in adults: systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Bueno NB",
+     "year": 2015,
+     "journal": "J Am Coll Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "individuals who replaced dietary LCT with MCT showed significantly reduced body weight",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39027784",
+     "doi": "10.7759/cureus.62556",
+     "title": "The Effects of Medium-Chain Triglyceride Oil and Butter on Lipid Profiles.",
+     "first_author": "Hoang TD",
+     "year": 2024,
+     "journal": "Cureus",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No statistically significant differences were found between the two groups at baseline or during the interval from baseline until 12 weeks.",
+     "funding_or_coi": "Authors report no outside funding or conflicts"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1093/cdn/nzab049_015",
+     "title": "Investigating the Effects of a High-fat Coffee Beverage Containing Medium-Chain Triglyceride Oil and Ghee on Cognitive Function and Measures of Satiety",
+     "first_author": "Crampton K",
+     "year": 2021,
+     "journal": "Curr Dev Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "15 ml MCT oil, 15 ml grass-fed ghee, ∼250 kcal",
+     "funding_or_coi": "Funded by a Canadian government research council"
+    }
+   ]
+  },
+  {
+   "claim": "MCT oil puts you in ketosis whatever you eat",
+   "reality": "It raises ketones for a few hours, but carbs work against it. In 11 young women, a fixed dose of C8 raised ketones when it came with a small or medium amount of sugar, but not with the largest amount.",
+   "sources": [
+    {
+     "pmid": "41957196",
+     "doi": "10.1038/s41598-026-47702-4",
+     "title": "Effect of glucose on medium chain triglyceride induced ketosis in healthy adults in a randomized, double-blind, controlled study.",
+     "first_author": "Frenser M",
+     "year": 2026,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "C8-MCT significantly increased βHB concentrations at low and medium glucose doses compared with control, but not at highest glucose dose.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "MCT oil treats Alzheimer's",
+   "reality": "Not shown. Small trials hint at better test scores, mostly in people without a gene called APOE4. The largest trial tested exactly those people. After 26 weeks, they did no better than placebo.",
+   "sources": [
+    {
+     "pmid": "19664276",
+     "doi": "10.1186/1743-7075-6-31",
+     "title": "Study of the ketogenic agent AC-1202 in mild to moderate Alzheimer's disease: a randomized, double-blind, placebo-controlled, multicenter trial.",
+     "first_author": "Henderson ST",
+     "year": 2009,
+     "journal": "Nutr Metab (Lond)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Effects were most notable in APOE4(-) subjects who were dosage compliant.",
+     "funding_or_coi": "Run by Accera, the company developing the product"
+    },
+    {
+     "pmid": "32310169",
+     "doi": "10.3233/jad-191302",
+     "title": "A Placebo-Controlled, Parallel-Group, Randomized Clinical Trial of AC-1204 in Mild-to-Moderate Alzheimer's Disease.",
+     "first_author": "Henderson ST",
+     "year": 2020,
+     "journal": "J Alzheimers Dis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mean changes from baseline in the primary outcome at 26 weeks in ADAS-Cog11 for placebo (n = 138) was 0.0 and for AC-1204 (n = 137) was 0.6 (LS differences of mean - 0.761, p = 0.2458)",
+     "funding_or_coi": "Run by Cerecin, the company developing the product"
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Insulin Sensitivity",
+   "why": "Already in the vocabulary. A 2024 review found a lower HOMA-IR with MCT and Han 2007 and Eckel 1992 point the same way, but no summary gives a size, so it sits inside Blood Glucose."
+  },
+  {
+   "name": "Physical Function",
+   "why": "Already in the vocabulary. Walking speed and balance improved in the same nursing home trials and in Mutoh 2022. Kept inside Muscle Strength to avoid counting the same trials twice."
+  },
+  {
+   "name": "HDL Cholesterol",
+   "why": "Already in the vocabulary. McKenzie 2021 found no change (-0.01 mmol/L). Panth 2018 found +0.11 mmol/L, but against long saturated fats and with coconut-type fats included. One line in the LDL row covers it."
+  }
+ ],
+ "unsure": [
+  "SAFETY: the liver disease warning. Drug leaflets (Drugs.com, MSKCC, University of Michigan) list cirrhosis and a portacaval shunt as reasons to ask first, but those pages were blocked here and were seen only in search results. The page leans on a 1978 study of blood octanoate in cirrhosis and on a 2026 review of ketogenic diets that lists advanced liver disease as a relative contraindication. A 2003 study (PMID 12680910) found octanoic acid breakdown was normal in cirrhosis at a tiny test dose.",
+  "SAFETY: the diabetes medicine warning comes from a review of ketogenic diets, not MCT oil. No trial or case report of ketoacidosis from MCT oil alone turned up.",
+  "SAFETY: MCAD deficiency. The source is the GeneReviews chapter as indexed (PMID 20301597). The index gives 1993 as its year, which is the start of the GeneReviews collection. The chapter has been updated since, but the page itself was not opened.",
+  "Triglycerides could be an F: McKenzie 2021's pooled rise is 12 mg/dL and just clear of zero. Kept as mixed because He 2024 reports a drop, Mumme 2015 and Panth 2018 report no change, and 8 of 10 trials found nothing clear.",
+  "LDL could be argued as worsens: against unsaturated oils McKenzie 2021's subgroup shows a rise, and most buyers would be replacing unsaturated oils. The size of that subgroup is not in the abstract. McKenzie 2021 could only be read as an abstract (academic.oup.com full text not free), so its trial list was not checked against ours.",
+  "Appetite B: it rests on calories eaten in lab meals. Hunger ratings did not change. If hunger is the claim, this would be mixed (C). Maher and Clegg 2021 was read as an abstract only.",
+  "Body Weight and Body Fat: Mumme 2015, Bueno 2015, He 2024 and Minamida 2026 were read as abstracts only, so which of their trials used structured oils is not confirmed.",
+  "Cognition: Bonnechère 2026's MCT number (0.15) is below the trivial line of 0.2, while two reviews in people with memory problems are above it. The effect is set to small with low consistency. Trivial would give the same letter.",
+  "White 1999 and Papamandjaris 1999 are treated as one group of women from matching lab, diets, length and body-weight measures. Neither abstract says so.",
+  "Endurance: two trials improved time to exhaustion and two did not, so the time-to-exhaustion rule (mixed) was not applied.",
+  "Henderson 2009 is marked split: scores were better at day 45 for everyone, and mainly in people without APOE4 by day 90.",
+  "Hosts blocked in this session: eutils.ncbi.nlm.nih.gov, api.crossref.org, sciencedirect.com, ahajournals.org, mskcc.org, fda.gov, medlineplus.gov, drugs.com. An FDA GRAS notice for MCT (GRN 1049) might give an official daily intake."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "(\"medium-chain triglycerides\"[Title] OR \"medium-chain triglyceride\"[Title] OR \"medium-chain triacylglycerols\"[Title] OR \"medium-chain triacylglycerol\"[Title] OR \"MCT oil\"[Title]) AND randomized controlled trial[Publication Type]",
+   "results": "128"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(\"MCT oil\" OR \"medium chain triglycerides\" OR caprylic OR tricaprylin) AND (cognition OR cognitive OR memory) AND (placebo OR randomized) AND humans",
+   "results": "42"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(\"MCT oil\" OR \"medium-chain triglycerides\" OR \"medium-chain triacylglycerols\") AND (exercise OR endurance OR cycling OR running) AND performance AND humans",
+   "results": "44"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(\"MCT oil\" OR \"medium-chain triglycerides\" OR \"medium-chain triacylglycerols\") AND (body weight OR body fat OR cholesterol) AND randomized AND humans NOT parenteral NOT infant",
+   "results": "57"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(\"MCT oil\" OR \"medium-chain triglycerides\") AND supplementation AND (pregnancy OR lactation) AND trial AND humans",
+   "results": "4, all in newborns or fat oxidation disorders"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(octanoate[Title] OR octanoic[Title] OR \"medium-chain\"[Title]) AND (cirrhosis[Title] OR portacaval[Title] OR \"liver disease\"[Title])",
+   "results": "22"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "(\"medium-chain triglyceride\" OR \"medium chain triglycerides\" OR \"MCT oil\") AND (cirrhosis OR cirrhotic OR \"hepatic encephalopathy\"), abstracts",
+   "results": "174"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "(\"medium-chain triglyceride\" OR \"medium chain triglycerides\" OR \"MCT oil\") AND (ketoacidosis OR SGLT2), abstracts",
+   "results": "27"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "(\"MCT oil\" OR \"medium chain triglyceride oil\") AND (case OR adverse OR allergy OR pregnancy OR \"liver enzymes\"), abstracts",
+   "results": "68"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "\"AC-1204\" in title",
+   "results": "1"
+  }
+ ]
+}
