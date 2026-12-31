@@ -112,7 +112,7 @@
         <div class="callout" id="r-tip"></div>
         <p class="note">Assumes your lean mass stays the same and all the weight you lose is fat, so treat it as a planning range. Expect water-weight swings week to week.</p>
         <a class="next-card" href="/calorie-calculator-tdee/">
-          <div class="next-k">Next up:</div>
+          <div class="next-k">Next up</div>
           <span class="btn next-btn">Get my calories &gt;</span>
         </a>
       </div>
@@ -120,7 +120,6 @@
 
     <section class="learn faq" aria-labelledby="faq-h">
       <h2 class="learn-h" id="faq-h">Diet Length FAQ</h2>
-      <p class="learn-sub">Tap a question to open it.</p>
       <details>
         <summary>How long should a cut last?</summary>
         <div class="body">
@@ -214,7 +213,7 @@
         var date = function (wk) { var d = new Date(d0); d.setDate(d.getDate() + Math.round(wk * 7)); return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
 
         document.getElementById("r-weeks").textContent = lo === hi ? lo : lo + "–" + hi;
-        document.getElementById("r-sentence").textContent = "Aim to stay in a deficit between " + lo + " and " + hi + " weeks to reach your goal without losing muscle. That's roughly " + date(minWk) + " to " + date(maxWk) + ".";
+        document.getElementById("r-sentence").textContent = "You'd get there between " + date(minWk).replace(date(maxWk).slice(-6), "").replace(" ", " ") + " and " + date(maxWk).replace(" ", " ") + ", without losing muscle.";
         document.getElementById("r-fat").textContent = f1(fat) + u;
         document.getElementById("r-fat-s").textContent = "Down to " + goal + "% fat";
         document.getElementById("r-goalw").textContent = f1(goalW) + u;

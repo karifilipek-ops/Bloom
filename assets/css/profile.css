@@ -208,3 +208,22 @@ html body .pf-text { min-height: 48px; box-sizing: border-box; }
 /* history entries that are a sentence ("Bench Press: 65th percentile"): the value gets its own line */
 .pf-long .pf-h1 { grid-template-columns: 1fr 32px; }
 .pf-long .pf-v { grid-column: 1 / -1; grid-row: 2; overflow-wrap: normal; }
+
+/* signed out (profile.js, guestRoom): the room, then the sign-in box in the site's own panel, and no second Sign in button in the footer */
+.pf-room.pf-guest { margin: 0 auto -6px; }
+.pf-guest + .pf-signin { width: 100%; max-width: 460px; margin: 0 auto; border: 1px solid var(--panel-edge); border-radius: 18px; background: var(--panel); box-shadow: 0 5px 0 var(--panel-lip); box-sizing: border-box; }
+body:has(.pf-guest + .pf-signin) .bm-acct-foot { display: none; }
+
+/* Edit character: everything that changes how they look fits one phone screen with them, and the boxes are drawn like every other box on the site */
+html.mb-on .profile:has(> .pf-picks) { gap: 14px; }
+html.mb-on .profile:has(> .pf-picks) .pf-title.mb-title { margin: 2px 0 -26px; }
+html.mb-on .profile:has(> .pf-picks) #pf-avatar.pf-stage { height: 128px; padding-top: 0; }
+html body .profile:has(> .pf-picks) .pf-label { margin: 4px 0 -4px; }
+.profile:has(> .pf-picks) :is(.pf-pick, .pf-chip, .pf-text) { border: 1px solid #c9cad2; }
+.profile:has(> .pf-picks) .pf-pick { border-radius: 12px; padding: 8px 4px 7px; }
+.profile:has(> .pf-picks) .pf-chip { border-radius: 12px; gap: 7px; padding: 6px 11px 6px 9px; }
+.profile:has(> .pf-picks) .pf-chips { gap: 8px; }
+.profile:has(> .pf-picks) .pf-chip i { width: 22px; height: 22px; border-width: 1px; border-color: #9a9cb4; }
+.profile:has(> .pf-picks) :is(.pf-pick, .pf-chip)[aria-checked="true"] { border-color: var(--accent-edge); box-shadow: 0 0 0 3px var(--accent); }
+.profile:has(> .pf-picks) .pf-log { border: 1px solid var(--accent-edge); }
+.profile:has(> .pf-picks) .pf-dirty:empty { display: none; }

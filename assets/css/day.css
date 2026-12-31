@@ -977,7 +977,7 @@ body.clean .goal-ask { margin: 0 0 12px; }
 
 /* TDEE daily target: the one dark card on the page (like the Habits panels), so the answer is what the eye lands on */
 html body.clean main .goal-target { background: #1d1b2e; border: 2px solid #1d1b2e; box-shadow: 0 6px 0 var(--accent-lip); }
-html body.clean main .goal-target .v { color: #fff; font-size: clamp(56px, 15vw, 72px); text-shadow: var(--px-drop); }   /* same size and shadow as the TDEE number above */
+html body.clean main .goal-target .v { color: #fff; font-size: clamp(56px, 15vw, 72px); text-shadow: max(2px, .06em) max(2px, .06em) 0 #655d9f; }   /* on night the copy behind a digit is the dark violet of 1-Rep Max's level, so its holes stay open */
 html body.clean main .goal-target :is(.k, .u, .goal-diff) { color: #cfc8f5; }
 html body.clean main .goal-target .goal-sub { color: #fff; }
 html body.clean main .goal-target .goal-diff { border-top-color: rgba(255, 255, 255, .18); }
@@ -995,6 +995,7 @@ body.clean .results .stats > .stat:last-child:nth-child(odd) { grid-column: 1 / 
    only the daily target is dark; "Estimated TDEE" stays light. */
 html body.clean main .results:not(:has(.goal-target)) .big.main { background: #1d1b2e; border: 2px solid #1d1b2e; box-shadow: 0 6px 0 var(--accent-lip); margin-bottom: 18px; }
 html body.clean main .results:not(:has(.goal-target)) .big.main .v { color: #fff; }
+html body.clean main .results:not(:has(.goal-target)) .big.main:not(.rk-card) > .v { text-shadow: max(2px, .06em) max(2px, .06em) 0 #655d9f; }
 html body.clean main .results:not(:has(.goal-target)) .big.main :is(.k, .v small) { color: #cfc8f5; }
 html body.clean main .results:not(:has(.goal-target)) .big.main .s { color: #e3defa; }
 
@@ -1396,3 +1397,45 @@ html body.clean .faq details[open] > summary { color: #5a4aa8; }
 html body.clean main .form-left :is(.goal-k, .goal-ask) { text-align: left; }
 html body.clean main .form-left .seg:not(.hr-tiles):not(.seg-tab):not(.chips) { justify-content: flex-start; }
 html body.clean main .form-left :is(.bm-title, .bm-description) { text-align: left; margin-left: 0; margin-right: 0; max-width: none; }
+
+/* TDEE, "Where your calories go": the day as a sum. Each bar starts where the one above it stopped, so the four climb to the total. */
+.sum { font-family: var(--f-type); color: var(--text); }
+.sum-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 12px; padding: 8px 0 10px; }
+.sum-row .k { font-size: 21px; line-height: 1.1; } .sum-row .k small { font-size: 18px; color: var(--ink-soft); }
+html body.clean .results .sum-row .v { margin: 0; font-size: 21px; line-height: 1.1; letter-spacing: 0; white-space: nowrap; }
+.sum-row > i { grid-column: 1 / -1; display: block; height: 12px; margin-top: 7px; background: #e2e3f3; position: relative; }
+.sum-row > i::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--x, 0%); width: var(--w, 0%); min-width: 3px; background: #8c80dc; }
+.sum-all > i::after { background: var(--text); }
+.sum-row > i::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: var(--x, 0%); background: #d0caf5; }      /* what is already counted */
+.sum-all { margin-top: 6px; padding-top: 12px; border-top: 2px solid var(--text); }
+.sum-lean { margin: 12px 0 26px; font-family: var(--f-type); font-size: 18px; color: var(--ink-soft); }
+html body.clean .results .sum-lean .v { display: inline; font-size: inherit; letter-spacing: 0; color: var(--text); }
+html body.clean .tdee-fig .tf-bar { border: 0; gap: 2px; background: none; } html body.clean .tdee-fig .tf-bar > div { border: 0; } html body.clean .tdee-fig .tf-chip { border: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .sum-row > i::after { transform-origin: left; animation: sum-grow .34s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .sum-row:nth-child(2) > i::after { animation-delay: .22s; } .sum-row:nth-child(3) > i::after { animation-delay: .4s; } .sum-row:nth-child(4) > i::after { animation-delay: .54s; } .sum-row:nth-child(5) > i::after { animation-delay: .7s; }
+}
+@keyframes sum-grow { from { transform: scaleX(0); } }
+
+/* home tiles: the icon stands where the arrow did, over the first letter of the name */
+html body main.home .tile .ic { left: 11px; right: auto; }
+html body main.home .tile .last { left: auto; right: 12px; }
+
+/* a question list opens under its title, now that no line stands between them */
+html body.clean main .learn-h + .faq { margin-top: 14px; }
+
+/* Next up: a heading and its button, on the page itself. Same heading as "Where your calories go". */
+html body.clean main a.next-card .next-k { margin: 0 0 14px; font: 400 26px/1 var(--f-type); letter-spacing: .105em; text-transform: uppercase; color: var(--text); text-shadow: var(--px-drop); }
+html body.clean main a.next-card { background: none; border: 0; box-shadow: none; margin-top: 40px; padding: 0 0 6px; }
+html body.clean main a.next-card:hover, html body.clean main a.next-card:active { background: none; box-shadow: none; }
+
+/* home on a wide screen: the two sections side by side, everything in one view */
+@media (min-width: 1000px) {
+  html body main.home { max-width: 1040px; }
+  html body main.home > .panel { display: grid; grid-template: auto 1fr auto / 1fr 1fr; column-gap: 40px; padding: 26px 28px 16px; }
+  html body main.home > .panel > .group { margin: 0; min-width: 0; }
+  html body main.home > .panel > .group:first-child { grid-row: 1 / span 2; }
+  html body main.home > .panel > .later { grid-column: 2; align-self: end; margin-bottom: 4px; }
+  html body main.home > .panel > .foot { grid-column: 1 / -1; }
+  html body main.home .tiles { gap: 14px 12px; }
+}
