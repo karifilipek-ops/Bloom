@@ -40,6 +40,9 @@ for (const s of order) {
   for (const r of d.rows) { for (const k of ["plain_english", "real_life", "grade_reason", "counter_evidence"]) if (STATS.test(r[k] || "")) bad.push(s + "/" + r.id + "/" + k); const u = r.s.concat(r.cs).map((x) => x.u); if (new Set(u).size !== u.length) twice.push(s + "/" + r.id); }
 }
 check("no research notes or bare statistics in what visitors read first" + (bad.length ? ": " + bad.slice(0, 8).join(", ") : ""), !bad.length);
+{ // carbs and glycerol once had their own ids for Muscle Strength and Sprint Performance, so those goals were listed three times (2026-12-31)
+  const ids = {}; for (const s of order) for (const r of json("supplement-research-index/data/" + s + ".json").rows) (ids[r.claim] = ids[r.claim] || new Set()).add(r.id);
+  const split = Object.keys(ids).filter((c) => ids[c].size > 1); check("no goal is listed twice" + (split.length ? ": " + split.join(", ") : ""), !split.length); }
 check("no paper is listed twice for one outcome" + (twice.length ? ": " + twice.slice(0, 5).join(", ") : ""), !twice.length);
 const view = require("../supplement-research-index/sx-view.js")(X), found = (q, re) => [...view.directory(q, "both").matchAll(re || /data-do="open:([a-z0-9-]+)"/g)].map((m) => m[1]), worries = (q) => found(q, /data-do="open:([a-z0-9-]+):safety"[^>]*>[\s\S]*?sx-dir-count">Safety</g);
 check("search: goals come before safety questions, and both spellings of pre-workout find the same", (() => { const h = view.directory("muscle", "both"); return h.indexOf("goal:muscle-strength") < h.indexOf(":safety") && found("pre workout").join() === found("preworkout").join() && found("preworkout")[0] === "pre-workout"; })());

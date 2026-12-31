@@ -52,6 +52,7 @@ for (const slug of order) {
   for (const r of good) {
     if (!"ABCDF".includes(r.grade) || EFFECTS.indexOf(r.effect) < 0) throw new Error(slug + "/" + r.id + ": " + r.grade + ", " + r.effect);
     if (claims[r.id] && claims[r.id] !== r.claim) throw new Error(r.id + " has two names: " + claims[r.id] + ", " + r.claim);
+    { const twin = Object.keys(claims).find((k) => k !== r.id && claims[k] === r.claim); if (twin) throw new Error(slug + ": " + r.claim + " is " + r.id + " here and " + twin + " elsewhere, which would list the goal twice"); }
     claims[r.id] = r.claim;
   }
   // The study total is one PubMed search per supplement (counts.json says how). It misses trials that don't name the
