@@ -241,6 +241,62 @@
    "for": "Hay Fever (missing)",
    "confirms": true,
    "note": "Placebo-controlled"
+  },
+  {
+   "pmid": "32773785",
+   "doi": "10.14639/0392-100x-n0139",
+   "how": "full_text",
+   "confirms": true,
+   "note": "53 people, against cetirizine, no placebo",
+   "for": "Hay Fever"
+  },
+  {
+   "pmid": "15857205",
+   "doi": "10.1089/jmf.2005.8.27",
+   "how": "abstract",
+   "confirms": true,
+   "note": "Immune signals only, not counted",
+   "for": "Hay Fever"
+  },
+  {
+   "pmid": "43114303",
+   "doi": "10.1186/s12906-026-05571-4",
+   "how": "full_text",
+   "confirms": true,
+   "note": "Only Cingi 2008 for spirulina; 3.60 points over placebo",
+   "for": "Hay Fever"
+  },
+  {
+   "pmid": "21842336",
+   "doi": "10.1007/s00228-011-1113-5",
+   "how": "abstract",
+   "confirms": true,
+   "note": "Title and index terms only",
+   "for": "Safety: pregnancy"
+  },
+  {
+   "pmid": "27863606",
+   "doi": "10.1016/j.ctcp.2016.09.005",
+   "how": "abstract",
+   "confirms": true,
+   "note": "Survey of 447 women",
+   "for": "Safety: pregnancy"
+  },
+  {
+   "pmid": "35327271",
+   "doi": "10.3390/foods11060849",
+   "how": "full_text",
+   "confirms": true,
+   "note": "Lead at most 1,320 µg/kg, under the limit",
+   "for": "Heavy Metals"
+  },
+  {
+   "pmid": "41510484",
+   "doi": "10.7759/cureus.98745",
+   "how": "full_text",
+   "confirms": true,
+   "note": "Supplements never tested; spirulina and chlorella both taken",
+   "for": "Heavy Metals"
   }
  ],
  "changes": [
@@ -547,5 +603,354 @@
    "matters": true
   }
  ],
- "grades": "all hold"
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "Read the paper's Table 2: 1 of 14 spirulina products over the adult limit (104%), 3 of 4 AFA products over it (138% to 683%). The abstract's 8 is the number with any toxin. Row, groups, forms and quote all match.",
+   "evidence_pmids": [
+    "28245621"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "Niang: 920 women, half on spirulina (460), hemoglobin only in the abstract. Gunawan: 4 studies, 1,070 women. Fix is in. I added two published signals the page left out: a newborn with severe high calcium and a survey link to low fluid, neither proof of cause, and changed 'ask first' to 'hold off unless your doctor agrees'.",
+   "evidence_pmids": [
+    "21842336",
+    "27863606",
+    "30000909"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Both reviews are in and B holds. But Pinto-Leite measured blood pressure in only 3 spirulina trials and blood fats in 6, not 9, so I corrected that in three rows.",
+   "evidence_pmids": [
+    "40289965",
+    "34578932"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Powder 900 and tablets 1,000 ng a day against an adult limit of 2,400; three foods over it at 4,700 to 5,700. ELISA only. The page says so.",
+   "evidence_pmids": [
+    "37317149"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Four 2021 batches read 1.20 to 1.31 ppm, then 0.227 or less on retest. I added that the retest can miss some forms of the toxin.",
+   "evidence_pmids": [
+    "37368655"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "The spirulina subgroup is SMD -0.39 and is the one quoted now.",
+   "evidence_pmids": [
+    "42075102"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Hatami full text: 5 of 8 randomized, 334 people, and the authors call the quality low. 5 plus Karizi and Rezaiyan is 7.",
+   "evidence_pmids": [
+    "34178867",
+    "36598187",
+    "37701187"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "8 is study arms. Lak's table shows at most 2 arms per trial, so 4 is a safe floor. C holds.",
+   "evidence_pmids": [
+    "40528207"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "Lak's table gives Shariat and Zeinalian the same 56 people, ages and BMI, and lists Miczke as 80. Dropping Miczke gives -0.41 (-0.88 to 0.05), dropping Yousefi -0.90 (-1.80 to 0.00). The row says both.",
+   "evidence_pmids": [
+    "40528207",
+    "26813468"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "partly",
+   "why": "20 was wrong, but 13 was too high as well: Fu lists 3 of its 13 blood-fat trials (Mani, Rostami, Bandarrigi) as not randomized. Now 10 as a floor. No letter moves.",
+   "evidence_pmids": [
+    "40655486"
+   ]
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "why": "Hay Fever is now an approved name and a row: C, 2 trials. Both opened. The 'no approved name' note in the review's resolution is out of date, so I removed the proposal. 'No third trial' was wrong: Mao 2005 exists but measured only immune signals.",
+   "evidence_pmids": [
+    "18343939",
+    "32773785",
+    "15857205",
+    "43114303"
+   ]
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "why": "25 rows now. Memory, Muscle Soreness and Artery Stiffness are lines inside other rows, and IBS Symptoms and Quality of Life are out.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "why": "True, and it can't be fixed from here. The greens powder page needs a line on autoimmune disease, PKU, pregnancy and microcystins. For the lead.",
+   "evidence_pmids": [
+    "40087772",
+    "28245621"
+   ]
+  },
+  {
+   "id": "F14",
+   "verdict": "confirmed",
+   "why": "The abstract reports change inside the spirulina group and none inside placebo. It is now one line in Blood Pressure that claims no clear change.",
+   "evidence_pmids": [
+    "26813468"
+   ]
+  },
+  {
+   "id": "F15",
+   "verdict": "confirmed",
+   "why": "3 dermatomyositis and 2 pemphigus or pemphigoid, none lupus. I added that one of the five also took AFA.",
+   "evidence_pmids": [
+    "40087772"
+   ]
+  },
+  {
+   "id": "F16",
+   "verdict": "confirmed",
+   "why": "Hsiao is lab work on platelets, Jensen is 24 people for 2 weeks on an extract. The page words it as a caution with no case found.",
+   "evidence_pmids": [
+    "16190625",
+    "27362442",
+    "38655258"
+   ]
+  },
+  {
+   "id": "F17",
+   "verdict": "confirmed",
+   "why": "China: 34 of 36 at 2 to 163 ng/g. Germany: only AFA positive. Both are in, kept apart from each other.",
+   "evidence_pmids": [
+    "18569007",
+    "23064102"
+   ]
+  },
+  {
+   "id": "F18",
+   "verdict": "partly",
+   "why": "Zhang 2023 is a thesis seen only as a line in Wei 2026, with no result against its control group. Rightly not counted. D holds either way.",
+   "evidence_pmids": [
+    "42075102"
+   ]
+  },
+  {
+   "id": "F19",
+   "verdict": "confirmed",
+   "why": "The alias 'blue-green algae' is gone and 7 remain.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Applied, and it matches the full text of all three papers.",
+   "evidence_pmids": [
+    "28245621",
+    "37317149",
+    "37368655"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "The quote now comes from the full text.",
+   "evidence_pmids": [
+    "28245621"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Applied, with the limit of the retest added.",
+   "evidence_pmids": [
+    "37368655"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Applied, then extended (see F2).",
+   "evidence_pmids": [
+    "21842336",
+    "27863606"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Applied. Lupus is worded as a precaution.",
+   "evidence_pmids": [
+    "40087772"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Applied. Two reviews, not one, found no clear drop in the top number.",
+   "evidence_pmids": [
+    "40289965",
+    "40655486"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "partly",
+   "why": "Applied, but the review's blood pressure result rests on 3 spirulina trials, not 9. Corrected.",
+   "evidence_pmids": [
+    "40289965"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "Applied.",
+   "evidence_pmids": [
+    "42075102"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "Applied more strictly: 9 as a floor, since one more trial carries a journal warning.",
+   "evidence_pmids": [
+    "40528207"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "refused",
+   "why": "The Rahnama count isn't used any more. Fu gives a count per blood fat: 10 randomized.",
+   "evidence_pmids": [
+    "40655486"
+   ]
+  },
+  {
+   "id": "c11",
+   "verdict": "refused",
+   "why": "Same as c10.",
+   "evidence_pmids": [
+    "40655486"
+   ]
+  },
+  {
+   "id": "Endurance",
+   "verdict": "refused",
+   "why": "D stays. 10 of 14 found nothing and the pooled fitness result is unclear (0.27, -0.20 to 0.74).",
+   "evidence_pmids": [
+    "34399066",
+    "40655486"
+   ]
+  },
+  {
+   "id": "Fatigue",
+   "verdict": "refused",
+   "why": "D stays. Baicus, Moradi and Clay found no difference, Johnson did: 3 of 4.",
+   "evidence_pmids": [
+    "17335116",
+    "34107141",
+    "43200976",
+    "26888417"
+   ]
+  },
+  {
+   "id": "Sleep Quality",
+   "verdict": "refused",
+   "why": "D stays. Two trials, one better overall score and one not, is too little research.",
+   "evidence_pmids": [
+    "40051605",
+    "34107141"
+   ]
+  },
+  {
+   "id": "Anxiety",
+   "verdict": "refused",
+   "why": "D stays. 3 of 4 found no difference. Phansuea 3.70 vs 3.87.",
+   "evidence_pmids": [
+    "40051605",
+    "34107141",
+    "43200976",
+    "41657534"
+   ]
+  },
+  {
+   "id": "Memory",
+   "verdict": "refused",
+   "why": "No row is right. One trial of an alcohol extract, better on 2 memory tests, would be a D. It is a line inside Cognition.",
+   "evidence_pmids": [
+    "36145090"
+   ]
+  },
+  {
+   "id": "Cognition",
+   "verdict": "refused",
+   "why": "D stays. Three of four found nothing overall (Choi's total: +1.58 vs +1.49), and Tamtaji's gain is under 1 point of 30.",
+   "evidence_pmids": [
+    "36145090",
+    "36861852",
+    "43200976",
+    "41657534"
+   ]
+  },
+  {
+   "id": "IBS Symptoms",
+   "verdict": "refused",
+   "why": "No row is right. One trial of 60 people beat placebo, which can't earn more than a D here on its own.",
+   "evidence_pmids": [
+    "40259354"
+   ]
+  },
+  {
+   "id": "second-reader-depression",
+   "verdict": "confirmed",
+   "why": "My own finding: Clay 2026 was counted for Anxiety but not for low mood, though it scored both. Now 4 trials, all null. D holds.",
+   "evidence_pmids": [
+    "43200976"
+   ]
+  },
+  {
+   "id": "second-reader-triglycerides",
+   "verdict": "confirmed",
+   "why": "My own finding: the size spread was hidden here while LDL showed it. The row now gives about 15 to 44 mg/dL. B holds by the rubric, and it's a close call.",
+   "evidence_pmids": [
+    "40953712",
+    "26433766",
+    "34178867"
+   ]
+  },
+  {
+   "id": "second-reader-glucose",
+   "verdict": "confirmed",
+   "why": "My own finding: the page didn't say Karizi saw the 3-month average fall by 1.43 points, or give the big review's -5.51 mg/dL. Both are in now. C holds.",
+   "evidence_pmids": [
+    "36598187",
+    "40953712"
+   ]
+  }
+ ]
 }

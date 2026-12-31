@@ -471,8 +471,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 9,
-   "studies_basis": "Counted by hand: placebo trials of Panax ginseng on its own that scored sex drive, arousal or overall sexual function. Trials that only scored erections are in the erection result.",
+   "studies": 15,
+   "studies_basis": "Counted by hand: placebo trials of Panax ginseng on its own that scored sex drive, arousal or overall sexual function. Trials that only scored erections are in the erection result. Six trials in men with erection problems are counted from two reviews that give their results against placebo. A 2009 trial in 23 women is left out, because the review's numbers for it contradict each other.",
    "counted_trials": [
     {
      "pmid": "40583012",
@@ -518,6 +518,36 @@
      "pmid": "26798402",
      "who": "Chung 2015 (before menopause)",
      "result": "none"
+    },
+    {
+     "pmid": "12394711",
+     "who": "Hong 2002 (men with erection problems) (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Choi 1999 (men with erection problems) (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Ham 2009 (men with erection problems) (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19234482",
+     "who": "Kim 2009 (men with erection problems; total score better, desire not) (from a review)",
+     "result": "split"
+    },
+    {
+     "pmid": "23254461",
+     "who": "Choi 2013 (men with erection problems, berry extract; better at 4 weeks, not at 8) (from a review)",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Kim 1999 (men with erection problems from poor blood flow) (from a review)",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -525,14 +555,14 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "7 of 9 small trials found a gain, 1 found it only for arousal and 1 found none. The two trials that gave women both ginseng and placebo in turn were the least impressive. When the menopause trials are combined, the gain could still be chance.",
+   "grade_reason": "10 of 15 small trials found a gain, 3 found one only in part and 2 found none. The two trials that gave women both ginseng and placebo in turn were the least impressive. When the menopause trials are combined, the gain could still be chance.",
    "safety_label": null,
-   "effect_number": "Women near or after menopause, pooled: SMD 0.31 (95% CI -0.30 to 0.92), 491 women, not significant. Men 40+: desire improved in 70% vs 47.83% on placebo (p = 0.0444). Men with erection problems, 3 trials pooled: SMD 0.45 (0.22 to 0.67).",
+   "effect_number": "Women near or after menopause, pooled: SMD 0.31 (95% CI -0.30 to 0.92), 491 women, not significant. Men 40+: desire improved in 70% vs 47.83% on placebo (p = 0.0444). Men with erection problems, 3 trials pooled: SMD 0.45 (0.22 to 0.67). Single trials in men with erection problems: libido improved, RR 2.43 (1.13 to 5.23; 64 men); desire score 1.10 points higher (0.30 to 1.90; 69 men).",
    "real_life": "In men over 40 with low-testosterone symptoms, 70 in 100 said their desire improved, against 48 in 100 on placebo. In 23 younger women, ginseng and placebo helped equally.",
    "groups": [
     {
      "group": "Men with erection problems or low-testosterone symptoms",
-     "finding": "Two trials found better sex drive than placebo. A 2026 review that pooled three trials in men with erection problems found the same."
+     "finding": "Five of eight trials found better sex drive than placebo. Two found a gain only in part, and one found none. A 2026 review that pooled three of them found better sex drive too."
     },
     {
      "group": "Men with trouble peeing or infertility",
@@ -662,9 +692,45 @@
      "read": "full_text",
      "finding_quote": "In subgroup analysis, ginseng had a significant positive effect compared to controls (pSMD = 0.45, 95 % CI: 0.22–0.67, I^2^ = 0 %)",
      "funding_or_coi": "This study received no funding."
+    },
+    {
+     "pmid": "34552783",
+     "doi": "10.1080/2090598X.2021.1926753",
+     "title": "Alternative medicine and herbal remedies in the treatment of erectile dysfunction: A systematic review.",
+     "first_author": "Leisegang K",
+     "year": 2021,
+     "journal": "Arab journal of urology",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Significant increase in IIEF and the Erectile Function, Intercourse Satisfaction and Sexual Desire domains compared to control",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23560064",
+     "doi": "10.1371/journal.pone.0059978",
+     "title": "Ginseng for health care: a systematic review of randomized controlled trials in Korean literature.",
+     "first_author": "Choi J",
+     "year": 2013,
+     "journal": "PloS one",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "1) RR, 2.43 [1.13, 5.23], P = 0.0229",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12394711",
+     "doi": "10.1016/S0022-5347(05)64298-X",
+     "title": "A double-blind crossover study evaluating the efficacy of korean red ginseng in patients with erectile dysfunction: a preliminary report.",
+     "first_author": "Hong B",
+     "year": 2002,
+     "journal": "The Journal of urology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mean International Index of Erectile Function scores were significantly higher in patients treated with Korean red ginseng than in those who received placebo",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A trial in 23 premenopausal women found the same gain on placebo. A 2022 review of trials in menopausal women found no clear effect on sexual function.",
+   "counter_evidence": "A trial in 23 premenopausal women found the same gain on placebo. A 2022 review of trials in menopausal women found no clear effect on sexual function. In men with erection problems, one trial found no clear gain, one found better sexual function overall but not more desire, and one found a gain at 4 weeks that was no longer clear at 8.",
    "counter_sources": [
     {
      "pmid": "26798402",
@@ -689,6 +755,30 @@
      "read": "abstract",
      "finding_quote": "neither KRG nor ginseng appeared to have any direct effect on sexual dysfunction, hormones or biomarkers, or endometrial thickness",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "19234482",
+     "doi": "10.1038/aja.2008.32",
+     "title": "Effects of tissue-cultured mountain ginseng (Panax ginseng CA Meyer) extract on male patients with erectile dysfunction.",
+     "first_author": "Kim TH",
+     "year": 2009,
+     "journal": "Asian journal of andrology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Erectile function and overall satisfaction scores after medication were significantly higher in the TMGE group than in the placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23254461",
+     "doi": "10.1038/ijir.2012.45",
+     "title": "Effects of Korean ginseng berry extract on sexual function in men with erectile dysfunction: a multicenter, placebo-controlled, double-blind clinical study.",
+     "first_author": "Choi YD",
+     "year": 2013,
+     "journal": "International journal of impotence research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The erectile function domain of IIEF changed slightly from 17.17 ± 2.57 to 18.59 ± 5.99 in the SKGB group by the 8th week (P<0.05).",
+     "funding_or_coi": "Several authors work for Amorepacific, a Korean cosmetics company."
     }
    ]
   },
@@ -2788,7 +2878,7 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 7,
+   "studies": 8,
    "studies_basis": "Counted by hand: placebo or control trials of Panax ginseng on its own that measured testosterone in men.",
    "counted_trials": [
     {
@@ -2812,6 +2902,11 @@
      "result": "none"
     },
     {
+     "pmid": "19234482",
+     "who": "Kim 2009 (erection problems) (from a review)",
+     "result": "none"
+    },
+    {
      "pmid": "37652660",
      "who": "Shin 2024 (red ginseng oil)",
      "result": "none"
@@ -2832,9 +2927,9 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "6 of 7 trials found no change. One 4-week trial found a small rise in men with several heart risk factors. A 2026 review that pooled three trials found a small rise, only just clear of no change.",
+   "grade_reason": "7 of 8 trials found no change. One 4-week trial found a small rise in men with several heart risk factors. A 2026 review that pooled three trials found a small rise, only just clear of no change, though none of the three saw one on its own.",
    "safety_label": null,
-   "effect_number": "One trial favored ginseng for total testosterone (95% CI for the gap 1.0 to 70.1, unit not given in the summary). The other six found no significant difference. Men with erection problems, 3 trials pooled in a 2026 review: SMD 0.23 (0.01 to 0.45).",
+   "effect_number": "One trial favored ginseng for total testosterone (95% CI for the gap 1.0 to 70.1, unit not given in the summary). The other seven found no significant difference. Men with erection problems, 3 trials pooled in a 2026 review: SMD 0.23 (0.01 to 0.45).",
    "real_life": "In men over 40 with low-testosterone symptoms, sexual function improved on ginseng berry but testosterone stayed the same.",
    "groups": [
     {
@@ -2912,6 +3007,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "These results do not support the use of ginseng to promote an anabolic hormonal status following resistance exercise.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34552783",
+     "doi": "10.1080/2090598X.2021.1926753",
+     "title": "Alternative medicine and herbal remedies in the treatment of erectile dysfunction: A systematic review.",
+     "first_author": "Leisegang K",
+     "year": 2021,
+     "journal": "Arab journal of urology",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "No significant changes for testosterone, LH, FSH, prolactin and oestradiol compared to control",
      "funding_or_coi": null
     }
    ],
@@ -4249,7 +4356,7 @@
   },
   {
    "claim": "It raises testosterone",
-   "reality": "6 of the 7 trials we found that checked saw no change. Any help with sex drive or erections seems to come from something else.",
+   "reality": "7 of the 8 trials we found that checked saw no change. Any help with sex drive or erections seems to come from something else.",
    "sources": [
     {
      "pmid": "25967606",

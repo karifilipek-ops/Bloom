@@ -4,7 +4,7 @@
  "updated": "2026-12-31",
  "rubric": "1.3",
  "status": "reviewed",
- "one_liner": "Worth a try if your triglycerides or blood pressure run high, as an add-on to treatment. Spirulina won't do much for healthy people: it hasn't made anyone clearly faster, less tired or less sick. Buy one tested for metals and microcystins, and skip it if you have an autoimmune disease or PKU.",
+ "one_liner": "Worth a try if your triglycerides or blood pressure run high, as an add-on to treatment. Spirulina won't do much for healthy people: it hasn't made anyone clearly faster, less tired or less sick. Buy one tested for metals and microcystins, and skip it if you're pregnant or have an autoimmune disease or PKU.",
  "rows": [
   {
    "id": "ldl-cholesterol",
@@ -13,8 +13,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 13,
-   "studies_basis": "The 13 trials pooled for LDL in Fu 2025, all in overweight adults. The size in mg/dL comes from a bigger 2025 review of 35 trials. It may include one small trial that now carries a journal warning about its data.",
+   "studies": 10,
+   "studies_basis": "Fu 2025 pooled 13 trials for LDL, all in overweight adults. 3 of them weren't randomized, so 10 are counted, and that's a minimum. The size in mg/dL comes from a bigger 2025 review of 35 trials. That one may include a small trial that now carries a journal warning about its data.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -39,7 +39,7 @@
     }
    ],
    "dose": "1 to 10 g a day",
-   "duration": "2 to 12 months",
+   "duration": "6 weeks to 6 months",
    "plain_english": "Spirulina may lower LDL, the \"bad\" cholesterol, by around 8 points. Older reviews promised far more, and the bigger ones have shrunk it. If your cholesterol is already normal, don't expect a change. It doesn't replace cholesterol medicine.",
    "sources": [
     {
@@ -91,7 +91,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2025 review of 9 spirulina trials found no clear change in blood fats, and a 17-day trial in 35 healthy adults found none either.",
+   "counter_evidence": "Another 2025 review, which pooled 6 spirulina trials, found no clear change in blood fats, and a 17-day trial in 35 healthy adults found none either.",
    "counter_sources": [
     {
      "pmid": "40289965",
@@ -101,7 +101,7 @@
      "year": 2025,
      "journal": "Nutrients",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "did not significantly affect lipemia indexes",
      "funding_or_coi": null
     },
@@ -117,7 +117,8 @@
      "finding_quote": "Serum lipid and glucose concentrations, and blood pressure were also not altered.",
      "funding_or_coi": null
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "triglycerides",
@@ -126,16 +127,16 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 13,
-   "studies_basis": "The 13 trials pooled for triglycerides in Fu 2025, all in overweight adults. The size in mg/dL comes from a bigger 2025 review of 35 trials. It may include one small trial that now carries a journal warning about its data.",
+   "studies": 10,
+   "studies_basis": "Fu 2025 pooled 13 trials for triglycerides, all in overweight adults. 3 of them weren't randomized, so 10 are counted, and that's a minimum. The size in mg/dL comes from a bigger 2025 review of 35 trials. That one may include a small trial that now carries a journal warning about its data.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Several reviews agree on a drop, and the biggest rates the proof as moderate. It isn't higher because the trials are small, one review rates the proof as low, another found no clear change, and healthy people saw nothing.",
+   "grade_reason": "Most reviews agree on a drop, and the biggest rates the proof as moderate. It isn't higher because the size runs from about 15 to 44 mg/dL depending on the review, one review rates the proof as low, another found no clear change, and healthy people saw nothing.",
    "safety_label": null,
-   "effect_number": "Triglycerides -14.75 mg/dL (p < 0.001) in the 2025 review of 35 trials. Fu 2025, 13 trials in overweight adults: SMD -0.64 (95% CI -1.00 to -0.28). Type 2 diabetes, 8 trials: -30.99 mg/dL (95% CI -45.20 to -16.77).",
+   "effect_number": "Triglycerides -14.75 mg/dL (p < 0.001) in the 2025 review of 35 trials. Fu 2025, 13 trials in overweight adults: SMD -0.64 (95% CI -1.00 to -0.28). An older review of 7 trials: -44.23 mg/dL (95% CI -50.22 to -38.24). Type 2 diabetes, 8 trials: -30.99 mg/dL (95% CI -45.20 to -16.77).",
    "real_life": "Someone at 180 might land near 165. People with diabetes tended to drop about twice as much.",
    "groups": [
     {
@@ -152,7 +153,7 @@
     }
    ],
    "dose": "1 to 10 g a day",
-   "duration": "2 to 12 months",
+   "duration": "6 weeks to 6 months",
    "plain_english": "Spirulina lowers triglycerides, a type of fat in your blood, by around 15 points. The drop looks bigger if you have type 2 diabetes. Healthy adults with normal levels saw nothing in a short trial.",
    "sources": [
     {
@@ -190,9 +191,21 @@
      "read": "abstract",
      "finding_quote": "triglyceride (-30.99 mg/dl; 95% CI: -45.20, -16.77",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "26433766",
+     "doi": "10.1016/j.clnu.2015.09.007",
+     "title": "A systematic review and meta-analysis of the impact of Spirulina supplementation on plasma lipid concentrations.",
+     "first_author": "Serban MC",
+     "year": 2016,
+     "journal": "Clinical nutrition (Edinburgh, Scotland)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "This meta-analysis showed a significant effect of supplementation with Spirulina in reducing plasma concentrations of total cholesterol, LDL-C, triglycerides and elevating those of HDL-C.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2025 review of 9 spirulina trials found no clear change in blood fats, and a 17-day trial in 35 healthy adults found none either.",
+   "counter_evidence": "Another 2025 review, which pooled 6 spirulina trials, found no clear change in blood fats, and a 17-day trial in 35 healthy adults found none either.",
    "counter_sources": [
     {
      "pmid": "40289965",
@@ -202,7 +215,7 @@
      "year": 2025,
      "journal": "Nutrients",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "did not significantly affect lipemia indexes",
      "funding_or_coi": null
     },
@@ -218,7 +231,8 @@
      "finding_quote": "Serum lipid and glucose concentrations, and blood pressure were also not altered.",
      "funding_or_coi": null
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "blood-pressure",
@@ -237,12 +251,16 @@
    "grade_override": null,
    "grade_reason": "Four reviews land close together, at about 4 to 5 points off the top number. It's not an A because two others found no clear drop there, the change comes mainly from people who start high, and two newer placebo trials found nothing overall.",
    "safety_label": null,
-   "effect_number": "Top number: -4.41 mmHg (95% CI -6.74 to -2.07) in Shiri 2025, -5.28 (-9.88 to -0.67) in Casas-Agustench 2025, -4.59 (-8.20 to -0.99) in Machowiec 2021, 5 trials. Bottom number: -2.84 (-4.65 to -1.03) in Shiri 2025.",
-   "real_life": "A reading of 145 might come down to about 140. If you're already at 115, expect nothing.",
+   "effect_number": "Top number: -4.41 mmHg (95% CI -6.74 to -2.07) in Shiri 2025, -5.28 (-9.88 to -0.67) in Casas-Agustench 2025, -4.59 (-8.20 to -0.99) in Machowiec 2021, 5 trials (high blood pressure -9.18, normal -2.26). Bottom number: -2.84 (-4.65 to -1.03) in Shiri 2025.",
+   "real_life": "A reading of 145 might come down to about 140. If you're already at 115, expect little or nothing.",
    "groups": [
     {
      "group": "High blood pressure",
-     "finding": "This is where the drop shows up most."
+     "finding": "The drop shows up most here: about 9 points off the top number in one review."
+    },
+    {
+     "group": "Normal blood pressure",
+     "finding": "About 2 points lower in the same review, which is hard to notice."
     },
     {
      "group": "Healthy adults 60 to 75",
@@ -305,7 +323,7 @@
      "year": 2021,
      "journal": "Nutrients",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "particularly in a subgroup of hypertensive patients",
      "funding_or_coi": null
     },
@@ -334,7 +352,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2025 review of 9 spirulina trials found a drop in the bottom number but no clear one in the top. A review of overweight adults found the same. Two newer placebo trials found no overall drop: 120 healthy older adults over 6 months, and overweight adults eating spirulina in a yogurt-like dessert for 8 weeks.",
+   "counter_evidence": "A 2025 review that pooled 3 spirulina trials found a drop in the bottom number but no clear one in the top. A review of overweight adults found the same. Two newer placebo trials found no overall drop: 120 healthy older adults over 6 months, and overweight adults eating spirulina in a yogurt-like dessert for 8 weeks.",
    "counter_sources": [
     {
      "pmid": "40289965",
@@ -393,8 +411,8 @@
    "applies_to": null,
    "effect": "trivial",
    "direction": "improves",
-   "studies": 13,
-   "studies_basis": "The 13 trials pooled for HDL in Fu 2025, all in overweight adults. The size in mg/dL comes from a bigger 2025 review of 35 trials. It may include one small trial that now carries a journal warning about its data.",
+   "studies": 10,
+   "studies_basis": "Fu 2025 pooled 13 trials for HDL, all in overweight adults. 3 of them weren't randomized, so 10 are counted, and that's a minimum. The size in mg/dL comes from a bigger 2025 review of 35 trials. That one may include a small trial that now carries a journal warning about its data.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -415,7 +433,7 @@
     }
    ],
    "dose": "1 to 10 g a day",
-   "duration": "2 to 12 months",
+   "duration": "6 weeks to 6 months",
    "plain_english": "Spirulina raises HDL, the \"good\" cholesterol, by about 2 points. That's too little to matter for your health.",
    "sources": [
     {
@@ -457,7 +475,8 @@
      "finding_quote": "Serum lipid and glucose concentrations, and blood pressure were also not altered.",
      "funding_or_coi": null
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "blood-glucose",
@@ -473,14 +492,14 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Fasting sugar fell clearly across 8 trials, but 3 of them weren't randomized, the review calls their quality low, and the 3-month sugar average (HbA1c) didn't clearly change. Two newer trials split.",
+   "grade_reason": "Fasting sugar fell clearly across 8 trials, but 3 of them weren't randomized and the review calls their quality low. The 3-month sugar average (HbA1c) didn't clearly change when the trials were pooled. Two newer trials split.",
    "safety_label": null,
-   "effect_number": "Fasting blood sugar -17.88 mg/dL (95% CI -26.99 to -8.78), 334 people with type 2 diabetes. HbA1c: no clear change. In overweight adults, 9 trials: SMD -0.26 (95% CI -0.75 to 0.23), no clear change.",
-   "real_life": "A fasting sugar of 160 might drop to about 142. The 3-month average is what doctors go by, and it hasn't clearly moved.",
+   "effect_number": "Fasting blood sugar -17.88 mg/dL (95% CI -26.99 to -8.78), 334 people with type 2 diabetes. HbA1c: no clear change. One newer trial of 60 people: HbA1c 1.43 points lower. In a 2025 review of 35 trials, mixed groups: fasting sugar -5.51 mg/dL (p = 0.001), rated low quality. In overweight adults, 9 trials: SMD -0.26 (95% CI -0.75 to 0.23), no clear change.",
+   "real_life": "A fasting sugar of 160 might drop to about 142. Doctors go by the 3-month average, and that didn't clearly move when the trials were pooled.",
    "groups": [
     {
      "group": "Type 2 diabetes",
-     "finding": "Fasting sugar about 18 mg/dL lower. One newer trial of 60 people found a clear drop, another of 40 found none."
+     "finding": "Fasting sugar about 18 mg/dL lower. One newer trial of 60 people saw fasting sugar and the 3-month average fall. Another of 40 saw no change."
     },
     {
      "group": "Overweight adults",
@@ -503,7 +522,7 @@
      "year": 2021,
      "journal": "Journal of diabetes and metabolic disorders",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "We found a significant reduction in fasting blood glucose (-17.88 mg/dl; 95% CI: -26.99, -8.78",
      "funding_or_coi": null
     },
@@ -530,6 +549,18 @@
      "read": "full_text",
      "finding_quote": "its overall impact on body composition and glycemic control appears limited",
      "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "40953712",
+     "doi": "10.1016/j.ctim.2025.103242",
+     "title": "Spirulina's impacts on cardiovascular health: Insights from a systematic meta-analysis of RCT.",
+     "first_author": "Shiri H",
+     "year": 2025,
+     "journal": "Complementary therapies in medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Based on GRADE analysis, LDL-C, FBG, and HbA1c had of low quality",
+     "funding_or_coi": "Funded by Tehran University of Medical Sciences."
     }
    ],
    "counter_evidence": "A 2023 trial of 40 people with type 2 diabetes found spirulina sauce didn't improve blood sugar control.",
@@ -744,7 +775,7 @@
    "effect": "small",
    "direction": "improves",
    "studies": 2,
-   "studies_basis": "Counted by hand: 1 trial against placebo and 1 against an allergy pill. We searched two research databases and found no third one.",
+   "studies_basis": "Counted by hand: 1 trial against placebo and 1 against an allergy pill. A third trial, Mao 2005, checked only immune signals in the blood, not symptoms, so it isn't counted.",
    "counted_trials": [
     {
      "pmid": "18343939",
@@ -762,9 +793,9 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Both trials favor spirulina, but there are only two. The summary of the placebo trial doesn't say how big the gain was, and the other had no placebo group.",
+   "grade_reason": "Both trials favor spirulina, but there are only two, and one of them had no placebo group.",
    "safety_label": null,
-   "effect_number": "Against cetirizine 10 mg a day, after 2 months, 53 people, scored 0 to 5: runny nose 0.96 vs 1.63, blocked nose 1.46 vs 2.15, loss of smell 0.81 vs 1.44. Sneezing and itching: no clear difference. Against placebo: runny nose, sneezing, congestion and itching all better (p < 0.001).",
+   "effect_number": "Against cetirizine 10 mg a day, after 2 months, 53 people, scored 0 to 5: runny nose 0.96 vs 1.63, blocked nose 1.46 vs 2.15, loss of smell 0.81 vs 1.44. Sneezing and itching: no clear difference. Against placebo: runny nose, sneezing, congestion and itching all better (p < 0.001). A 2026 review put that gap at 3.60 points (95% CI 3.02 to 4.18) on a symptom scale, without giving the range of the scale.",
    "real_life": "Less dripping and a clearer nose, not a cure.",
    "groups": [
     {
@@ -803,6 +834,30 @@
      "read": "full_text",
      "finding_quote": "no significant changes were observed regarding the prevalence of sneezing (P = 0.096) and nasal itching (P = 0.099) between the two groups",
      "funding_or_coi": "None declared. No funding."
+    },
+    {
+     "pmid": "43114303",
+     "doi": "10.1186/s12906-026-05571-4",
+     "title": "Active substances of plants in the treatment of allergic rhinitis: a systematic review and network meta-analysis.",
+     "first_author": "Fan R",
+     "year": 2026,
+     "journal": "BMC complementary medicine and therapies",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Compared with placebo, Spirulina [MD = 3.60, 95% CI= (3.02,4.18)]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15857205",
+     "doi": "10.1089/jmf.2005.8.27",
+     "title": "Effects of a Spirulina-based dietary supplement on cytokine production from allergic rhinitis patients.",
+     "first_author": "Mao TK",
+     "year": 2005,
+     "journal": "Journal of medicinal food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "we evaluated the impact of a Spirulina-based dietary supplement (Earthrise Nutritionals, Inc., Irvine, CA) on patients with allergic rhinitis by assessing the production of cytokines",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "In the trial against cetirizine, sneezing and itching were no different.",
@@ -2072,8 +2127,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 3,
-   "studies_basis": "Counted by hand: the 3 placebo trials that scored low mood.",
+   "studies": 4,
+   "studies_basis": "Counted by hand: the 4 controlled trials that scored low mood.",
    "counted_trials": [
     {
      "pmid": "40051605",
@@ -2089,6 +2144,11 @@
      "pmid": "41657534",
      "who": "Asadolah-Poor-Kashi 2026, 50 men on methadone treatment",
      "result": "none"
+    },
+    {
+     "pmid": "43200976",
+     "who": "Clay 2026, healthy young adults",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -2096,7 +2156,7 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "All three trials found no difference from placebo, but they're small.",
+   "grade_reason": "All four trials found no difference from the comparison group, but they're small.",
    "safety_label": null,
    "effect_number": "Depression score after 8 weeks: 2.70 vs 3.60 on placebo in 66 adults with depression, no clear difference.",
    "real_life": "Adults with depression improved on spirulina, but they improved on placebo too.",
@@ -2112,11 +2172,15 @@
     {
      "group": "Men on methadone treatment",
      "finding": "No change after 12 weeks."
+    },
+    {
+     "group": "Healthy young adults",
+     "finding": "No difference from the control group after 8 weeks."
     }
    ],
    "dose": "1 to 2 g a day",
    "duration": "8 to 12 weeks",
-   "plain_english": "Spirulina hasn't lifted low mood. All three trials found no difference from placebo. If you're struggling, talk to a doctor.",
+   "plain_english": "Spirulina hasn't lifted low mood. None of the four small trials found a difference from the comparison group. If you're struggling, talk to a doctor.",
    "sources": [
     {
      "pmid": "40051605",
@@ -2153,6 +2217,18 @@
      "read": "abstract",
      "finding_quote": "no significant effects were observed for the depression, sexual function, craving, and cognitive performance measures between the two groups",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "43200976",
+     "doi": "10.3389/fnut.2026.2019716",
+     "title": "Spirulina supplementation is associated with mood and cognitive function in healthy adults: a pilot trial.",
+     "first_author": "Clay K",
+     "year": 2026,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no significant group-by-time interactions for any of the outcome variables",
+     "funding_or_coi": "Authors declare no conflicts of interest."
     }
    ],
    "counter_evidence": "none found after searching: spirulina depression; spirulina mood; spirulina mental health",
@@ -2573,7 +2649,7 @@
     },
     {
      "group": "Small French farms",
-     "finding": "All 623 samples ended up within the limit. Four first tested over it and came in lower on a more exact retest."
+     "finding": "All 623 samples ended up within the limit. Four first tested over it and came in lower on a more exact retest, which can miss some forms of the toxin."
     },
     {
      "group": "Klamath Lake blue-green algae (AFA)",
@@ -2915,7 +2991,7 @@
   "upper_limit": "We found no official upper limit. Trials mostly used 1 to 8 g a day, and one ran for 12 months. A US Pharmacopeia panel reviewed 31 side effect reports and gave spirulina a Class A safety rating, which lets it into the US quality standards. More powder also means more of any metal or toxin in it, so there's no reason to go past what trials used.",
   "side_effects": "Most people do fine, and a 2025 review of 23 trials saw no serious problems. The usual complaints are diarrhea, nausea, stomach pain and skin rash. Rare cases include severe allergic reactions, muscle breakdown and one blistering skin reaction. Get medical help for a blistering rash, or for muscle pain or weakness with dark urine.",
   "interactions": "Drugs that calm the immune system are the main worry, because spirulina may stir it up. That's a caution, not a reported harm. The same goes for blood thinners: we found no case of a problem, but in lab tests the blue pigment slowed the cells that clot blood, and one hospital trial kept out people on warfarin, so ask first. Two weeks of a blue pigment extract didn't change clotting tests in 24 people. In 6 healthy men, it didn't change how the body cleared a test drug that uses the same liver pathway as many medicines.",
-  "talk_to_clinician_first": "If you have an autoimmune disease, skip it unless your doctor agrees. Five people had dermatomyositis or a blistering skin disease such as pemphigus start or flare after taking it. With lupus it's a precaution: we found no case. With phenylketonuria (PKU) it's also a precaution: skip it because its protein contains phenylalanine, though we found no reported harm. If you're pregnant, ask first. Studies with about 1,000 pregnant women looked at hemoglobin, and in the largest, 460 of them took 1.5 g a day from week 28. Their summaries don't say how the babies did or whether anyone had side effects, so they don't show it's safe. A US government database lists no safety data for breastfeeding. Also ask first if you have kidney disease or a weak immune system, since some products carried harmful bacteria.",
+  "talk_to_clinician_first": "If you have an autoimmune disease, skip it unless your doctor agrees. Five people had dermatomyositis or a blistering skin disease such as pemphigus start or flare after taking it. One of them also took AFA, a different algae. With lupus it's a precaution: we found no case. With phenylketonuria (PKU) it's also a precaution: skip it because its protein contains phenylalanine, though we found no reported harm. If you're pregnant, hold off unless your doctor agrees. Studies with about 1,000 pregnant women looked at hemoglobin, and in the largest, 460 of them took 1.5 g a day from week 28. Their summaries don't say how the babies did or whether anyone had side effects, so they don't show it's safe. One newborn had very high calcium after the mother took a supplement containing spirulina, and a survey of 447 pregnant women linked spirulina to low fluid around the baby. Neither proves spirulina was the cause. A US government database lists no safety data for breastfeeding. Also ask first if you have a weak immune system, since some products carried harmful bacteria, or kidney failure, since one hospital trial kept those patients out.",
   "sources": [
    {
     "pmid": "21793723",
@@ -3059,6 +3135,30 @@
     "type": "RCT",
     "read": "abstract",
     "finding_quote": "The study was conducted among 920 women, evenly distributed among the groups.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21842336",
+    "doi": "10.1007/s00228-011-1113-5",
+    "title": "Severe neonatal hypercalcemia related to maternal exposure to nutritional supplement containing Spirulina.",
+    "first_author": "Moulis G",
+    "year": 2012,
+    "journal": "European journal of clinical pharmacology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Severe neonatal hypercalcemia related to maternal exposure to nutritional supplement containing Spirulina",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27863606",
+    "doi": "10.1016/j.ctcp.2016.09.005",
+    "title": "Use of complementary and alternative medicine in pregnancy and its impact on obstetric outcome.",
+    "first_author": "Yusof J",
+    "year": 2016,
+    "journal": "Complementary therapies in clinical practice",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "spirulina was significantly associated with oligohydramnios (p = 0.04)",
     "funding_or_coi": null
    },
    {
@@ -3277,39 +3377,33 @@
  ],
  "proposed_claims": [
   {
-   "name": "Hay Fever",
-   "why": "No approved claim name fits. Would grade C, small, improves, 2 trials. Cingi 2008 (PMID 18343939, placebo-controlled): runny nose, sneezing, congestion and itching all better, p < 0.001. Nourollahian 2020 (PMID 32773785, 53 people, 2 g a day against cetirizine 10 mg for 2 months, single-blind, no placebo): runny nose 0.96 vs 1.63 and blocked nose 1.46 vs 2.15 on a 0 to 5 scale, sneezing and itching no different."
-  },
-  {
    "name": "Autoimmune Flares",
    "why": "Safety. Five case reports in de Carvalho 2025 (PMID 40087772). It's the main reason some people should avoid spirulina, and for now it sits only in the safety section. Would grade Caution, 0 trials."
   }
  ],
  "unsure": [
   "SAFETY: PKU. A caution, not reported harm. No PubMed case was found. The advice rests on spirulina containing phenylalanine (Gromek 2024) and on a COVID-19 trial that excluded people with PKU (Aghasadeghi 2024). Harvard Health and Mount Sinai say the same in search snippets, but both sites were blocked, so they aren't cited.",
-  "SAFETY: pregnancy. Niang 2017 (920 women, half on spirulina and half on iron with folic acid) and Gunawan 2026 (4 studies, 1,070 women) were read as abstracts, because both journals' sites were blocked. The abstracts report hemoglobin only. The full papers could mention side effects or birth outcomes. The 1,070 is everyone in those studies, not everyone who took spirulina. MedlinePlus advises avoiding blue-green algae in pregnancy (search snippet only, site blocked). A 2012 letter on high calcium in a newborn (PMID 21842336) has no abstract, so it stays off the page.",
+  "SAFETY: pregnancy. Niang 2017 (920 women, half on spirulina and half on iron with folic acid) and Gunawan 2026 (4 studies, 1,070 women) were read as abstracts, because both journals' sites were blocked. The abstracts report hemoglobin only. The full papers could mention side effects or birth outcomes. The 1,070 is everyone in those studies, not everyone who took spirulina. The newborn with high calcium (Moulis 2012, PMID 21842336) is known from its title and index terms only: the product, dose and other ingredients weren't seen. The link to low fluid (Yusof 2016, PMID 27863606, 447 women in Malaysia) is one survey that tested many products at once, p = 0.04.",
   "SAFETY: blood thinners. A caution, not reported harm. No case was found. Lab work shows phycocyanin slows platelets (Hsiao 2005), a 2-week trial of a phycocyanin extract found no change in clotting (Jensen 2016), and nobody in either took a blood thinner.",
   "SAFETY: autoimmune disease. All five cases were dermatomyositis, pemphigus or pemphigoid. A PubMed search for spirulina and lupus gave 5 papers and no case. A 2021 review (Bax, PMID 32553683) links immune-stimulating herbs as a group to lupus flares, and a 2025 review (Weiner, PMID 41475897) puts spirulina among the 15 with the strongest immune-stimulating evidence.",
   "SAFETY: liver toxins. Roy-Lachapelle 2017 contradicts itself: the abstract says 8 of 18 products were over the daily limit, but its Table 2, text and conclusion say 8 had some toxin and 4 were over (spirulina no. 11 at 104%; AFA nos. 15, 16 and 17 at 683%, 188% and 138%). The table is used. All limits there assume a 60 kg adult at the label's top dose. Rhoades 2023 used ELISA only. Pinchart 2023 got lower values from UHPLC-MS/MS than from ELISA on the same batches.",
   "SAFETY: LiverTox (PMID 31643635) was read as its abstract in OpenAlex; the chapter was blocked. The published liver case (Iwasa 2002, PMID 12492223) has no abstract.",
   "SAFETY: the severe skin reaction (Stevens-Johnson syndrome, PMID 20527277) was in a person with Cushing's disease one week after a product described as from seaweed. One uncertain case.",
-  "SAFETY: the 1.32 mg/kg lead maximum and the 3 mg/kg limit come from Masten Rutar 2022 (EU limits). The US has no matching limit in our sources.",
   "Expression of concern: Mazloomi 2022 (fatty liver, PMID 35154670; notice PMID 39901988, reason not readable). It is in Casas-Agustench 2025 (blood pressure: -3 mmHg on both spirulina and placebo) and in Lak 2025 (weight; its leave-one-out test names only Miczke and Yousefi as changing the result). It is not in Fu 2025, whose full text and reference list don't name it, nor in Machowiec 2021 or Hatami 2021, which are older. Shiri 2025 (both papers) could be read only as abstracts, so whether it is in them is unknown. It is not in any count here.",
-  "Shiri 2025 (35 trials) is abstract only, so its trial count per outcome and its confidence intervals are unknown. Counts for blood fats come from Fu 2025 (13 trials for each fat, all in overweight adults).",
-  "LDL Cholesterol C against Triglycerides B is a close call. Both have a clear pooled drop, a wide spread between reviews and one null review (Pinto-Leite 2025). Shiri rates LDL low and triglycerides moderate; Fu rates them the other way round. At moderate consistency LDL would be a B.",
-  "Blood Pressure: Machowiec 2021 lists Miczke as 80 people, though the trial had 40, and includes a phycocyanin extract trial (Jensen 2016) and one with no placebo (Lee 2008).",
+  "Shiri 2025 (35 trials) is abstract only, so its trial count per outcome and its confidence intervals are unknown. Counts for blood fats come from Fu 2025: 13 trials for each fat, 3 of them listed as not randomized (Mani, Rostami, Bandarrigi), so 10.",
+  "LDL Cholesterol C against Triglycerides B is a close call. Both have a clear pooled drop, a wide spread between reviews (LDL about 8 to 41 mg/dL, triglycerides about 15 to 44) and one null review (Pinto-Leite 2025, 6 spirulina trials). Shiri rates LDL low and triglycerides moderate; Fu rates them the other way round. At moderate consistency LDL would be a B; at low consistency triglycerides would be a C.",
+  "Blood Pressure: Machowiec 2021 lists Miczke as 80 people, though the trial had 40, and includes a phycocyanin extract trial (Jensen 2016) and one with no placebo (Lee 2008). Pinto-Leite 2025 pooled 9 spirulina trials in all, but only 3 with blood pressure (Lee 2008, Jensen 2016, Miczke 2016).",
   "Endurance: 10 of 14 trials found nothing (71%), so it is 'none'. Counting Lu 2006 and Johnson 2016 as benefits would still leave 71% null. A master's thesis (Zhang 2023, 20 football players, extract 3 g a day for 8 weeks) appears in Wei 2026 only as 'up', with no comparison against the control group, so it is not counted. One more gain would leave 10 of 15. Liu 2019 and Özkasap 2023 were read as abstracts.",
-  "Repeated sprints: one trial only (Gurney 2022), so it is described under Endurance.",
   "Muscle Damage: Wei 2026 pools all algae (-0.78). Only its spirulina subgroup is used (SMD -0.39, no interval in the text). A boxers' thesis (Castro Zamora 2018, no DOI) reports creatine kinase rising later on spirulina and is not counted.",
   "Body Weight: Shariat 2019 and Zeinalian 2017 have the same 56 people, ages and BMI in Lak 2025's table. Miczke is listed as 80 people, though the trial had 40, and its abstract contradicts itself on weight.",
   "Body Fat: Lak 2025 gives 8 study arms and no list of trials in the text. Its table shows at most 2 arms per trial, which gives the floor of 4.",
-  "Blood Glucose: five of Hatami's 8 trials were randomized and two were blinded. Its full text was blocked this time. Hatami prints an HDL change with the wrong sign, so its HDL figure is not used.",
+  "Blood Glucose: five of Hatami's 8 trials were randomized and two were blinded (read in full). Hatami prints an HDL change with the wrong sign, so its HDL figure is not used.",
   "Cognition: Choi 2022 (extract) is counted on its overall MoCA-K score, +1.58 vs +1.49, p = 0.75. It beat placebo on 1 of 6 visual learning scores and on visual working memory (p = 0.007 and 0.024), which is memory, so that stays a group line. With the approved name Memory it would be a D with 1 trial. Karimi 2025 found no change in self-rated thinking on a quality of life form and is not counted.",
   "Insulin Sensitivity: Shiri 2025 gives HOMA-IR -0.68 but no trial count could be read, so there is no row.",
   "Rows taken out as too thin for a buyer: IBS Symptoms (1 trial, Nasab 2025, PMID 40259354) and Quality of Life (3 trials in patients). Memory, Muscle Soreness and Artery Stiffness are now lines inside Cognition, Muscle Damage and Blood Pressure.",
   "A 2025 trial in healthy adults (DOI 10.1186/s41110-025-00386-8, Nutrire) reports better blood fats and lean mass by its title. No abstract or full text could be read, so it is not counted.",
   "The greens powder page has no warning on autoimmune disease, PKU or microcystins, though blends contain spirulina. That file belongs to another writer.",
-  "Retraction check: no retraction among the sources used."
+  "Depression Symptoms and Anxiety count Clay 2026 through its mood questionnaire (depression and tension scales). Its control group was not described as a placebo group in the parts read."
  ],
  "search_log": [
   {
