@@ -477,7 +477,7 @@
   {
    "id": "c6 (F6)",
    "verdict": "confirmed",
-   "why": "The fix is in the file. Taken from the reviewer's and fixer's full reading; I did not reopen this trial.",
+   "why": "Abstract read: 119 adults analyzed, 6 g a day cut the main fatigue score more than placebo (-6.41 against -2.23, adjusted p = 0.024), 3 g did not, and the second fatigue score failed the correction. The page's fix is in the file.",
    "evidence_pmids": [
     "42942946"
    ]
@@ -504,7 +504,7 @@
   {
    "id": "c9, c10, c11 (F9)",
    "verdict": "confirmed",
-   "why": "The trials are in counted_trials and the counts add up: strength 11, endurance 20, muscle mass 9. I checked the sums, not the two papers.",
+   "why": "Both abstracts read: Córdova-Martínez 2022 found no effect on strength or endurance and no body change; Irandoust 2022 found no difference in lean mass. Both are in counted_trials as no effect, and the counts add up: strength 11, endurance 20, muscle mass 9.",
    "evidence_pmids": [
     "35337088",
     "36571754"
@@ -513,8 +513,10 @@
   {
    "id": "F11 to F15",
    "verdict": "confirmed",
-   "why": "Low-severity wording fixes are in the file.",
-   "evidence_pmids": []
+   "why": "Low-severity wording fixes are in the file. Eken 2026 abstract read.",
+   "evidence_pmids": [
+    "42783813"
+   ]
   },
   {
    "id": "F16",
