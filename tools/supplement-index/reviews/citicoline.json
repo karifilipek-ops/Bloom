@@ -1,0 +1,75 @@
+{
+ "slug": "citicoline",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": "Attention tests: McGlade 2012 and 2019 and Al-Kuraishy better than placebo; Knott 2015 helped low scorers and hurt high scorers; Nakazaki's three attention tests found nothing. Cochrane 2005 found no attention effect."
+  },
+  {
+   "claim": "Memory",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": "Nakazaki 2021 missed its main outcome (Spatial Span) and won on two secondary ones; Spiers 1996 only in low scorers; Alvarez 1997 tiny and open label; EFSA 2024 found no cause and effect."
+  },
+  {
+   "claim": "Reaction Time",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": "Al-Kuraishy 2020 (badly reported) and Knott's single-dose trial."
+  },
+  {
+   "claim": "Mood",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": "One trial against no pill, not placebo."
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": "2 of 5 trials beat placebo, all in people with depression, bipolar disorder or addiction."
+  },
+  {
+   "claim": "Dementia",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": "The placebo-controlled oral trials (Cohen 2003, Alvarez 1999) were essentially negative; the pooled benefit rests on non-randomized studies."
+  },
+  {
+   "claim": "Stroke",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 11,
+   "why_if_different": "Cochrane 2020: 10 trials, no difference in death, disability or recovery; Agarwal 2022 the same. Several used injections."
+  },
+  {
+   "claim": "Eye Pressure",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": "Lanza 2019 and Anton 2022: no change in eye pressure from oral citicoline."
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}
