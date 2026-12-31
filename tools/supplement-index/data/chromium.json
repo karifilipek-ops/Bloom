@@ -22,9 +22,13 @@
    "grade_override": null,
    "grade_reason": "Reviews disagree. Several, the largest included, find a drop in people with type 2 diabetes. One finds none at all, and another finds no change in fasting sugar. Only 7 of the 26 trials we counted beat the comparison group, and the bigger drops tend to come from weaker studies.",
    "safety_label": null,
-   "effect_number": "Type 2 diabetes: fasting glucose -19.0 mg/dL (95% CI -36.2 to -1.9; 28 trials, I2 99.8%) and HbA1c -0.71 points (-1.19 to -0.23) in Asbaghi 2020. Other reviews: about -18 mg/dL (-0.99 mmol/L, 28 trials, Huang 2018), no clear change in fasting glucose but lower HbA1c (10 trials, Zhao 2022), and SMD 0.02 (-0.12 to 0.16; 16 trials, with or without diabetes, Bailey 2014). Overweight people: -1.60 mg/dL (-3.28 to 0.07).",
+   "effect_number": "Type 2 diabetes: fasting glucose -19.0 mg/dL (95% CI -36.2 to -1.9; 28 trials, I2 99.8%) and HbA1c -0.71 points (-1.19 to -0.23) in Asbaghi 2020. Other reviews: about -18 mg/dL (-0.99 mmol/L, 28 trials, Huang 2018), no clear change in fasting glucose but lower HbA1c (10 trials, Zhao 2022), and SMD 0.02 (-0.12 to 0.16; 16 trials, with or without diabetes, Bailey 2014). Overweight people: -1.60 mg/dL (-3.28 to 0.07). Xia 2023, comparing many vitamins and minerals in type 2 diabetes (170 trials, 14,223 people): chromium ranked first for fasting glucose, low to very low certainty.",
    "real_life": "Reviews put the average drop near 19 mg/dL in type 2 diabetes, but most single trials didn't beat placebo. You might see nothing.",
    "groups": [
+    {
+     "group": "Type 2 diabetes, next to other vitamins and minerals",
+     "finding": "A 2023 review of 170 trials ranked chromium first for lowering fasting sugar, but called the proof weak."
+    },
     {
      "group": "Normal blood sugar",
      "finding": "Not much to expect. A review of 41 trials found no benefit in people without diabetes. A newer review of 64 trials did see lower fasting sugar in them, but its text doesn't say by how much."
@@ -176,6 +180,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Fasting blood glucose (FBG) ([WMD]: -1.60 mg/dl; 95 % [CI]: -3.28, 0.07; p = 0.06)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36638933",
+     "doi": "10.1016/j.phrs.2023.106647",
+     "title": "Comparative effects of vitamin and mineral supplements in the management of type 2 diabetes in primary care: A systematic review and network meta-analysis of randomized controlled trials.",
+     "first_author": "Xia J",
+     "year": 2023,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Low to very low certainty evidence established chromium supplements as the most effective in reducing fasting blood glucose levels and homeostasis model assessment of insulin resistance",
      "funding_or_coi": null
     }
    ],
@@ -576,7 +592,7 @@
    "grade_override": null,
    "grade_reason": "Pooled reviews find a gain, but only 6 of the 23 trials we counted beat the comparison group. Most of the good results are in people with diabetes, PCOS or fatty liver, and two of the six wins come from a research group with other papers under a formal warning. Most trials that used the most careful insulin tests found no change.",
    "safety_label": null,
-   "effect_number": "HOMA-IR, a score of insulin resistance: -1.53 (95% CI -2.35 to -0.72) in type 2 diabetes and -0.26 (-0.48 to -0.03) in overweight people, which is under the line we count as worth having.",
+   "effect_number": "HOMA-IR, a score of insulin resistance: -1.53 (95% CI -2.35 to -0.72) in type 2 diabetes and -0.26 (-0.48 to -0.03) in overweight people, which is under the line we count as worth having. Xia 2023, comparing many vitamins and minerals in type 2 diabetes (170 trials, 14,223 people): chromium ranked first for HOMA-IR, low to very low certainty.",
    "real_life": "In type 2 diabetes the average gain is worth having, but it isn't reliable. In healthy people, expect nothing.",
    "groups": [
     {
@@ -589,7 +605,7 @@
     },
     {
      "group": "Type 2 diabetes",
-     "finding": "Better on average when trials are pooled, but the largest careful trial, 137 people, found no clear change."
+     "finding": "Better on average when trials are pooled, but the largest careful trial, 137 people, found no clear change. A 2023 review of 170 trials ranked chromium first among vitamins and minerals here, but called the proof weak."
     }
    ],
    "dose": "50 to 1,000 mcg a day",
@@ -654,6 +670,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Chromium picolinate is useful in PCOS to reduce IR and stimulate ovulation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36638933",
+     "doi": "10.1016/j.phrs.2023.106647",
+     "title": "Comparative effects of vitamin and mineral supplements in the management of type 2 diabetes in primary care: A systematic review and network meta-analysis of randomized controlled trials.",
+     "first_author": "Xia J",
+     "year": 2023,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Low to very low certainty evidence established chromium supplements as the most effective in reducing fasting blood glucose levels and homeostasis model assessment of insulin resistance",
      "funding_or_coi": null
     }
    ],

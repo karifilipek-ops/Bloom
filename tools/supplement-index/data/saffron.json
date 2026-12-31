@@ -1623,9 +1623,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The average loss is tiny and only just clear of zero. The authors say it depends on a few trials and that failed trials may be missing. Two older reviews found no clear weight loss.",
+   "grade_reason": "The average loss is tiny and only just clear of zero. The authors say it depends on a few trials and that failed trials may be missing. Three older reviews found no clear weight loss, and one found about 3 pounds.",
    "safety_label": null,
-   "effect_number": "1.09 kg (2.4 lb) lower than placebo (95% CI 0.02 to 2.16 kg). Waist: 1.14 cm (about half an inch) smaller (0.23 to 2.05). An older review: 0.32 kg lower (3.15 lower to 2.51 higher), not clear.",
+   "effect_number": "1.09 kg (2.4 lb) lower than placebo (95% CI 0.02 to 2.16 kg). Waist: 1.14 cm (about half an inch) smaller (0.23 to 2.05). An older review: 0.32 kg lower (3.15 lower to 2.51 higher), not clear. A 2022 review of 12 trials, 841 people: 0.12 kg lower (0.82 lower to 0.58 higher), not clear. A 2019 review: 1.29 kg lower (0.44 to 2.14).",
    "real_life": "About 2 pounds, on average. Many people wouldn't see it on their own scale.",
    "groups": [
     {
@@ -1676,9 +1676,21 @@
      "read": "abstract",
      "finding_quote": "Saffron supplementation failed to change any glycemic marker",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "30502528",
+     "doi": "10.1016/j.phrs.2018.11.038",
+     "title": "Clinical evidence on the effects of saffron (Crocus sativus L.) on cardiovascular risk factors: A systematic review meta-analysis.",
+     "first_author": "Pourmasoumi M",
+     "year": 2019,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "body weight (-1.29 kg; 95% CI: -2.14 to -0.44; I^2^ = 70%)",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two earlier reviews found no clear effect on weight. The 2026 review also warns about missing failed trials.",
+   "counter_evidence": "Three earlier reviews found no clear effect on weight. The 2026 review also warns about missing failed trials.",
    "counter_sources": [
     {
      "pmid": "35866520",
@@ -1714,6 +1726,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "publication bias for BW, and the fragility of the weight effect in sensitivity analyses",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36570145",
+     "doi": "10.3389/fnut.2022.1055517",
+     "title": "The effects of saffron supplementation on cardiovascular risk factors in adults: A systematic review and dose-response meta-analysis.",
+     "first_author": "Zamani M",
+     "year": 2022,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Overall, we observed no significantly different change in weight (WMD = −0.12 kg, 95%CI: −0.82, 0.58; P = 0.732",
      "funding_or_coi": null
     }
    ]
@@ -2747,9 +2771,9 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The reviews all find a drop in the top number, but they disagree on whether it's under 1 point or more than 7. The main one rates its own evidence very weak, and all its trials were done in Iran.",
+   "grade_reason": "Most reviews find a drop in the top number, but they disagree on whether it's under 1 point or more than 7. The main one rates its own evidence very weak, and all its trials were done in Iran.",
    "safety_label": null,
-   "effect_number": "Top number: 3.42 mmHg lower (95% CI 1.04 to 5.80), with no clear change in the bottom number. A 2021 review of 8 trials found just 0.65 lower (0.18 to 1.12).",
+   "effect_number": "Top number: 3.42 mmHg lower (95% CI 1.04 to 5.80), with no clear change in the bottom number. A 2021 review of 8 trials found just 0.65 lower (0.18 to 1.12). A 2025 review of 9 trials, 462 people with metabolic syndrome or related problems: 1.15 lower (0.64 to 1.66); without one trial, 2.47 lower (5.22 lower to 0.29 higher), not clear.",
    "real_life": "A top number of 140 might come down to about 137, or barely move.",
    "groups": [
     {
@@ -2758,7 +2782,7 @@
     },
     {
      "group": "Metabolic syndrome and related problems",
-     "finding": "Another 2024 review found it 7.49 points lower (3.30 to 11.67)."
+     "finding": "A 2024 review found the top number 7.49 points lower (3.30 to 11.67). A 2025 review found just 1.15 points (0.64 to 1.66)."
     },
     {
      "group": "At very high doses",
@@ -2767,7 +2791,7 @@
    ],
    "dose": "Trials ranged from 15 mg to 1 g a day. Don't go near the top of that on your own",
    "duration": "1 to 12 weeks",
-   "plain_english": "Saffron may lower blood pressure a little. Across adults in general the drop is somewhere between under 1 point and about 3. In people with diabetes or metabolic problems, two reviews found more, about 5 to 7 points. If you take blood pressure medicine, tell your doctor before you add it, and stay away from big doses. Don't swap your medicine for it.",
+   "plain_english": "Saffron may lower blood pressure a little. Across adults in general the drop is somewhere between under 1 point and about 3. In people with diabetes or metabolic problems, two reviews found more, about 5 to 7 points, but a newer one found about 1. If you take blood pressure medicine, tell your doctor before you add it, and stay away from big doses. Don't swap your medicine for it.",
    "sources": [
     {
      "pmid": "36570145",
@@ -2818,7 +2842,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2021 review of 8 trials, all from Iran, found a drop of less than 1 point.",
+   "counter_evidence": "A 2021 review of 8 trials, all from Iran, found a drop of less than 1 point. A 2025 review found about 1 point, and the drop was no longer clear once one trial was taken out. A 2019 review found no clear drop in the top number.",
    "counter_sources": [
     {
      "pmid": "34444896",
@@ -2830,6 +2854,30 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "systolic blood pressure (weighted mean difference (WMD): -0.65 mmHg; 95% CI: -1.12 to -0.18, p = 0.006)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39931766",
+     "doi": "10.1002/ptr.8421",
+     "title": "Effects of Saffron Supplementation on Glycolipid Metabolism and Blood Pressure in Patients With Metabolic Syndrome and Related Disorders: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Zhang X",
+     "year": 2025,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "systolic blood pressure (SBP) (WMD: −1.15 mmHg; 95% CI: −1.66, −0.64; p < 0.001",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30502528",
+     "doi": "10.1016/j.phrs.2018.11.038",
+     "title": "Clinical evidence on the effects of saffron (Crocus sativus L.) on cardiovascular risk factors: A systematic review meta-analysis.",
+     "first_author": "Pourmasoumi M",
+     "year": 2019,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis did not reveal any significant change in lipid profile, fasting insulin, systolic blood pressure and body mass index following saffron consumption.",
      "funding_or_coi": null
     }
    ]
@@ -2848,14 +2896,14 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "One review found a small drop and rated its own evidence very weak. Two others, including a newer one, found no change. All the trials behind the drop were done in Iran.",
+   "grade_reason": "One review found a small drop and rated its own evidence very weak. Most other reviews, newer ones included, found no clear change. All the trials behind the drop were done in Iran.",
    "safety_label": null,
-   "effect_number": "6.71 mg/dL lower (95% CI 2.91 to 10.51).",
+   "effect_number": "6.71 mg/dL lower (95% CI 2.91 to 10.51). Not clear in other reviews: 1.77 lower (5.99 lower to 2.45 higher; 2024, diabetes or prediabetes); 1.52 lower (5.66 lower to 2.62 higher; 2025, metabolic syndrome); 2.30 lower (11.73 lower to 7.13 higher; 2019).",
    "real_life": "An LDL of 140 might come down to about 133, if it moves at all.",
    "groups": [],
    "dose": "Mostly 15 to 400 mg a day",
    "duration": "Mostly 4 to 12 weeks",
-   "plain_english": "Saffron might nudge \"bad\" cholesterol down a little, but the reviews disagree. If your doctor wants your LDL lower, this isn't the tool for it.",
+   "plain_english": "Saffron might nudge \"bad\" cholesterol down a little, but most reviews found no clear change. If your doctor wants your LDL lower, this isn't the tool for it.",
    "sources": [
     {
      "pmid": "36570145",
@@ -2870,7 +2918,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2019 review and a 2025 review found no clear change in LDL.",
+   "counter_evidence": "Reviews from 2019, 2024 and 2025 found no clear change in LDL. Two reviews of crocin, a main compound in saffron, found none either.",
    "counter_sources": [
     {
      "pmid": "31264281",
@@ -2894,6 +2942,66 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "no significant changes were observed for homeostatic model assessment for insulin resistance (HOMA-IR), triglyceride (TG), low-density lipoprotein cholesterol (LDL-C)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39593185",
+     "doi": "10.1186/s13098-024-01530-6",
+     "title": "Effects of saffron (Crocus sativus L.) supplementation on cardiometabolic Indices in diabetic and prediabetic overweight patients: a systematic review and meta-analysis of RCTs.",
+     "first_author": "Karim M",
+     "year": 2024,
+     "journal": "Diabetol Metab Syndr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "LDL (MD: - 1.77 mg/dL, 95% CI [- 5.99-2.45], P = 0.41)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31779990",
+     "doi": "10.1016/j.ctim.2019.07.017",
+     "title": "The effect of saffron supplementation on blood glucose and lipid profile: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Asbaghi O",
+     "year": 2019,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "no significant effect on LDL (WMD: -2.30 mg/dl; 95% CI: -11.73 to 7.13, P = 0.63)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30502528",
+     "doi": "10.1016/j.phrs.2018.11.038",
+     "title": "Clinical evidence on the effects of saffron (Crocus sativus L.) on cardiovascular risk factors: A systematic review meta-analysis.",
+     "first_author": "Pourmasoumi M",
+     "year": 2019,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis did not reveal any significant change in lipid profile, fasting insulin, systolic blood pressure and body mass index following saffron consumption.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32951748",
+     "doi": "10.1016/j.ctim.2020.102500",
+     "title": "The effect of crocin supplementation on lipid concentrations and fasting blood glucose: A systematic review and meta-analysis and meta-regression of randomized controlled trials.",
+     "first_author": "Naserizadeh SK",
+     "year": 2020,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Crocin supplements did not have any significant effect on serum TG (p = 0.144) levels, LDL-C (p = 0.161)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41304981",
+     "doi": "10.3390/ph18111735",
+     "title": "Is Crocin Effective in Modulating Blood Lipid Levels? An Updated Systematic Review and Meta-Analysis with Dose- and Time-Response Assessments.",
+     "first_author": "Laurindo LF",
+     "year": 2025,
+     "journal": "Pharmaceuticals (Basel)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Crocin did not improve LDL-C (0.2120, 95% CI: -0.0799 to 0.5040)",
      "funding_or_coi": null
     }
    ]

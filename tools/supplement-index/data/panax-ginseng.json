@@ -527,12 +527,12 @@
    "grade_override": null,
    "grade_reason": "7 of 9 small trials found a gain, 1 found it only for arousal and 1 found none. The two trials that gave women both ginseng and placebo in turn were the least impressive. When the menopause trials are combined, the gain could still be chance.",
    "safety_label": null,
-   "effect_number": "Women near or after menopause, pooled: SMD 0.31 (95% CI -0.30 to 0.92), 491 women, not significant. Men 40+: desire improved in 70% vs 47.83% on placebo (p = 0.0444).",
+   "effect_number": "Women near or after menopause, pooled: SMD 0.31 (95% CI -0.30 to 0.92), 491 women, not significant. Men 40+: desire improved in 70% vs 47.83% on placebo (p = 0.0444). Men with erection problems, 3 trials pooled: SMD 0.45 (0.22 to 0.67).",
    "real_life": "In men over 40 with low-testosterone symptoms, 70 in 100 said their desire improved, against 48 in 100 on placebo. In 23 younger women, ginseng and placebo helped equally.",
    "groups": [
     {
      "group": "Men with erection problems or low-testosterone symptoms",
-     "finding": "Two trials found better sex drive than placebo."
+     "finding": "Two trials found better sex drive than placebo. A 2026 review that pooled three trials in men with erection problems found the same."
     },
     {
      "group": "Men with trouble peeing or infertility",
@@ -650,6 +650,18 @@
      "read": "abstract",
      "finding_quote": "Oral administration of KRG extracts improved sexual arousal in menopausal women.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41696741",
+     "doi": "10.1016/j.jtcme.2025.11.001",
+     "title": "Herbal dietary supplements for erectile dysfunction: A systematic review and meta-analysis of randomized-controlled trials.",
+     "first_author": "Ho CY",
+     "year": 2026,
+     "journal": "Journal of traditional and complementary medicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "In subgroup analysis, ginseng had a significant positive effect compared to controls (pSMD = 0.45, 95 % CI: 0.22–0.67, I^2^ = 0 %)",
+     "funding_or_coi": "This study received no funding."
     }
    ],
    "counter_evidence": "A trial in 23 premenopausal women found the same gain on placebo. A 2022 review of trials in menopausal women found no clear effect on sexual function.",
@@ -1822,7 +1834,7 @@
    "grade_override": null,
    "grade_reason": "The average drop is small and leans on one trial. Take that trial out and the effect is no longer clear. Other pooled reviews disagree with each other.",
    "safety_label": null,
-   "effect_number": "Systolic: MD -3.23 mmHg (95% CI -4.19 to -2.27), 702 people. Without one trial: -0.88 (p = 0.40).",
+   "effect_number": "Systolic: MD -3.23 mmHg (95% CI -4.19 to -2.27), 702 people. Without one trial: -0.88 (p = 0.40). A 2024 review of ginseng, type not stated in the summary: -2.57 (-4.99 to -0.14).",
    "real_life": "The top number fell about 3 points on average. Without one trial, it's under 1 point.",
    "groups": [
     {
@@ -1900,6 +1912,18 @@
      "type": "other",
      "read": "full_text",
      "finding_quote": "One wk after quitting the ginseng product, the blood pressure was restored to its previous level",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39387709",
+     "doi": "10.1002/ptr.8339",
+     "title": "Effects of Ginseng Consumption on Cardiovascular Health Biomarkers in Adults: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Zhang XF",
+     "year": 2024,
+     "journal": "Phytotherapy research : PTR",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Ginseng consumption significantly reduced systolic blood pressure (SBP) (WMD = -2.57 mmHg, 95% CI = -4.99 to -0.14, p = 0.038)",
      "funding_or_coi": null
     }
    ],
@@ -2808,9 +2832,9 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "6 of 7 trials found no change. One 4-week trial found a small rise in men with several heart risk factors.",
+   "grade_reason": "6 of 7 trials found no change. One 4-week trial found a small rise in men with several heart risk factors. A 2026 review that pooled three trials found a small rise, only just clear of no change.",
    "safety_label": null,
-   "effect_number": "One trial favored ginseng for total testosterone (95% CI for the gap 1.0 to 70.1, unit not given in the summary). The other six found no significant difference.",
+   "effect_number": "One trial favored ginseng for total testosterone (95% CI for the gap 1.0 to 70.1, unit not given in the summary). The other six found no significant difference. Men with erection problems, 3 trials pooled in a 2026 review: SMD 0.23 (0.01 to 0.45).",
    "real_life": "In men over 40 with low-testosterone symptoms, sexual function improved on ginseng berry but testosterone stayed the same.",
    "groups": [
     {
@@ -2828,7 +2852,7 @@
    ],
    "dose": "700 to 3,000 mg a day",
    "duration": "4 to 12 weeks",
-   "plain_english": "Ginseng isn't a testosterone booster. If it helps in the bedroom, it doesn't seem to be by raising this hormone.",
+   "plain_english": "Don't count on ginseng to raise testosterone. Most trials saw no change, though a review that pooled three found a small rise. If it helps in the bedroom, it doesn't seem to be by raising this hormone.",
    "sources": [
     {
      "pmid": "40583012",
@@ -2891,7 +2915,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One trial in 62 men with metabolic syndrome found a small rise.",
+   "counter_evidence": "One trial in 62 men with metabolic syndrome found a small rise. A 2026 review pooled three trials in men with erection problems and found a small rise that was only just clear.",
    "counter_sources": [
     {
      "pmid": "26860800",
@@ -2904,6 +2928,18 @@
      "read": "abstract",
      "finding_quote": "an increase in total testosterone (95% CI -70.1 to -1.0) and IGF-1(P=0.01) levels were observed in the RG group when compared with the placebo group",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41696741",
+     "doi": "10.1016/j.jtcme.2025.11.001",
+     "title": "Herbal dietary supplements for erectile dysfunction: A systematic review and meta-analysis of randomized-controlled trials.",
+     "first_author": "Ho CY",
+     "year": 2026,
+     "journal": "Journal of traditional and complementary medicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Subgroup analysis indicated that ginseng had a significantly positive effect compared to controls (pSMD = 0.23, 95 % CI: 0.01–0.45, I^2^ = 0 %)",
+     "funding_or_coi": "This study received no funding."
     }
    ]
   },

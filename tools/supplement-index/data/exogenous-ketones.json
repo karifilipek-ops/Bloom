@@ -1161,9 +1161,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "One drink usually lowers blood sugar for a few hours, but not in every group. Taken daily for weeks, it hasn't reliably improved long-term blood sugar.",
+   "grade_reason": "Two reviews agree that one drink usually lowers blood sugar for a few hours, though not in every group. Taken daily for weeks, it hasn't reliably improved long-term blood sugar.",
    "safety_label": null,
-   "effect_number": "About 8.5 mg/dL lower than placebo after a drink of an ester or salts (range 6.5 to 10.3), in a 2022 review.",
+   "effect_number": "About 8.5 mg/dL lower than placebo after a drink of an ester or salts (range 6.5 to 10.3), in a 2022 review. A 2023 review of 30 studies, 408 people: Hedges' g -0.38 (-0.46 to -0.30) after a dose.",
    "real_life": "That's a dip for a few hours, not a lower number at your next checkup.",
    "groups": [
     {
@@ -1241,6 +1241,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "there was a relatively high drop-out rate in the ketone (8 participants, 40%) compared to the placebo (2 participants, 10%) group, mostly related to GI symptoms and unpleasant supplement taste",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37327753",
+     "doi": "10.1016/j.ctcp.2023.101774",
+     "title": "Effects of ketone supplements on blood β-hydroxybutyrate, glucose and insulin: A systematic review and three-level meta-analysis.",
+     "first_author": "Yu Q",
+     "year": 2023,
+     "journal": "Complement Ther Clin Pract",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "reduction in glucose (Hedge's g = -0.3796, 95% CI [-0.4550, -0.3041])",
      "funding_or_coi": null
     }
    ],

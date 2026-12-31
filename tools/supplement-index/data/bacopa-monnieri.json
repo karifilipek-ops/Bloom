@@ -99,12 +99,12 @@
    "grade_override": null,
    "grade_reason": "Seven of the 15 trials found better memory than placebo, three found it on some tests only, and five found nothing. Reviews split the same way. The trials are small and use different tests, so it's hard to say how big a real gain would be.",
    "safety_label": null,
-   "effect_number": "Brimson 2021, trials with placebo: remembering a word list after a delay, SMD 0.85 (95% CI −0.22 to 1.91; 4 trials, 239 people), unclear; remembering a short story, SMD 1.11 (0.43 to 1.80; 3 trials, 162 people), clear. Marsh 2026, healthy working-age adults: memory overall 95% CI −0.22 to 0.17, P = .80. Tiemtad 2026: 300 to under 600 mg a day beat placebo on delayed memory; 600 mg or more beat placebo on working memory, SMD 2.03 (1.28 to 2.78), an unusually large figure. Raghav 2006: total memory score 57.4 to 70.2 on bacopa, 57.5 to 64.6 on placebo.",
+   "effect_number": "Brimson 2021, trials with placebo: remembering a word list after a delay, SMD 0.85 (95% CI −0.22 to 1.91; 4 trials, 239 people), unclear; remembering a short story, SMD 1.11 (0.43 to 1.80; 3 trials, 162 people), clear. Marsh 2026, healthy working-age adults: memory overall 95% CI −0.22 to 0.17, P = .80. Tiemtad 2026: 300 to under 600 mg a day beat placebo on delayed memory; 600 mg or more beat placebo on working memory, SMD 2.03 (1.28 to 2.78), an unusually large figure. Raghav 2006: total memory score 57.4 to 70.2 on bacopa, 57.5 to 64.6 on placebo. Feng 2025, healthy older adults, 3 trials: 0.49 (0.07 to 0.90) better than placebo on learning and memory.",
    "real_life": "In one good result, adults over 55 with memory complaints gained about 13 points on a memory test after 12 weeks. The placebo group gained about 7. Other trials saw no gap at all.",
    "groups": [
     {
      "group": "Over 55",
-     "finding": "Most of the wins are here. Five of the seven trials in older adults without dementia beat placebo, often on remembering a word list or a story later. A 2021 trial that added brain training to both groups found no extra gain."
+     "finding": "Most of the wins are here. Five of the seven trials in older adults without dementia beat placebo, often on remembering a word list or a story later. A 2025 review that pooled three trials in healthy older adults found a gain too. A 2021 trial that added brain training to both groups found no extra gain."
     },
     {
      "group": "Healthy working-age adults",
@@ -281,6 +281,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "BME group showed significant improvements on both memory (verbal short-term memory, spatial short-term memory, working memory, visuospatial working memory, and episodic memory)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41640686",
+     "doi": "10.3389/fphar.2025.1672171",
+     "title": "The effect of plant active substances on cognitive function in healthy older adults: a systematic review and network meta-analysis of randomized controlled trials.",
+     "first_author": "Feng X",
+     "year": 2025,
+     "journal": "Frontiers in pharmacology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Bacopa monnieri extract (Bacopa monnieri) [MD = 0.49, 95% CI=(0.07,0.90)] show significant advantages in improving memory function",
      "funding_or_coi": null
     }
    ],

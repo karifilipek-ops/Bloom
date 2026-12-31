@@ -68,9 +68,9 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Most of the trials point the same way, and two reviews agree. But every trial is small, four lasted three days or less, and one in overweight adults on 150 mg a day found nothing.",
+   "grade_reason": "Most of the trials point the same way, and two reviews agree. But a 2021 review that mixed in grape products found no clear change, every trial is small, four lasted three days or less, and one in overweight adults on 150 mg a day found nothing.",
    "safety_label": null,
-   "effect_number": "How far an arm artery widens: +1.43 percentage points (95% CI 0.98 to 1.88), pooled. Best single trials: 7.7% vs 4.1% after one 270 mg dose; 23% better after 6 weeks of 75 mg. The trial with no effect: 2.9% vs 3.0% after 4 weeks of 150 mg.",
+   "effect_number": "How far an arm artery widens: +1.43 percentage points (95% CI 0.98 to 1.88), pooled. Best single trials: 7.7% vs 4.1% after one 270 mg dose; 23% better after 6 weeks of 75 mg. The trial with no effect: 2.9% vs 3.0% after 4 weeks of 150 mg. A 2021 review of resveratrol and other red wine compounds, 4 trials: 1.08 points lower (4.57 lower to 2.41 higher), not clear; without one outlier, 0.53 higher (1.29 lower to 2.34 higher).",
    "real_life": "If your arm artery normally widens 5% when blood rushes through, it might widen about 6.4%. You won't feel that, and no trial shows it prevents heart attacks.",
    "groups": [
     {
@@ -203,7 +203,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 4-week trial of 150 mg a day in 45 overweight adults found no change. In people on blood pressure medicine, one dose helped women but not men. In 10 heart patients, it helped after bypass surgery but not after a procedure to open a blocked artery.",
+   "counter_evidence": "A 2021 review of resveratrol and other red wine compounds pooled 4 trials and found no clear change. A 4-week trial of 150 mg a day in 45 overweight adults found no change. In people on blood pressure medicine, one dose helped women but not men. In 10 heart patients, it helped after bypass surgery but not after a procedure to open a blocked artery.",
    "counter_sources": [
     {
      "pmid": "28604618",
@@ -240,6 +240,18 @@
      "read": "abstract",
      "finding_quote": "RV improved FMD in patients who had undergone coronary artery bypass grafting (CABG; -1.4 vs. 5.0%; p = .004), but not in those who had undergone percutaneous coronary intervention",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "32303823",
+     "doi": "10.1007/s00394-020-02247-8",
+     "title": "Fine wine or sour grapes? A systematic review and meta-analysis of the impact of red wine polyphenols on vascular health.",
+     "first_author": "Weaver SR",
+     "year": 2021,
+     "journal": "Eur J Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No significant effects of RWP were seen in diastolic blood pressure or flow-mediated dilation (FMD) of the brachial artery.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -257,14 +269,14 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "One review found a clear drop in type 2 diabetes, but another found none, and a careful 2020 review said there was too little good research to judge. Several of the trials weren't blinded.",
+   "grade_reason": "Several reviews found a clear drop in type 2 diabetes, but others found none, and a careful 2020 review said there was too little good research to judge. Several of the trials weren't blinded.",
    "safety_label": null,
-   "effect_number": "Fasting blood sugar in type 2 diabetes: 13.4 mg/dL lower (95% CI 5.6 to 21.1). Without diabetes: 0.2 higher (1.5 lower to 1.9 higher). HbA1c in type 2 diabetes: 0.22 points lower (0.04 to 0.40). Another review of 19 diabetes trials: 3.5 lower (12.5 lower to 5.4 higher), not clear.",
+   "effect_number": "Fasting blood sugar in type 2 diabetes: 13.4 mg/dL lower (95% CI 5.6 to 21.1). Without diabetes: 0.2 higher (1.5 lower to 1.9 higher). HbA1c in type 2 diabetes: 0.22 points lower (0.04 to 0.40). Another review of 19 diabetes trials: 3.5 lower (12.5 lower to 5.4 higher), not clear. A 2022 review of 17 trials, 871 people with type 2 diabetes: 13.3 lower (4.0 to 22.7) at 500 mg a day or more. Another 2022 review: SMD -0.85 (-1.49 to -0.21), only in people with diabetes.",
    "real_life": "With type 2 diabetes, a fasting reading of 150 mg/dL might come down to about 137, or might not move. If yours is normal, expect no change.",
    "groups": [
     {
      "group": "Type 2 diabetes",
-     "finding": "About 13 mg/dL lower in one review, no clear change in another."
+     "finding": "About 13 mg/dL lower in two reviews, one of them only at 500 mg a day or more. No clear change in another."
     },
     {
      "group": "No diabetes",
@@ -297,6 +309,30 @@
      "type": "umbrella review",
      "read": "abstract",
      "finding_quote": "Current evidence does not support supplementation with resveratrol for the management of cardiometabolic risk factors in patients with T2D, MetS, and NAFLD.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33480264",
+     "doi": "10.1080/10408398.2021.1875980",
+     "title": "Resveratrol supplementation and type 2 diabetes: a systematic review and meta-analysis.",
+     "first_author": "Delpino FM",
+     "year": 2022,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "For fasting blood glucose, the results were significant only for individuals with diabetes [SMD: -0.85; CI 95%: -1.49, -0.21; p = 0.01",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34666902",
+     "doi": "10.1016/j.medcli.2021.06.028",
+     "title": "The effects of resveratrol on glycemic control and cardiometabolic parameters in patients with T2DM: A systematic review and meta-analysis.",
+     "first_author": "Abdelhaleem IA",
+     "year": 2022,
+     "journal": "Med Clin (Barc)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "resveratrol was superior to placebo on fasting blood glucose (FBG) and total cholesterol (TC) with doses ≥500mg",
      "funding_or_coi": null
     }
    ],
@@ -455,14 +491,14 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Pooled across everyone, one review found no clear drop and a newer one found a small drop. The big drop reported in diabetes only appeared after two trials were taken out.",
+   "grade_reason": "Pooled across everyone, one review found no clear drop and two newer ones found a small drop, one of them only just clear. Two reviews report a big drop in diabetes, but in one it only appeared after two trials were taken out.",
    "safety_label": null,
-   "effect_number": "Top number: 2.5 mmHg lower (95% CI 5.5 lower to 0.6 higher), not clear, 17 trials. Bottom number: 0.5 lower (2.2 lower to 1.3 higher). A 2026 review in obesity-related conditions: SMD -0.24 (-0.42 to -0.06). Type 2 diabetes: 8.0 lower (5.3 to 10.6), after two trials were removed.",
+   "effect_number": "Top number: 2.5 mmHg lower (95% CI 5.5 lower to 0.6 higher), not clear, 17 trials. Bottom number: 0.5 lower (2.2 lower to 1.3 higher). A 2021 review: 3.7 lower with resveratrol alone (0.0 to 7.3), 2.6 lower with all red wine compounds (0.4 to 4.8). A 2026 review in obesity-related conditions: SMD -0.24 (-0.42 to -0.06). Type 2 diabetes: 8.0 lower (5.3 to 10.6), after two trials were removed. Another 2022 review of type 2 diabetes: 7.9 lower (5.4 to 10.4).",
    "real_life": "A reading of 140 might become 137 or 138. That's less than your pressure moves around in a normal day.",
    "groups": [
     {
      "group": "Type 2 diabetes",
-     "finding": "About 8 points lower in one review, but only after it left out two trials."
+     "finding": "About 8 points lower in two reviews. In one of them, that was only after it left out two trials."
     },
     {
      "group": "Slightly high blood pressure",
@@ -511,6 +547,30 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "resveratrol reduced systolic blood pressure (WMD: -7.97 mmHg, 95% CI: -10.63, -5.31; P < 0.00001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34666902",
+     "doi": "10.1016/j.medcli.2021.06.028",
+     "title": "The effects of resveratrol on glycemic control and cardiometabolic parameters in patients with T2DM: A systematic review and meta-analysis.",
+     "first_author": "Abdelhaleem IA",
+     "year": 2022,
+     "journal": "Med Clin (Barc)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "systolic blood pressure {MD: -7.91, 95%CI [-10.44, -5.37], P<0.00001}",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32303823",
+     "doi": "10.1007/s00394-020-02247-8",
+     "title": "Fine wine or sour grapes? A systematic review and meta-analysis of the impact of red wine polyphenols on vascular health.",
+     "first_author": "Weaver SR",
+     "year": 2021,
+     "journal": "Eur J Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "with a greater improvement in pure-resveratrol studies alone (- 3.7 mmHg, 95% CI: [- 7.3, - 0.0])",
      "funding_or_coi": null
     }
    ],
