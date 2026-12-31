@@ -336,5 +336,148 @@
   "clarity": 8.5,
   "organization": 8.5,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "The 'no trial' line is gone. Safety now tells three small nitrate trials, including Stokes 2003, which the review missed and which supports the warning (bigger drop in pressure when arginine was added to isosorbide mononitrate). The warning stays.",
+   "evidence_pmids": [
+    "15606445",
+    "11923046",
+    "12944028"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Safety now gives side effects for both together, Cialis alone and arginine alone (67, 53 and 11 in groups of 100), three examples, who was left out, and the pooled review that found no clear difference.",
+   "evidence_pmids": [
+    "32192966",
+    "31267684",
+    "33587304"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The row now says which trials tested arginine alone (5) and which added it to a drug (3), in the first lines. A missed placebo trial was added (Mozaffari-Khosravi 2017, no PMID, known from Petre 2023), so it is 8 trials: 6 benefit, 1 split, 1 none; against placebo alone 3 of 5. The B does not rest on the add-on trials.",
+   "evidence_pmids": [
+    "34973154",
+    "31326304",
+    "37686709",
+    "10233492",
+    "10743698",
+    "32441833",
+    "31267684",
+    "32192966"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "Both reviews were added. Disputed: the +3.22 points is not from all 4 trials and 246 men. Petre pools the IIEF trials for that number and reports the KEED and O'Leary trials separately (-1.41). The page says it comes from the two trials that used that score.",
+   "evidence_pmids": [
+    "37686709",
+    "39279185"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The page now says it isn't clear how long the drop lasts, and the review's contradiction is under counter-evidence.",
+   "evidence_pmids": [
+    "34967840"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Added the two scales with no clear difference, the third that did not hold up, and the late registration. 'Nobody has repeated it' now says we found no second trial of arginine on its own.",
+   "evidence_pmids": [
+    "42942946"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Mone 2022 added; all three trials are told with their sizes and lengths. Only its abstract could be read, so its deaths and side effects are listed as unknown. Caution stays. The narrowed leg artery note was also corrected: three trials disagree, where the page told only one.",
+   "evidence_pmids": [
+    "35339987",
+    "16391217",
+    "15928719",
+    "17592080",
+    "16444855",
+    "41364169"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Micker 2025 is now the counter-evidence for triglycerides.",
+   "evidence_pmids": [
+    "41364169"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Córdova-Martínez 2022 added to strength (11 trials), endurance (20) and muscle mass; Irandoust 2022 added to muscle mass (9). All sentences quoting counts were updated. Still D.",
+   "evidence_pmids": [
+    "35337088",
+    "36571754"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "'It doesn't work on demand' was replaced: the trials used it daily, not right before sex.",
+   "evidence_pmids": [
+    "34973154",
+    "32192966"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The quote is now the arginine against control comparison (47.71 W).",
+   "evidence_pmids": [
+    "42783813"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "The strength basis says it counts one-rep max, joint strength and grip, and that jump tests are under Power Output.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "The endurance basis says one trial gave arginine with nitrate and compared it with nitrate alone.",
+   "evidence_pmids": [
+    "25445632"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "Side effects now say some of those trials used mixtures.",
+   "evidence_pmids": [
+    "30770070"
+   ]
+  },
+  {
+   "id": "F15",
+   "action": "fixed",
+   "what": "The sentence now introduces the food bars first.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F16",
+   "action": "disputed",
+   "what": "Left as mixed. Here 12 of 35 trials found better flow, 4 were split, 18 found nothing and 1 was worse, so most did not. The reviewer's own blind note says 'Mixed fits'. Same letter, and the citrulline page is not in this job.",
+   "evidence_pmids": []
+  }
+ ]
 }

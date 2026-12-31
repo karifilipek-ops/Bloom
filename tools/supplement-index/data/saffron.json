@@ -3,7 +3,7 @@
  "name": "Saffron",
  "updated": "2026-12-31",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "A small lift for low mood and maybe for poor sleep, after weeks of daily use. It isn't a fat burner, and big doses can be harmful.",
  "rows": [
   {
@@ -804,7 +804,7 @@
    "grade_reason": "Half the trials found a gain, and most of the rest found nothing. The good results come mostly from small trials in people who were already ill, and the largest trial found no gain in anxiety.",
    "safety_label": null,
    "effect_number": "Self-rated anxiety score (BAI): 5.06 points lower (95% CI 1.68 to 8.44; 6 trials, 339 people, and they disagreed a lot). On the clinician-rated Hamilton scale the same review found no clear difference.",
-   "real_life": "It's close to a coin flip. Some people on saffron felt calmer than those on placebo. In the other half, they mostly didn't.",
+   "real_life": "It's close to a coin flip. In half the trials, people on saffron felt calmer than those on placebo. In the rest, they mostly didn't.",
    "groups": [
     {
      "group": "Diagnosed with an anxiety disorder",
@@ -1115,7 +1115,7 @@
    "grade_reason": "Half of these trials found no change, and the wins are small trials. In 2021, European regulators looked at one extract's mood claim and said it wasn't proven.",
    "safety_label": null,
    "effect_number": "On the POMS mood questionnaire, a 2026 review found no clear difference from placebo.",
-   "real_life": "If your mood is fine, you probably won't notice anything. The gains show up in people who start out low.",
+   "real_life": "If your mood is already fine, you may not notice anything.",
    "groups": [
     {
      "group": "Healthy and active",
@@ -1746,8 +1746,8 @@
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "C",
-   "grade_override": "The fourth trial comes from the maker, isn't peer reviewed and could only be read as a summary. Without it there are three small trials from one country, which is a C.",
-   "grade_reason": "All four trials point the same way. Three are small and from one country, though, and the fourth is the maker's own and hasn't been peer reviewed. That's not enough for more than a C yet.",
+   "grade_override": "The fourth trial comes from the maker, isn't peer reviewed and could only be read as a summary. Without it there are three small trials from Iran, which is a C.",
+   "grade_reason": "All four trials point the same way. Three are small and from Iran, though, and the fourth is the maker's own and hasn't been peer reviewed. That's not enough for more than a C yet.",
    "safety_label": null,
    "effect_number": "Standardized effect -0.64 (95% CI -0.84 to -0.44) in a 2026 review. Its five trials include one without a placebo and one that was really about menopause. Newest trial: 5.96 points lower on a symptom score after 3 cycles (3.58 to 8.34).",
    "real_life": "Women rated their symptoms as milder after two or three cycles. In the newest trial, mood, pain and water retention all eased more than with a dummy pill.",
@@ -1862,7 +1862,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two small trials for cramps and one that wasn't really about cramps. The pooled result only just clears zero, and one trial found nothing.",
+   "grade_reason": "Two small trials for cramps, both from Iran, and one that wasn't really about cramps. The pooled result only just clears zero, and one trial found nothing.",
    "safety_label": null,
    "effect_number": "Standardized effect -0.51 (95% CI -1.01 to -0.01). After the review adjusted for missing trials, it was -0.01 (-0.66 to 0.46), which is nothing.",
    "real_life": "Some women reported less pain. The average gain could be close to nothing.",
@@ -2028,7 +2028,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": "Only two of the five trials were in men with ordinary erection problems, and in one of those the other group got no pill at all. The rest were in men on fluoxetine or methadone.",
-   "grade_reason": "Four of five small trials found better erections. Only two were in men with ordinary erection problems, though, and one of those had no dummy pill. All five come from one country.",
+   "grade_reason": "Four of five small trials found better erections. Only two were in men with ordinary erection problems, though, and one of those had no dummy pill. All five were done in Iran.",
    "safety_label": null,
    "effect_number": "Men with erection problems, 6 weeks: erection score up 6.14 points with saffron (95% CI 4.97 to 7.30), more than with placebo. Men on fluoxetine: 60% reached a normal erection score after 4 weeks, against 7% on placebo.",
    "real_life": "Some men in small trials got clearly firmer erections within 4 to 6 weeks. Against Viagra's drug it wasn't close: about 4 in 100 men said saffron helped, and about 91 in 100 said the drug did.",
@@ -2212,7 +2212,7 @@
    ],
    "dose": "30 mg a day (15 mg twice a day)",
    "duration": "4 to 8 weeks",
-   "plain_english": "For women, saffron may help sex feel better, and desire went up in three of four trials. For men there's little sign it raises desire. The trials are small and all come from one country. Don't use it if you're trying to get pregnant or might be.",
+   "plain_english": "For women, saffron may help sex feel better, and desire went up in three of four trials. For men there's little sign it raises desire. The trials are small and all come from Iran. Don't use it if you're trying to get pregnant or might be.",
    "sources": [
     {
      "pmid": "36186931",
@@ -2342,7 +2342,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Only three small trials. In the newest, families knew who was getting saffron, and the computer attention tests showed almost no change.",
+   "grade_reason": "Only three small trials, all from Iran. In the newest, families knew who was getting saffron, and the computer attention tests showed almost no change.",
    "safety_label": null,
    "effect_number": "Newest trial (54 children, 43 of them analyzed): a standardized effect of 0.85 on parents' scores, but no clear difference on computer tests of attention. Earlier trial (70 children): parents' ADHD score ended at 19 with saffron added, against 27 with medicine alone.",
    "real_life": "Parents saw calmer, more focused kids. Computer tests mostly didn't, and that can happen when parents know what their child is taking.",
@@ -2669,7 +2669,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The average drop is clear, but the reviews don't agree on how much it matters or whether the 3-month sugar average (HbA1c) changes. Every trial in the main review was done in one country.",
+   "grade_reason": "The average drop is clear, but the reviews don't agree on how much it matters or whether the 3-month sugar average (HbA1c) changes. Every trial in the main review was done in Iran.",
    "safety_label": null,
    "effect_number": "Fasting blood sugar: 8.42 mg/dL lower (95% CI 3.47 to 13.37). HbA1c, a 3-month average: 0.22 points lower (0.10 to 0.33).",
    "real_life": "With diabetes, a fasting reading of 150 mg/dL might come down to about 142.",
@@ -2679,7 +2679,7 @@
      "finding": "No change in blood sugar after 12 weeks on 60 mg a day."
     }
    ],
-   "dose": "5 mg to 1 g a day",
+   "dose": "Trials ranged from 5 mg to 1 g a day. Don't go near the top of that on your own",
    "duration": "Most trials ran 8 to 12 weeks",
    "plain_english": "If your blood sugar is normal, don't expect a change. If it's high, saffron may lower it a little, but it doesn't replace medicine. If you take diabetes medicine, tell your doctor before you add it, so your sugar doesn't drop too low.",
    "sources": [
@@ -2762,7 +2762,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The reviews all find a drop in the top number, but they disagree on whether it's under 1 point or more than 7. The main one rates its own evidence very weak.",
+   "grade_reason": "The reviews all find a drop in the top number, but they disagree on whether it's under 1 point or more than 7. The main one rates its own evidence very weak, and all its trials were done in Iran.",
    "safety_label": null,
    "effect_number": "Top number: 3.42 mmHg lower (95% CI 1.04 to 5.80), with no clear change in the bottom number. A 2021 review of 8 trials found just 0.65 lower (0.18 to 1.12).",
    "real_life": "A top number of 140 might come down to about 137, or barely move.",
@@ -2780,7 +2780,7 @@
      "finding": "400 mg a day lowered standing blood pressure in healthy people within a week. That's over 10 times the usual dose."
     }
    ],
-   "dose": "15 mg to 1 g a day",
+   "dose": "Trials ranged from 15 mg to 1 g a day. Don't go near the top of that on your own",
    "duration": "1 to 12 weeks",
    "plain_english": "Saffron may lower blood pressure a little. Across adults in general the drop is somewhere between under 1 point and about 3. In people with diabetes or metabolic problems, two reviews found more, about 5 to 7 points. If you take blood pressure medicine, tell your doctor before you add it, and stay away from big doses. Don't swap your medicine for it.",
    "sources": [
@@ -2863,7 +2863,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "One review found a small drop and rated its own evidence very weak. Two others, including a newer one, found no change.",
+   "grade_reason": "One review found a small drop and rated its own evidence very weak. Two others, including a newer one, found no change. All the trials behind the drop were done in Iran.",
    "safety_label": null,
    "effect_number": "6.71 mg/dL lower (95% CI 2.91 to 10.51).",
    "real_life": "An LDL of 140 might come down to about 133, if it moves at all.",
@@ -2927,7 +2927,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The average drop is too small to matter, the review rates its evidence very weak, and a newer review found no change.",
+   "grade_reason": "The average drop is too small to matter, the review rates its evidence very weak, and a newer review found no change. All the trials were done in Iran.",
    "safety_label": null,
    "effect_number": "8.81 mg/dL lower (95% CI 3.28 to 14.33).",
    "real_life": "A reading of 200 might come down to about 191. That won't change what your doctor does.",
@@ -3487,7 +3487,7 @@
   },
   {
    "form": "Safr'Inside and Saffr'Activ",
-   "what_we_know": "Two other branded extracts, taken at about 15 to 30 mg a day. Results are mixed: small gains for sleep and stress, but no clear gain on the main mood score.",
+   "what_we_know": "Two other branded extracts, taken at about 15 to 30 mg a day. Results are mixed: small gains for sleep and stress, but no clear gain on the main mood score. In 2026 the maker of Safr'Inside also reported gains for PMS and menopause, in two trials other scientists haven't checked yet.",
    "sources": [
     {
      "pmid": "40698027",
@@ -3536,6 +3536,30 @@
      "read": "full_text",
      "finding_quote": "Six weeks of saffron supplementation led to an increased time in bed assessed by actigraphy",
      "funding_or_coi": "Funded by the extract's maker, Comercial Quimica Massó, which helped set up the study."
+    },
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.10.19.26365879",
+     "title": "Beneficial effects of a standardised saffron extract (Safr’Inside TM) on premenstrual syndrome: a multicentric, double-blind, randomized, placebo-controlled trial",
+     "first_author": "Pouchieu C",
+     "year": 2026,
+     "journal": "medRxiv",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Saffron supplementation resulted in a significantly greater reduction in overall PMS symptoms than the placebo",
+     "funding_or_coi": "A preprint, not yet checked by other scientists. Employees of Activ'Inside, the maker of the extract, are coauthors."
+    },
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.10.12.26365297",
+     "title": "Effects of a standardized saffron extract (Safr’Inside™) on menopause-related symptoms: a randomised, double-blind, placebo-controlled trial in perimenopausal women",
+     "first_author": "Sultana R",
+     "year": 2026,
+     "journal": "medRxiv",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "total GCS scores decreased significantly more with Safr’Inside™ than with placebo, with mean reductions of 68% and 17%, respectively",
+     "funding_or_coi": "A preprint, not yet checked by other scientists. Employees of Activ'Inside, the maker of the extract, are coauthors."
     }
    ]
   },

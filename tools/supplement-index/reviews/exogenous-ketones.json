@@ -224,5 +224,135 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Both papers re-opened (McClure 2025 abstract, McClure 2024 full text). McClure 2025 is counted as none and McClure 2024 is now 16 men: 34 trials, 9 helped, 10 split, 15 none, 981 people. McClure 2025 is also cited for Blood Pressure (no change) and Heart Rate (up with an ester plus baking soda). C holds. Covers C1, C2 and C3.",
+   "evidence_pmids": [
+    "40035490",
+    "39190580"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The salts group now reports all five salt trials, 3 null and 2 split, and the other side says three null trials tested salts. Covers C4.",
+   "evidence_pmids": [
+    "40035490",
+    "39575959",
+    "36248655",
+    "31751935",
+    "29451991"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The first safety line names type 1 diabetes and SGLT2 drugs together, for heart failure too: don't use ketones unless the diabetes doctor or prescriber agrees. Insulin and past ketoacidosis follow. Sick-day, dehydration and procedure advice added, and the emergency line covers people on these drugs, even with normal blood sugar. The interactions note reports the 20-person open-label ester trial and that it excluded type 1 diabetes. Two more sources were opened: a 2026 Scandinavian study (past ketoacidosis, pausing the drug when ill) and a case series (symptoms without high blood sugar). The copy dose note matches. Covers C5, C6 and C7.",
+   "evidence_pmids": [
+    "40043832",
+    "40139871",
+    "42679839",
+    "37441367"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Added the empty-stomach null result (18 people, ester) beside the before-a-meal result. 'In trial after trial' is gone and the verdict and other side mention it. C holds. Covers C8.",
+   "evidence_pmids": [
+    "37991451",
+    "41315088"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The basis line gives 36 randomized comparisons out of 58, and the 33 with a comparison drink. Checked on the paper's PMC page: 33 comparisons were pooled in the between-condition analysis (-0.47 mM, our 8.5 mg/dL). The before-and-after analysis also happens to have 33. Covers C9.",
+   "evidence_pmids": [
+    "35380602"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "partly",
+   "what": "The WADA page was tried again and came back empty, so today's status is still unknown. The page now says only what the 2017 paper said about that time, that it can't show today's rules, and to check the current list. Nothing says ketones are allowed now. Still open: someone with web access should read the 2027 list and the UCI advice.",
+   "evidence_pmids": [
+    "29109686",
+    "41570809"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The summary says ketone esters. The form (ester, salts, butanediol, plain BHB, or a mix) is now named wherever a result belongs to one, in verdicts, groups, dosing, safety and myths. Covers C10.",
+   "evidence_pmids": [
+    "42063954",
+    "31751935",
+    "42852530"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Verdict and grade reason name a drink combining ketones and lactate. No size is given because the abstract has none. Covers C11.",
+   "evidence_pmids": [
+    "43119525"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The paper's own statement confirms the stock and the past job at HVMN. Field filled. Covers C12.",
+   "evidence_pmids": [
+    "39190580"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "PubMed lists it as a review, not a systematic one. Type is 'other' in both places. Covers C13.",
+   "evidence_pmids": [
+    "36214993"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Now 'mostly healthy people'.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Sleep Quality",
+   "action": "disputed",
+   "what": "Blind D against our C. C stays, and the reviewer agrees: 5 separate trials, 1 helped, 1 split, 3 null. The sixth paper is a later analysis of 5 men from an earlier trial, not a new trial.",
+   "evidence_pmids": [
+    "37259248",
+    "42753265",
+    "39809236",
+    "42658808",
+    "42852530",
+    "42937137"
+   ]
+  },
+  {
+   "id": "Cognition",
+   "action": "disputed",
+   "what": "Same letter, different word. 'Small' stays because the ester-only pooled figure (0.37, 0.14 to 0.60) shows a small gain. The disagreement between trials is what holds it at C.",
+   "evidence_pmids": [
+    "42063954"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "disputed",
+   "what": "Same letter, different word. 'Mixed' stays: one drink works for hours in most groups but not on an empty stomach in type 2 diabetes, and weeks of use are unproven.",
+   "evidence_pmids": [
+    "35380602",
+    "37991451"
+   ]
+  }
+ ]
 }
