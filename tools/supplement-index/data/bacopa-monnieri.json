@@ -3,7 +3,7 @@
  "name": "Bacopa Monnieri",
  "updated": "2026-12-31",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "An herb from traditional Indian medicine, also sold as Brahmi. Taken daily for about 12 weeks, it may help you remember new information, mostly if you're older. The trials disagree, and it won't sharpen your focus today.",
  "rows": [
   {
@@ -14,7 +14,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 15,
-   "studies_basis": "Counted by hand: 15 placebo-controlled trials that gave adults bacopa on its own for 6 weeks or longer and tested memory. Blends, trials without a placebo and single doses aren't counted. One small trial from 2012 is left out because its summary only compares people with their own starting scores.",
+   "studies_basis": "Counted by hand: 15 placebo-controlled trials that gave adults bacopa on its own for 6 weeks or longer and tested memory. Blends, trials without a placebo and single doses aren't counted. Three others are left out (84 people in 2011, 20 in 2012 and 26 in 2026) because their summaries don't clearly say how bacopa did against placebo.",
    "counted_trials": [
     {
      "pmid": "11498727",
@@ -97,7 +97,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Seven of the 15 trials found better memory than placebo, three found it on some tests only, and five found nothing. Reviews split the same way. The trials are small and use different tests, so nobody can say how big a real gain would be.",
+   "grade_reason": "Seven of the 15 trials found better memory than placebo, three found it on some tests only, and five found nothing. Reviews split the same way. The trials are small and use different tests, so it's hard to say how big a real gain would be.",
    "safety_label": null,
    "effect_number": "Brimson 2021, trials with placebo: remembering a word list after a delay, SMD 0.85 (95% CI −0.22 to 1.91; 4 trials, 239 people), unclear; remembering a short story, SMD 1.11 (0.43 to 1.80; 3 trials, 162 people), clear. Marsh 2026, healthy working-age adults: memory overall 95% CI −0.22 to 0.17, P = .80. Tiemtad 2026: 300 to under 600 mg a day beat placebo on delayed memory; 600 mg or more beat placebo on working memory, SMD 2.03 (1.28 to 2.78), an unusually large figure. Raghav 2006: total memory score 57.4 to 70.2 on bacopa, 57.5 to 64.6 on placebo.",
    "real_life": "In one good result, adults over 55 with memory complaints gained about 13 points on a memory test after 12 weeks. The placebo group gained about 7. Other trials saw no gap at all.",
@@ -125,7 +125,7 @@
    ],
    "dose": "Mostly 300 mg of extract a day, with a range of 160 to 600 mg",
    "duration": "6 to 13 weeks, usually 12",
-   "plain_english": "Bacopa may help you hold on to new information a bit better, but give it about 12 weeks of daily use. Around half the trials found a gain and a third found nothing. Older adults have the better odds. The biggest recent trial found no memory benefit at all.",
+   "plain_english": "Bacopa may help you hold on to new information a bit better, but give it about 12 weeks of daily use. Around half the trials found a gain and a third found nothing. Older adults have the better odds. A 2025 trial of 101 people found no memory benefit.",
    "sources": [
     {
      "pmid": "33436817",
@@ -256,7 +256,7 @@
      "journal": "Evidence-based complementary and alternative medicine : eCAM",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "improved reaction time of power of attention was still observed in subjects who consumed B. monnieri at doses of 300 and 600 mg·day^−1^ at the 12-week intervention period",
+     "finding_quote": "the subjects who received B. monnieri at dose of 300 mg·day^−1^ showed significant enhancement in both the continuity of attention and the quality of memory",
      "funding_or_coi": null
     },
     {
@@ -280,11 +280,11 @@
      "journal": "Journal of Psychiatry and Cognitive Behaviour",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Subjects consumed either 300 mg of BME containing 90 mg of total bacosides or placebo every morning after breakfast for 12 weeks.",
+     "finding_quote": "BME group showed significant improvements on both memory (verbal short-term memory, spatial short-term memory, working memory, visuospatial working memory, and episodic memory)",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2021 review concluded there's little to no proof that it helps memory in healthy or forgetful adults. The 2025 trial of 101 people and a 2013 trial of 72 people both found nothing on any memory test.",
+   "counter_evidence": "A 2021 review concluded there's little to no proof that it helps memory in healthy or forgetful adults. The 2025 trial of 101 people and a 2013 trial of 72 people both found no memory gain.",
    "counter_sources": [
     {
      "pmid": "33436817",
@@ -343,7 +343,7 @@
      "journal": "Frontiers in aging neuroscience",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "BM supplementation does not impact RT above the effects of CT alone.",
+     "finding_quote": "Accuracy (%) 28 27.7 (20.7, 36.6) 24.9 (17.6, 32.2) 26.7 (20.5, 33.0) 25.7 (19.9, 31.6) 0.05 (1,25) 0.818",
      "funding_or_coi": "One author worked for Wesnes Cognition, the company behind the test battery."
     },
     {
@@ -367,7 +367,7 @@
      "journal": "Explore (New York, N.Y.)",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "There was no statistically significant difference between two groups in all time-points for sleep quality overall score (P > 0.05).",
+     "finding_quote": "no statistically significant difference between two groups in all three time-points in overall cognitive performance score and its 6 parameters (P > 0.05)",
      "funding_or_coi": null
     },
     {
@@ -392,7 +392,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 17,
-   "studies_basis": "Counted by hand: 17 placebo-controlled trials that gave adults bacopa on its own and tested attention, thinking speed or overall thinking. 14 ran for 6 weeks or longer and 3 tested a single dose. Memory tests have their own row.",
+   "studies_basis": "Counted by hand: 17 placebo-controlled trials that gave adults bacopa on its own and tested attention, thinking speed or overall thinking. 14 ran for 6 weeks or longer, and one of those also tested people after their first dose. 3 tested only a single dose. Memory tests have their own row.",
    "counted_trials": [
     {
      "pmid": "11498727",
@@ -492,7 +492,7 @@
    "groups": [
     {
      "group": "One dose, same day",
-     "finding": "Three small trials, 79 people in all. The first gave 300 mg and saw no change after 2 hours. The other two saw better scores on some tests with 320 mg, and one of them found that doubling the dose didn't help."
+     "finding": "Three small trials, 79 people in all. One gave 300 mg and saw no change after 2 hours. Two saw better scores on some tests with 320 mg, and one of those found that doubling the dose didn't help. A 2024 trial also reported better concentration 3 hours after a first dose, but we could read only its summary."
     },
     {
      "group": "Older adults",
@@ -593,6 +593,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "no significant effects were observed for sustained attention and planning tasks.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.29011/2574-7762.000068",
+     "title": "Effect of Bacopa monnieri Extract on Memory and Cognitive Skills in Adult Humans: A Randomized, Double-Blind, Placebo-Controlled Study",
+     "first_author": "Eraiah MM",
+     "year": 2024,
+     "journal": "Journal of Psychiatry and Cognitive Behaviour",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a significant acute effect on concentration was observed as early as 3 hours post single dose consumption of BME.",
      "funding_or_coi": null
     },
     {
@@ -768,7 +780,19 @@
      "journal": "Scientific reports",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "None of the 11 studies carried out the exact same combination of tests",
+     "finding_quote": "Simple reaction time 4 212 − 0.07 (− 0.36, 0.22) 0.618",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33436817",
+     "doi": "10.1038/s41598-020-80045-2",
+     "title": "The effectiveness of Bacopa monnieri (Linn.) Wettst. as a nootropic, neuroprotective, or antidepressant supplement: analysis of the available clinical data.",
+     "first_author": "Brimson JM",
+     "year": 2021,
+     "journal": "Scientific reports",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Choice reaction time 4 212 − 0.20 (− 0.50, 0.09) 0.179",
      "funding_or_coi": null
     },
     {
@@ -804,7 +828,7 @@
      "journal": "Evidence-based complementary and alternative medicine : eCAM",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "digit span backwards and logical memory test showed statistically significant improvement in Bacopa group when compared with the placebo treated group.",
+     "finding_quote": "Choice reaction time 350.07 ± 52.08 340.03 ± 62.26 342.39 ± 67.54 340.95 ± 64.45 >0.05",
      "funding_or_coi": null
     },
     {
@@ -1053,7 +1077,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Both trials of daily use found less stress than placebo, but each has a weak spot. In one, stress was a side question and the main tests found nothing. The other had only 44 people finish. A single dose did nothing.",
+   "grade_reason": "Both daily trials we could count found less stress than placebo, but each has a weak spot. In one, stress was a side question and the main tests found nothing. The other had only 44 people finish. A single dose did nothing.",
    "safety_label": null,
    "effect_number": "Gowda 2026, day 84: Perceived Stress Scale −6.30 vs −0.38 (p < 0.0001). Lopresti 2025, 12 weeks: stress reactivity lower than placebo (p = 0.03). No pooled figure.",
    "real_life": "In the smaller trial, stressed adults dropped about 6 points on a common stress questionnaire after 12 weeks. The placebo group barely moved, which is unusual, so a repeat by another team would help.",
@@ -1077,7 +1101,7 @@
    ],
    "dose": "300 mg of extract a day in the trial that states its dose; 320 or 640 mg as one dose",
    "duration": "One dose, or 12 weeks",
-   "plain_english": "Taken daily for about 12 weeks, bacopa may help you feel a bit less stressed. That rests on just two trials, so treat it as a maybe. A single dose didn't make a hard mental test feel any less stressful.",
+   "plain_english": "Taken daily for about 12 weeks, bacopa may help you feel a bit less stressed. That rests on two trials, so treat it as a maybe. A single dose didn't make a hard mental test feel any less stressful.",
    "sources": [
     {
      "pmid": null,
@@ -1168,7 +1192,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two trials found better sleep and two found nothing. The two wins come from the same research team. The largest trial, and the only one in people picked for bad sleep, found no gain.",
+   "grade_reason": "Two trials found better sleep and two found nothing. The two wins come from the same research team. The largest of the four, in people picked for bad sleep, found no gain.",
    "safety_label": null,
    "effect_number": "Gowda 2026, day 84: PSQI −3.70 vs −0.52 (p < 0.001); sleep time +27.6 vs −5.5 minutes on a wrist tracker. Lopresti 2021: no gain over placebo on the Bergen Insomnia Scale. Delfan 2024: PSQI no difference (P > 0.05).",
    "real_life": "One trial's wrist trackers showed about half an hour more sleep a night in stressed adults. In 100 people who actually sleep badly, bacopa did no better than placebo.",
@@ -1188,7 +1212,7 @@
    ],
    "dose": "160 to 300 mg of extract a day in the trials that state a dose",
    "duration": "4 to 12 weeks",
-   "plain_english": "Don't buy bacopa for sleep. The one trial in people with bad sleep found nothing after 4 weeks. Two smaller trials in healthy or stressed adults did see better sleep, so it may come along as a bonus.",
+   "plain_english": "Don't buy bacopa for sleep. A trial in 100 people with bad sleep found nothing after 4 weeks. Two smaller trials in healthy or stressed adults did see better sleep, so it may come along as a bonus.",
    "sources": [
     {
      "pmid": null,
@@ -1383,7 +1407,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 4,
-   "studies_basis": "Counted by hand: 4 placebo-controlled trials that gave adults bacopa on its own for about 12 weeks and scored depression symptoms. None of them picked people who had depression.",
+   "studies_basis": "Counted by hand: 4 placebo-controlled trials that gave adults bacopa on its own for about 12 weeks and scored depression symptoms. None of them picked people who had depression. A 2024 trial in people with depression isn't counted, because it combined bacopa with another herbal product and had no placebo.",
    "counted_trials": [
     {
      "pmid": "12093601",
@@ -1411,7 +1435,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Three of the four trials found no change in depression scores. The fourth found a small drop. None tested people who actually have depression.",
+   "grade_reason": "Three of the four trials found no change in depression scores. The fourth found a small drop. None of the four picked people who have depression.",
    "safety_label": null,
    "effect_number": "No pooled figure. Calabrese 2008: CESD-10 score fell on bacopa and rose on placebo. Roodenrys 2002 (DASS) and Morgan 2010 (Hamilton scale): no significant change. McPhee 2021: P = 0.59.",
    "real_life": "If your mood is already normal, expect no change on a depression questionnaire.",
@@ -1451,6 +1475,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "CESD-10 depression scores, combined state plus trait anxiety scores, and heart rate decreased over time for the Bacopa group but increased for the placebo group. No effects were found on the DAT, WAIS digit task, mood, or blood pressure.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39631219",
+     "doi": "10.1016/j.jaim.2024.101022",
+     "title": "Efficacy of Brahmi vati and Aswagandharista in major depressive disorder: A randomized controlled trial",
+     "first_author": "Sarhyal A",
+     "year": 2024,
+     "journal": "Journal of Ayurveda and integrative medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ayurveda group were intervened with tablet Brahmi vati 500 mg thrice a day and Liquid Aswagandarista 10 ml thrice a day.",
      "funding_or_coi": null
     }
    ],
@@ -1529,7 +1565,7 @@
    ],
    "dose": "300 to 320 mg of extract a day; 320 or 640 mg as one dose",
    "duration": "One dose, or 12 weeks",
-   "plain_english": "Nobody has properly tested bacopa for everyday tiredness. One trial hints it may make long mental work less draining after 12 weeks. Two others saw no difference.",
+   "plain_english": "We found no trial that set out to treat everyday tiredness. One trial hints it may make long mental work less draining after 12 weeks. Two others saw no difference.",
    "sources": [
     {
      "pmid": "41091332",
@@ -1568,7 +1604,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 1,
-   "studies_basis": "One placebo-controlled trial of bacopa on its own. Other studies in children had no placebo group or used blends, so they aren't counted.",
+   "studies_basis": "One placebo-controlled trial of bacopa on its own that reports ADHD behavior. A second, from 2000, isn't counted because we know only its memory results. Other studies in children had no placebo group, used blends or didn't test ADHD.",
    "counted_trials": [
     {
      "pmid": "35041248",
@@ -1581,7 +1617,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The only proper trial found no change in behavior. The studies that look better had no placebo group.",
+   "grade_reason": "The one trial we found that tested behavior against placebo saw no change. An older placebo trial in 36 children with ADHD reported better memory, but we couldn't open it to see whether it measured behavior.",
    "safety_label": null,
    "effect_number": "Kean 2022, 14 weeks: no difference in hyperactivity or inattention; fewer errors on thinking tests (p = .04) and better cognitive flexibility (p = .01).",
    "real_life": "Parents shouldn't expect calmer or more focused behavior. The boys on bacopa did make fewer mistakes on a test.",
@@ -1591,13 +1627,17 @@
      "finding": "After 14 weeks there was no gain in hyperactivity or attention. They did a bit better on some thinking tests and on their sleep routine."
     },
     {
+     "group": "Children with ADHD, memory",
+     "finding": "In a placebo trial from 2000, 36 children took 50 mg twice a day or placebo. After 12 weeks, the bacopa group did better on three memory and learning tests."
+    },
+    {
      "group": "Adults with ADHD",
      "finding": "We found no trials."
     }
    ],
-   "dose": "A branded extract called CDRI 08; the summary doesn't state the dose",
+   "dose": "In the trial's published plan: 160 mg of extract a day for boys of 44 to 77 pounds (20 to 35 kg), and 320 mg for heavier boys",
    "duration": "14 weeks",
-   "plain_english": "Bacopa hasn't been shown to help with ADHD. The one trial that compared it with placebo, in 93 boys, found no change in behavior. Don't use it in place of ADHD treatment, and talk to a pediatrician before giving it to a child.",
+   "plain_english": "Bacopa hasn't been shown to help with ADHD. The one trial we found that tested behavior against placebo, in 93 boys, saw no change. Don't use it in place of ADHD treatment, and talk to a pediatrician before giving it to a child.",
    "sources": [
     {
      "pmid": "35041248",
@@ -1609,6 +1649,42 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "CDRI 08® did not improve behavioural outcomes, but may have cognitive, mood and sleep benefits in children aged 6 to 14 years.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29204115",
+     "doi": "10.3389/fphar.2017.00678",
+     "title": "A Randomized, Double-Blind Study Assessing Changes in Cognitive Function in Indian School Children Receiving a Combination of Bacopa monnieri and Micronutrient Supplementation vs. Placebo",
+     "first_author": "Mitra-Ganguli T",
+     "year": 2017,
+     "journal": "Frontiers in pharmacology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "A randomized, double-blind, placebo-controlled trial evaluating BM in 36 children with diagnosed attention deficit/hyperactivity disorder was conducted over a 16-week period (Negi et al., 2000).",
+     "funding_or_coi": "Paid for by GSK."
+    },
+    {
+     "pmid": "29204115",
+     "doi": "10.3389/fphar.2017.00678",
+     "title": "A Randomized, Double-Blind Study Assessing Changes in Cognitive Function in Indian School Children Receiving a Combination of Bacopa monnieri and Micronutrient Supplementation vs. Placebo",
+     "first_author": "Mitra-Ganguli T",
+     "year": 2017,
+     "journal": "Frontiers in pharmacology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "significantly greater improvements in sentence repetition, logical memory and paired associate learning tasks were observed at 12 weeks compared with the 17 children who received placebo.",
+     "funding_or_coi": "Paid for by GSK."
+    },
+    {
+     "pmid": "26633481",
+     "doi": "10.3390/nu7125507",
+     "title": "A Randomized Controlled Trial Investigating the Effects of a Special Extract of Bacopa monnieri (CDRI 08) on Hyperactivity and Inattention in Male Children and Adolescents: BACHI Study Protocol (ANZCTRN12612000827831)",
+     "first_author": "Kean JD",
+     "year": 2015,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "2 × 160 mg capsules of either Bacopa or placebo per day (if over 35 kg; 1 to be taken with breakfast, 1 to be taken with dinner) for 14 weeks.",
      "funding_or_coi": null
     }
    ],
@@ -1642,7 +1718,7 @@
   }
  ],
  "dosing": {
-  "typical": "300 mg a day of an extract is the dose most trials used. A 2026 review found the best short-term memory results at 600 mg or more, but we found only one daily trial in healthy adults at that dose. Starting at 300 mg makes sense. Go by the extract amount on the label, not the weight of plain powder.",
+  "typical": "300 mg a day of an extract is the dose most trials used. A 2026 review found the best short-term memory results at 600 mg or more, but few of the daily trials we found went that high. Starting at 300 mg makes sense. Go by the extract amount on the label, not the weight of plain powder.",
   "timing": "Daily, for about 12 weeks. That's how long most of the memory trials ran. If you notice nothing by then, stop. We found no trial comparing morning with evening.",
   "with_food": "Take it with a meal. Several trials gave it with breakfast or food, and one did so because food may help you absorb it.",
   "sources": [
@@ -1723,8 +1799,20 @@
  "forms": [
   {
    "form": "CDRI 08 (KeenMind)",
-   "what_we_know": "One of the two most studied extracts. Each capsule in the trials had 150 or 160 mg, two a day, with at least 55% bacosides, the plant's active compounds. Results are mixed: early trials found some memory gains and a 2021 trial found none.",
+   "what_we_know": "One of the most studied extracts. Each capsule holds 160 mg, and adults in the daily trials took two a day. It has at least 55% bacosides, the plant's active compounds. Results are mixed: early trials found some memory gains and a 2021 trial found none.",
    "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1002/ptr.5441",
+     "title": "Corrigendum: Examining the Nootropic Effects of a Special Extract of Bacopa monniera on Human Cognitive Functioning: 90 day Double-Blind Placebo-Controlled Randomized Trial",
+     "first_author": "Stough CKK",
+     "year": 2015,
+     "journal": "Phytotherapy Research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "This statement is incorrect and the text should read: ‘Each capsule contained 160 mg B. monniera extract equivalent to 4 g dried herb.’",
+     "funding_or_coi": null
+    },
     {
      "pmid": "34315377",
      "doi": "10.2174/1570159X19666210726150432",
@@ -1734,7 +1822,7 @@
      "journal": "Current Neuropharmacology",
      "type": "other",
      "read": "full_text",
-     "finding_quote": "KeenMind® contains 150 mg of an ethanolic extract produced from the aerial parts of B. monnieri and is known as CDRI 08. The CDRI 08 extract is standardized to not less than 55% bacosides.",
+     "finding_quote": "The CDRI 08 extract is standardized to not less than 55% bacosides.",
      "funding_or_coi": null
     },
     {
@@ -1760,12 +1848,24 @@
      "read": "full_text",
      "finding_quote": "Participants took two capsules each morning with breakfast for 12 weeks.",
      "funding_or_coi": "One author worked for Wesnes Cognition, the company behind the test battery."
+    },
+    {
+     "pmid": "33692683",
+     "doi": "10.3389/fnagi.2021.638109",
+     "title": "The Neurocognitive Effects of Bacopa monnieri and Cognitive Training on Markers of Brain Microstructure in Healthy Older Adults.",
+     "first_author": "McPhee GM",
+     "year": 2021,
+     "journal": "Frontiers in aging neuroscience",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Accuracy (%) 28 27.7 (20.7, 36.6) 24.9 (17.6, 32.2) 26.7 (20.5, 33.0) 25.7 (19.9, 31.6) 0.05 (1,25) 0.818",
+     "funding_or_coi": "One author worked for Wesnes Cognition, the company behind the test battery."
     }
    ]
   },
   {
    "form": "BacoMind",
-   "what_we_know": "The other well-studied extract, with at least 45% bacosides. At 300 mg a day it helped adults over 55 learn and recall a word list, but caused more stomach trouble than placebo. In adults aged 35 to 60, a trial of 450 mg a day found nothing.",
+   "what_we_know": "Another well-studied extract, with at least 45% bacosides. At 300 mg a day it helped adults over 55 learn and recall a word list, but caused more stomach trouble than placebo. At 450 mg a day it helped older adults recall a word list in a 2008 trial, but found nothing in adults aged 35 to 60.",
    "sources": [
     {
      "pmid": "34315377",
@@ -1801,6 +1901,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Bacopa caused GIT side-effects of increased stool frequency, abdominal cramps, and nausea.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.3923/jpt.2008.425.434",
+     "title": "Efficacy and Tolerability of BacoMind®on Memory Improvement in Elderly Participants - A Double Blind Placebo Controlled Study",
+     "first_author": "Barbhaiya HC",
+     "year": 2008,
+     "journal": "Journal of Pharmacology and Toxicology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Significant interaction effects between group and time were observed in digit span backward test (p = 0.008), list learning delayed recall test (p = 0.014)",
      "funding_or_coi": null
     },
     {
@@ -1903,10 +2015,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "We found no official maximum. Trials in adults have used up to 600 mg of extract a day for 12 weeks without serious problems. We found no placebo trial longer than about 14 weeks, so long-term safety is unknown.",
-  "side_effects": "Mostly your stomach: nausea, cramps and more trips to the bathroom. In the 2025 trial, people on bacopa reported more side effects than people on placebo, mainly stomach complaints and headaches. In one early trial, dry mouth, thirst and a pounding or racing heartbeat were also more common than on placebo.",
+  "upper_limit": "We found no official maximum. Most trials in adults used 600 mg of extract a day or less, for about 12 weeks, without serious problems. One placebo trial gave a 750 mg caplet daily for 16 weeks with no serious side effects, but its summary doesn't say how much of that was extract. A small trial ran for a year, but fewer than half the people on bacopa finished it. So long-term safety is still largely unknown.",
+  "side_effects": "Mostly your stomach: nausea, cramps and more trips to the bathroom. In the 2025 trial, people on bacopa reported more side effects than people on placebo, mainly stomach complaints and headaches. In a 2010 trial, 13 people on bacopa dropped out against 4 on placebo, and side effects were the reason for 9 of the 13. In one early trial, dry mouth, thirst and a pounding or racing heartbeat were also more common than on placebo.",
   "interactions": "Ask your doctor or pharmacist first if you take any daily medicine. Lab tests suggest bacopa can slow how your body clears some drugs. Take extra care with thyroid hormone, antidepressants, and medicines for Alzheimer's or dry mouth that raise or copy a nerve chemical called acetylcholine. There are single reports of a bad reaction with cevimeline, a dry-mouth medicine, and of a heart attack in a man taking the antidepressant moclobemide. Those reports can't prove bacopa was the cause.",
-  "talk_to_clinician_first": "Pregnant or breastfeeding: skip it, because nobody has studied whether it's safe then. Check with a doctor first if you have an overactive thyroid, a slow heartbeat, stomach ulcers, asthma, COPD or trouble passing urine. Trying for a baby? In male mice, high doses lowered sperm count until they stopped. We found no study of that in men.",
+  "talk_to_clinician_first": "Pregnant or breastfeeding: skip it, because we found no studies showing it's safe then. Check with a doctor first if you have an overactive thyroid, a slow heartbeat, stomach ulcers, asthma, COPD or trouble passing urine. Trying for a baby? In male mice, high doses lowered sperm count until they stopped. We found no study of that in men.",
   "sources": [
    {
     "pmid": "23320031",
@@ -1921,6 +2033,18 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "33688125",
+    "doi": "10.4103/aian.AIAN_610_19",
+    "title": "Efficacy of Bacopa Monnieri (Brahmi) and Donepezil in Alzheimer's Disease and Mild Cognitive Impairment: A Randomized Double-Blind Parallel Phase 2b Study",
+    "first_author": "Prabhakar S",
+    "year": 2020,
+    "journal": "Annals of Indian Academy of Neurology",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Only 46.1% in brahmi arm completed the course of treatment, while 76.1% completed the treatment in donepezil arm.",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "20590480",
     "doi": "10.1089/acm.2009.0342",
     "title": "Does Bacopa monnieri improve memory performance in older persons? Results of a randomized, placebo-controlled, double-blind trial.",
@@ -1930,6 +2054,30 @@
     "type": "RCT",
     "read": "abstract",
     "finding_quote": "Bacopa caused GIT side-effects of increased stool frequency, abdominal cramps, and nausea.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33436817",
+    "doi": "10.1038/s41598-020-80045-2",
+    "title": "The effectiveness of Bacopa monnieri (Linn.) Wettst. as a nootropic, neuroprotective, or antidepressant supplement: analysis of the available clinical data.",
+    "first_author": "Brimson JM",
+    "year": 2021,
+    "journal": "Scientific reports",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "had a higher rate of dropouts in the B. monnieri treated group (13 from the B. monnieri group and 4 from the placebo group)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33436817",
+    "doi": "10.1038/s41598-020-80045-2",
+    "title": "The effectiveness of Bacopa monnieri (Linn.) Wettst. as a nootropic, neuroprotective, or antidepressant supplement: analysis of the available clinical data.",
+    "first_author": "Brimson JM",
+    "year": 2021,
+    "journal": "Scientific reports",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "nine were due to side effects and four were for reasons unrelated to the study",
     "funding_or_coi": null
    },
    {
@@ -2093,7 +2241,7 @@
  "myths": [
   {
    "claim": "One capsule gives you focus for the day",
-   "reality": "The first trial of a single 300 mg dose found no change on any test after 2 hours. Two later ones found gains on a few tests in 24 and 17 people. The memory results come from about 12 weeks of daily use.",
+   "reality": "The first trial of a single 300 mg dose found no change on any test after 2 hours. Two later ones found gains on a few tests in 24 and 17 people. A 2024 trial also reported better concentration after 3 hours, but we could read only its summary. The memory results come from about 12 weeks of daily use.",
    "sources": [
     {
      "pmid": "12404571",
@@ -2130,6 +2278,18 @@
      "read": "abstract",
      "finding_quote": "positive cognitive effects, notably at both 1 h post and 2 h post BM consumption on the Letter Search and Stroop tasks",
      "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.29011/2574-7762.000068",
+     "title": "Effect of Bacopa monnieri Extract on Memory and Cognitive Skills in Adult Humans: A Randomized, Double-Blind, Placebo-Controlled Study",
+     "first_author": "Eraiah MM",
+     "year": 2024,
+     "journal": "Journal of Psychiatry and Cognitive Behaviour",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a significant acute effect on concentration was observed as early as 3 hours post single dose consumption of BME.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -2165,7 +2325,7 @@
   },
   {
    "claim": "It's a natural ADHD treatment",
-   "reality": "In the one trial that compared it with placebo, 93 boys showed no change in behavior after 14 weeks. The better-looking studies had no placebo group.",
+   "reality": "In a placebo trial of 93 boys, behavior didn't change after 14 weeks. An older placebo trial in 36 children reported better memory, but that isn't the same as calmer or more focused behavior.",
    "sources": [
     {
      "pmid": "35041248",
@@ -2178,6 +2338,30 @@
      "read": "abstract",
      "finding_quote": "CDRI 08® did not improve behavioural outcomes, but may have cognitive, mood and sleep benefits in children aged 6 to 14 years.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "29204115",
+     "doi": "10.3389/fphar.2017.00678",
+     "title": "A Randomized, Double-Blind Study Assessing Changes in Cognitive Function in Indian School Children Receiving a Combination of Bacopa monnieri and Micronutrient Supplementation vs. Placebo",
+     "first_author": "Mitra-Ganguli T",
+     "year": 2017,
+     "journal": "Frontiers in pharmacology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "A randomized, double-blind, placebo-controlled trial evaluating BM in 36 children with diagnosed attention deficit/hyperactivity disorder was conducted over a 16-week period (Negi et al., 2000).",
+     "funding_or_coi": "Paid for by GSK."
+    },
+    {
+     "pmid": "29204115",
+     "doi": "10.3389/fphar.2017.00678",
+     "title": "A Randomized, Double-Blind Study Assessing Changes in Cognitive Function in Indian School Children Receiving a Combination of Bacopa monnieri and Micronutrient Supplementation vs. Placebo",
+     "first_author": "Mitra-Ganguli T",
+     "year": 2017,
+     "journal": "Frontiers in pharmacology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "significantly greater improvements in sentence repetition, logical memory and paired associate learning tasks were observed at 12 weeks compared with the 17 children who received placebo.",
+     "funding_or_coi": "Paid for by GSK."
     }
    ]
   }
@@ -2192,8 +2376,10 @@
   "Stress could be argued to a D (three trials). Reaction Time could be argued to a C, trivial, on Kongkeaw 2014 (-10.6 ms), but Brimson 2021 and Marsh 2026 both pooled to no effect.",
   "Cortisol kept inside Stress: Eraiah and Gowda (one team) and Benson (one dose) all lower; add a row if the lead wants parity with ashwagandha.",
   "Synapsa: only vendor pages say it is the same extract as CDRI 08, so the brand name isn't on the page.",
-  "2015 corrigenda exist for Stough 2008, Benson 2014 and Downey 2013 (10.1002/ptr.5441, .5439, .5440); contents not opened. Dutta 2022 has a 2024 corrigendum (38549676).",
-  "Hingorani 2012 (conference abstract, 20 adults) reports only change from baseline and isn't counted. Mandal 2011 (84 people, positive) has no DOI or PMID."
+  "2015 corrigenda opened (abstracts): Stough 2008 capsules held 160 mg, not 150 (10.1002/ptr.5441); that one, Benson 2014 (.5439) and Downey 2013 (.5440) all correct the solvent to 75% ethanol. Dutta 2022 has a 2024 corrigendum (38549676), contents not opened.",
+  "Left out of Memory: Mandal 2011 (OpenAlex W166354446, no DOI or PMID, so it can't be listed as a source; 84 people, one 750 mg caplet a day or placebo, 16 weeks; summary says scores 'significantly improved' without naming placebo, and doesn't give ages). If counted as a benefit, Memory is 8 of 16 and stays C, mixed. Also Hingorani 2012 (20 adults) and Singh 2026 (42102930; 9, 9 and 8 people, before-and-after tests).",
+  "ADHD: Negi 2000 and Sharma 1987 are known only from Mitra-Ganguli 2017 (29204115). If Negi measured behavior, ADHD becomes 2 trials and stays D. The ADHD dose is the planned one from the 2015 protocol.",
+  "SAFETY: longer placebo studies may exist: a 12-month trial in older adults was planned (ARCLI, 22390677), no bacopa result found; a 6-month placebo study in 286 children with intellectual disability sits on ResearchGate only (10.13140/rg.2.2.24802.76485). So the page says 'one placebo trial ran 16 weeks', not 'the longest'."
  ],
  "search_log": [
   {
@@ -2220,6 +2406,11 @@
    "tool": "WebSearch",
    "query": "bacopa maximum daily dose Health Canada EFSA TGA; bacopa heavy metals FDA recall; Synapsa CDRI 08 KeenMind; LiverTox bacopa; StatPearls bacopa; Merck Manual bacopa",
    "results": "No official maximum; no bacopa-specific recall; Bookshelf and Merck pages readable only as extracts"
+  },
+  {
+   "tool": "PubMed and OpenAlex",
+   "query": "Second round, to disprove every only / no trial / none / longest line: bacopa or brahmi with ADHD adults; depressive disorder; 6 months, 16, 24 or 52 weeks; 600 to 1000 mg; insomnia; fatigue; morning or evening; brand comparisons; pregnancy; sperm; children and placebo",
+   "results": "Added Negi 2000 (through 29204115), Mandal 2011, Prabhakar 2020 (33688125), a 2024 depression trial of a blend (39631219). No trial found for: adults with ADHD, brand against brand, morning against evening, sperm in men"
   }
  ]
 }
