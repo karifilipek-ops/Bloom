@@ -626,7 +626,7 @@
      "journal": "J Pharm Negat Results",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "The time duration of waiting forfalling into sleep in intervention group was significantly less than control group (P = 0.001).",
+     "finding_quote": "The time duration of waiting [...] falling into sleep in intervention group was significantly less than control group (P = 0.001).",
      "funding_or_coi": null
     }
    ],
@@ -1055,7 +1055,7 @@
      "journal": "Ther Adv Psychopharmacol",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "alertness [...] All p-values from the linear mixed model outcomes for Bond Lader and Stress Visual Analogue Scales are reported in Table 4.",
+     "finding_quote": "Bond Lader alertness <0.0001*** 0.63 0.001** 0.70 0.29 0.03* 0.69",
      "funding_or_coi": "Two authors work for Givaudan, which supplied the extract"
     },
     {
@@ -1163,7 +1163,7 @@
    "effect": "small",
    "direction": "improves",
    "studies": 1,
-   "studies_basis": "Counted by hand: one randomized trial that gave lemon balm alone and compared period pain with placebo. A 2018 report describes what looks like the same students and measured bleeding, tiredness and other symptoms, not how bad the pain was. A 43 person trial that compared lemon balm tea only with mefenamic acid, a painkiller, isn't counted.",
+   "studies_basis": "Counted by hand: one randomized trial that gave lemon balm alone and compared period pain with placebo. A 2018 report describes what looks like the same students and measured bleeding, tiredness and other symptoms, not how bad the pain was. A 43 person trial that compared lemon balm tea only with mefenamic acid, a painkiller, isn't counted (Safdari 2016, OpenAlex W2785703431).",
    "counted_trials": [
     {
      "pmid": "29844788",
@@ -1216,18 +1216,6 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "the consumption of Melissa officinalis improved the symptoms of PMS and primary dysmenorrhea after treatment, as compared to the control group",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": null,
-     "doi": null,
-     "title": "The effect of mefenamic acid and melissa officinalis on primary dysmenorrhea: A randomized clinical trial study",
-     "first_author": "Safdari F",
-     "year": 2016,
-     "journal": "Shahrekord University of Medical Sciences repository",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "this trend was greater in Melissa group in terms of pain intensity (P=0.008), with no significant difference on pain duration (P=0.101)",
      "funding_or_coi": null
     }
    ],
@@ -1440,7 +1428,7 @@
      "journal": "J Food Nutr Res",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Systolic blood pressure (SBP)",
+     "finding_quote": "Systolic blood pressure (SBP) (WMD, -0.89 mmHg; 95% CI-1.69, -0.09; P=0.03)",
      "funding_or_coi": null
     },
     {
@@ -1635,7 +1623,7 @@
      "journal": "J Food Nutr Res",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Four trials with 244 participants were included in the final analysis.",
+     "finding_quote": "The use of Melissa officinalis did not appear to significantly alter any other study endpoints.",
      "funding_or_coi": null
     }
    ]
@@ -2040,7 +2028,7 @@
      "journal": "Sci Rep",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "Serum levels of liver function indicators [...] showed no significant differenc",
+     "finding_quote": "Serum levels of liver function indicators [...] and hematology findings showed no significant differences between the M. officinalis and placebo groups.",
      "funding_or_coi": null
     },
     {
@@ -2216,7 +2204,7 @@
     "journal": "J Pharm Negat Results",
     "type": "RCT",
     "read": "abstract",
-    "finding_quote": "received 12 ml M. officinalis syrup in addition toconventional treatment 1 h before going to bed for 4 weeks",
+    "finding_quote": "received 12 ml M. officinalis syrup in addition [...] 1 h before going to bed for 4 weeks",
     "funding_or_coi": null
    },
    {

@@ -3,8 +3,8 @@
  "name": "Alpha-Lipoic Acid",
  "updated": "2026-12-31",
  "rubric": "1.4",
- "status": "draft",
- "one_liner": "Most people can skip it. In diabetic nerve damage it may ease burning and tingling for the first weeks, but longer trials found little or no difference. The drops in weight and blood sugar are small. Very rarely it makes blood sugar crash, even in people without diabetes, and swallowing a lot at once can kill, so keep it away from children.",
+ "status": "reviewed",
+ "one_liner": "Most people can skip it. In diabetic nerve damage it may ease burning and tingling for the first weeks, but the longer trials disagree. The drops in weight and blood sugar are small. Very rarely it makes blood sugar crash, even in people without diabetes, and swallowing a lot at once can kill, so keep it away from children.",
  "rows": [
   {
    "id": "blood-glucose",
@@ -102,10 +102,10 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The average drop is small, about 5 mg/dL, and 12 of the 16 trials we counted found no difference. The two biggest and longest, lasting 2 and 4 years, saw no change in HbA1c.",
+   "grade_reason": "The average drop in type 2 diabetes is small, about 6 mg/dL, and 12 of the 16 trials we counted found no difference. The two biggest and longest, lasting 2 and 4 years, saw no change in HbA1c.",
    "safety_label": null,
-   "effect_number": "Newest and biggest review, 63 trials of all outcomes: fasting glucose -5.28 mg/dL (95% CI -7.21 to -3.35), HbA1c -0.40% (-0.66 to -0.14). Type 2 diabetes only: -6.08 mg/dL (-9.74 to -2.42) and HbA1c -0.17% (-0.30 to -0.05) for each 500 mg a day. Against: standardized effect on fasting glucose -0.06 (-0.44 to 0.33) in 10 trials (Ebada 2019).",
-   "real_life": "Fasting blood sugar of 140 mg/dL might come down to about 135. That's too small to replace or delay treatment.",
+   "effect_number": "Type 2 diabetes: fasting glucose -6.08 mg/dL (95% CI -9.74 to -2.42) and HbA1c -0.17% (-0.30 to -0.05) for each 500 mg a day (Jibril 2022). All kinds of people pooled: -5.28 mg/dL (-7.21 to -3.35) and HbA1c -0.40% (-0.66 to -0.14), Mohammadi 2026. Against: standardized effect on fasting glucose -0.06 (-0.44 to 0.33) in 10 trials (Ebada 2019). Only the summary of Mohammadi 2026 was open to us, and its 63 trials cover every outcome together.",
+   "real_life": "Fasting blood sugar of 140 mg/dL might come down to about 134. That's too small to replace or delay treatment.",
    "groups": [
     {
      "group": "Type 2 diabetes",
@@ -130,8 +130,20 @@
    ],
    "dose": "300 to 1,200 mg a day",
    "duration": "8 weeks to 4 years",
-   "plain_english": "If your blood sugar is normal, don't expect a change. If it's high, this doesn't replace your medicine. On average it takes about 5 mg/dL off fasting blood sugar, and most single trials found no difference at all. If you take insulin or diabetes pills, talk to your doctor first because the two together could push you too low.",
+   "plain_english": "If your blood sugar is normal, don't expect a change. If it's high, this doesn't replace your medicine. In type 2 diabetes it takes about 6 mg/dL off fasting blood sugar on average, and most single trials found no difference at all. If you take insulin or diabetes pills, talk to your doctor first because the two together could push you too low.",
    "sources": [
+    {
+     "pmid": "36006850",
+     "doi": "10.1530/EC-22-0322",
+     "title": "Efficacy and safety of oral alpha-lipoic acid supplementation for type 2 diabetes management: a systematic review and dose–response meta-analysis of randomized trials",
+     "first_author": "Jibril AT",
+     "year": 2022,
+     "journal": "Endocrine connections",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "MD: −6.08 mg/dL; 95% CI: −9.74 to −2.42, P = 0.001",
+     "funding_or_coi": null
+    },
     {
      "pmid": "41077538",
      "doi": "10.1016/j.numecd.2025.104370",
@@ -330,7 +342,7 @@
    "grade_override": null,
    "grade_reason": "Two big reviews see a small improvement and two others see none. Only 4 of the 11 trials we counted clearly beat placebo, and the longest one, a full year, found nothing.",
    "safety_label": null,
-   "effect_number": "HOMA-IR (a blood-test score of insulin resistance, lower is better): -0.74 (95% CI -1.17 to -0.31) in Mohammadi 2026 and -0.48 (-0.79 to -0.16) in Mahmoudi-Nezhad 2021. Against, in adults with overweight or obesity: standardized -0.23 (-0.60 to 0.15), Luo 2025. Direct lab test in type 2 diabetes: 27% better than placebo after 4 weeks (Jacob 1999).",
+   "effect_number": "HOMA-IR (a blood-test score of insulin resistance, lower is better): -0.74 (95% CI -1.17 to -0.31) in Mohammadi 2026 and -0.48 (-0.79 to -0.16) in Mahmoudi-Nezhad 2021. Against, in adults with overweight or obesity: standardized -0.23 (-0.60 to 0.15), Luo 2025. Direct lab test in type 2 diabetes: 27% better than placebo after 4 weeks (Jacob 1999). Only the summary of Mohammadi 2026 was open to us, and its 63 trials cover every outcome together.",
    "real_life": "A slightly better blood-test score. You wouldn't feel it, and nobody has shown it prevents diabetes.",
    "groups": [
     {
@@ -434,8 +446,8 @@
    "applies_to": "People with diabetic nerve damage",
    "effect": "mixed",
    "direction": "improves",
-   "studies": 9,
-   "studies_basis": "Counted by hand: randomized trials of pills in diabetic nerve damage that scored symptoms such as pain, burning, tingling and numbness. 5 found a benefit, 3 found none and 1 is split. ALADIN III started everyone on 3 weeks of infusions before the pills. Oh 2026 tested adding it to pregabalin, so it's a test of the add-on. Trials of infusions alone aren't counted here. About 100 of the 151 people in Oh 2026 were in the two groups compared.",
+   "studies": 8,
+   "studies_basis": "Counted by hand: randomized trials of pills in diabetic nerve damage that scored symptoms such as pain, burning, tingling and numbness. 5 found a benefit, 2 found none and 1 is split. Left out: ALADIN III (Ziegler 1999, 509 adults), because people got 3 weeks of infusions before the pills. Oh 2026 tested adding it to pregabalin, so it's a test of the add-on. Trials of infusions alone aren't counted here. About 100 of the 151 people in Oh 2026 were in the two groups compared.",
    "counted_trials": [
     {
      "pmid": "17065669",
@@ -473,24 +485,19 @@
      "result": "none"
     },
     {
-     "pmid": "10480774",
-     "who": "Ziegler 1999 (ALADIN III): 509 adults, 3 weeks of infusions then 1,800 mg in pills, 7 months",
-     "result": "none"
-    },
-    {
      "pmid": "42056717",
      "who": "Oh 2026: about 100 adults on pregabalin with or without 480 mg, 12 weeks, not blinded",
      "result": "none"
     }
    ],
-   "participants": 1795,
+   "participants": 1286,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Short trials and long trials point different ways. Over 3 to 12 weeks symptoms usually eased more than on placebo. The strictest review, which only took trials of 6 months or longer, found probably little or no benefit.",
+   "grade_reason": "The trials disagree. Over 3 to 12 weeks symptoms usually eased more than on placebo. Of the two longest trials of pills, the 6-month one found a benefit and the 4-year one found none. The strictest review found probably little or no benefit after 6 months, from one trial of 330 people.",
    "safety_label": null,
-   "effect_number": "Symptom score, 0 to 14.64 (lower is better). Trials of 6 months or more: -0.16 points vs placebo (95% CI -0.83 to 0.51), Cochrane 2024. All oral trials: -1.69 (Hsieh 2023). SYDNEY 2, 5 weeks: -4.9 at 600 mg vs -2.9 on placebo. NATHAN 1, 4 years: -0.22 vs -0.21. Pain scale alone in Hsieh 2023: -0.32 (-0.82 to 0.19).",
+   "effect_number": "Symptom score, 0 to 14.64 (lower is better). Pills only: -1.54 points vs placebo (95% CI -3.04 to -0.04), Shen 2026. SYDNEY 2, pills for 5 weeks: -4.9 at 600 mg vs -2.9 on placebo. NATHAN 1, pills for 4 years: -0.22 vs -0.21. After 6 months: -0.16 (-0.83 to 0.51), Cochrane 2024, from one trial of 330 people. By its size we think that's ALADIN III, which began with infusions.",
    "real_life": "In the best-known 5-week trial, symptoms at least halved in 62 of every 100 people on 600 mg a day, against 26 of every 100 on placebo. After 4 years in another trial, symptoms were the same as on placebo.",
    "groups": [
     {
@@ -499,11 +506,11 @@
     },
     {
      "group": "6 months or longer, pills",
-     "finding": "Probably little or no difference in symptoms. A 4-year trial of 460 people missed its main goal, though a doctor's exam of nerve function in the legs came out a little better."
+     "finding": "The trials disagree. A 6-month trial of 200 people on 1,200 mg a day found clearly better symptoms than placebo. A 4-year trial of 460 people on 600 mg missed its main goal, though a doctor's exam of nerve function in the legs came out a little better."
     },
     {
      "group": "Infusions at a clinic",
-     "finding": "A different treatment. Three weeks of 600 mg into a vein eased symptoms more clearly than placebo, but that says little about pills."
+     "finding": "A different treatment. Three weeks of 600 mg into a vein eased symptoms more clearly than placebo, but that says little about pills. In a 509-person trial that gave infusions first and then 6 months of pills, symptoms ended up no better than on placebo."
     },
     {
      "group": "Compared with pregabalin (Lyrica)",
@@ -516,8 +523,32 @@
    ],
    "dose": "600 mg a day is as good as more",
    "duration": "3 weeks to 4 years",
-   "plain_english": "This is the best-known reason people take it. If you have diabetic nerve damage, 600 mg a day may take the edge off burning, tingling and pain over the first weeks. The catch is that trials lasting 6 months or more found little or no difference in symptoms. New numbness, weakness or a sore on your foot needs a doctor, not a supplement.",
+   "plain_english": "This is the best-known reason people take it. If you have diabetic nerve damage, 600 mg a day may take the edge off burning, tingling and pain over the first weeks. The catch is that the two longest trials of pills disagree: 200 people did better than placebo over 6 months on 1,200 mg a day, but 460 people on 600 mg did no better over 4 years. New numbness, weakness or a sore on your foot needs a doctor, not a supplement.",
    "sources": [
+    {
+     "pmid": "42643396",
+     "doi": "10.3389/fneur.2026.1904967",
+     "title": "Oral, intravenous, or sequential alpha-lipoic acid for diabetic peripheral neuropathy? A Bayesian network meta-analysis of randomized controlled trials",
+     "first_author": "Shen J",
+     "year": 2026,
+     "journal": "Frontiers in neurology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "oral ALA was the sole intervention that achieved a statistically significant difference compared to placebo (MD = −1.54, 95% CI [−3.04 to −0.04])",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32370731",
+     "doi": "10.2174/1871530320666200506081407",
+     "title": "Oral Alpha Lipoic Acid Treatment for Symptomatic Diabetic Peripheral Neuropathy: A Randomized Double-Blinded Placebo-Controlled Study",
+     "first_author": "El-Nahas MR",
+     "year": 2020,
+     "journal": "Endocrine, metabolic & immune disorders drug targets",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ALA-treated patients had significantly better results regarding almost all the outcome parameters (NSS, NDS, VAS, VPT)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "38205823",
      "doi": "10.1002/14651858.CD012967.pub2",
@@ -639,7 +670,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Hsieh 2023 pooled 10 trials of pills and found a clear drop in the symptom score, bigger at higher doses. An older review (Mijnhout 2012) also found a drop with pills but said it was unclear whether patients would notice it.",
+   "counter_evidence": "Hsieh 2023 found a clear drop in the symptom score, bigger at higher doses, but it mixed in a trial of infusions and found no clear change on a pain scale. An older review (Mijnhout 2012) also found a drop with pills but said it was unclear whether patients would notice it.",
    "counter_sources": [
     {
      "pmid": "37630823",
@@ -651,6 +682,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "ALA treatment produced favorable results for TSS (a dose-related trend was observed), NDS, and the global satisfaction score.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12610036",
+     "doi": "10.2337/diacare.26.3.770",
+     "title": "The sensory symptoms of diabetic polyneuropathy are improved with alpha-lipoic acid: the SYDNEY trial",
+     "first_author": "Ametov AS",
+     "year": 2003,
+     "journal": "Diabetes care",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "infused daily intravenously for 5 days/week for 14 treatments",
      "funding_or_coi": null
     },
     {
@@ -795,7 +838,7 @@
    "grade_override": null,
    "grade_reason": "Reviews agree the extra loss is real but tiny, 0.6 to 1.3 kg (about 1 to 3 lb) in most of them. More than half of the 22 trials we counted found no difference.",
    "safety_label": null,
-   "effect_number": "Pooled weight vs placebo: -0.64 kg (95% CI -1.04 to -0.24), Mohammadi 2026; -0.69 kg (-1.27 to -0.10), Namazi 2018; -1.27 kg (-2.29 to -0.25), Kucukgoncu 2017; -2.29 kg, Vajdi 2020. Largest weight-loss trial, 20 weeks: -2.76 kg at 1,800 mg, -1.49 kg at 1,200 mg and -0.94 kg on placebo.",
+   "effect_number": "Pooled weight vs placebo: -0.64 kg (95% CI -1.04 to -0.24), Mohammadi 2026; -0.69 kg (-1.27 to -0.10), Namazi 2018; -1.27 kg (-2.29 to -0.25), Kucukgoncu 2017; -2.29 kg, Vajdi 2020. Largest weight-loss trial, 20 weeks: -2.76 kg at 1,800 mg, -1.49 kg at 1,200 mg and -0.94 kg on placebo. Only the summary of Mohammadi 2026 was open to us, and its 63 trials cover every outcome together.",
    "real_life": "About 1 to 3 lb over a few months. At the highest dose tested, 1,800 mg a day, people on a diet lost about 4 lb more than placebo over 20 weeks.",
    "groups": [
     {
@@ -975,7 +1018,7 @@
    "grade_override": null,
    "grade_reason": "One new review finds a small drop, but its range runs from barely anything to a clear loss. The largest trial we counted saw no real difference in fat.",
    "safety_label": null,
-   "effect_number": "Pooled fat mass: -1.42 kg (95% CI -2.53 to -0.31), Mohammadi 2026. Bobe 2020, R-form: -9.4% body fat in women and -8.6% in people with a BMI of 35 or more.",
+   "effect_number": "Pooled fat mass: -1.42 kg (95% CI -2.53 to -0.31), Mohammadi 2026. Bobe 2020, R-form: -9.4% body fat in women and -8.6% in people with a BMI of 35 or more. Only the summary of Mohammadi 2026 was open to us, and its 63 trials cover every outcome together.",
    "real_life": "About 3 lb less fat over a few months, on average.",
    "groups": [
     {
@@ -1366,7 +1409,7 @@
    "grade_override": null,
    "grade_reason": "None of the 13 trials we counted lowered LDL better than placebo, and one saw a small rise. The newest and biggest review agrees. Older, smaller reviews did find a drop.",
    "safety_label": null,
-   "effect_number": "No substantial effect across the 63 trials in Mohammadi 2026. Adults with overweight or obesity: standardized -0.13 (95% CI -0.40 to 0.15), Luo 2025. Type 2 diabetes: -5.05 mg/dL (-12.93 to 2.82), Jibril 2022. Older reviews: -9 to -13 mg/dL.",
+   "effect_number": "No substantial effect in Mohammadi 2026. Adults with overweight or obesity: standardized -0.13 (95% CI -0.40 to 0.15), Luo 2025. Type 2 diabetes: -5.05 mg/dL (-12.93 to 2.82), Jibril 2022. Older reviews: -9 to -13 mg/dL. Only the summary of Mohammadi 2026 was open to us, and its 63 trials cover every outcome together.",
    "real_life": "Your LDL would most likely stay where it is.",
    "groups": [
     {
@@ -1564,7 +1607,7 @@
    "grade_override": null,
    "grade_reason": "The newest and biggest review finds a real drop, but only about 3 mg/dL, which is too small to matter. Older reviews put it at 19 to 31 mg/dL, and 11 of the 15 trials we counted found none.",
    "safety_label": null,
-   "effect_number": "-2.90 mg/dL (95% CI -5.21 to -0.59), Mohammadi 2026. Type 2 diabetes: -19.18 mg/dL (-38.19 to -0.17) per 500 mg a day, Jibril 2022. Older reviews: -31.02 (-49.63 to -12.42) and -29.19 (-51.45 to -6.92). None in adults with overweight or obesity: standardized -0.08 (-0.24 to 0.09), Luo 2025.",
+   "effect_number": "-2.90 mg/dL (95% CI -5.21 to -0.59), Mohammadi 2026. Type 2 diabetes: -19.18 mg/dL (-38.19 to -0.17) per 500 mg a day, Jibril 2022. Older reviews: -31.02 (-49.63 to -12.42) and -29.19 (-51.45 to -6.92). None in adults with overweight or obesity: standardized -0.08 (-0.24 to 0.09), Luo 2025. Only the summary of Mohammadi 2026 was open to us, and its 63 trials cover every outcome together.",
    "real_life": "A level of 180 mg/dL might drop to about 177. That won't change anything your doctor does.",
    "groups": [
     {
@@ -1757,7 +1800,7 @@
    "grade_override": null,
    "grade_reason": "11 of the 14 trials we counted found no difference, and so did the newest and biggest review. One review of 11 trials did find a drop, but its result leans on a few trials in special groups.",
    "safety_label": null,
-   "effect_number": "No substantial effect in Mohammadi 2026 (63 trials of all outcomes). 4-year trial: -0.1 mmHg vs -0.2 on placebo. Type 2 diabetes: top number -1.71 mmHg (95% CI -5.48 to 2.07), Jibril 2022. Against: -5.46 mmHg (-9.27 to -1.65), Vajdi 2023.",
+   "effect_number": "No substantial effect in Mohammadi 2026. 4-year trial: -0.1 mmHg vs -0.2 on placebo. Type 2 diabetes: top number -1.71 mmHg (95% CI -5.48 to 2.07), Jibril 2022. Against: -5.46 mmHg (-9.27 to -1.65), Vajdi 2023. Only the summary of Mohammadi 2026 was open to us, and its 63 trials cover every outcome together.",
    "real_life": "In the longest trial, 4 years, blood pressure moved by the same tiny amount with or without it.",
    "groups": [
     {
@@ -1953,6 +1996,170 @@
    ]
   },
   {
+   "id": "sperm-quality",
+   "claim": "Sperm Quality",
+   "type": "benefit",
+   "applies_to": "Men with fertility problems",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: randomized trials of the pills on their own that measured sperm count, movement or shape. 1 found a benefit, 2 are split and 2 found none. Abbasi 2020 is split because its summary reports better movement than placebo, but a later review's table of its results shows no clear gap between the groups. Left out: Haghighian 2015 (44 men), because its journal attached an expression of concern in 2025, and mixes with other supplements. The participant total counts men who finished, except Hodeeb 2023, where it's the number who started.",
+   "counted_trials": [
+    {
+     "pmid": "35023797",
+     "who": "Hodeeb 2023: 80 men with slow-moving sperm, 600 mg, 90 days",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33032908",
+     "who": "Abbasi 2020: 41 men after surgery for swollen testicle veins, 600 mg, 80 days",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Raaia 2012: 48 men with slow-moving sperm, 600 mg, 3 months; higher count, no clear change in movement or shape (from a review)",
+     "result": "split"
+    },
+    {
+     "pmid": "36259478",
+     "who": "Habibi 2022: 63 men with high sperm DNA damage, 600 mg, 80 days",
+     "result": "none"
+    },
+    {
+     "pmid": "42571056",
+     "who": "Khadem 2026: 40 men in couples with repeated miscarriages, both groups on folic acid, 3 months",
+     "result": "none"
+    }
+   ],
+   "participants": 272,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Five small trials that don't agree. One clearly found better sperm, two gave mixed answers and two found no difference from placebo. The biggest pooled gain leans partly on a trial its journal has since questioned.",
+   "safety_label": null,
+   "effect_number": "5 trials, 250 men (Pires 2025): moving sperm +13.49 percentage points (95% CI 3.52 to 23.46), with trials that varied a lot and one that's now questioned. Sperm concentration +11.99 (-0.67 to 24.66) and pregnancy 2.28 times as likely (0.66 to 7.85), neither clear. Against: moving sperm +17.52 points (-7.90 to 42.94) in 2 trials, not clear (Michaelsen 2025).",
+   "real_life": "Possibly a better lab report. More babies has not been shown.",
+   "groups": [
+    {
+     "group": "Did it lead to more babies?",
+     "finding": "Not shown. When trials were combined, there was no clear rise in pregnancies. In one trial of 63 men, 8 of 34 couples got pregnant with it and 3 of 29 on placebo, which could be chance."
+    },
+    {
+     "group": "Men with high sperm DNA damage",
+     "finding": "Damage fell in men taking it, but in one trial the gap with placebo at the end wasn't clear. In another, of couples with repeated miscarriages, damage ended lower than on placebo."
+    },
+    {
+     "group": "Men with no fertility problem",
+     "finding": "These trials don't tell you anything if your sperm test is fine."
+    }
+   ],
+   "dose": "600 mg a day in most trials",
+   "duration": "About 3 months",
+   "plain_english": "In men with fertility problems, it might help sperm move better, or it might not. The trials are small and don't agree. Nobody has shown it leads to more babies. If you've been trying for a year, get both of you checked before you buy a bottle.",
+   "sources": [
+    {
+     "pmid": "40327515",
+     "doi": "10.1590/S1677-5538.IBJU.2024.0614",
+     "title": "Efficacy of Alpha Lipoic Acid Supplementation in Sperm Parameters: A Systematic Review and Meta-Analysis of Randomized Trials",
+     "first_author": "Pires IZ",
+     "year": 2025,
+     "journal": "International braz j urol : official journal of the Brazilian Society of Urology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "increased total motility (MD 13.49; 95% CI 3.52 to 23.46; p=0.008)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40327515",
+     "doi": "10.1590/S1677-5538.IBJU.2024.0614",
+     "title": "Efficacy of Alpha Lipoic Acid Supplementation in Sperm Parameters: A Systematic Review and Meta-Analysis of Randomized Trials",
+     "first_author": "Pires IZ",
+     "year": 2025,
+     "journal": "International braz j urol : official journal of the Brazilian Society of Urology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "However, there were no effects on pregnancy rates.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35023797",
+     "doi": "10.1080/14647273.2021.2025271",
+     "title": "The effect of alpha lipoic acid supplementation on sperm functions in idiopathic asthenozoospermic patients: a case-controlled study",
+     "first_author": "Hodeeb YM",
+     "year": 2023,
+     "journal": "Human fertility (Cambridge, England)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Daily supplementation with ALA improved total motility and progressive motility of the spermatozoa.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33032908",
+     "doi": "10.1016/j.rbmo.2020.08.013",
+     "title": "Alpha-lipoic acid improves sperm motility in infertile men after varicocelectomy: a triple-blind randomized controlled trial",
+     "first_author": "Abbasi B",
+     "year": 2020,
+     "journal": "Reproductive biomedicine online",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In the ALA group, total motility (P = 0.01) and progressive motility (P = 0.002) of the spermatozoa were significantly higher compared with the placebo group after surgery.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36476425",
+     "doi": "10.1186/s12610-022-00173-9",
+     "title": "Effect of oral alpha-lipoic acid (ALA) on sperm parameters: a systematic review and meta-analysis",
+     "first_author": "Dong L",
+     "year": 2022,
+     "journal": "Basic and clinical andrology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "In general, there was little difference between ALA and placebo group.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 review of supplements for male infertility found no convincing evidence for any of them. For this one it saw a small gain in normal shape, from 2 trials, and no clear gain in count or movement. Two trials, from 2022 and 2026, found no difference from placebo in count, movement or shape.",
+   "counter_sources": [
+    {
+     "pmid": "40431450",
+     "doi": "10.3390/nu17101710",
+     "title": "The Effect of Dietary Supplements on Male Infertility in Terms of Pregnancy, Live Birth, and Sperm Parameters: A Systematic Review and Meta-Analysis",
+     "first_author": "Michaelsen MP",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "This study found no convincing evidence of an effect of any dietary supplements on male infertility.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36259478",
+     "doi": "10.22074/cellj.2022.8273",
+     "title": "Alpha-Lipoic Acid Ameliorates Sperm DNA Damage and Chromatin Integrity in Men with High DNA Damage: A Triple Blind Randomized Clinical Trial",
+     "first_author": "Habibi M",
+     "year": 2022,
+     "journal": "Cell journal",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Conventional semen parameters were enhanced insignificantly in both groups (P>0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42571056",
+     "doi": "10.22074/ijfs.2026.2055979.1855",
+     "title": "The Effects of Alpha-Lipoic Acid Supplement on Sperm Parameters and DNA Fragmentation in Couples with Recurrent Pregnancy Loss: A Randomized Controlled Trial",
+     "first_author": "Khadem N",
+     "year": 2026,
+     "journal": "International journal of fertility & sterility",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no significant differences between the two groups regarding sperm parameters before and after the intervention (P>0.05).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
    "id": "low-blood-sugar",
    "claim": "Low Blood Sugar",
    "type": "safety",
@@ -2011,12 +2218,12 @@
    ],
    "dose": "200 to 800 mg a day in the reported cases",
    "duration": "Usually starts within 1 week to 4 months",
-   "plain_english": "Very rarely, this supplement makes the immune system attack insulin, and blood sugar crashes even in people without diabetes. Watch for sweating, shaking, a pounding heart, sudden hunger or confusion, mostly in the first weeks. If that happens, eat or drink something sugary, stop taking it and see a doctor that day. Call 911 if someone passes out, has a seizure or can't swallow safely.",
+   "plain_english": "Very rarely, this supplement makes the immune system attack insulin, and blood sugar crashes even in people without diabetes. Watch for sweating, shaking, a pounding heart, sudden hunger or confusion, mostly in the first weeks. If that happens, eat or drink something sugary, stop taking it, and see a doctor that day with the bottle in hand and ask about insulin antibodies. Call 911 if someone passes out, has a seizure or can't swallow safely.",
    "sources": [
     {
      "pmid": "34122657",
      "doi": "10.2903/j.efsa.2021.6577",
-     "title": "Scientific opinion on the relationship between intake of alpha-lipoic acid (thioctic acid) and the risk of insulin autoimmune syndrome",
+     "title": "Scientific opinion on the relationship between intake of alpha‐lipoic acid (thioctic acid) and the risk of insulin autoimmune syndrome",
      "first_author": "EFSA NDA Panel",
      "year": 2021,
      "journal": "EFSA journal. European Food Safety Authority",
@@ -2086,7 +2293,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A review of 71 trials with 4,749 people found no higher risk of any side effect, and the only trial that reported low-sugar symptoms saw them in the placebo group. That's reassuring for most people, but trials this size can't rule out a reaction this rare.",
+   "counter_evidence": "A review of 71 trials with 4,749 people found no higher risk of any type of side effect it pooled, though the longest single trial had more serious health problems on it (see side effects). The only trial that reported low-sugar symptoms saw them in the placebo group. That's reassuring for most people, but trials this size can't rule out a reaction this rare.",
    "counter_sources": [
     {
      "pmid": "33086555",
@@ -2159,7 +2366,7 @@
    {
     "pmid": "34122657",
     "doi": "10.2903/j.efsa.2021.6577",
-    "title": "Scientific opinion on the relationship between intake of alpha-lipoic acid (thioctic acid) and the risk of insulin autoimmune syndrome",
+    "title": "Scientific opinion on the relationship between intake of alpha‐lipoic acid (thioctic acid) and the risk of insulin autoimmune syndrome",
     "first_author": "EFSA NDA Panel",
     "year": 2021,
     "journal": "EFSA journal. European Food Safety Authority",
@@ -2190,7 +2397,7 @@
     {
      "pmid": "34122657",
      "doi": "10.2903/j.efsa.2021.6577",
-     "title": "Scientific opinion on the relationship between intake of alpha-lipoic acid (thioctic acid) and the risk of insulin autoimmune syndrome",
+     "title": "Scientific opinion on the relationship between intake of alpha‐lipoic acid (thioctic acid) and the risk of insulin autoimmune syndrome",
      "first_author": "EFSA NDA Panel",
      "year": 2021,
      "journal": "EFSA journal. European Food Safety Authority",
@@ -2293,21 +2500,81 @@
   }
  ],
  "safety": {
-  "upper_limit": "There's no agreed safe upper limit. Europe's food safety agency looked for one in 2021 and couldn't set it, because the rare low blood sugar reaction has been seen at 200 mg a day and nobody knows if lower doses are safe. Danish advisers set 42 mg a day for a 154 lb adult, based on rat studies. Most trials used 600 mg. Never swallow several pills at once: about 6 g, or ten 600 mg pills, has killed a teen and an adult.",
-  "side_effects": "Usually mild: nausea, heartburn or a burning throat, dizziness, and itching or hives. They're more common at 1,200 to 1,800 mg. The serious ones are rare: blood sugar crashes (see Low Blood Sugar) and one report of liver injury at 600 mg a day that came back when the man restarted it. He had fever, itching, nausea and tiredness, so stop and see a doctor if you get those. An overdose can cause vomiting, confusion and seizures within hours. If someone takes too much or a child swallows any, call Poison Control (1-800-222-1222 in the US) right away, even if they seem fine. Call 911 if they collapse, have a seizure, have trouble breathing or can't be woken.",
+  "upper_limit": "There's no agreed safe upper limit. Europe's food safety agency looked for one in 2021 and couldn't set it, because the rare low blood sugar reaction has been seen at 200 mg a day and nobody knows if lower doses are safe. Danish food scientists worked out 42 mg a day for a 154 lb adult by taking a dose that didn't harm rats and dividing it by 100 for safety, so it isn't a dose shown to hurt people, and most trials used 600 mg. It doesn't cover the blood sugar reaction. Never take extra pills, for pain or anything else. Three 600 mg pills taken half an hour apart for a headache gave a healthy 16-year-old seizures and put her in intensive care. She recovered. About 6 g, or ten 600 mg pills, has killed a teen and an adult.",
+  "side_effects": "Usually mild: nausea, heartburn or a burning throat, dizziness, and itching or hives. They're more common at 1,200 to 1,800 mg. The serious reactions known so far are rare: blood sugar crashes (see Low Blood Sugar), severe allergic reactions, and a published case of liver injury at 600 mg a day that came back when the man restarted it. He had fever, itching, nausea and tiredness, so stop and see a doctor if you get those. Call 911 for swelling of the face, lips or throat, or trouble breathing. In the longest trial (460 people with diabetes, 600 mg a day for 4 years), 38 in 100 people on alpha-lipoic acid had a serious health problem, against 28 in 100 on placebo. No single kind of problem explained the gap, and fewer people on it died (3 against 6). The researchers had no firm explanation. They judged that only two people on it and one on placebo quit over a side effect the pills likely caused. It may be chance, but the supplement hasn't been cleared. An overdose can cause vomiting, confusion and seizures within hours. If someone takes too much or a child swallows any, call Poison Control (1-800-222-1222 in the US) right away, even if they seem fine. Call 911 if they collapse, have a seizure, have trouble breathing or can't be woken.",
   "interactions": "Insulin and diabetes pills: it may add to them and push your blood sugar too low. Cancer treatment: it may work against some chemotherapy, so ask your cancer team first. Thyroid medicine: it may affect how well it works. Iron, calcium, magnesium and some antibiotics: it can bind to minerals and may cut how much you absorb, so ask a pharmacist how to space them. Most of this comes from a review of lab work and small studies, not from good trials in people. Captopril and methimazole can cause the same low blood sugar reaction, so don't add this to them without asking.",
   "talk_to_clinician_first": "Don't take it if you've ever had the low blood sugar reaction (insulin autoimmune syndrome, or Hirata disease). Never give it to a child unless a doctor says so: a 14-month-old had nonstop seizures after swallowing some, and no safe dose for children is known. Store it locked and out of reach. Ask your doctor first if you're pregnant or breastfeeding, take diabetes, thyroid or cancer medicine, have liver disease or an autoimmune condition, or drink heavily. Heavy drinkers can be very low in vitamin B1, and this supplement killed rats that were. Check multivitamins too, since some contain it.",
   "sources": [
    {
     "pmid": "34122657",
     "doi": "10.2903/j.efsa.2021.6577",
-    "title": "Scientific opinion on the relationship between intake of alpha-lipoic acid (thioctic acid) and the risk of insulin autoimmune syndrome",
+    "title": "Scientific opinion on the relationship between intake of alpha‐lipoic acid (thioctic acid) and the risk of insulin autoimmune syndrome",
     "first_author": "EFSA NDA Panel",
     "year": 2021,
     "journal": "EFSA journal. European Food Safety Authority",
     "type": "guideline",
     "read": "full_text",
     "finding_quote": "The lowest ALA intake that was associated with the development of IAS in the case reports described in Section 3.6 was reported to be 200 mg/day.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34122657",
+    "doi": "10.2903/j.efsa.2021.6577",
+    "title": "Scientific opinion on the relationship between intake of alpha‐lipoic acid (thioctic acid) and the risk of insulin autoimmune syndrome",
+    "first_author": "EFSA NDA Panel",
+    "year": 2021,
+    "journal": "EFSA journal. European Food Safety Authority",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "Using an uncertainty factor of 100 to take into account inter and intra‐species variability",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33061765",
+    "doi": "10.14744/TurkPediatriArs.2019.66564",
+    "title": "Alpha-lipoic acid intoxication in an adolescent girl: Case report and review of the literature",
+    "first_author": "Polat S",
+    "year": 2020,
+    "journal": "Turk pediatri arsivi",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "the patient took three pills, each of 600 mg ALA to self-treat her headache with intervals of half-an-hour",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21775755",
+    "doi": "10.2337/dc11-0503",
+    "title": "Efficacy and safety of antioxidant treatment with α-lipoic acid over 4 years in diabetic polyneuropathy: the NATHAN 1 trial",
+    "first_author": "Ziegler D",
+    "year": 2011,
+    "journal": "Diabetes care",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "The rates of serious adverse events were higher on ALA (38.1%) than on placebo (28.0%).",
+    "funding_or_coi": "Tablets and the randomization list came from MEDA Pharma, a maker of alpha-lipoic acid."
+   },
+   {
+    "pmid": "21775755",
+    "doi": "10.2337/dc11-0503",
+    "title": "Efficacy and safety of antioxidant treatment with α-lipoic acid over 4 years in diabetic polyneuropathy: the NATHAN 1 trial",
+    "first_author": "Ziegler D",
+    "year": 2011,
+    "journal": "Diabetes care",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "There is no firm explanation for the higher incidence of SAEs on ALA than placebo, given that only two patients on ALA and one patient on placebo discontinued study treatment due to adverse events",
+    "funding_or_coi": "Tablets and the randomization list came from MEDA Pharma, a maker of alpha-lipoic acid."
+   },
+   {
+    "pmid": "32778460",
+    "doi": "10.1016/j.clnu.2020.07.028",
+    "title": "Assessment of adverse reactions to α-lipoic acid containing dietary supplements through spontaneous reporting systems",
+    "first_author": "Gatti M",
+    "year": 2021,
+    "journal": "Clinical nutrition (Edinburgh, Scotland)",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "IMEs were recorded in 20 cases, including four DMEs (3 angioedema and one anaphylactic shock).",
     "funding_or_coi": null
    },
    {
@@ -2495,7 +2762,7 @@
   },
   {
    "claim": "It's just an antioxidant, so more can't hurt",
-   "reality": "It can. Above 600 mg a day you get more nausea and dizziness without more relief. About ten 600 mg pills at once has killed people.",
+   "reality": "It can. Above 600 mg a day you get more nausea and dizziness without more relief. Three 600 mg pills in about an hour put a teen in intensive care, and about ten at once has killed people.",
    "sources": [
     {
      "pmid": "17065669",
@@ -2520,6 +2787,18 @@
      "read": "abstract",
      "finding_quote": "the first reported adult mortality from ALA toxicity with multi-organ failure",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "33061765",
+     "doi": "10.14744/TurkPediatriArs.2019.66564",
+     "title": "Alpha-lipoic acid intoxication in an adolescent girl: Case report and review of the literature",
+     "first_author": "Polat S",
+     "year": 2020,
+     "journal": "Turk pediatri arsivi",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the patient took three pills, each of 600 mg ALA to self-treat her headache with intervals of half-an-hour",
+     "funding_or_coi": null
     }
    ]
   },
@@ -2530,7 +2809,7 @@
     {
      "pmid": "34122657",
      "doi": "10.2903/j.efsa.2021.6577",
-     "title": "Scientific opinion on the relationship between intake of alpha-lipoic acid (thioctic acid) and the risk of insulin autoimmune syndrome",
+     "title": "Scientific opinion on the relationship between intake of alpha‐lipoic acid (thioctic acid) and the risk of insulin autoimmune syndrome",
      "first_author": "EFSA NDA Panel",
      "year": 2021,
      "journal": "EFSA journal. European Food Safety Authority",
@@ -2575,16 +2854,16 @@
  "proposed_claims": [],
  "unsure": [
   "SAFETY: MedlinePlus, NIDDK, MSKCC and the Linus Pauling Institute pages couldn't be opened from here. The Poison Control number, 'call 911' lines and first aid for low blood sugar rest on search results and general US advice, not an opened page. Check them against an official page before publishing.",
-  "SAFETY: Denmark's 42 mg a day limit is reported by EFSA and comes from rat studies. Decide whether showing it helps or confuses.",
-  "SAFETY: NATHAN 1 had more serious side effects on alpha-lipoic acid (38.1%) than placebo (28.0%) over 4 years. The authors called it well tolerated. Not shown on the page; decide whether it should be.",
+  "SAFETY: NATHAN 1's gap in serious side effects (38.1% against 28.0%) is on the page. The paper gives no P value for the total and still calls the supplement well tolerated.",
   "Interactions come from one 2025 narrative review (Mangarov). We found no human interaction trial for thyroid medicine, minerals or antibiotics. Glibenclamide and acarbose showed no interaction in 24 healthy people after single doses (PMID 10594485).",
-  "Nerve Pain is graded mixed. An expert could argue small (Hsieh 2023) or none (Cochrane 2024). All three give C or D.",
+  "Nerve Pain is graded mixed. An expert could argue small (Shen 2026, pills only) or none (Cochrane 2024). We think Cochrane's one symptom trial of 330 people is ALADIN III, going by size; its full text wasn't open. ALADIN III isn't counted because it began with infusions; counting it would add one trial with no benefit and leave the C.",
   "Blood Pressure and LDL Cholesterol are graded none on the newest review and most trials. Vajdi 2023 (blood pressure) and three older reviews (LDL) found drops, so a mixed C is arguable.",
-  "Mohammadi 2026 (63 trials) was read as an abstract only. Its trial list per outcome wasn't seen.",
+  "Mohammadi 2026 (63 trials) was read as an abstract only, and the page says so. Its trial list per outcome wasn't seen. The size words for Body Fat and Triglycerides lean on it; no letter does.",
   "Vajdi 2023 lists starting blood pressures for Gargari 2015 and Mohammadi 2015 that don't match between groups (about 122/118 against 77/73). Gargari 2015 is counted from that table.",
   "Gianturco 2013 (weight) is called a benefit from means and spreads in Kucukgoncu 2017, by our own calculation.",
   "Mendoza-Nunez 2019 (PMID 31285784) isn't randomized and isn't counted anywhere.",
-  "Sperm and PCOS trials exist (Sallam 2026, Morsy 2025, Khadem 2026). One older sperm trial has an expression of concern (PMID 26051095). No row added.",
+  "Sperm Quality: Abbasi 2020 was read as an abstract. It says movement beat placebo (P = 0.01), but the table in Dong 2022 (PMID 36476425) gives P = 0.12 between groups, so it's called split. Raaia 2012 is known only from that table. The same review calls Hodeeb 2023 observational, while its own abstract says men were randomly allocated. Haghighian 2015 (PMID 26051095) is left out over an expression of concern (PMID 41052827).",
+  "PCOS trials exist (Sallam 2026, Morsy 2025). No row added.",
   "Burning mouth: one early positive trial and three that found nothing. No row added.",
   "Retracted and not used: PMID 30745578 (2019 blood pressure review), 18227494, 19019027."
  ],
@@ -2648,6 +2927,16 @@
    "tool": "PubMed",
    "query": "(Sardu C[Author] OR Tromba L[Author] OR Huerta AE[Author]) AND lipoic",
    "results": 9
+  },
+  {
+   "tool": "PubMed",
+   "query": "(lipoic acid OR thioctic acid) AND (sperm OR semen OR male infertility OR varicocele OR asthenozoospermia) AND humans[mh]",
+   "results": 36
+  },
+  {
+   "tool": "PubMed",
+   "query": "(lipoic acid[tiab] OR thioctic[tiab]) AND (sperm[tiab] OR infertile men[tiab] OR varicocelectomy[tiab]) AND (randomized[tiab] OR randomised[tiab] OR placebo[tiab] OR meta-analysis[tiab])",
+   "results": 23
   }
  ]
 }
