@@ -3,8 +3,8 @@
  "name": "MCT Oil",
  "updated": "2026-12-31",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "MCT stands for medium-chain triglycerides, a fat your body burns fast and partly turns into ketones. Swapped for other oils, it can trim a pound or two over a few months. It won't make you faster, and it isn't a reliable brain booster. Start with a teaspoon, because diarrhea is common.",
+ "status": "reviewed",
+ "one_liner": "MCT stands for medium-chain triglycerides, a fat your body burns fast and partly turns into ketones. Swapped for other oils, it can trim a pound or two over a few months. You may eat a little less, but you won't feel less hungry. It won't make you faster, and it isn't a reliable brain booster. Start with a teaspoon, because diarrhea is common.",
  "rows": [
   {
    "type": "benefit",
@@ -452,25 +452,37 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "11790414",
-     "doi": "10.1016/s0031-9384(01)00594-7",
-     "title": "Effects of 2-week ingestion of (-)-hydroxycitrate and (-)-hydroxycitrate combined with medium-chain triglycerides on satiety and food intake.",
-     "first_author": "Kovacs EM",
+     "pmid": "11684530",
+     "doi": "10.1093/ajcn/74.5.620",
+     "title": "Substrate oxidation and control of food intake in men after a fat-substitute meal compared with meals supplemented with an isoenergetic load of carbohydrate, long-chain triacylglycerols, or medium-chain triacylglycerols.",
+     "first_author": "Van Wymelbeke V",
      "year": 2001,
-     "journal": "Physiol Behav",
+     "journal": "Am J Clin Nutr",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "did not result in increased satiety or decreased energy intake compared to placebo in subjects losing BW",
+     "finding_quote": "Food intake at dinner was significantly lower after the MCT lunch than after the Sub and Cho lunches, but the dinner meal request was not delayed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23179202",
+     "doi": "10.1007/s00394-012-0463-9",
+     "title": "Combined medium-chain triglyceride and chilli feeding increases diet-induced thermogenesis in normal-weight humans.",
+     "first_author": "Clegg ME",
+     "year": 2013,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences in any VAS satiety parameters or gastrointestinal comfort ratings.",
      "funding_or_coi": null
     }
    ],
    "id": "appetite",
    "claim": "Appetite",
-   "effect": "small",
+   "effect": "mixed",
    "direction": "improves",
-   "consistency": "moderate",
-   "grade": "B",
-   "studies_basis": "Counted by hand: randomized trials that compared MCT oil with another fat and measured hunger or how much people ate. 4 found people ate less, 6 found it only in some people, at some meals or for a while, 5 found nothing. St-Onge 2014 ran two separate studies, so it counts twice. The two Kovacs trials gave only 3 g of MCT along with another supplement. The pooled number comes from Maher 2021, which covered 11 trials.",
+   "consistency": "low",
+   "grade": "C",
+   "studies_basis": "Counted by hand: randomized trials that compared MCT oil with another fat and measured food eaten or hunger. Each trial is judged on food eaten, or on hunger if it reported only that. 4 found people ate less, 5 found a drop only in some people, at some meals or for a while, and 5 found no difference. Hunger on its own: 9 trials reported it, 7 found no difference and 2 found less hunger or more fullness. St-Onge 2014 ran two separate studies, so it counts twice. Left out: two trials of coconut oil, two of 3 g of MCT with another supplement and no other fat to compare (Kovacs 2001), two that added MCT to a meal with no other fat to compare (Pabla 2025, less appetite; Kodama 2026, no change), and St-Onge 2003 in men, whose summary gives no appetite result. The pooled number comes from Maher 2021, which covered 11 trials. Its summary doesn't list them.",
    "counted_trials": [
     {
      "pmid": "8696422",
@@ -479,12 +491,12 @@
     },
     {
      "pmid": "9701177",
-     "who": "Van Wymelbeke 1998",
+     "who": "Van Wymelbeke 1998 (smaller lunch, same hunger)",
      "result": "benefit"
     },
     {
      "pmid": "28689741",
-     "who": "Kinsella 2017",
+     "who": "Kinsella 2017 (smaller lunch, fuller)",
      "result": "benefit"
     },
     {
@@ -494,17 +506,17 @@
     },
     {
      "pmid": "27188898",
-     "who": "Coleman 2016 (less over the day, same lunch)",
+     "who": "Coleman 2016 (less over the day, same lunch, same hunger)",
      "result": "split"
     },
     {
      "pmid": "31319633",
-     "who": "Maher 2019 (as a drink, not as solid food)",
+     "who": "Maher 2019 (as a drink, not as solid food; same hunger)",
      "result": "split"
     },
     {
      "pmid": "32248292",
-     "who": "Maher 2021 (less over 48 hours, same lunch)",
+     "who": "Maher 2021 (less over 48 hours, same lunch, same hunger)",
      "result": "split"
     },
     {
@@ -513,13 +525,8 @@
      "result": "split"
     },
     {
-     "pmid": "11684530",
-     "who": "Van Wymelbeke 2001 (against some meals)",
-     "result": "split"
-    },
-    {
      "pmid": "11571605",
-     "who": "Krotkiewski 2001 (less hunger for 2 weeks)",
+     "who": "Krotkiewski 2001 (hunger only; lower for 2 weeks)",
      "result": "split"
     },
     {
@@ -533,22 +540,22 @@
      "result": "none"
     },
     {
-     "pmid": "11443511",
-     "who": "Kovacs 2001, 11 men",
-     "result": "none"
-    },
-    {
-     "pmid": "11790414",
-     "who": "Kovacs 2001, 21 people",
+     "pmid": "11684530",
+     "who": "Van Wymelbeke 2001 (less than after carbs or a fat substitute, no win over regular fat)",
      "result": "none"
     },
     {
      "pmid": "11756059",
      "who": "Bendixen 2002",
      "result": "none"
+    },
+    {
+     "pmid": "23179202",
+     "who": "Clegg 2013 (hunger only)",
+     "result": "none"
     }
    ],
-   "grade_reason": "Pooled lab trials show people eat less after MCT oil than after other fats. It isn't an A because the trials vary, they're short, and hunger ratings barely move.",
+   "grade_reason": "Two results that don't match. Pooled lab trials show people eat less after MCT oil than after other fats, but 7 of the 9 trials that reported hunger found no difference. Only 4 of 14 trials were a clear win, and most lasted a day.",
    "effect_number": "Calories eaten, pooled over 11 trials: standardized effect -0.44 (95% CI -0.81 to -0.08). Examples: 778 vs 980 kcal at lunch after an MCT smoothie; about 256 kcal a day less over 14 days on a high-fat diet. Hunger ratings: little sign of any effect.",
    "real_life": "In one trial of 29 people, lunch was about 200 calories smaller after a breakfast drink with MCT oil than after one with regular oil.",
    "groups": [
@@ -558,7 +565,11 @@
     },
     {
      "group": "How hungry people feel",
-     "finding": "Mostly the same. People ate less without noticing they were less hungry."
+     "finding": "Mostly the same. When people ate less, they usually didn't report feeling less hungry."
+    },
+    {
+     "group": "Feeling queasy",
+     "finding": "In one trial, 8 of 29 people felt quite nauseous after the MCT breakfast. The researchers said that could be part of why people ate less."
     },
     {
      "group": "People already dieting",
@@ -571,7 +582,7 @@
    ],
    "dose": "About 20 to 25 g at breakfast, in a drink or smoothie, in place of other fat",
    "duration": "One meal, up to 2 weeks",
-   "plain_english": "You may eat a bit less for the rest of the day if your breakfast has MCT oil instead of another fat. You probably won't feel less hungry. Most of these trials lasted a day, and the weight lost over months is small.",
+   "plain_english": "You may eat a bit less later in the day if your breakfast has MCT oil instead of another fat, but trials disagree. Don't expect to feel less hungry. Most of these trials lasted a day, and the weight lost over months is small.",
    "sources": [
     {
      "pmid": "32212947",
@@ -596,6 +607,30 @@
      "read": "abstract",
      "finding_quote": "MCT reduce subsequent intake without affecting subjective sensations of appetite when consumed in liquid form.",
      "funding_or_coi": "Funded by a university scholarship"
+    },
+    {
+     "pmid": "32212947",
+     "doi": "10.1080/10408398.2020.1742654",
+     "title": "A systematic review and meta-analysis of medium-chain triglycerides effects on acute satiety and food intake.",
+     "first_author": "Maher T",
+     "year": 2021,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The current evidence supports the notion that MCT decreases subsequent energy intake, but does not appear to affect appetite.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32248292",
+     "doi": "10.1007/s00394-020-02235-y",
+     "title": "A comparison of the satiating properties of medium-chain triglycerides and conjugated linoleic acid in participants with healthy weight and overweight or obesity.",
+     "first_author": "Maher T",
+     "year": 2021,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "decreases in energy intake may be mediated by nausea, rather than altered appetite regulation",
+     "funding_or_coi": null
     },
     {
      "pmid": "8696422",
@@ -670,8 +705,8 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A trial of 12 people found no change in eating or hunger, with or without exercise. Another in 11 men found no difference between fats.",
-   "studies": 15
+   "counter_evidence": "A trial of 12 people found no change in eating or hunger, with or without exercise. Another in 11 men found no difference between fats. In a third, people ate less than after carbs, but no win over regular fat was reported.",
+   "studies": 14
   },
   {
    "type": "benefit",
@@ -736,7 +771,7 @@
    "direction": "improves",
    "consistency": "low",
    "grade": "C",
-   "studies_basis": "Counted by hand: randomized trials that measured calories burned after MCT oil and after another fat. 12 found more calories burned, 2 found it only at first, 3 found no difference. Kasai 2002 ran two separate studies, so it counts twice. White 1999 and Papamandjaris 1999 look like the same group of women, so they count once. Trials of modified MCT cooking oils and trials that only measured fat burning are left out.",
+   "studies_basis": "Counted by hand: randomized trials that measured calories burned after MCT oil and after another fat. 12 found more calories burned, 2 found it only at first, 2 found no difference. Kasai 2002 ran two separate studies, so it counts twice. White 1999 and Papamandjaris 1999 look like the same group of women, so they count once. Left out: modified MCT cooking oils, trials that only measured fat burning, and Kovacs 2001, which gave 3 g of MCT with another supplement, had no other fat to compare, and found no difference.",
    "counted_trials": [
     {
      "pmid": "8654328",
@@ -816,11 +851,6 @@
     {
      "pmid": "11684530",
      "who": "Van Wymelbeke 2001",
-     "result": "none"
-    },
-    {
-     "pmid": "11443511",
-     "who": "Kovacs 2001",
      "result": "none"
     }
    ],
@@ -927,7 +957,7 @@
     }
    ],
    "counter_evidence": "Two weeks in, the extra burn was no longer clear in a group of women, and total daily calories burned didn't differ. A one-week trial in eight women found no change at rest or after meals.",
-   "studies": 17
+   "studies": 16
   },
   {
    "type": "benefit",
@@ -988,11 +1018,11 @@
    ],
    "id": "cognition",
    "claim": "Cognition",
-   "effect": "small",
+   "effect": "trivial",
    "direction": "improves",
    "consistency": "low",
    "grade": "C",
-   "studies_basis": "Counted by hand: randomized trials that compared MCT with a placebo or another fat on tests of thinking, in healthy people and in people with memory problems. 8 improved, 4 improved only on some tests or in some people, 4 found no benefit. Left out: Rebello 2015 (6 people, no statistics), Heidt 2023 (no MCT-free comparison), a test of MCT oil and butter in coffee in 6 people, and a 2026 trial in type 1 diabetes that tested people while their blood sugar was held low. The main pooled number is the MCT part of Bonnechère 2026.",
+   "studies_basis": "Counted by hand: randomized trials that compared MCT with a placebo or another fat on tests of thinking, in healthy people and in people with memory problems. 8 improved, 5 improved only on some tests or in some people, 4 found no benefit. Left out: Rebello 2015 (6 people, no statistics), Heidt 2023 (no MCT-free comparison), a test of MCT oil and butter in coffee in 6 people, and a 2026 trial in type 1 diabetes that tested people while their blood sugar was held low. The main pooled number is the MCT part of Bonnechère 2026, which kept coconut oil out. Two older pooled results (0.29 and 0.64, both in people with memory problems or Alzheimer's) aren't used, because each mixed in a coconut oil trial.",
    "counted_trials": [
     {
      "pmid": "33220329",
@@ -1055,6 +1085,11 @@
      "result": "split"
     },
     {
+     "pmid": "35310527",
+     "who": "Juby 2022 (one of four scores, first half only)",
+     "result": "split"
+    },
+    {
      "pmid": "31124194",
      "who": "O'Neill 2019",
      "result": "none"
@@ -1075,8 +1110,8 @@
      "result": "none"
     }
    ],
-   "grade_reason": "About half the trials found a gain, but they're small. The largest one, in 413 people with Alzheimer's, found nothing. Pooled results range from too small to matter to fairly big.",
-   "effect_number": "MCT trials pooled in a 2026 review: standardized effect 0.15 (95% CI 0.06 to 0.25), very small. In memory problems or Alzheimer's: 0.29 (0.03 to 0.55) in one review, 0.64 (0.05 to 1.24) in another. Largest single trial: 0.8 points on the standard Alzheimer's test, not clear of chance.",
+   "grade_reason": "About half the trials found a gain, but averaged together it's too small to notice. The trials disagree a lot, and the largest one, in 413 people with Alzheimer's, found nothing.",
+   "effect_number": "MCT trials pooled in a 2026 review: standardized effect 0.15 (95% CI 0.06 to 0.25), below the 0.2 usually called small. Three MCT trials in memory problems or Alzheimer's: 0.5 points better on the standard Alzheimer's test, not clear of chance (1.2 better to 0.2 worse). Largest single trial: 0.8 points on the same test, not clear of chance.",
    "real_life": "In healthy people, slightly better scores on some lab tests at best. None of the trials we read showed sharper days at work or school.",
    "groups": [
     {
@@ -1093,7 +1128,7 @@
     },
     {
      "group": "Alzheimer's disease",
-     "finding": "A small trial found better scores. The largest, with 413 people over 26 weeks, found no benefit. It's not a treatment."
+     "finding": "Mixed. One small trial found better scores. Another, in 20 people taking a store-bought C8 oil or olive oil, saw a gain on one of four scores in the first half and none in the second. The largest, with 413 people over 26 weeks, found no benefit. It's not a treatment."
     },
     {
      "group": "Frail nursing home residents",
@@ -1124,21 +1159,21 @@
      "year": 2020,
      "journal": "Ageing Res Rev",
      "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "significantly improved cognition on a combined measure (ADAS-Cog with MMSE) [SMD = -0.289; 95 % CI (-0.551, -0.027)",
+     "read": "full_text",
+     "finding_quote": "MCTs showed a trend towards decreased ADAS-Cog scores (indicating improvement) (MD = − 0.539; 95% CI, −1.239 to 0.161",
      "funding_or_coi": null
     },
     {
-     "pmid": "37248908",
-     "doi": "10.3233/jad-230406",
-     "title": "The Effects of Medium Chain Triglyceride for Alzheimer's Disease Related Cognitive Impairment: A Systematic Review and Meta-Analysis.",
-     "first_author": "Sun L",
-     "year": 2023,
-     "journal": "J Alzheimers Dis",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Meta-analysis showed cognitive improvements in general (SMD = 0.64; 95% CI [0.05, 1.24]), but not in memory, language, and attention domains",
-     "funding_or_coi": null
+     "pmid": "35310527",
+     "doi": "10.1002/trc2.12259",
+     "title": "Use of medium chain triglyceride (MCT) oil in subjects with Alzheimer's disease: A randomized, double-blind, placebo-controlled, crossover study, with an open-label extension.",
+     "first_author": "Juby AG",
+     "year": 2022,
+     "journal": "Alzheimers Dement (N Y)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This study is a randomized, double‐blind, placebo‐controlled, convenience sample, crossover study, with an open‐label MCT arm extension, in subjects with probable AD",
+     "funding_or_coi": "Bulletproof, which sells MCT oil, supplied the oil; a hospital foundation funded the trial"
     },
     {
      "pmid": "33103819",
@@ -1226,7 +1261,7 @@
     }
    ],
    "counter_evidence": "The largest trial, in 413 people with Alzheimer's, found no benefit over 26 weeks, though that formula raised ketones less than planned. In 80 healthy older adults, 30 g a day for 2 weeks didn't help thinking and gave most of them diarrhea.",
-   "studies": 16
+   "studies": 17
   },
   {
    "type": "benefit",
@@ -1814,7 +1849,7 @@
     },
     {
      "group": "Insulin",
-     "finding": "There are hints the body responds to insulin better. In 40 people with type 2 diabetes, 18 g a day for 90 days improved an insulin score more than corn oil did."
+     "finding": "Mixed. In 40 people with type 2 diabetes, 18 g a day for 90 days improved an insulin score more than corn oil did. A 30-day trial in 5 people found their response to insulin was no better."
     }
    ],
    "dose": "12 to 70 g a day",
@@ -2382,7 +2417,7 @@
   "upper_limit": "We found no official limit. Reviews suggest keeping single doses under about 30 g, roughly 2 tablespoons, and building up slowly. A 90 ml day, about 6 tablespoons, had to be stopped in one study because people couldn't tolerate it.",
   "side_effects": "Stomach trouble is the big one. Diarrhea turned up in 22 of 29 studies, along with cramps, nausea and sometimes vomiting. It usually starts within 2 hours and passes within 6. In one trial of 30 g a day, at least 3 in 4 people got diarrhea. Bigger doses tend to be worse. In the 11 studies where people quit over side effects, about 11% did.",
   "interactions": "We found no trials that tested MCT oil with common medicines. MCT oil raises ketones, and a review of ketogenic diets urges care with diabetes medicines, including SGLT2 inhibitors, insulin and sulfonylureas. If you take any of those, ask your doctor before you start.",
-  "talk_to_clinician_first": "Never take it if you or your child has MCAD deficiency, an inherited condition that stops the body from breaking down these exact fats. Ask a doctor first if you have cirrhosis or another serious liver disease. MCT goes straight to the liver, and people with cirrhosis and brain symptoms already have high blood levels of C8. Ask first too if you have type 1 diabetes, have ever had ketoacidosis, or have high triglycerides or LDL. Pregnant or breastfeeding: we found no human trials of MCT oil supplements, so leave it out unless your doctor says otherwise. For a child with epilepsy, an MCT diet is a medical treatment. Don't try it at home without the medical team.",
+  "talk_to_clinician_first": "Never take it if you or your child has MCAD deficiency, an inherited condition that stops the body from breaking down these exact fats. Ask a doctor first if you have cirrhosis or another serious liver disease. MCT goes straight to the liver, and a medical review from 1982 covers cirrhosis among the reasons not to use it. One older trial saw no harm in people with cirrhosis, so it's your doctor's call. Ask first too if you have type 1 diabetes, have ever had ketoacidosis (the same review lists ketosis and acidosis), or have high triglycerides or LDL. Pregnant or breastfeeding: we found no human trials of MCT oil supplements, so leave it out unless your doctor says otherwise. For a child with epilepsy, an MCT diet is a medical treatment. Don't try it at home without the medical team.",
   "sources": [
    {
     "pmid": "42688103",
@@ -2457,15 +2492,39 @@
     "funding_or_coi": null
    },
    {
-    "pmid": "621424",
-    "doi": null,
-    "title": "Sources of serum [14C]-octanoate in cirrhosis of the liver and hepatic encephalopathy.",
-    "first_author": "Rabinowitz JL",
-    "year": 1978,
-    "journal": "J Lab Clin Med",
+    "pmid": "29285339",
+    "doi": "10.4081/pr.2017.7045",
+    "title": "Medium chain acyl-CoA dehydrogenase deficiency in a premature infant.",
+    "first_author": "Dobrowolski SF",
+    "year": 2017,
+    "journal": "Pediatr Rep",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Medium chain triglycerides are contraindicated in a defect of medium chain fatty acid oxidation.",
+    "funding_or_coi": "Authors report no conflicts"
+   },
+   {
+    "pmid": "6814231",
+    "doi": "10.1093/ajcn/36.5.950",
+    "title": "Medium-chain triglycerides: an update.",
+    "first_author": "Bach AC",
+    "year": 1982,
+    "journal": "Am J Clin Nutr",
     "type": "other",
     "read": "abstract",
-    "finding_quote": "Serum octanoate levels of patients with liver cirrhosis and hepatic encephalopathy have been shown to be three to 15 times higher than those of controls.",
+    "finding_quote": "The contraindications for the use of MCTs in ketosis, acidosis, and cirrhosis are also discussed.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "4841275",
+    "doi": "10.1136/gut.15.3.180",
+    "title": "Medium chain triglycerides and hepatic encephalopathy.",
+    "first_author": "Morgan MH",
+    "year": 1974,
+    "journal": "Gut",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The oral administration of short (C(6)) and medium (C(8) and (C(10)) chain triglycerides produced no clinical or electroencephalographic changes in patients with cirrhosis of the liver.",
     "funding_or_coi": null
    },
    {
@@ -2667,14 +2726,13 @@
   }
  ],
  "unsure": [
-  "SAFETY: the liver disease warning. Drug leaflets (Drugs.com, MSKCC, University of Michigan) list cirrhosis and a portacaval shunt as reasons to ask first, but those pages were blocked here and were seen only in search results. The page leans on a 1978 study of blood octanoate in cirrhosis and on a 2026 review of ketogenic diets that lists advanced liver disease as a relative contraindication. A 2003 study (PMID 12680910) found octanoic acid breakdown was normal in cirrhosis at a tiny test dose.",
-  "SAFETY: the diabetes medicine warning comes from a review of ketogenic diets, not MCT oil. No trial or case report of ketoacidosis from MCT oil alone turned up.",
-  "SAFETY: MCAD deficiency. The source is the GeneReviews chapter as indexed (PMID 20301597). The index gives 1993 as its year, which is the start of the GeneReviews collection. The chapter has been updated since, but the page itself was not opened.",
+  "SAFETY: the liver disease warning rests on Bach 1982 (abstract only), which discusses cirrhosis as a contraindication to MCT, and on the portal route to the liver (Heidt 2026). Against it: Morgan 1974 saw no change in people with cirrhosis given MCT by mouth, and PMID 12680910 found C8 breakdown was normal in cirrhosis. Drug leaflets (Drugs.com, MSKCC) were blocked here and not read.",
+  "SAFETY: the diabetes medicine warning comes from a review of ketogenic diets, not MCT oil, as the page says. Bach 1982 discusses ketosis and acidosis as contraindications to MCT itself. No trial or case report of ketoacidosis from MCT oil alone turned up.",
   "Triglycerides could be an F: McKenzie 2021's pooled rise is 12 mg/dL and just clear of zero. Kept as mixed because He 2024 reports a drop, Mumme 2015 and Panth 2018 report no change, and 8 of 10 trials found nothing clear.",
   "LDL could be argued as worsens: against unsaturated oils McKenzie 2021's subgroup shows a rise, and most buyers would be replacing unsaturated oils. The size of that subgroup is not in the abstract. McKenzie 2021 could only be read as an abstract (full text not reachable here), so its trial list was not checked against ours.",
-  "Appetite B: it rests on calories eaten in lab meals. Hunger ratings did not change. If hunger is the claim, this would be mixed (C). Maher and Clegg 2021 was read as an abstract only.",
+  "Appetite: the pooled result on food eaten is clear (-0.44, -0.81 to -0.08) and would earn a B alone. The claim covers hunger or calories eaten, and hunger did not move, so the row is mixed (C). Maher and Clegg 2021 was read as an abstract only, so whether its 11 trials include coconut oil (Poppitt 2010) is not confirmed. Van Wymelbeke 1998's abstract doesn't name which breakfasts the MCT lunch was smaller than.",
   "Body Weight and Body Fat: Mumme 2015, Bueno 2015, He 2024 and Minamida 2026 were read as abstracts only, so which of their trials used structured oils is not confirmed.",
-  "Cognition: Bonnechère 2026's MCT number (0.15) is below the trivial line of 0.2, while two reviews in people with memory problems are above it. The effect is set to small with low consistency. Trivial would give the same letter.",
+  "Cognition: effect set to trivial because the one clear MCT-only pool (Bonnechère 2026, 0.15) is under the 0.2 line. Avgerinos 2020's 0.29 includes Yang 2015 and Sun 2023's 0.64 includes Orti 2017, both the Spanish coconut oil trial of 44 people. Avgerinos's three MCT-only trials give -0.54 points (-1.24 to 0.16) in its full text; its PubMed abstract prints the upper limit as -0.161, which can't be right for a result it calls a trend.",
   "Tablespoon size: Heidt 2026 says 6 g is one tablespoon, but Hoang 2024 gives 2 tablespoons as 28 g. The page uses 14 g, which fits a 15 ml spoon.",
   "White 1999 and Papamandjaris 1999 are treated as one group of women from matching lab, diets, length and body-weight measures. Neither abstract says so.",
   "Panth 2018 has a published erratum (PMID 30418506) whose content was not read. It supports only a no-change line here.",
@@ -2732,6 +2790,11 @@
    "tool": "Europe PMC",
    "query": "\"AC-1204\" in title",
    "results": "1"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "(TITLE:\"medium-chain\" OR TITLE:\"medium chain\" OR TITLE:MCT OR TITLE:\"fatty acid chain length\") AND (ABSTRACT:satiety OR ABSTRACT:appetite OR ABSTRACT:hunger) AND SRC:MED",
+   "results": "34"
   }
  ]
 }

@@ -514,5 +514,275 @@
    "matters": false
   }
  ],
- "grades": "all hold"
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "Jafarnia 2017 opened: 2.95 vs 5.05 on HAM-A at 450 mg a day on sertraline. In the count and the groups.",
+   "evidence_pmids": [
+    "10.5812/archneurosci.14332"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "Srivastava says a death followed 1.5 g and shows no case. The limit text says the reviews don't show their cases; the spice myth, dose note, one-liner and dosing now say so or say 'may'.",
+   "evidence_pmids": [
+    "22228962",
+    "28293386",
+    "42186868"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "'Trying' is in the safety text, dose note and the PMS, Period Pain, Libido and Menopause rows.",
+   "evidence_pmids": [
+    "42186868"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Corrected figure (-0.01) is in counter_evidence and both Iranian cramp trials are named.",
+   "evidence_pmids": [
+    "41151539"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Corridori: no effect over the whole study, only at week 8. Split.",
+   "evidence_pmids": [
+    "39754520"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "partly",
+   "why": "Abedimanesh, Ebrahimi and Nishide stay out: no readable result against placebo. The basis says so.",
+   "evidence_pmids": [
+    "38385429"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Both 2024 reviews opened: 5.33 and 7.49 points. Row says about 5 to 7. Stays C.",
+   "evidence_pmids": [
+    "39593185",
+    "38796446",
+    "34444896"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "The Iran concentration is stated in the rows named.",
+   "evidence_pmids": [
+    "36570145"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "54 assigned, 43 analysed, no placebo: stated.",
+   "evidence_pmids": [
+    "42895808"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "Tahmasbi found no HbA1c change, Zamani 2022 found -0.18. Both are in.",
+   "evidence_pmids": [
+    "35866520",
+    "36570145"
+   ]
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "why": "The row says one pooled trial had no placebo and one was about menopause.",
+   "evidence_pmids": [
+    "41151539"
+   ]
+  },
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Jafarnia added. Count is now 23 after the second reader's changes below.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Superseded: 10 beat placebo, 3 split, 10 didn't; all 10 wins are from Iran.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Split, as Corridori's whole-study test was not significant.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "Superseded: Depression is now 37 (21 benefit, 6 split, 10 none).",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Kept 'or trying'; dose note reworded with bipolar disorder and antidepressants.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "In place, then extended with an antidepressant line and what to do if mood shoots up.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c11",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c12",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c13",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c14",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "grade/pms-symptoms (override C)",
+   "verdict": "confirmed",
+   "why": "Upheld. The B rests only on a maker's preprint (-1.88 slope, 5.96 points at day 63). Without it: three small Iranian trials, a C.",
+   "evidence_pmids": [
+    "18271889",
+    "33457343",
+    "41151539"
+   ]
+  },
+  {
+   "id": "grade/erectile-function (override C)",
+   "verdict": "confirmed",
+   "why": "Upheld. Five small Iranian trials; only two in ordinary erection problems, one with no pill in the control group. The 346-man open trial found nothing.",
+   "evidence_pmids": [
+    "22552758",
+    "30795785",
+    "20520621"
+   ]
+  },
+  {
+   "id": "grade/blood-glucose",
+   "verdict": "confirmed",
+   "why": "C holds: all main-pool trials from Iran, signs of missing trials, reviews disagree on HbA1c.",
+   "evidence_pmids": [
+    "36570145",
+    "35866520",
+    "39931766"
+   ]
+  },
+  {
+   "id": "grade/muscle-soreness",
+   "verdict": "confirmed",
+   "why": "D holds: two tiny trials.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "grade/muscle-strength",
+   "verdict": "confirmed",
+   "why": "D holds: two small trials that disagree.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "new/mania-row",
+   "verdict": "refused",
+   "why": "No row. Three placebo trials list hypomania, 6 on saffron and 3 on placebo in all, never a clear difference. No published case in PubMed or Europe PMC, and a review of herb-linked mania lists 11 herbs, none of them saffron. Kept in the safety text.",
+   "evidence_pmids": [
+    "42057871",
+    "28293386",
+    "30034348"
+   ]
+  },
+  {
+   "id": "safety/antidepressants",
+   "verdict": "confirmed",
+   "why": "'Ask first' is enough: add-on trials of 4 to 8 weeks showed no serious trouble and no serotonin syndrome case was found. Now also in the dose note, with 'don't stop your medicine' and a stop-and-call line.",
+   "evidence_pmids": [
+    "25484177",
+    "22552758",
+    "39754520"
+   ]
+  },
+  {
+   "id": "count/sleep-quality",
+   "verdict": "partly",
+   "why": "Nishide 2018 removed: the review gives only a within-group trend (P = .050). 21 to 20 trials; 12 benefit, 4 split, 4 none. B unchanged.",
+   "evidence_pmids": [
+    "35325766",
+    "32056539",
+    "40698027"
+   ]
+  },
+  {
+   "id": "count/anxiety",
+   "verdict": "partly",
+   "why": "Shah 2026 removed (only a combined DASS-21 total) and Izadi 2024 moved to split (P = 0.177 at week 8). 24 to 23 trials. C unchanged.",
+   "evidence_pmids": [
+    "42465135",
+    "38408971"
+   ]
+  },
+  {
+   "id": "count/depression-symptoms",
+   "verdict": "partly",
+   "why": "Shah 2026 removed for the same reason. 38 to 37 trials. The other added trials belong. B unchanged.",
+   "evidence_pmids": [
+    "42465135",
+    "41693488",
+    "40414301"
+   ]
+  }
+ ]
 }
