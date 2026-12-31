@@ -648,5 +648,272 @@
    "matters": false
   }
  ],
- "grades": "all hold"
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Cancer wording holds: the abstract rules it out for cancer patients and the title asks for care with long-term use after cancer. The proposed 'no trials in pregnancy' is false, since two pregnancy studies gave it in a mix, so the page's current line stands.",
+   "evidence_pmids": [
+    "26410544",
+    "24894153",
+    "37736936",
+    "38337402"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "The mouse abstract says growth and spread were 'not greatly altered' after 4 weeks by mouth, with a Kewpie author. The page says opinion paper, mouse test and maker tie, and no more.",
+   "evidence_pmids": [
+    "26410544",
+    "24894153"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Source is in the myth and in safety, quote matches the abstract.",
+   "evidence_pmids": [
+    "24894153"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "5 of 11 clear wins is about half, not most.",
+   "evidence_pmids": [
+    "41422283",
+    "25014997"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Not noticing it was one trial of 150.",
+   "evidence_pmids": [
+    "41422283"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Kawada 2014 reports Kajimoto's moisture gain only as before to after; Dolečková 2025 lists +9.2%, not significant.",
+   "evidence_pmids": [
+    "25014997",
+    "41422283"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "Counted again: 5 better, 4 mixed, 2 nothing.",
+   "evidence_pmids": [
+    "25014997",
+    "41422283"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "Maker staff wrote at least 6 of 11 (Hsu, Dolečková, Oe 2024, Gao, Kawada 2015, Montero-Vilchez), 3 of the 5 wins.",
+   "evidence_pmids": [
+    "34203487",
+    "41422283",
+    "38009035",
+    "25834304",
+    "40498387"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "Same check for skin aging: at least 6 of 13, 2 of the 6 wins.",
+   "evidence_pmids": [
+    "34203487",
+    "41422283",
+    "28761365",
+    "40498387"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "Rooster comb extract: 3 of 10 pain trials and 2 of the 4 wins.",
+   "evidence_pmids": [
+    "24899570",
+    "25024048",
+    "18208600"
+   ]
+  },
+  {
+   "id": "c11",
+   "verdict": "confirmed",
+   "why": "Rooster comb extract: 2 of 7 function trials.",
+   "evidence_pmids": [
+    "26818459",
+    "18208600"
+   ]
+  },
+  {
+   "id": "c12",
+   "verdict": "confirmed",
+   "why": "Maker staff are authors on all three strength trials.",
+   "evidence_pmids": [
+    "26302034",
+    "25024048",
+    "29888778"
+   ]
+  },
+  {
+   "id": "c13",
+   "verdict": "confirmed",
+   "why": "Bioiberica affiliations seen on the records.",
+   "evidence_pmids": [
+    "26302034"
+   ]
+  },
+  {
+   "id": "c14",
+   "verdict": "confirmed",
+   "why": "No trial put 120 and 240 mg side by side; the claim is gone.",
+   "evidence_pmids": [
+    "25014997",
+    "41422283"
+   ]
+  },
+  {
+   "id": "c15",
+   "verdict": "confirmed",
+   "why": "The two trials that beat placebo for pain and also tested movement (Cicero 2020, Sugiyama 2024) found no gain in movement.",
+   "evidence_pmids": [
+    "32650511",
+    "38234616"
+   ]
+  },
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "Holds, see c1 and c2; the fix is in the file.",
+   "evidence_pmids": [
+    "26410544",
+    "24894153"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "Holds, see c4 and c5; the fix is in the file.",
+   "evidence_pmids": [
+    "41422283"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Holds, see c6 and c7; the fix is in the file.",
+   "evidence_pmids": [
+    "25014997",
+    "41422283"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Holds, see c8 and c9; the fix is in the file.",
+   "evidence_pmids": [
+    "25014997",
+    "41422283"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Holds, see c10 and c11; the fix is in the file.",
+   "evidence_pmids": [
+    "26818459",
+    "18208600"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "Holds: over 60% hyaluronic acid with over 5% collagen at 60 mg a day. The page now says so. No moisture win, so counting it does not flatter the row.",
+   "evidence_pmids": [
+    "40498387"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Holds, see c12 and c13; the fix is in the file.",
+   "evidence_pmids": [
+    "26302034"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "Holds, see c14; the fix is in the file.",
+   "evidence_pmids": [
+    "25014997"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "Holds, see c15; the fix is in the file.",
+   "evidence_pmids": [
+    "26818459"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "Holds: Moriña 2018 (148 people) is now named and not counted, because it overlaps an earlier trial.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F11",
+   "verdict": "partly",
+   "why": "The old sentence had no source, but the proposed replacement was false. The page now names both pregnancy studies as a mix, with no long-term baby results, and none in breastfeeding.",
+   "evidence_pmids": [
+    "37736936",
+    "38337402"
+   ]
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "why": "No change needed: too little for a row.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "blind-grade: Skin Hydration B",
+   "verdict": "refused",
+   "why": "C follows from the rubric. No published GRADE rating exists, and serious concerns is fair: maker staff on at least 6 of 11 trials, 4 trials known only second-hand, mostly small, and the 2022 review calls its studies small and weak. A reader who calls that 'some concerns' gets a B.",
+   "evidence_pmids": [
+    "35719159",
+    "41422283"
+   ]
+  },
+  {
+   "id": "s1",
+   "verdict": "confirmed",
+   "why": "New. 'Arms and waist didn't change in the two trials' was wrong: in Hsu 2021 the percent change beat placebo on arm and waist (p=0.005 each), though the final readings did not.",
+   "evidence_pmids": [
+    "34203487",
+    "41422283"
+   ]
+  },
+  {
+   "id": "s2",
+   "verdict": "confirmed",
+   "why": "New. 'No reason to pay for more' than 60 mg went too far: elasticity beat placebo only at 120 mg in Dolečková 2025, and Gao 2023 gained moisture at 200 mg, not 100 mg.",
+   "evidence_pmids": [
+    "41422283",
+    "38009035"
+   ]
+  }
+ ]
 }

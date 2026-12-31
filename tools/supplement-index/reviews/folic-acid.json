@@ -1,20 +1,20 @@
 {
  "slug": "folic-acid",
  "reviewed": "2026-12-31",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Take 400 to 800 mcg a day if you could get pregnant, starting before you try. Otherwise there's little reason to buy it, and more than 1,000 mcg needs a doctor.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Birth Defects",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "large",
    "my_studies": 5,
-   "why_if_different": ""
+   "why_if_different": "Same letter, both by raising the rules' C. I counted Cochrane's 5 trials, the draft counts 3 of folic acid by itself; the draft's count is the stricter and right one. B is the letter a careful expert would defend: the main blinded trial (RR 0.28) stopped early, Cochrane pools 0.31 at high quality, 400 mcg alone worked in China, rates fell about 44% after flour was fortified, and USPSTF gives it an A recommendation. C would mislead; A needs 10 or more trials and there are 3 to 5."
   },
   {
    "claim": "Folate Levels",
-   "ours": null,
+   "ours": "A",
    "mine": "A",
    "my_effect": "large",
    "my_studies": 19,
@@ -22,15 +22,15 @@
   },
   {
    "claim": "Homocysteine",
-   "ours": null,
+   "ours": "B",
    "mine": "A",
    "my_effect": "moderate",
    "my_studies": 25,
-   "why_if_different": ""
+   "why_if_different": "I called the drop moderate. At 400 to 800 mcg it is about 2.4 to 2.8 µmol/L from a start of 12, under the 3 µmol/L line, so small, and small gives B. The newest pool is also rated low certainty. The draft is right."
   },
   {
    "claim": "Stroke",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 20,
@@ -38,7 +38,7 @@
   },
   {
    "claim": "Heart Disease",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 10,
@@ -46,7 +46,7 @@
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 8,
@@ -54,7 +54,7 @@
   },
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 7,
@@ -62,7 +62,7 @@
   },
   {
    "claim": "Cancer Risk",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "unsettled signal at 1 mg and above",
    "my_studies": 13,
@@ -70,15 +70,15 @@
   },
   {
    "claim": "Fertility",
-   "ours": null,
+   "ours": "C",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 3,
-   "why_if_different": ""
+   "why_if_different": "I read three dose-against-dose trials as too little research (D). The draft adds two placebo trials in men that point both ways, so mixed and C follows the rules. I accept C."
   },
   {
    "claim": "Preterm Birth",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 5,
@@ -86,7 +86,7 @@
   },
   {
    "claim": "Preeclampsia",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
@@ -94,7 +94,7 @@
   },
   {
    "claim": "Birth Weight",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 5,
@@ -102,7 +102,7 @@
   },
   {
    "claim": "Sperm Quality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 5,
@@ -110,7 +110,7 @@
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "trivial",
    "my_studies": 22,
@@ -118,7 +118,7 @@
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "trivial",
    "my_studies": 24,
@@ -126,15 +126,15 @@
   },
   {
    "claim": "Blood Flow",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "moderate",
    "my_studies": 21,
-   "why_if_different": ""
+   "why_if_different": "I used the wider 2023 review (21 studies) and gave B. The draft notes nothing happened at 400 to 800 mcg and the gain needs 5 mg or more, so consistency is low and C follows. I accept C."
   },
   {
    "claim": "Inflammation",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 12,
@@ -142,14 +142,167 @@
   },
   {
    "claim": "Menopause Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 3,
    "why_if_different": ""
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "safety/interactions (capecitabine)",
+   "problem": "Too soft and too narrow. The US Xeloda label tells patients not to take products with folic acid unless their healthcare provider says so, because folic acid can raise fluorouracil's toxicity. The page says it 'may' make side effects worse and to tell the team, rests on two patients, and leaves out fluorouracil (5-FU).",
+   "fix": "Say plainly: don't take folic acid, or a multivitamin with it, on capecitabine or fluorouracil unless the cancer team says to. Source: DailyMed Xeloda label, section 7.1 (setid e702d84d-7162-4751-bf37-d724cc7e45a5). See c1.",
+   "evidence_pmids": [
+    "36355560"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "safety/interactions (seizure medicine)",
+   "problem": "'Don't start or stop folic acid with either without your doctor' can keep someone on lamotrigine or phenytoin who may get pregnant from taking any. The 2024 US neurology and pregnancy guideline says everyone on a seizure medicine who could become pregnant should be prescribed at least 0.4 mg a day. The page never says this, and it names only two drugs; the folic acid label also names phenobarbital and primidone.",
+   "fix": "Keep the warning, widen it to any seizure medicine, and add that people who could become pregnant should ask now because at least 400 mcg a day is advised. See c1. The B-complex page has the same gap.",
+   "evidence_pmids": [
+    "38748979",
+    "8520091",
+    "26687300"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "rows/birth-defects/real_life",
+   "problem": "'6 affected pregnancies with folic acid and 21 without, out of 1,195' doesn't say that every woman had already had an affected pregnancy. A reader will take about 1 in 30 as the ordinary risk.",
+   "fix": "Say who was in the trial. See c2.",
+   "evidence_pmids": [
+    "1677062"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "one_liner, rows/birth-defects/plain_english, copy summary",
+   "problem": "'Prevents most cases' is true for women with an earlier affected pregnancy and for high-rate northern China. Where the rate was already low (southern China, closest to the US), it fell from 1.0 to 0.6 per 1,000, about 41%. The Multivitamin page says 'greatly lowers the chance', so the two pages also differ.",
+   "fix": "Use the Multivitamin page's wording: it greatly lowers the chance of spina bifida.",
+   "evidence_pmids": [
+    "10559448",
+    "26662928"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "rows/preeclampsia (group 'Preeclampsia last time', grade_reason, counter_evidence)",
+   "problem": "Zheng 2020 is overstated. Its abstract reports fewer severe and early cases, but fewer cases overall only among women with more than 50% compliance. 'Three smaller ones agree' is also wrong: two had no cases in either group, and the third saw 3.8% against 2.4%, which its authors read as leaning toward the high dose. D still holds on FACT.",
+   "fix": "See c4 to c6.",
+   "evidence_pmids": [
+    "31987769",
+    "19139780",
+    "27166794",
+    "28217630"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "safety/talk_to_clinician_first",
+   "problem": "Leaves out family history. The 2003 guideline this page already cites lists it with epilepsy, diabetes and an earlier affected pregnancy. It also never says that a known B12 shortage must not be treated with folic acid alone, which is the main warning on the folic acid label.",
+   "fix": "See c3.",
+   "evidence_pmids": [
+    "14608448"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "safety/upper_limit",
+   "problem": "Gives Europe's limits for children but not the US one for ages 14 to 18, which is 800 mcg, pregnant or not. The page tells anyone who could become pregnant to take up to 800 mcg, so a teenager on 800 plus fortified food is over it.",
+   "fix": "See c7.",
+   "evidence_pmids": [
+    "37965303"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "forms/Folinic acid (leucovorin)",
+   "problem": "Silent on autism, the main reason a visitor will have heard of leucovorin in 2026. In March 2026 the FDA approved it only for a rare FOLR1-linked folate shortage in the brain, and the best-known positive autism trial (Panda 2024) was retracted in January 2026.",
+   "fix": "Add one sentence. See c8.",
+   "evidence_pmids": [
+    "39243316",
+    "41606385"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "safety/interactions (malaria)",
+   "problem": "Says folic acid made treatment fail more often but not what to do, and leaves out that the one trial at 400 mcg saw little or no difference. A pregnant reader could stop a dose that is advised.",
+   "fix": "See the end of c1.",
+   "evidence_pmids": [
+    "41705996"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "myths/You can start when the test is positive",
+   "problem": "'Close over about 4 weeks in' is hard to follow, and doesn't say from when. The source says days 23 to 28 of gestation.",
+   "fix": "See c9.",
+   "evidence_pmids": [
+    "11096742"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "rows/heart-disease/real_life",
+   "problem": "The 10 in 100 in Liem 2003 counts deaths from any cause as well as heart and artery events.",
+   "fix": "Say 'died or had another heart or artery event'.",
+   "evidence_pmids": [
+    "12821232"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "rows/fertility/real_life",
+   "problem": "'If 40 in 100 would conceive' is an invented starting point. In the pooled trials 1,488 of 5,144 women became pregnant, about 29 in 100.",
+   "fix": "Use the trials' own rate, or drop the example.",
+   "evidence_pmids": [
+    "41825593"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "dosing/sources",
+   "problem": "The timing advice is cited to a survey of 421 Italian women that quotes USPSTF. CDC states the timing itself (at least 1 month before; 4,000 mcg after an affected pregnancy, one month before through the first 3 months).",
+   "fix": "Cite the CDC clinical overview page if the file allows a page without a DOI.",
+   "evidence_pmids": [
+    "42942903"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "missing claim: Muscle Mass",
+   "problem": "A 2026 trial of 40 male students (10 per group) reports 4.8 kg more muscle with lifting plus 0.4 mg folic acid, against 0.9 kg with lifting alone, in 8 weeks. Tiny and hard to believe, but gym-goers will be shown it.",
+   "fix": "Not enough for a benefit row. If added: D, too little research.",
+   "evidence_pmids": [
+    "42627860"
+   ]
+  }
+ ],
  "examine": [],
- "overall": {}
+ "overall": {
+  "accuracy": 8,
+  "clarity": 8,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }

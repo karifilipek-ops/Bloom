@@ -189,5 +189,134 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Trimethoprim is in safety.interactions, named as part of a common bladder infection antibiotic (Bactrim), and has its own group in High Potassium. Heparin was added from the same panel. Cyclosporine and tacrolimus are not named, because the panel's text as we could open it doesn't name them. Also settles checks c1 and c2.",
+   "evidence_pmids": [
+    "39809248",
+    "21911446"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The row's small line, first sentence, dose, a new group, the one-liner and the citrate form entry now say prescription. The Urocit-K label was opened ('Rx only', 30 or 60 mEq a day to start, not with kidney insufficiency, triamterene, spironolactone or amiloride) and is listed in unsure because it has no DOI or PMID.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "'Never swallow several pills at once', with what happened in overdoses and that some of those people had healthy kidneys, is in safety and beside 'Healthy people handle normal doses fine' in High Potassium, and in the copy note. Tablet counts are left out on purpose, and 'don't double up after a missed day' too, because no source we opened says it.",
+   "evidence_pmids": [
+    "27566636",
+    "29588531",
+    "11762675",
+    "22778452"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Asher 2026 (abstract) and Veronese 2025 are cited, consistency went from high to moderate, and grade_reason says the newest review rates the proof as weak. Large effect, 7 trials, moderate consistency and some concerns still give a B under RUBRIC.md. Also settles c4.",
+   "evidence_pmids": [
+    "41871357",
+    "40891477",
+    "26439475"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Added a salt group with numbers from Aburto 2013 full text: 6.91 points in 5 trials above 4 g of sodium a day, 1.97 in 15 trials at 2 to 4 g, with the note that the gap could be chance. Filippini 2020 shows the same pattern only in a chart, without numbers.",
+   "evidence_pmids": [
+    "23558164",
+    "32500831"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Direction is now neutral. Effect stays mixed and the grade stays C. Also settles c3.",
+   "evidence_pmids": [
+    "8001531",
+    "25017113",
+    "3732259",
+    "7138632"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "studies_basis says 477 is everyone who joined the 7 trials and 324 is the new-stone result. Also settles c5.",
+   "evidence_pmids": [
+    "26439475"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "effect_number names the pooled figure as D'Elia 2023's own 5 studies and 332 people, pills and diets together, and says the 5 trials counted here are pills only.",
+   "evidence_pmids": [
+    "36839211"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The single trial was replaced by two pooled results: about 2 points in 12 supplement trials with 1,065 people (Behers 2024, full text) and no drop in 3 trials with 757 people (Aburto 2013). Granal's figure is per 50 mmol of potassium in urine, not a pill result, so it stays in sources only.",
+   "evidence_pmids": [
+    "39519450",
+    "23558164"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "partly",
+   "what": "The reason for 99 mg stays off the page and the upper limit wording stays, as asked. Stone 2016's 4,700 mg goal was not added to the 99 mg entry: the page uses the newer US goals of 3,400 and 2,600 mg quoted in Filippini 2020, and two sets of goals would contradict each other.",
+   "evidence_pmids": [
+    "27455317",
+    "32500831"
+   ]
+  },
+  {
+   "id": "Kidney Stones",
+   "action": "disputed",
+   "what": "Stays B, not C. All 7 trials gave a potassium citrate salt against no citrate, so 7 is the count. The strict count of 3 plain citrate trials would give a C and is disclosed in studies_basis and unsure. The reviewer no longer presses the C.",
+   "evidence_pmids": [
+    "26439475",
+    "41871357"
+   ]
+  },
+  {
+   "id": "Stroke",
+   "action": "disputed",
+   "what": "Stays D with 0 trials. The one large trial swapped people's cooking salt, so it isn't a pill trial. The reviewer withdrew the C.",
+   "evidence_pmids": [
+    "34459569"
+   ]
+  },
+  {
+   "id": "Heart Disease",
+   "action": "disputed",
+   "what": "Stays D with 0 trials. One trial used a salt substitute and the other mixed pills with a potassium-raising medicine. The reviewer withdrew the C.",
+   "evidence_pmids": [
+    "34459569",
+    "40879429"
+   ]
+  },
+  {
+   "id": "Hydration",
+   "action": "disputed",
+   "what": "Stays C. One better, one split, one worse and one unchanged is a real split, which the rubric calls mixed. The direction was the real fault and is fixed under F6. The reviewer withdrew the D.",
+   "evidence_pmids": [
+    "8001531",
+    "25017113",
+    "3732259",
+    "7138632"
+   ]
+  }
+ ]
 }

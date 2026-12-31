@@ -4,7 +4,7 @@
  "updated": "2026-12-31",
  "rubric": "1.4",
  "status": "draft",
- "one_liner": "Potassium can lower high blood pressure a little, and potassium citrate helps stop kidney stones coming back. But the trials used far more than the 99 mg in a typical store-bought pill. It's unproven for cramps, and it can be dangerous if your kidneys are weak or you take certain heart or blood pressure medicines.",
+ "one_liner": "Potassium can lower high blood pressure a little, and prescription potassium citrate can help stop kidney stones coming back. But both take far more than the 99 mg in a typical store-bought pill. It's unproven for cramps, and it can be dangerous if your kidneys are weak, you take certain medicines or you swallow a lot at once.",
  "rows": [
   {
    "id": "blood-pressure",
@@ -31,7 +31,11 @@
     },
     {
      "group": "Normal blood pressure",
-     "finding": "Little to gain. In 25 healthy men, 3,500 mg a day for 4 weeks changed nothing."
+     "finding": "Little to gain. One review of 12 supplement trials (1,065 people) found a drop of about 2 points. An older one, 3 trials with 757 people, found none."
+    },
+    {
+     "group": "People who eat a lot of salt",
+     "finding": "The biggest drop: about 7 points off the top number in 5 trials where people ate more than 4,000 mg of sodium a day, compared with about 2 points in 15 trials at 2,000 to 4,000 mg. That gap could still be chance. A few of those trials used food, not pills."
     },
     {
      "group": "Already on blood pressure medicine",
@@ -96,6 +100,30 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "a 50 mmol/day increase in urinary potassium excretion was associated with a 0.5 mmHg reduction in systolic BP (SBP) and a 0.12 mmHg reduction in diastolic BP (DBP) in subjects without hypertension, and a 5.3 mmHg reduction in SBP",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23558164",
+     "doi": "10.1136/bmj.f1378",
+     "title": "Effect of increased potassium intake on cardiovascular risk factors and disease: systematic review and meta-analyses.",
+     "first_author": "Aburto NJ",
+     "year": 2013,
+     "journal": "BMJ (Clinical research ed.)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the greatest decrease in systolic blood pressure (6.91 (2.29 to 11.53) mm Hg) was seen in the group of studies with the highest sodium consumption (>4 g sodium/day)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39519450",
+     "doi": "10.3390/nu16213617",
+     "title": "Magnesium and Potassium Supplementation for Systolic Blood Pressure Reduction in the General Normotensive Population: A Systematic Review and Subgroup Meta-Analysis for Optimal Dosage and Treatment Length.",
+     "first_author": "Behers BJ",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "having previously discovered that both reduce SBP by -2.79 and -2.10 mm Hg, respectively.",
      "funding_or_coi": null
     },
     {
@@ -191,21 +219,25 @@
    "id": "kidney-stones",
    "claim": "Kidney Stones",
    "type": "benefit",
-   "applies_to": "People who've had kidney stones",
+   "applies_to": "Prescription potassium citrate, if you've had stones",
    "effect": "large",
    "direction": "improves",
    "studies": 7,
-   "studies_basis": "Cochrane review (Phillips 2015): 7 randomized trials of citrate salts. 3 used plain potassium citrate, 3 potassium-sodium citrate and 1 potassium-magnesium citrate.",
+   "studies_basis": "Cochrane review (Phillips 2015): 7 randomized trials. 3 used plain potassium citrate, 3 mixed it with sodium citrate and 1 with magnesium citrate. 477 is everyone who joined the 7 trials, and 324 is how many are in the new-stone result. Potassium chloride and salt substitutes weren't tested.",
    "participants": 477,
-   "consistency": "high",
+   "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Six of 7 trials beat the comparison group, and the gap is big. It isn't an A because there are only 7 trials, most are small, only 3 used potassium citrate by itself, and more people quit on the drug.",
+   "grade_reason": "Six of 7 trials beat the comparison group, and the gap is big. It isn't an A because there are only 7 trials, most are small, and only 3 used potassium citrate by itself. The newest review, from 2026, only goes as far as saying it may help and rates the proof as weak.",
    "safety_label": null,
    "effect_number": "New stones: 74% fewer people (RR 0.26, 95% CI 0.10 to 0.68), 7 trials, 324 people. Quitting because of side effects: about 4 times as likely (RR 4.45, 1.28 to 15.50).",
    "real_life": "In one 3-year trial, people on potassium citrate made about 1 new stone every 10 years. People on placebo made about 1 a year.",
    "groups": [
+    {
+     "group": "Kidney disease, or on spironolactone, triamterene or amiloride",
+     "finding": "Not for you. The US label for the prescription tablets says not to take them, because potassium can climb to a dangerous level."
+    },
     {
      "group": "Plain potassium citrate",
      "finding": "3 trials, 247 people. All 3 came out ahead."
@@ -223,9 +255,9 @@
      "finding": "Not tested in these trials. Don't take it just in case."
     }
    ],
-   "dose": "1,200 to 3,200 mg of potassium a day, as a citrate salt",
+   "dose": "1,200 to 3,200 mg of potassium a day as citrate. That's prescription strength.",
    "duration": "1 to 3 years",
-   "plain_english": "If you keep getting calcium kidney stones, potassium citrate can cut the odds of another one a lot. The citrate is what's being tested here, so potassium chloride and salt substitutes don't count. The doses are far above a store-bought pill, so do this with your doctor.",
+   "plain_english": "The doses in these studies are prescription strength, so this is something to do with a doctor, not with store-bought pills. If you keep getting calcium kidney stones, potassium citrate can cut the odds of another one a lot. This is only about the citrate kind. Potassium chloride and salt substitutes weren't tested.",
    "sources": [
     {
      "pmid": "26439475",
@@ -250,6 +282,30 @@
      "read": "abstract",
      "finding_quote": "moderate-strength evidence showed that thiazides (RR, 0.52 [CI, 0.39 to 0.69]), citrates (RR, 0.25 [CI, 0.14 to 0.44]), and allopurinol (RR, 0.59 [CI, 0.42 to 0.84]) each further reduced composite stone recurrence risk",
      "funding_or_coi": "A correction was published in 2013; we could not open its text."
+    },
+    {
+     "pmid": "41871357",
+     "doi": "10.7326/ANNALS-25-04452",
+     "title": "Prevention of Recurrent Nephrolithiasis in Adults and Children : A Systematic Review.",
+     "first_author": "Asher GN",
+     "year": 2026,
+     "journal": "Annals of internal medicine",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "For adults with calcium oxalate or phosphate stones, increased water intake; a diet with normal to high calcium, low protein, and low sodium; thiazides; alkali treatment; and allopurinol may reduce stone recurrence (low SOE).",
+     "funding_or_coi": "Funded by the Patient-Centered Outcomes Research Institute and the Agency for Healthcare Research and Quality."
+    },
+    {
+     "pmid": "40891477",
+     "doi": "10.23736/S2724-6051.25.06296-2",
+     "title": "Preventing and treating kidney stones: an umbrella review of meta-analyses of non-surgical randomized controlled trials.",
+     "first_author": "Veronese N",
+     "year": 2025,
+     "journal": "Minerva urology and nephrology",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "The use of potassium citrate was able to prevent the risk of nephrolithiasis recurrence of 79%, supported by a high level of evidence.",
+     "funding_or_coi": null
     },
     {
      "pmid": "8230497",
@@ -421,7 +477,7 @@
      "year": 2013,
      "journal": "BMJ (Clinical research ed.)",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "An inverse statistically significant association was seen between potassium intake and risk of incident stroke (risk ratio 0.76, 0.66 to 0.89).",
      "funding_or_coi": null
     }
@@ -514,7 +570,7 @@
      "year": 2013,
      "journal": "BMJ (Clinical research ed.)",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Associations between potassium intake and incident cardiovascular disease (risk ratio 0.88, 0.70 to 1.11) or coronary heart disease (0.96, 0.78 to 1.19) were not statistically significant.",
      "funding_or_coi": null
     },
@@ -629,7 +685,7 @@
    "type": "benefit",
    "applies_to": null,
    "effect": "mixed",
-   "direction": "improves",
+   "direction": "neutral",
    "studies": 4,
    "studies_basis": "4 small lab trials where potassium was added to a drink or taken before exercise, 33 people in all. Coconut water and juice trials aren't counted.",
    "participants": 33,
@@ -910,7 +966,7 @@
    "grade_override": null,
    "grade_reason": "Two of 5 trials found arteries opened wider and three found no change. The two reviews of this disagree as well.",
    "safety_label": null,
-   "effect_number": "How far an arm artery widens: +0.74 percentage points (95% CI 0.22 to 1.25), 5 trials, 332 people, pills and diets together. After allowing for missing studies: +0.27 (0.01 to 0.55).",
+   "effect_number": "How far an arm artery widens: +0.74 percentage points (95% CI 0.22 to 1.25) in D'Elia 2023, which pooled its own set of 5 studies and 332 people, pills and diets together. After allowing for missing studies: +0.27 (0.01 to 0.55). The 5 trials counted here are pills only.",
    "real_life": "You wouldn't feel it. It's a small change on an ultrasound, and pills only managed it in 2 of 5 trials.",
    "groups": [
     {
@@ -1068,7 +1124,7 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "In trials of mostly healthy people the rise was small. But people have had cardiac arrests from supplements and salt substitutes, most often with weak kidneys or certain heart and blood pressure medicines.",
+   "grade_reason": "In trials of mostly healthy people the rise was small. But people have had cardiac arrests from supplements and salt substitutes, most often with weak kidneys or certain medicines.",
    "safety_label": "Risky with weak kidneys",
    "effect_number": "Blood potassium up 0.14 mmol/L (95% CI 0.09 to 0.19) in 20 trials of 22 to 140 mmol (860 to 5,500 mg) a day. Case reports from food, salt substitutes and pills: average 8.2 mEq/L at the hospital.",
    "real_life": "Normal pills nudge a healthy person's level up a little. Weak muscles, vomiting, trouble breathing or a pounding heartbeat is a reason to go to the ER. Dangerous levels can also come with no warning signs.",
@@ -1082,8 +1138,12 @@
      "finding": "Ask first. These raise potassium too, and people taking them have ended up in the hospital after adding potassium pills or a salt substitute."
     },
     {
+     "group": "On an antibiotic for a bladder infection",
+     "finding": "Check whether it contains trimethoprim (Bactrim does). That raises potassium too, so ask your pharmacist before taking any potassium with it. Older people on spironolactone were far more likely to land in the hospital with high potassium after this antibiotic than after amoxicillin."
+    },
+    {
      "group": "Healthy kidneys",
-     "finding": "Serious cases are very rare and mostly come from taking a lot at once. Two people had a cardiac arrest after a salt substitute or a muscle-building supplement, and survived."
+     "finding": "Serious cases are very rare and mostly come from taking a lot at once. Never swallow several pills together. After overdoses, people with healthy kidneys have had life-threatening heart changes or needed emergency dialysis, and some have died."
     },
     {
      "group": "Salt substitutes in trials",
@@ -1092,7 +1152,7 @@
    ],
    "dose": "860 to 5,500 mg a day in the trials",
    "duration": "2 to 24 weeks",
-   "plain_english": "Your kidneys get rid of extra potassium. If they can't keep up, it builds up and can stop your heart. Healthy people handle normal doses fine. If you have kidney disease, heart failure or take blood pressure or heart medicine, ask your doctor before any potassium pill or salt substitute.",
+   "plain_english": "Your kidneys get rid of extra potassium. If they can't keep up, it builds up and can stop your heart. Healthy people handle normal doses fine, but never swallow several pills at once: overdoses have killed people, including some with healthy kidneys. If you have kidney disease or heart failure, or take blood pressure or heart medicine or an antibiotic, ask before any potassium pill or salt substitute.",
    "sources": [
     {
      "pmid": "27566636",
@@ -1104,6 +1164,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "In the pooled analysis, potassium supplementation caused a small but significant increase in circulating potassium levels (weighted mean difference (WMD) 0.14 mmol/L, 95% CI 0.09 to 0.19",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27566636",
+     "doi": "10.1136/bmjopen-2016-011716",
+     "title": "Systematic review and meta-analysis of randomised controlled trials on the effects of potassium supplements on serum potassium and creatinine.",
+     "first_author": "Cappuccio FP",
+     "year": 2016,
+     "journal": "BMJ open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "in 2 cases fatal hyperkalaemia (serum K 8.9 and 10.8 mmol/L) following K overdoses of up to 723 mmol (28 200 mg) in a day.",
      "funding_or_coi": null
     },
     {
@@ -1143,6 +1215,42 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "29588531",
+     "doi": "10.1038/s41430-018-0154-6",
+     "title": "Review of case reports on hyperkalemia induced by dietary intake: not restricted to chronic kidney disease patients.",
+     "first_author": "Te Dorsthorst RPM",
+     "year": 2019,
+     "journal": "European Journal of Clinical Nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Three, non-renal impaired, patients passed away.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11762675",
+     "doi": "10.1081/clt-100108499",
+     "title": "Sustained-release potassium chloride overdose.",
+     "first_author": "Su M",
+     "year": 2001,
+     "journal": "Journal of toxicology. Clinical toxicology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We report 2 cases of hyperkalemia in patients with normal renal function who developed hyperkalemia after ingesting sustained-release potassium preparations",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22778452",
+     "doi": "10.1136/bcr.02.2012.5773",
+     "title": "Parallel haemodialysis and surgery saves a life after massive overdose of potassium pills.",
+     "first_author": "Nilsson TS",
+     "year": 2012,
+     "journal": "BMJ case reports",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A 30-year-old healthy woman presented to the emergency department after ingestion of 300 slow-release pills of potassium-chloride with serum potassium of 9.5 mmol/l, and poor cardiovascular function.",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "39809248",
      "doi": "10.1159/000543385",
      "title": "EMCREG-International Multidisciplinary Consensus Panel on Management of Hyperkalemia in Chronic Kidney Disease and Heart Failure.",
@@ -1150,8 +1258,32 @@
      "year": 2025,
      "journal": "Cardiorenal Medicine",
      "type": "other",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Its prevalence and severity increase in patients with chronic kidney disease (CKD), diabetes mellitus, and heart failure (HF), particularly when compounded by medications like angiotensin converting inhibitors, angiotensin receptor blockers, and potassium sparing diuretics.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39809248",
+     "doi": "10.1159/000543385",
+     "title": "EMCREG-International Multidisciplinary Consensus Panel on Management of Hyperkalemia in Chronic Kidney Disease and Heart Failure.",
+     "first_author": "Kreitzer N",
+     "year": 2025,
+     "journal": "Cardiorenal Medicine",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "These patients may be taking other medications concomitantly that increase the risk of hyperkalemia, such as non-steroidal anti-inflammatory drugs (NSAIDS), cyclooxygenase-2 (COX-2) inhibitors, certain antibiotics (such as trimethoprim-sulfamethoxazole), and heparin.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21911446",
+     "doi": "10.1136/bmj.d5228",
+     "title": "Trimethoprim-sulfamethoxazole induced hyperkalaemia in elderly patients receiving spironolactone: nested case-control study.",
+     "first_author": "Antoniou T",
+     "year": 2011,
+     "journal": "BMJ (Clinical research ed.)",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "Compared with amoxicillin, prescription of trimethoprim-sulfamethoxazole was associated with a marked increase in the risk of admission to hospital for hyperkalaemia (adjusted odds ratio 12.4, 95% confidence interval 7.1 to 21.6).",
      "funding_or_coi": null
     },
     {
@@ -1470,7 +1602,7 @@
   },
   {
    "form": "Potassium citrate",
-   "what_we_know": "The one to know about for kidney stones, at doses a doctor should set. For blood pressure it's less certain: in one trial of 30 people the chloride lowered nighttime blood pressure and the citrate didn't.",
+   "what_we_know": "The one that was tested for kidney stones, at doses that are prescription strength in the US, so it takes a doctor. For blood pressure it's less certain: in one trial of 30 people the chloride lowered nighttime blood pressure and the citrate didn't.",
    "sources": [
     {
      "pmid": "26439475",
@@ -1578,9 +1710,9 @@
   }
  ],
  "safety": {
-  "upper_limit": "We didn't find an official upper limit for healthy adults. That doesn't make big doses safe. Trials went up to about 5,500 mg a day for a few weeks, with blood tests along the way. In the blood pressure trials, adding more than about 3,100 mg a day looked like it might raise blood pressure instead of lowering it.",
+  "upper_limit": "We didn't find an official upper limit for healthy adults. That doesn't make big doses safe. Never swallow several potassium pills at once. After overdoses, people with healthy kidneys have had life-threatening heart changes or needed emergency dialysis, and some have died. Trials went up to about 5,500 mg a day for a few weeks, with blood tests along the way. In the blood pressure trials, adding more than about 3,100 mg a day looked like it might raise blood pressure instead of lowering it.",
   "side_effects": "Mostly your stomach: nausea, belly pain, gas, diarrhea or vomiting. In blood pressure trials, about 13% of people on potassium had a side effect, compared with 3% without it. Tablets can also cause sores in your throat, stomach or gut. Stop and get help for black stools, vomiting blood or strong belly pain. Go to the ER for weak muscles, trouble breathing or a pounding heartbeat, which can mean too much potassium.",
-  "interactions": "Some blood pressure and heart medicines raise potassium: lisinopril and similar pills, losartan and similar pills, and the water pills spironolactone, eplerenone, triamterene and amiloride. Adding potassium to them can be dangerous, and US labels say never to combine potassium chloride tablets with triamterene or amiloride. Regular use of ibuprofen, naproxen or similar painkillers can raise it too. Medicines that slow your gut can keep a tablet stuck in one place and raise the chance of bleeding.",
+  "interactions": "Some blood pressure and heart medicines raise potassium: lisinopril and similar pills, losartan and similar pills, and the water pills spironolactone, eplerenone, triamterene and amiloride. So does trimethoprim, which comes inside a common antibiotic for bladder infections (Bactrim is one brand), and so does the blood thinner heparin. Adding potassium to any of these can be dangerous, and US labels say never to combine potassium chloride tablets with triamterene or amiloride. Regular use of ibuprofen, naproxen or similar painkillers can raise it too. Medicines that slow your gut can keep a tablet stuck in one place and raise the chance of bleeding.",
   "talk_to_clinician_first": "Anyone with kidney disease, heart failure or diabetes, anyone taking the medicines above, and anyone who has had an ulcer or trouble swallowing pills. Ask before using a salt substitute too. If you're pregnant or breastfeeding, ask first, because we found no good research on the pills. If a doctor already prescribes you potassium, don't add more on your own.",
   "sources": [
    {
@@ -1603,8 +1735,80 @@
     "year": 2025,
     "journal": "Cardiorenal Medicine",
     "type": "other",
-    "read": "abstract",
+    "read": "full_text",
     "finding_quote": "Its prevalence and severity increase in patients with chronic kidney disease (CKD), diabetes mellitus, and heart failure (HF), particularly when compounded by medications like angiotensin converting inhibitors, angiotensin receptor blockers, and potassium sparing diuretics.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39809248",
+    "doi": "10.1159/000543385",
+    "title": "EMCREG-International Multidisciplinary Consensus Panel on Management of Hyperkalemia in Chronic Kidney Disease and Heart Failure.",
+    "first_author": "Kreitzer N",
+    "year": 2025,
+    "journal": "Cardiorenal Medicine",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "These patients may be taking other medications concomitantly that increase the risk of hyperkalemia, such as non-steroidal anti-inflammatory drugs (NSAIDS), cyclooxygenase-2 (COX-2) inhibitors, certain antibiotics (such as trimethoprim-sulfamethoxazole), and heparin.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21911446",
+    "doi": "10.1136/bmj.d5228",
+    "title": "Trimethoprim-sulfamethoxazole induced hyperkalaemia in elderly patients receiving spironolactone: nested case-control study.",
+    "first_author": "Antoniou T",
+    "year": 2011,
+    "journal": "BMJ (Clinical research ed.)",
+    "type": "observational",
+    "read": "full_text",
+    "finding_quote": "In combination with sulfamethoxazole, trimethoprim is commonly used for the treatment of urinary tract infections.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11762675",
+    "doi": "10.1081/clt-100108499",
+    "title": "Sustained-release potassium chloride overdose.",
+    "first_author": "Su M",
+    "year": 2001,
+    "journal": "Journal of toxicology. Clinical toxicology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "We report 2 cases of hyperkalemia in patients with normal renal function who developed hyperkalemia after ingesting sustained-release potassium preparations",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "22778452",
+    "doi": "10.1136/bcr.02.2012.5773",
+    "title": "Parallel haemodialysis and surgery saves a life after massive overdose of potassium pills.",
+    "first_author": "Nilsson TS",
+    "year": 2012,
+    "journal": "BMJ case reports",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "A 30-year-old healthy woman presented to the emergency department after ingestion of 300 slow-release pills of potassium-chloride with serum potassium of 9.5 mmol/l, and poor cardiovascular function.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27566636",
+    "doi": "10.1136/bmjopen-2016-011716",
+    "title": "Systematic review and meta-analysis of randomised controlled trials on the effects of potassium supplements on serum potassium and creatinine.",
+    "first_author": "Cappuccio FP",
+    "year": 2016,
+    "journal": "BMJ open",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "in 2 cases fatal hyperkalaemia (serum K 8.9 and 10.8 mmol/L) following K overdoses of up to 723 mmol (28 200 mg) in a day.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29588531",
+    "doi": "10.1038/s41430-018-0154-6",
+    "title": "Review of case reports on hyperkalemia induced by dietary intake: not restricted to chronic kidney disease patients.",
+    "first_author": "Te Dorsthorst RPM",
+    "year": 2019,
+    "journal": "European Journal of Clinical Nutrition",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Three, non-renal impaired, patients passed away.",
     "funding_or_coi": null
    },
    {
@@ -1803,7 +2007,12 @@
   "Blood Flow: Dreier 2020 tested small arteries taken by biopsy, not an arm ultrasound. Without it the split is 2 and 2, and the grade stays C.",
   "Hydration: no cut-off in the rubric. Pérez-Idárraga 2014 is counted as split because urine was lower than with water but fluid kept wasn't clearly higher. Its potassium drink may also have contained sodium.",
   "Stomach Bleeding: head count adds Sinar 120, McMahon 225 plus 18, Lech 16, Alsop 90 and Kendall 30. Trials without a placebo group (McMahon 1982, Ryan 1984, McLoughlin 1985, Rider 1975, Tannen 1978, Patterson 1983) aren't counted; most also favored liquids or coated beads over wax tablets. \"Medicines that slow the gut\" is our plain wording for anticholinergics.",
-  "Take with meals and a full glass of water, swallow whole, no more than 20 mEq at once, never with triamterene or amiloride, and the painkiller, eplerenone and stomach warnings come from the US label for potassium chloride extended-release tablets on DailyMed, opened in this session (setid 02707146-331f-4511-a187-0152fc8bca85). It has no DOI or PMID, so it can't be listed as a source.",
+  "Take with meals and a full glass of water, swallow whole, no more than 20 mEq at once, never with triamterene or amiloride, and the eplerenone and stomach warnings come from the US label for potassium chloride extended-release tablets on DailyMed, opened in this session (setid 02707146-331f-4511-a187-0152fc8bca85). It has no DOI or PMID, so it can't be listed as a source.",
+  "Kidney Stones: 'prescription strength' and the warning about kidney disease, spironolactone, triamterene and amiloride come from the US label for Urocit-K potassium citrate tablets on DailyMed (setid 72cdea1b-2240-41db-987d-86d5c6aaa978), opened in this session: 'Rx only', 5, 10 and 15 mEq tablets, starting dose 30 or 60 mEq a day (about 1,170 or 2,350 mg of potassium). No DOI or PMID. We didn't check whether anyone sells similar amounts without a prescription.",
+  "Kidney Stones: the newest review (Asher 2026) was read as an abstract only. It doesn't say how many of its 31 studies tested citrate or give a pooled number. A 2025 review of reviews rates the same evidence as high certainty, Fink 2013 as moderate. We went with the middle, some concerns. A lime-based supplement also cut stones in a 2025 trial of 173 people (PMID 41348736), and one trial in children (PMID 29117629) favored potassium citrate. Neither is in the 7.",
+  "Trimethoprim: the brand name Bactrim and its use for urinary infections were checked on the US label on DailyMed (setid f59d0c04-9c66-4d53-a0e1-cb55570deb62), which also warns about high potassium. The hospital study (Antoniou 2011) was in people 66 and older on spironolactone, not people taking potassium pills.",
+  "Overdoses: we left tablet counts off the page on purpose, because several cases were suicide attempts. We didn't add 'don't double up after a missed day' because no page we opened says it. The three deaths without kidney trouble (Te Dorsthorst 2019) come from an abstract covering food, salt substitutes and supplements, and it doesn't say which each person took.",
+  "Blood Pressure by salt intake: the numbers come from Aburto 2013 (21 trials, 19 with supplements). The difference between the salt groups wasn't statistically significant there. Filippini 2020 (32 trials) saw the same pattern, weakest under 3,000 mg of sodium a day, but only in a chart without numbers.",
   "The NIH potassium page refused to open (403). That US pills are usually 99 mg or less was seen only in search summaries of that page. The daily goals of 3,400 and 2,600 mg are quoted from Filippini 2020.",
   "SAFETY: search summaries say the 99 mg habit traces to an FDA rule asking for a bowel-ulcer warning on some potassium salts (21 CFR 201.306) and isn't a legal cap. We couldn't open the rule, so the page doesn't explain why pills are 99 mg. Worth checking by hand.",
   "SAFETY: the page says we didn't find an official upper limit. The US, European and WHO pages could not be opened to confirm that wording.",
@@ -1850,7 +2059,7 @@
   {
    "tool": "PubMed",
    "query": "(potassium citrate OR alkali citrate) AND (nephrolithiasis OR kidney stones) AND randomized",
-   "results": "The 7 Cochrane trials plus Abdulhadi 1993, Fernández-Rodríguez 2006 and newer reviews to 2026"
+   "results": "The 7 Cochrane trials plus Abdulhadi 1993, Fernández-Rodríguez 2006 and newer reviews to 2026, Asher 2026 and Veronese 2025 among them; 23 randomized trials since 2015 checked, none newer of a potassium citrate pill against no citrate for new stones in adults"
   },
   {
    "tool": "PubMed",
@@ -1881,6 +2090,16 @@
    "tool": "WebFetch",
    "query": "DailyMed label, potassium chloride extended-release tablets",
    "results": "Opened; dosing and medicine warnings"
+  },
+  {
+   "tool": "WebFetch",
+   "query": "DailyMed labels, Urocit-K potassium citrate and Bactrim",
+   "results": "Opened; prescription status, doses, who shouldn't take it, high potassium warning"
+  },
+  {
+   "tool": "PubMed",
+   "query": "potassium chloride tablets AND overdose; trimethoprim-sulfamethoxazole AND hyperkalemia",
+   "results": "Su 2001, Nilsson 2012 and other overdose reports; Antoniou 2010, 2011, 2015 and Fralick 2014"
   },
   {
    "tool": "WebSearch",

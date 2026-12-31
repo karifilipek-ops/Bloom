@@ -447,7 +447,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 8,
-   "studies_basis": "Counted by hand: randomized trials of pills in diabetic nerve damage that scored symptoms such as pain, burning, tingling and numbness. 5 found a benefit, 2 found none and 1 is split. Left out: ALADIN III (Ziegler 1999, 509 adults), because people got 3 weeks of infusions before the pills. Oh 2026 tested adding it to pregabalin, so it's a test of the add-on. Trials of infusions alone aren't counted here. About 100 of the 151 people in Oh 2026 were in the two groups compared.",
+   "studies_basis": "Counted by hand: randomized trials of pills in diabetic nerve damage that scored symptoms such as pain, burning, tingling and numbness. 5 found a benefit, 2 found none and 1 is split. Left out: ALADIN III (Ziegler 1999, 509 adults), because people got 3 weeks of infusions before the pills. Oh 2026 tested adding it to pregabalin, so it's a test of the add-on. Trials of infusions alone aren't counted here. About 100 of the 151 people in Oh 2026 were in the two groups compared. A 2026 review of 12 studies also found milder tingling, numbness and pain, but it mixed placebo with other comparisons, so we don't use its numbers.",
    "counted_trials": [
     {
      "pmid": "17065669",
@@ -667,6 +667,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "This strategy of oral ALA administration was ineffective at preventing neurotoxicity caused by oxaliplatin or cisplatin.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41619689",
+     "doi": "10.1016/j.dsx.2026.103374",
+     "title": "Effectiveness of alpha lipoic acid supplementation on biochemical, clinical, and inflammatory parameters in patients with diabetic polyneuropathy: A systematic review and meta-analysis",
+     "first_author": "Salinas AV",
+     "year": 2026,
+     "journal": "Diabetes & metabolic syndrome",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Of the 23 outcomes analyzed, 19 showed significant differences in favor of alpha-lipoic acid (ALA) supplementation at different doses versus a placebo or other treatments.",
      "funding_or_coi": null
     }
    ],
