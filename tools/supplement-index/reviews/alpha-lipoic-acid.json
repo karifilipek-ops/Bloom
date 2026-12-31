@@ -1,0 +1,99 @@
+{
+  "slug": "alpha-lipoic-acid",
+  "reviewed": "2026-12-31",
+  "visitor_conclusion": "",
+  "right_conclusion": true,
+  "blind_grades": [
+    {
+      "claim": "Blood Glucose",
+      "ours": null,
+      "mine": "C",
+      "my_effect": "small, consistency low",
+      "my_studies": 11,
+      "why_if_different": null
+    },
+    {
+      "claim": "Insulin Sensitivity",
+      "ours": null,
+      "mine": "C",
+      "my_effect": "small, consistency low",
+      "my_studies": 10,
+      "why_if_different": null
+    },
+    {
+      "claim": "Nerve Pain",
+      "ours": null,
+      "mine": "C",
+      "my_effect": "mixed: short pill trials help, the 6-month and 4-year ones do not",
+      "my_studies": 6,
+      "why_if_different": null
+    },
+    {
+      "claim": "Body Weight",
+      "ours": null,
+      "mine": "C",
+      "my_effect": "trivial (about 0.6-0.7 kg)",
+      "my_studies": 12,
+      "why_if_different": null
+    },
+    {
+      "claim": "Body Fat",
+      "ours": null,
+      "mine": "C",
+      "my_effect": "small, consistency low, abstract only",
+      "my_studies": 5,
+      "why_if_different": null
+    },
+    {
+      "claim": "Inflammation",
+      "ours": null,
+      "mine": "C",
+      "my_effect": "small, consistency low",
+      "my_studies": 12,
+      "why_if_different": null
+    },
+    {
+      "claim": "LDL Cholesterol",
+      "ours": null,
+      "mine": "D",
+      "my_effect": "none",
+      "my_studies": 9,
+      "why_if_different": null
+    },
+    {
+      "claim": "Triglycerides",
+      "ours": null,
+      "mine": "C",
+      "my_effect": "trivial overall, larger only in type 2 diabetes",
+      "my_studies": 10,
+      "why_if_different": null
+    },
+    {
+      "claim": "Blood Pressure",
+      "ours": null,
+      "mine": "D",
+      "my_effect": "none",
+      "my_studies": 7,
+      "why_if_different": null
+    },
+    {
+      "claim": "Migraines",
+      "ours": null,
+      "mine": "C",
+      "my_effect": "small to moderate, only 3 trials",
+      "my_studies": 3,
+      "why_if_different": null
+    },
+    {
+      "claim": "Low Blood Sugar",
+      "ours": null,
+      "mine": "Caution",
+      "my_effect": "rare, from case reports; no trial shows it",
+      "my_studies": 1,
+      "why_if_different": null
+    }
+  ],
+  "findings": [],
+  "examine": [],
+  "overall": {}
+}
