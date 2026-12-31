@@ -13,14 +13,14 @@
    "applies_to": "People with Hashimoto's, an autoimmune thyroid disease",
    "effect": "none",
    "direction": "neutral",
-   "studies": 24,
-   "studies_basis": "Counted by hand: randomized trials of selenium in Hashimoto's that reported TSH, the main thyroid blood test. 22 come from the table in Huwiler 2024, plus CATALYST 2024 and AkbariRad 2024. In 6, TSH fell more than in the comparison group. In 1 it rose, and in 17 there was no clear difference. One retracted trial is left out.",
+   "studies": 25,
+   "studies_basis": "Counted by hand: randomized trials of selenium in Hashimoto's that reported TSH, the main thyroid blood test. 22 come from the table in Huwiler 2024, plus CATALYST 2024, AkbariRad 2024 and Hajyasini 2025. In 3, TSH fell more than in the comparison group. In 1 it rose, 1 was split, and in 20 there was no clear difference. One retracted trial is left out.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "17 of 24 trials found no change in TSH, the main thyroid blood test, and the average for everyone could be no effect at all. Antibodies do fall, but in the biggest trial people didn't feel better or need less medicine.",
+   "grade_reason": "20 of 25 trials found no clear change in TSH, the main thyroid blood test, and the average for everyone could be no effect at all. Antibodies do fall, but in the biggest trial people didn't feel better or need less medicine.",
    "safety_label": null,
    "effect_number": "TSH, everyone pooled: standardized difference -0.21 (95% CI -0.43 to 0.01; 26 comparisons, 2,063 people). TSH in people not on thyroid pills: -0.21 (-0.41 to -0.02; 7 comparisons, 869 people). Thyroid hormone (free T4): 0.05 (-0.15 to 0.25). TPO antibodies: -0.96 (-1.36 to -0.56; 29 comparisons, 2,358 people), low certainty. (Huwiler 2024.)",
    "real_life": "Your antibody test may look better. You probably won't feel it, and you shouldn't expect to lower your thyroid dose.",
@@ -38,8 +38,8 @@
      "finding": "412 people took 200 mcg a day or placebo for 12 months. Quality of life and medicine dose came out the same."
     },
     {
-     "group": "Low in iodine too",
-     "finding": "In 52 children in central Africa who were short of iodine and selenium, 50 mcg of selenium a day cut the thyroid hormone T4 by about a third in 2 months."
+     "group": "Low in iodine and selenium",
+     "finding": "52 children in central Africa, short of both, got 50 mcg of selenium a day or placebo. On selenium, the thyroid hormone T4 fell by about a third in 2 months. TSH didn't change."
     },
     {
      "group": "Healthy thyroid",
@@ -52,7 +52,7 @@
    ],
    "dose": "60 to 400 mcg a day, usually 200 mcg",
    "duration": "2 to 12 months",
-   "plain_english": "If you have Hashimoto's, selenium can lower the antibodies on your lab report. That's a blood test, not a cure. Thyroid hormone levels barely move, and in the biggest trial people felt no better. If you're low in iodine, selenium alone can make your thyroid worse.",
+   "plain_english": "If you have Hashimoto's, selenium can lower the antibodies on your lab report. That's a blood test, not a cure. Thyroid hormone levels barely move, and in the biggest trial people felt no better. If you're low in both iodine and selenium, taking selenium alone may make your thyroid worse.",
    "sources": [
     {
      "pmid": "38243784",
@@ -64,6 +64,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "TPOAb (SMD -0.96 [CI -1.36 to -0.56]; 29 cohorts; 2358 participants; I^2^ = 90%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33774780",
+     "doi": "10.1007/s12020-021-02642-z",
+     "title": "Insufficient evidence to support the clinical efficacy of selenium supplementation for patients with chronic autoimmune thyroiditis.",
+     "first_author": "Qiu Y",
+     "year": 2021,
+     "journal": "Endocrine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was no significant change in thyroid stimulating hormone (TSH) levels.",
      "funding_or_coi": null
     },
     {
@@ -122,8 +134,20 @@
      "year": 2024,
      "journal": "Caspian J Intern Med",
      "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the difference of changes between the two groups was not statistically significant (P-value: 0.62)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40951555",
+     "doi": "10.32592/ARI.2025.80.1.257",
+     "title": "Effect of Selenomethionine- Enriched Yeast on Hypothyroidism Patients.",
+     "first_author": "Hajyasini A",
+     "year": 2025,
+     "journal": "Arch Razi Inst",
+     "type": "RCT",
      "read": "abstract",
-     "finding_quote": "there is a greater decrease in the level of TSH compared to the control group",
+     "finding_quote": "TSH and anti-TPO levels exhibited a relative decrease in the intervention group (P>0.05).",
      "funding_or_coi": null
     },
     {
@@ -271,8 +295,8 @@
      "result": "none"
     },
     {
-     "pmid": null,
-     "who": "Krysiak 2012 (164 women; from a review)",
+     "pmid": "22918596",
+     "who": "Krysiak 2012 (from a review)",
      "result": "none"
     },
     {
@@ -307,13 +331,13 @@
     },
     {
      "pmid": null,
-     "who": "Preda 2017 (from a review)",
-     "result": "benefit"
+     "who": "Preda 2017 (doi 10.37358/RC.17.7.5729; TSH rose about the same in both groups)",
+     "result": "none"
     },
     {
      "pmid": null,
-     "who": "Shabalina 2019 (from a review)",
-     "result": "benefit"
+     "who": "Shabalina 2019 (doi 10.14341/ket10299; no difference with normal thyroid levels, better in 11 people with a mildly slow thyroid)",
+     "result": "split"
     },
     {
      "pmid": "32676110",
@@ -333,7 +357,12 @@
     {
      "pmid": "38807724",
      "who": "AkbariRad 2024",
-     "result": "benefit"
+     "result": "none"
+    },
+    {
+     "pmid": "40951555",
+     "who": "Hajyasini 2025",
+     "result": "none"
     }
    ]
   },
@@ -353,16 +382,16 @@
    "grade_override": null,
    "grade_reason": "A score for red, swollen eyes improved on selenium, mainly in mild disease. But quality of life and vision didn't clearly improve across the trials, and all of them were small.",
    "safety_label": null,
-   "effect_number": "Eye activity score: -1.05 points (95% CI -1.61 to -0.48; 5 trials, 303 people in all; Kostadinov 2026). Mild disease only: -1.41 (-1.95 to -0.88). Quality of life improved: RR 1.72 (0.43 to 6.92). Visual function: +6.3 points (-1.4 to 14.0).",
+   "effect_number": "Eye activity score: -1.05 points (95% CI -1.61 to -0.48; 4 of the 5 trials; Kostadinov 2026). Mild disease only: -1.41 (-1.95 to -0.88). Quality of life improved: RR 1.72 (0.43 to 6.92). Visual function: +6.3 points (-1.4 to 14.0).",
    "real_life": "If it's mild, your eyes may get a bit less red and swollen. Don't count on clearer vision or a lasting change.",
    "groups": [
     {
      "group": "Mild disease",
-     "finding": "In a 159-person trial in Europe, 6 months of selenium beat placebo for quality of life and eye signs, and slowed the disease."
+     "finding": "In a European trial where selenium levels ran low, 6 months of selenium beat placebo for quality of life and eye signs, and slowed the disease. It had 159 people in three groups, and one group got a different drug."
     },
     {
      "group": "Already enough selenium",
-     "finding": "In Korea, 70 people finished a trial. Selenium looked better at 3 months, but quality of life was the same at 6 months."
+     "finding": "In Korea, 70 people finished a trial with no placebo pill: everyone took B vitamins, and half added selenium. Selenium looked better at 3 months, but quality of life was the same at 6 months."
     },
     {
      "group": "Moderate to severe disease",
@@ -375,7 +404,7 @@
    ],
    "dose": "200 mcg a day",
    "duration": "6 months",
-   "plain_english": "Thyroid eye disease makes eyes red, swollen or bulging, mostly in people with Graves' disease. If yours is mild, 6 months of selenium may calm it, mainly if you're low in selenium. Let your eye doctor guide it, because 200 mcg plus food gets close to the daily limit.",
+   "plain_english": "Thyroid eye disease makes eyes red, swollen or bulging, mostly in people with Graves' disease. If yours is mild, 6 months of selenium may calm it. The best result came from a part of Europe where selenium runs low, and a Korean trial in people who get enough saw no gain. Let your eye doctor guide it, because 200 mcg plus food can go past the daily limit.",
    "sources": [
     {
      "pmid": "42355878",
@@ -385,7 +414,7 @@
      "year": 2026,
      "journal": "J Clin Med",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Sel supplementation was associated with a significant reduction in clinical activity score (MD -1.05; 95% CI -1.61 to -0.48; I^2^ = 52%; p < 0.01).",
      "funding_or_coi": null
     },
@@ -400,6 +429,18 @@
      "read": "abstract",
      "finding_quote": "was associated with an improved quality of life (P<0.001) and less eye involvement (P=0.01) and slowed the progression of Graves' orbitopathy (P=0.01), as compared with placebo",
      "funding_or_coi": "University of Pisa and the Italian Ministry for Education, University and Research"
+    },
+    {
+     "pmid": "37060084",
+     "doi": "10.1186/s13063-023-07282-4",
+     "title": "Efficacy of selenium supplementation for mild-to-moderate Graves' ophthalmopathy in a selenium-sufficient area (SeGOSS trial): study protocol for a phase III, multicenter, open-label, randomized, controlled intervention trial.",
+     "first_author": "Ahn HY",
+     "year": 2023,
+     "journal": "Trials",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The therapeutic effect of selenium has been demonstrated in mild Graves' ophthalmopathy (GO) in a European region where selenium status is suboptimal.",
+     "funding_or_coi": null
     },
     {
      "pmid": "39138905",
@@ -436,7 +477,7 @@
      "year": 2026,
      "journal": "J Clin Med",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "No significant differences were observed in QoL improvement (RR 1.72; 95% CI 0.43 to 6.92; I^2^ = 86%; p = 0.24) or visual function (MD 6.31; 95% CI -1.40 to 14.03; I^2^ = 45%; p = 0.11).",
      "funding_or_coi": null
     },
@@ -628,7 +669,7 @@
     },
     {
      "group": "Already high selenium",
-     "finding": "In SELECT, men who started with more selenium had a 91% higher risk of aggressive prostate cancer on it. That's a side analysis, not proof."
+     "finding": "In SELECT, men who started with more selenium had a 91% higher risk of aggressive prostate cancer when they took it, alone or with vitamin E. That's a side analysis, not proof."
     },
     {
      "group": "Low selenium to start",
@@ -842,7 +883,7 @@
    ],
    "dose": "200 to 400 mcg a day",
    "duration": "2.8 to 7.7 years",
-   "plain_english": "Taking 200 mcg a day for years may slightly raise your odds of type 2 diabetes. The rise is small and not fully settled. It showed up most in people who already had plenty of selenium, which includes many Americans in these trials.",
+   "plain_english": "Taking 200 mcg a day for years may slightly raise your odds of type 2 diabetes. The rise is small and not fully settled. In one US trial, it showed up mainly in people who started with the most selenium.",
    "sources": [
     {
      "pmid": "36698500",
@@ -1022,7 +1063,7 @@
    "quality": "good",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Two large trials with more than 18,000 people found the same number of heart problems with or without selenium.",
+   "grade_reason": "Two large trials with more than 18,000 people found about the same number of heart problems with or without selenium.",
    "safety_label": null,
    "effect_number": "Heart attacks, strokes and heart deaths: RR 1.03 (95% CI 0.95 to 1.11). Heart and stroke deaths: 0.97 (0.79 to 1.20). (Cochrane 2013.) SELECT: 1,080 events on selenium, 1,050 on placebo.",
    "real_life": "About 123 of 1,000 men had a heart or circulation problem on selenium, and about 121 on placebo.",
@@ -1335,20 +1376,20 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 3,
-   "studies_basis": "Counted by hand: placebo-controlled trials of selenium by itself that tested semen. 1 was split, 1 found nothing and 1 had worse results. Trials without a placebo group and mixes are left out, and so is the largest positive trial, because its journal has warned readers about its data.",
+   "studies_basis": "Counted by hand: controlled trials with a group on selenium alone that tested semen. Two used placebo pills, and one compared high-selenium food with low-selenium food. 1 was split, 1 found nothing and 1 had worse results. Trials without a control group and mixes are left out, and so is the largest positive trial, because its journal has warned readers about its data.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only three placebo-controlled trials tested selenium alone. One leaned positive, one found nothing, and in one, sperm swam worse.",
+   "grade_reason": "Only three small controlled trials tested selenium alone. One leaned positive, one found nothing, and in one, sperm swam worse.",
    "safety_label": null,
-   "effect_number": "No pooled number for selenium alone. Michaelsen 2025 gives +15.3 percentage points of moving sperm (95% CI 11.7 to 18.8), but one of its two trials added vitamin E. Hawkes 2001, healthy men eating about 300 mcg a day: down 32% at 13 weeks, and 18% below the start at the end.",
+   "effect_number": "No pooled number for selenium alone. Michaelsen 2025 gives +15.3 percentage points of moving sperm (95% CI 11.7 to 18.8), but one of its two trials added vitamin E and the other had a group that also took vitamins. Hawkes 2001, healthy men eating about 300 mcg a day: down 32% at 13 weeks, and 18% below the start at the end.",
    "real_life": "There's no good evidence that it helps you have a baby.",
    "groups": [
     {
      "group": "Low selenium and trouble conceiving",
-     "finding": "In Scottish men with low levels, sperm moved better once both selenium groups were combined. 11% of treated men became fathers and none on placebo, but the groups were small."
+     "finding": "In 69 Scottish men with low levels, selenium alone didn't clearly beat placebo. Sperm moved better only after adding in a second group that also took vitamins A, C and E. 11% of treated men became fathers and none on placebo, but the groups were small."
     },
     {
      "group": "Healthy men",
@@ -2598,7 +2639,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 11,
-   "studies_basis": "Counted by hand: trials of selenium by itself that asked people how they feel overall. 8 found no difference, 2 small thyroid trials found a gain and 1 was split. Trials in thyroid eye disease are left out because they used an eye questionnaire. They're under Eye Disease.",
+   "studies_basis": "Counted by hand: trials of selenium by itself that asked people how they feel overall. 8 found no difference, 2 small thyroid trials found a gain and 1 was split. Trials in thyroid eye disease are left out because they used an eye questionnaire. They're under Thyroid Eye Disease.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -2620,7 +2661,7 @@
    ],
    "dose": "80 to 300 mcg a day",
    "duration": "8 weeks to 30 months",
-   "plain_english": "People don't feel better on selenium in most trials, whether they're healthy, have asthma or have a thyroid problem. Mild thyroid eye disease may be an exception. See Eye Disease for that one.",
+   "plain_english": "People don't feel better on selenium in most trials, whether they're healthy, have asthma or have a thyroid problem. Mild thyroid eye disease may be an exception. See Thyroid Eye Disease for that one.",
    "sources": [
     {
      "pmid": "38215286",
@@ -3504,8 +3545,8 @@
  ],
  "safety": {
   "upper_limit": "European experts set the limit at 255 mcg a day for adults, including in pregnancy and breastfeeding. It counts food, nuts and pills together. Brazil nuts alone can push you over: five or six can hold anywhere from about 100 to 2,000 mcg. The US limit is older and higher, at 400 mcg. We'd go with the lower one, because hair loss showed up in a trial at about 330 mcg a day in total. Limits for kids are much lower: 70 mcg at ages 1 to 3, and 130 mcg at ages 7 to 10.",
-  "side_effects": "Signs of too much: hair loss, brittle or ridged nails, garlic breath, rash, tiredness, and tingling or weakness. A big overdose brings nausea, vomiting, diarrhea, belly pain, a fast heartbeat, shaking or confusion. If you get these, stop taking it and get medical help right away. There's no proven antidote. At around 200 mcg a day, side effects were about as common as on placebo in thyroid trials, but the biggest trial had a bit more hair loss and mild skin rash. Years at that dose may also slightly raise the odds of type 2 diabetes.",
-  "interactions": "Low iodine: if you're low in iodine too, selenium alone can lower your thyroid hormone. It happened within 2 months in children short of both, on just 50 mcg a day. Fix the iodine first, with a doctor. Simvastatin with niacin: in a 160-person trial, adding selenium with vitamins C and E and beta-carotene weakened the rise in good cholesterol, and more people had heart events (14% against 3%). Chemo: cisplatin can lower selenium levels, but in 48 people on it, a mix with selenium didn't protect the kidneys or hearing. Reviewers say it still isn't clear that selenium leaves cancer treatment working at full strength, so ask your cancer team first. Other pills: multivitamins and thyroid or hair formulas may already have selenium, so add it all up.",
+  "side_effects": "Signs of too much: hair loss, brittle or ridged nails, garlic breath, rash, tiredness, and tingling or weakness. A big overdose brings nausea, vomiting, diarrhea, belly pain, a fast heartbeat, shaking or confusion. If you get these, stop taking it and get medical help right away. There's no proven antidote. At around 200 mcg a day, one review of thyroid trials found side effects about as common as without it, and another found more. The biggest trial of all had a bit more hair loss and mild skin rash. Years at that dose may also slightly raise the odds of type 2 diabetes.",
+  "interactions": "Low iodine: if you're low in both iodine and selenium, taking selenium alone may lower your thyroid hormone. In a trial of children short of both, it dropped within 2 months on just 50 mcg a day. Fix the iodine first, with a doctor. Simvastatin with niacin: in a 160-person trial, adding selenium with vitamins C and E and beta-carotene weakened the rise in good cholesterol, and more people had heart events (14% against 3%). Chemo: in 15 people, selenium levels dropped during each round of chemo that included cisplatin. But in 48 people on cisplatin, a mix with selenium didn't protect the kidneys or hearing. Reviewers say it still isn't clear that selenium leaves cancer treatment working at full strength, so ask your cancer team first. Other pills: multivitamins and thyroid or hair formulas may already have selenium, so add it all up.",
   "talk_to_clinician_first": "Talk to a doctor first if you have thyroid disease or might be low in iodine, have type 2 diabetes or a high risk of it, have had skin cancer, are in cancer treatment, or are pregnant or breastfeeding. Don't give selenium pills to a child unless a doctor says to.",
   "sources": [
    {
@@ -3641,6 +3682,18 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "33774780",
+    "doi": "10.1007/s12020-021-02642-z",
+    "title": "Insufficient evidence to support the clinical efficacy of selenium supplementation for patients with chronic autoimmune thyroiditis.",
+    "first_author": "Qiu Y",
+    "year": 2021,
+    "journal": "Endocrine",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "these participants had a significantly higher risk of reported adverse effects",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "11757504",
     "doi": "10.1056/NEJMoa011090",
     "title": "Simvastatin and niacin, antioxidant vitamins, or the combination for the prevention of coronary disease.",
@@ -3759,7 +3812,7 @@
   },
   {
    "claim": "Everyone with a thyroid problem should take it",
-   "reality": "It lowers antibodies in Hashimoto's, but in 412 people on thyroid pills it didn't help them feel better or cut their dose. In Graves' disease, it didn't help people get into remission. And if you're low in iodine, selenium alone can make your thyroid worse.",
+   "reality": "It lowers antibodies in Hashimoto's, but in 412 people on thyroid pills it didn't help them feel better or cut their dose. In Graves' disease, it didn't help people get into remission. And if you're low in both iodine and selenium, taking selenium alone may make your thyroid worse.",
    "sources": [
     {
      "pmid": "38243784",
@@ -3862,10 +3915,6 @@
  ],
  "proposed_claims": [
   {
-   "name": "Thyroid Eye Disease",
-   "why": "The row uses the existing name 'Eye Disease' with applies_to. Saffron and zinc use the same name for macular degeneration, so a separate 'Thyroid Eye Disease' name would be clearer."
-  },
-  {
    "name": "Dropped rows",
    "why": "Dropped as single small nulls few people look up: Muscle Strength (Walsh 2021, 33842907), Endurance (Tessier 1995, 7752866), Bone Density (Walsh 2021; Perri 2022 measured blood markers only), Asthma Symptoms (Shaheen 2007, 17234657; Hasselmark 1993, 8457023) and Cataracts (Christen 2015, 25232809, HR 0.91, 0.75 to 1.11). All were D. Dementia (Kryscio 2017) moved into Cognition."
   },
@@ -3883,12 +3932,12 @@
   }
  ],
  "unsure": [
-  "Thyroid Function moved from C (trivial) to D (none): the pool for everyone is -0.21 (-0.43 to 0.01) and 17 of 24 trials are null. The clear TSH results are a subgroup (not on pills) and one time point (6 months, Zhang 2025). Huwiler's abstract gives the interval for people not on pills as -0.43 to -0.02 and its table as -0.41 to -0.02; the page uses the table. We couldn't pin a PubMed number on three trials in its table (Krysiak 2012, Preda 2017, Shabalina 2019).",
+  "Thyroid Function is D (none): the pool for everyone is -0.21 (-0.43 to 0.01) and 20 of 25 trials are null. It's close: the pool of people not on pills was Huwiler's planned main outcome and is clear (-0.21, -0.41 to -0.02), so C (trivial) can be argued. Huwiler's abstract gives that interval as -0.43 to -0.02 and its table as -0.41 to -0.02; the page uses the table. Krysiak 2012 is PubMed 22918596: it's the one 2012 Krysiak paper in Huwiler's reference list, though its summary says 155 women and Huwiler's table says 164. Preda 2017 and Shabalina 2019 aren't in PubMed; both have DOIs and we read their summaries in OpenAlex. Huwiler's table marks TSH as lower in both, but Preda's summary has TSH rising in both groups and Shabalina's finds no TSH difference in people with normal thyroid levels, so they count as none and split.",
   "Sperm Quality moved from C to D. Michaelsen 2025's motility pool is Sabeti 2021 (selenium plus vitamin E) and Scott 1998. Iwanier 1995 and Alahmar 2021 had no placebo group and no longer count.",
   "Cognition now includes the dementia trial (Kryscio 2017), so it's 'none' on 5 trials, 3 null with one very large. Without it, 4 small trials. Huang 2026 (Graves' disease) had no placebo. Tamtaji 2019's summary gives no direct test of selenium alone against placebo for memory. Cardoso 2016 has a published correction (33399977) whose text we couldn't read.",
   "LDL, HDL and triglycerides: trial counts are ours, from the outcomes column of Table 1 in Yang 2026 (17, 18 and 19). Saadh 2024 and Kelishadi 2022 find no change; Yang 2026 finds small gains on all three, under the size that matters.",
   "Joint Pain: 3 is a floor. Long 2025 has 7 trials in all, and only its summary was open. Tarp 1985 tested arthritis overall and its summary doesn't mention pain, so it's cited but not counted. Mehrpooya 2023 only reports before-to-after changes.",
-  "Eye Disease: Kostadinov 2026's trial table lists 200 mcg twice a day for one trial (Potita 2024), but that trial's own summary says 200 mcg a day in total, so the row says 200. Ahn 2025 was open-label and gave vitamin B complex with the selenium. Sharabati 2024 (4 trials) found a clear quality of life gain; the 2026 review, with Ahn added, didn't.",
+  "Thyroid Eye Disease: Kostadinov 2026's trial table lists 200 mcg twice a day for one trial (Potita 2024), but that trial's own summary says 200 mcg a day in total, so the row says 200. Ahn 2025 was open-label and gave vitamin B complex to both groups, so it still tests selenium alone. Le Moli 2025 (40707809) tested a selenium-rich Mediterranean diet, not a pill, and isn't counted. Sharabati 2024 (4 trials) found a clear quality of life gain; the 2026 review, with Ahn added, didn't.",
   "Migraines stays D: one 72-person trial is too little research, even though it was positive.",
   "Huwiler 2024 includes Sun 2021 (34745288), since retracted. We left it out of the count but the pooled numbers still contain it.",
   "Type 2 Diabetes Risk uses the EFSA 2023 pooled RR 1.11 (1.00 to 1.24) and its 'causal, moderate certainty' conclusion. Mao 2014, Kohler 2018 and Cochrane 2013 call similar numbers unclear. SELECT carries 85% of the weight.",
@@ -3897,7 +3946,7 @@
   "Clark 1996 has a correction (JAMA 1997;277:1520) and Mao 2014 has one (26910397). We couldn't read either text.",
   "SAFETY: the advice to get medical help right away and the list of who should ask a doctor are our own caution, built from EFSA 2023 and the trials. Poison center details weren't checked, so none are given.",
   "SAFETY: the NIH selenium fact sheets were blocked. The US target (55 mcg) comes from MacFarquhar 2010 and the US limit (400 mcg) from EFSA 2023's Table 1, both read in full. The cisplatin line rests on Vernie 1988 (15 patients).",
-  "SAFETY: the iodine warning rests on small studies from one very iodine-poor area (Contempré 1991 and 1992, Vanderpas 1993). Roti 1993 (8 women with enough selenium and slightly low iodine) saw no harm, and the Thyroid row says so."
+  "SAFETY: the iodine warning rests on small studies from one very iodine-poor area (Contempré 1991 and 1992, Vanderpas 1993). Roti 1993 (8 women with enough selenium and slightly low iodine) saw no harm, and the Thyroid row says so. The page says 'may' because T4 fell but TSH didn't change in Contempré 1992."
  ],
  "search_log": [
   {
@@ -3969,6 +4018,16 @@
    "tool": "WebSearch",
    "query": "NIH selenium fact sheet, MedlinePlus, CDC and FDA 2008 recall",
    "results": "excerpts only; NIH pages blocked"
+  },
+  {
+   "tool": "PubMed",
+   "query": "selenium OR selenomethionine in title AND Hashimoto/thyroiditis/hypothyroidism AND randomized or placebo, 2015 to 2026",
+   "results": "84, newest 60 checked; added Hajyasini 2025 and Qiu 2021"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "Preda 2017, Shabalina 2019, and the 2011 to 2013 references of Huwiler 2024",
+   "results": "both papers found with summaries; Krysiak 2012 matched to PubMed 22918596"
   }
  ]
 }

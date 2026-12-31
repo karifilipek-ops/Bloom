@@ -594,5 +594,395 @@
    "matters": false
   }
  ],
- "grades": "Two letters should change under RUBRIC.md: Sperm Quality C to D (the clear pool includes a mix, and only 3 placebo trials tested selenium alone) and Thyroid Function C to D (main pool touches no effect, 17 of 24 null; a close call). All others follow the rubric. Blind grades differed on 1 of 27 (Migraines, no change asked). Several grades had been named in the launch message, so the match is partly not blind."
+ "grades": "Two letters should change under RUBRIC.md: Sperm Quality C to D (the clear pool includes a mix, and only 3 placebo trials tested selenium alone) and Thyroid Function C to D (main pool touches no effect, 17 of 24 null; a close call). All others follow the rubric. Blind grades differed on 1 of 27 (Migraines, no change asked). Several grades had been named in the launch message, so the match is partly not blind.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "D, too little research, 3 trials. Selenium alone wasn't clearly better in Scott 1998. The page now says its second group also took vitamins, and that Hawkes 2001 was a food trial, not a placebo trial.",
+   "evidence_pmids": [
+    "9698665",
+    "19342701",
+    "11545288",
+    "34516655",
+    "40431450"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "D, none. The all-patient pool touches zero. The null share is now 20 of 25, not 17 of 24. C stays arguable because the untreated pool was the planned main outcome.",
+   "evidence_pmids": [
+    "38243784",
+    "38807724",
+    "40951555",
+    "33774780"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Table 1 in Yang 2026 lists 17, 19 and 18 trials for LDL, triglycerides and HDL.",
+   "evidence_pmids": [
+    "42958331",
+    "39260819"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "partly",
+   "why": "The warning belongs, but the text was firmer than its source. It holds for people low in both iodine and selenium, T4 fell and TSH didn't change. Now 'may', and 'both', everywhere.",
+   "evidence_pmids": [
+    "1424183",
+    "8427203",
+    "2045471",
+    "8227976"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Vernie 1988 shows selenium falling during chemo that included cisplatin, in 15 people. Reworded to say that.",
+   "evidence_pmids": [
+    "2453267",
+    "15251161",
+    "22073154"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "Vinceti 2018: RR 1.11 (1.01 to 1.22). It's on the page.",
+   "evidence_pmids": [
+    "29974401",
+    "36698500"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Bahari 2026 and Faghihi 2014 clash as described.",
+   "evidence_pmids": [
+    "42631762",
+    "23633679"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "Row is gone, and nothing on the page still points to it.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "All four summaries match the row. D stays.",
+   "evidence_pmids": [
+    "25571960",
+    "24708917",
+    "26516080",
+    "37716440"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "3 as a floor. Peretz found no difference from placebo, Heinle found one, Mehrpooya only compared with the start.",
+   "evidence_pmids": [
+    "11578015",
+    "9417493",
+    "37306592",
+    "3909379",
+    "17522095",
+    "40695138"
+   ]
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "why": "The HOMA-IR pool is all from Asia. Unclear with diabetes, clear without.",
+   "evidence_pmids": [
+    "42958331",
+    "30899530"
+   ]
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "why": "5 trials, 303 people, C mixed. Fixed: the activity score pooled 4 trials, Marcocci had three groups, the European result is now described as coming from a low-selenium region, and both Korean groups took B vitamins.",
+   "evidence_pmids": [
+    "42355878",
+    "21591944",
+    "40014353",
+    "37060084",
+    "38374579",
+    "38200401"
+   ]
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "why": "575 against 529 cases, HR 1.09 (99% CI 0.93 to 1.27). Also fixed: the 91% figure covers men on selenium alone or with vitamin E.",
+   "evidence_pmids": [
+    "21990298",
+    "24563519",
+    "42581651"
+   ]
+  },
+  {
+   "id": "F14",
+   "verdict": "confirmed",
+   "why": "EFSA's Table 1 lists 400 mcg, and Cheung 2001 names selenium.",
+   "evidence_pmids": [
+    "36698500",
+    "11498460"
+   ]
+  },
+  {
+   "id": "F15",
+   "verdict": "confirmed",
+   "why": "22 rows. Kryscio 2017 sits in Cognition.",
+   "evidence_pmids": [
+    "28319243"
+   ]
+  },
+  {
+   "id": "F16",
+   "verdict": "confirmed",
+   "why": "Balali 2024 is counted as null for depression, and Mood is too little research.",
+   "evidence_pmids": [
+    "38757125",
+    "16181615"
+   ]
+  },
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "See F1.",
+   "evidence_pmids": [
+    "9698665",
+    "34516655"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "3 is right, but Hawkes 2001 compared two diets and had no placebo. Text now says controlled.",
+   "evidence_pmids": [
+    "11545288",
+    "19342701"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Two of the three trials were in healthy men.",
+   "evidence_pmids": [
+    "11545288",
+    "19342701"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "Grade right, count wrong. AkbariRad 2024's full text has no difference in TSH change (P = 0.62), Preda 2017 had TSH rising in both groups, Shabalina 2019 was split, and Hajyasini 2025 was missed. Now 25 trials, 20 null.",
+   "evidence_pmids": [
+    "38243784",
+    "38807724",
+    "40951555"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "See F3.",
+   "evidence_pmids": [
+    "42958331"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "See F3.",
+   "evidence_pmids": [
+    "42958331"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "See F3.",
+   "evidence_pmids": [
+    "42958331"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "Wording is in place.",
+   "evidence_pmids": [
+    "39260819"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "partly",
+   "why": "See F4. Softened to match the papers.",
+   "evidence_pmids": [
+    "1424183",
+    "8427203"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "See F6.",
+   "evidence_pmids": [
+    "29974401"
+   ]
+  },
+  {
+   "id": "c11",
+   "verdict": "confirmed",
+   "why": "See F7.",
+   "evidence_pmids": [
+    "42631762"
+   ]
+  },
+  {
+   "id": "c12",
+   "verdict": "confirmed",
+   "why": "See F11.",
+   "evidence_pmids": [
+    "42958331"
+   ]
+  },
+  {
+   "id": "c13",
+   "verdict": "confirmed",
+   "why": "See F11.",
+   "evidence_pmids": [
+    "42958331",
+    "30899530"
+   ]
+  },
+  {
+   "id": "c14",
+   "verdict": "confirmed",
+   "why": "The row was dropped instead, which settles it.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c15",
+   "verdict": "confirmed",
+   "why": "See F9.",
+   "evidence_pmids": [
+    "26516080",
+    "24708917",
+    "25571960"
+   ]
+  },
+  {
+   "id": "c16",
+   "verdict": "confirmed",
+   "why": "See F10.",
+   "evidence_pmids": [
+    "40695138"
+   ]
+  },
+  {
+   "id": "c17",
+   "verdict": "confirmed",
+   "why": "See F12.",
+   "evidence_pmids": [
+    "42355878"
+   ]
+  },
+  {
+   "id": "c18",
+   "verdict": "confirmed",
+   "why": "See F14.",
+   "evidence_pmids": [
+    "36698500"
+   ]
+  },
+  {
+   "id": "c19",
+   "verdict": "confirmed",
+   "why": "See F14.",
+   "evidence_pmids": [
+    "11498460"
+   ]
+  },
+  {
+   "id": "c20",
+   "verdict": "confirmed",
+   "why": "See F13.",
+   "evidence_pmids": [
+    "21990298"
+   ]
+  },
+  {
+   "id": "Thyroid Function",
+   "verdict": "confirmed",
+   "why": "D, reached on my own from the pool and the trial list.",
+   "evidence_pmids": [
+    "38243784"
+   ]
+  },
+  {
+   "id": "Sperm Quality",
+   "verdict": "confirmed",
+   "why": "D, reached on my own from the three trials.",
+   "evidence_pmids": [
+    "9698665",
+    "19342701",
+    "11545288"
+   ]
+  },
+  {
+   "id": "Migraines",
+   "verdict": "confirmed",
+   "why": "D. One positive trial of 72 people is too little research.",
+   "evidence_pmids": [
+    "38757125"
+   ]
+  },
+  {
+   "id": "second-reader: trials without a PubMed number",
+   "verdict": "confirmed",
+   "why": "Krysiak 2012 is 22918596. Preda 2017 (10.37358/RC.17.7.5729) and Shabalina 2019 (10.14341/ket10299) aren't indexed in PubMed and are named by DOI.",
+   "evidence_pmids": [
+    "22918596"
+   ]
+  },
+  {
+   "id": "second-reader: side effects",
+   "verdict": "confirmed",
+   "why": "A 2021 review of Hashimoto's trials found more side effects on selenium. The page only told the reassuring half, so it's added.",
+   "evidence_pmids": [
+    "33774780",
+    "38243784"
+   ]
+  },
+  {
+   "id": "second-reader: diabetes wording",
+   "verdict": "confirmed",
+   "why": "'Showed up most in people who already had plenty' came from one trial, and now says so. Caution stands on EFSA's RR 1.11 (1.00 to 1.24).",
+   "evidence_pmids": [
+    "17620655",
+    "36698500"
+   ]
+  },
+  {
+   "id": "second-reader: limits and signs",
+   "verdict": "confirmed",
+   "why": "255 mcg for adults, 70 and 130 for kids, 330 mcg for hair loss, 5 or 6 nuts, and the signs all match EFSA's full text. The 2008 outbreak matches its report.",
+   "evidence_pmids": [
+    "36698500",
+    "20142570",
+    "19066370"
+   ]
+  }
+ ]
 }
