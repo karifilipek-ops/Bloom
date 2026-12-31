@@ -63,7 +63,7 @@
     },
     {
      "group": "Climbers, boxers and other athletes",
-     "finding": "No rise beyond placebo in any of 3 trials, each 2 weeks long. The boxers were spending 10 to 12 hours a day in low-oxygen air, and testosterone went up by about the same in both groups after the first night."
+     "finding": "No rise beyond placebo in any of 3 trials, each 2 weeks long. The boxers were spending 10 to 12 hours a day in low-oxygen air, and testosterone jumped in both groups after the first night. After six nights it was still up only in the D-aspartic acid group, but over the whole trial the two groups didn't clearly differ."
     },
     {
      "group": "At 6 g a day",
@@ -76,6 +76,10 @@
     {
      "group": "Men with low testosterone",
      "finding": "Not properly tested. Ten overweight men who started near 300 ng/dL took a mix containing it for 28 days and saw no clear rise, but there was no placebo group."
+    },
+    {
+     "group": "Women",
+     "finding": "Not tested. We found no trials of D-aspartic acid for testosterone, strength or muscle in women."
     }
    ],
    "dose": "3 or 6 g a day",
@@ -1086,20 +1090,18 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "SAFETY: status on the current WADA Prohibited List not confirmed. The WADA page returned no text here. The page tells tested athletes to check the list.",
-  "SAFETY: no EFSA, FDA or NIH ODS opinion or limit for D-aspartic acid turned up in web searches; Jędrejko 2023 (10.1080/87559129.2023.2238055, read as an abstract) says some of the booster ingredients it reviewed are unauthorized or novel foods in the EU but the abstract doesn't say which. EU legal status is open.",
+  "SAFETY: status on the current WADA Prohibited List not confirmed. The list itself could not be opened by the researcher or by the second reader (site blocked). Płoszczyca 2023 (38201906, full text) calls D-aspartic acid a legal substance, but that is an author's remark, not the list. The page tells tested athletes to check it.",
+  "SAFETY: no EFSA, FDA or NIH ODS opinion or limit for D-aspartic acid turned up in web searches; Jędrejko 2023 (10.1080/87559129.2023.2238055, read as an abstract) says some of the booster ingredients it reviewed are unauthorized or novel foods in the EU but the abstract doesn't say which. EU legal status is open. The second reader also found no limit; a Polish list of supplement resolutions that might hold one could not be opened.",
   "SAFETY: Willoughby 2013 side effects (3 men: irritability, nervousness, rapid heart rate, headache) are known only through Roshanzamir 2017, which doesn't say which group. Needs the full paper.",
-  "SAFETY: brain effects are open. No source ties D-aspartic acid supplements to seizures in people, so the page no longer gives seizure advice. What exists: Nicoletti 2020 (30730244, abstract) found stronger responses to brain stimulation in people with progressive MS at 2,660 mg a day for 4 weeks, and Punzo 2016 (26961959, abstract) found early brain cell death in mice bred to be unable to break D-aspartate down. Neither shows harm from the supplement.",
+  "SAFETY: brain effects are open. No source ties D-aspartic acid supplements to seizures in people, so the page no longer gives seizure advice. What exists: Nicoletti 2020 (30730244, abstract) found stronger responses to brain stimulation in people with progressive MS at 2,660 mg a day for 4 weeks, and Punzo 2016 (26961959, abstract) found early brain cell death in mice bred to be unable to break D-aspartate down. Neither shows harm from the supplement. Roshanzamir 2017 (28280794, full text) says high amounts may cause oxidant stress and cell death in several tissues, and Santillo 2011 (21524945, abstract) saw oxidative stress in a gland of rats. None of it is about people taking the supplement, so it stays off the page.",
   "Topo 2009 is not counted because the paper never says the groups were randomized (PubMed files it as a Controlled Clinical Trial). Counting it would make 7 trials, 6 without benefit: still none, still D. Its own statistics do show a treatment by day interaction, although Roshanzamir says between-group differences weren't analyzed.",
   "LaMacchia: one trial with three records: a 2015 poster (interim, 9 people), the 2016 FASEB abstract (15 people, has the DOI, cited) and the 2017 full paper (European Journal of Sports and Exercise Science 5(3):34-41, no DOI or PMID, site blocked). Its strength gain is counted as none because only before-to-after numbers are given. If the full paper shows a between-group test, the count of what it found should change.",
   "Willoughby 2013 and Crewther 2019 were read as abstracts only. Crewther says 'physical function' didn't respond without naming the tests, so it isn't counted for strength.",
   "D'Aniello 2012 was read as an abstract plus Di Fiore 2019 and Usiello 2020 (full text). No placebo group is mentioned in any of them; the paper itself was blocked. The daily dose (2.6 g) and 60 men come from the table in Garolla 2021, which says it included only randomized trials, so the design is disputed until the paper is read.",
   "GamalEl Din 2025 (mix) gives before-to-after numbers for the treated group only, for sperm and testosterone; the placebo results aren't in the abstract.",
-  "The sodium figure (about 460 mg) is our arithmetic from the paper: 10 ml of a 2.0 M sodium salt is 20 mmol of sodium.",
   "Bloomer 2015 (mix, 10 men, open label) is known through Roshanzamir 2017; the publisher's site was blocked and it isn't in PubMed.",
   "Lak 2022 (body composition review, 5 trials) was read as an abstract; the site was blocked. Doses of 7.12 and 12 g in it don't match any trial of D-aspartic acid alone that we found.",
-  "Cortisol (Crewther 2019 and Płoszczyca 2023, no effect in both) and Endurance (LaMacchia, before-to-after only) were left out: few buyers look for them here.",
-  "Retraction check: no trial cited here is in the retraction database or flagged by OpenAlex."
+  "Cortisol (Crewther 2019 and Płoszczyca 2023, no effect in both) and Endurance (LaMacchia, before-to-after only) were left out: few buyers look for them here."
  ],
  "search_log": [
   {

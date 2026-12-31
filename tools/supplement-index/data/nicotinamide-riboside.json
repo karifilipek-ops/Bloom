@@ -353,7 +353,7 @@
    "grade_reason": "4 of 5 trials found no gain. The one win is the biggest and longest of them, but only in people with clogged leg arteries, and it used a looser statistical bar than most trials.",
    "safety_label": null,
    "effect_number": "Peripheral artery disease, 6 months: 6-minute walk +17.6 m vs placebo (90% CI +1.8 upward, one-sided P = 0.08) (McDermott 2024). Mild cognitive impairment, 10 weeks: SPPB 10.4 to 9.5 on NR, 8.7 to 10.1 on placebo (group P = 0.01) (Orr 2024). Healthy older adults: 6-minute walk P > 0.05 (Martens 2018).",
-   "real_life": "People with clogged leg arteries walked about 58 feet farther in 6 minutes than people on placebo. Everyone else tested walked about the same.",
+   "real_life": "People with clogged leg arteries walked about 58 feet farther in 6 minutes than people on placebo. No other group tested walked any better than on placebo.",
    "groups": [
     {
      "group": "Clogged leg arteries (PAD)",
@@ -596,7 +596,7 @@
    ],
    "dose": "1,000 to 2,000 mg a day",
    "duration": "6 to 26 weeks",
-   "plain_english": "One tiny trial hints at slightly more lean mass, but a bigger and longer one saw nothing. Nobody has tested NR for building muscle with a lifting program. Put your money into protein or creatine first.",
+   "plain_english": "One tiny trial hints at slightly more lean mass, but a bigger and longer one saw nothing. We didn't find a trial that paired NR with lifting to build muscle. Put your money into protein or creatine first.",
    "sources": [
     {
      "pmid": "32320006",
@@ -2153,7 +2153,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "NAD+ levels increased by approximately 40% in the NRPT 1X group and approximately 90% in the NRPT 2X group",
-     "funding_or_coi": null
+     "funding_or_coi": "Lead authors work for Elysium Health, which sells Basis."
     },
     {
      "pmid": "31278280",
@@ -2177,7 +2177,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "no significant change was seen in the primary endpoint of hepatic fat fraction with respect to placebo",
-     "funding_or_coi": null
+     "funding_or_coi": "Lead authors work for Elysium Health, which sells Basis."
     }
    ]
   },
@@ -2238,7 +2238,7 @@
  ],
  "safety": {
   "upper_limit": "We didn't find an official US limit for NR itself. Europe's food safety agency judged up to 300 mg a day safe for healthy adults, and up to 230 mg if you're pregnant or breastfeeding. Trials have gone up to 3,000 mg a day, but only for 4 weeks. The longest trial gave 1,000 mg a day for a year.",
-  "side_effects": "Trials look reassuring for healthy adults. In 140 people over 8 weeks, side effects were about as common on NR as on placebo, and nobody got the skin flushing that niacin causes. Some people get mild nausea, stomach upset or headaches. At 3,000 mg a day, homocysteine (a blood marker tied to heart risk) rose a little. One open question: in a 2024 study, people with more of two niacin leftovers in their blood had more serious heart problems over 3 years. NR breaks down into those same leftovers, but nobody has shown NR itself harms the heart in people. In mice prone to clogged arteries, a high dose made the arteries worse.",
+  "side_effects": "Trials look reassuring for healthy adults. In 140 people over 8 weeks, side effects were about as common on NR as on placebo, and nobody got the skin flushing that niacin causes. Some people get mild nausea, stomach upset or headaches. In the year-long Parkinson's trial, serious health problems were less common on NR (8% vs 14%). At 3,000 mg a day, homocysteine (a blood marker tied to heart risk) rose a little. One open question: in a 2024 study, people with more of two niacin leftovers in their blood had more serious heart problems over 3 years. NR breaks down into those same leftovers, but nobody has shown NR itself harms the heart in people. In mice prone to clogged arteries, a high dose made the arteries worse.",
   "interactions": "We found no human study built to test NR with common medicines. Be most careful with cancer treatment: in the lab, NAD boosters helped pancreatic cancer cells survive chemo. It hasn't clearly changed blood pressure or blood sugar in trials, but still tell your doctor if you take medicine for either.",
   "talk_to_clinician_first": "Parkinson's: don't take NR hoping to slow it. In a year-long trial of 410 people, symptoms ended up slightly worse on NR than on placebo. Ask your cancer doctor first if you have cancer or have had it. Check with a doctor if you have clogged arteries, heart, kidney or liver disease, or take daily medicine. Pregnant or breastfeeding: we found no trials of supplements in pregnancy, so leave it out unless your doctor says otherwise.",
   "sources": [
