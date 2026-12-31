@@ -1,0 +1,1668 @@
+{
+ "slug": "glycerol",
+ "name": "Glycerol",
+ "updated": "2026-12-31",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Glycerol is sold for the pump, but nobody has shown it gets you more reps. What it really does is help you hold on to water before a long, hot event, and only at doses far bigger than a pre-workout scoop. Plain salt does that better.",
+ "rows": [
+  {
+   "id": "hydration",
+   "claim": "Hydration",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 28,
+   "studies_basis": "Counted by hand from PubMed and a 2023 review: 28 trials that gave glycerol with the same amount of fluid as the comparison drink, and measured urine, body water or blood volume. 20 found people held on to more fluid, 2 were split and 6 found no difference. Left out: trials where the glycerol group simply drank more water, trials that compared glycerol only with salt, and one arm-strength study that did not say how much the comparison group drank. One trial does not give its size in the summary, so the head count is slightly low.",
+   "participants": 269,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "20 of 28 trials found people held on to more fluid, and a review that combined 14 comparisons agrees. It isn't an A because the trials are tiny, 6 found no difference, and plain salt does the same job better.",
+   "safety_label": null,
+   "effect_number": "In a review of 14 comparisons, glycerol added about 7.7 mL of retained fluid per kg of body weight over the same amount of water, measured a little over 2 hours in (standardized effect 1.64). In a 2026 trial of 11 people, they still held 58% of the drink after 3 hours, against 32% of plain sweetened water.",
+   "real_life": "For a 180 lb person, a full dose keeps about 21 oz (630 mL) more water in the body than drinking the water alone. It also means carrying more than a pound of extra water.",
+   "groups": [
+    {
+     "group": "Against salt",
+     "finding": "Salt wins. In 17 men who drank the same amount, a salty drink left them holding about 39 oz after 3 hours and glycerol about 27 oz."
+    },
+    {
+     "group": "Glycerol and salt together",
+     "finding": "In 15 men, the two together held about 49 oz, against 38 oz for salt and 25 oz for glycerol. But 13 trained runners who used the combination weren't faster over a half marathon."
+    },
+    {
+     "group": "Refilling after a hard sweat",
+     "finding": "Results are split. Blood volume came back faster in 3 trials of 8 or 9 men who had lost 3% to 4% of their weight. In 7 college wrestlers it did no better than water."
+    },
+    {
+     "group": "Elite race walkers",
+     "finding": "No help. 8 of them lost slightly more weight during a hot walking test with glycerol (5.5 lb) than without (4.9 lb)."
+    }
+   ],
+   "dose": "About 0.45 to 0.55 g per lb of body weight, in 0.3 to 0.4 oz of fluid per lb (about 55 to 75 oz for a 180 lb person)",
+   "duration": "One session, drunk over about an hour",
+   "plain_english": "This is what glycerol really does. Drink a lot of water with a big dose and you pee less of it out for the next few hours. That can matter before a long, hot event where you can't drink enough. For a normal gym session it isn't worth the trouble, and the scoop in a pre-workout is far smaller than what these studies used.",
+   "sources": [
+    {
+     "pmid": "17962713",
+     "doi": "10.1123/ijsnem.17.4.391",
+     "title": "A meta-analysis of the effects of glycerol-induced hyperhydration on fluid retention and endurance performance.",
+     "first_author": "Goulet ED",
+     "year": 2007,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Compared with WIH, GIH increased fluid retention by 7.7 +/- 2.8 mL/kg BW (P < 0.01; pooled effect size [PES]: 1.64 +/- 0.80, P < 0.01, N = 14).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41637472",
+     "doi": "10.1371/journal.pone.0341245",
+     "title": "Combined glycerol and sodium bicarbonate elicits improvements in fluid retention and blood buffering capacity.",
+     "first_author": "Patrick B",
+     "year": 2026,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "At 180 min post-ingestion, fluid retention of the initial ingested fluid volume was 31.6% for CON, compared to 58.1% for G",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8847275",
+     "doi": "10.1152/jappl.1995.79.6.2069",
+     "title": "Glycerol hyperhydration: hormonal, renal, and vascular fluid responses.",
+     "first_author": "Freund BJ",
+     "year": 1995,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Glycerol ingestion (GI) resulted in greater fluid retention than the ingestion of water alone (WI; 60 vs. 32% 3-h posthyperhydration, P < 0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15173869",
+     "doi": null,
+     "title": "Influence of a Pre-Exercise Glycerol Hydration Beverage on Performance and Physiologic Function During Mountain-Bike Races in the Heat.",
+     "first_author": "Wingo JE",
+     "year": 2004,
+     "journal": "J Athl Train",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Pre-exercise urine volume was less in the G trial than in the NE and W trials",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7637536",
+     "doi": "10.1016/0024-3205(95)00316-x",
+     "title": "Sustained hyperhydration with glycerol ingestion.",
+     "first_author": "Koenigsberg PS",
+     "year": 1995,
+     "journal": "Life Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the intake of glycerol resulted in smaller urine volumes",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "6 trials found no extra fluid held compared with the same amount of water, including two lab studies of 8 men exercising in the heat. Salt also beat glycerol in three head-to-head trials of 15 to 17 men, although salt tablets only tied with it.",
+   "counter_sources": [
+    {
+     "pmid": "9292474",
+     "doi": "10.1152/jappl.1997.83.3.860",
+     "title": "Hyperhydration: thermoregulatory effects during compensable exercise-heat stress.",
+     "first_author": "Latzka WA",
+     "year": 1997,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no difference between hyperhydration methods for increasing total body water",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28240714",
+     "doi": "10.1519/JSC.0000000000001871",
+     "title": "Effects of Exercise Induced Dehydration and Glycerol Rehydration on Anaerobic Power in Male Collegiate Wrestlers.",
+     "first_author": "McKenna ZJ",
+     "year": 2017,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "glycerol had no significant impact on acute hydration",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38676933",
+     "doi": "10.1080/15502783.2024.2346563",
+     "title": "Effects of pre-exercise glycerol supplementation on dehydration, metabolic, kinematic, and thermographic variables in international race walkers.",
+     "first_author": "Martínez-Noguera FJ",
+     "year": 2024,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "pre-exercise glycerol supplementation was not able to improve any dehydration, metabolic, kinematic, or thermographic variables",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25494972",
+     "doi": "10.1139/apnm-2014-0243",
+     "title": "Sodium-induced hyperhydration decreases urine output and improves fluid balance compared with glycerol- and water-induced hyperhydration.",
+     "first_author": "Savoie FA",
+     "year": 2015,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SIH was associated with significantly (p < 0.05) lower hemoglobin, hematocrit (SIH: 43.1% ± 2.8%; GIH: 44.9% ± 2.4%), and urine production, as well as greater BW, fluid retention",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26849790",
+     "doi": "10.1519/JSC.0000000000001371",
+     "title": "Comparison of Sodium Chloride Tablets-Induced, Sodium Chloride Solution-Induced, and Glycerol-Induced Hyperhydration on Fluid Balance Responses in Healthy Men.",
+     "first_author": "Savoie FA",
+     "year": 2016,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fluid retention was significantly greater with NaCl-SolIH (1150 ± 287 ml) than NaCl-TabIH (905 ± 340 ml) or GIH (800 ± 211 ml)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29140136",
+     "doi": "10.1123/ijsnem.2017-0310",
+     "title": "Salt + Glycerol-Induced Hyperhydration Enhances Fluid Retention More Than Salt- or Glycerol-Induced Hyperhydration.",
+     "first_author": "Goulet EDB",
+     "year": 2018,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SGIH reduces urine production and provides more fluid retention than either SIH or GIH",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "3436862",
+     "who": "Riedesel 1987 (22 people)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "2402207",
+     "who": "Lyons 1990 (6)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "1917736",
+     "who": "Murray 1991 (9, taken during exercise)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8847275",
+     "who": "Freund 1995 (11)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "7637536",
+     "who": "Koenigsberg 1995 (number not in the abstract)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10502085",
+     "who": "Hitchins 1999 (8)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11591882",
+     "who": "Anderson 2001 (6)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11993618",
+     "who": "Coutts 2002 (10)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12695914",
+     "who": "Marino 2003 (7; urine result from a review of it in Martínez-Noguera 2024)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12544649",
+     "who": "Magal 2003 (11)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "15173869",
+     "who": "Wingo 2004 (12)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "15817723",
+     "who": "O'Brien 2005 (7, in the cold)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16210441",
+     "who": "Kavouras 2006 (8)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17460334",
+     "who": "Easton 2007 (24, on top of creatine)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23245800",
+     "who": "Ross 2012 (12)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "McCullagh 2013 (6)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Koehler 2014 (14) (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25494972",
+     "who": "Savoie 2015 (17) (against water, from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25943662",
+     "who": "van Rosendal 2015 (9; same people as the 2012 paper)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41637472",
+     "who": "Patrick 2026 (11)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11255137",
+     "who": "Scheett 2001 (8)",
+     "result": "split"
+    },
+    {
+     "pmid": "16604127",
+     "who": "Goulet 2006 (6)",
+     "result": "split"
+    },
+    {
+     "pmid": "9292474",
+     "who": "Latzka 1997 (8)",
+     "result": "none"
+    },
+    {
+     "pmid": "9609777",
+     "who": "Latzka 1998 (8)",
+     "result": "none"
+    },
+    {
+     "pmid": "9710867",
+     "who": "Inder 1998 (8)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Scheadler 2010 (6)",
+     "result": "none"
+    },
+    {
+     "pmid": "28240714",
+     "who": "McKenna 2017 (7)",
+     "result": "none"
+    },
+    {
+     "pmid": "38676933",
+     "who": "Martínez-Noguera 2024 (8)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 23,
+   "studies_basis": "Counted by hand from PubMed and a 2023 review: 23 trials that added glycerol to the same drink or the same amount of water and then tested endurance. 9 found a benefit and 14 didn't. In races, time trials and set-time efforts, 5 of 14 found a benefit. In tests of how long people lasted, 4 of 9 did. Left out: two trials where the glycerol group also drank much more water (one better, one no different), mixes with creatine or salt, a one-person study, and a 20-day study in 40 men that did not say how the groups were picked. One trial's size is not known, so the head count is slightly low.",
+   "participants": 198,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "9 trials found a benefit and 14 found none. Reviews don't agree either: the largest, with 21 studies, found almost no effect, while two smaller ones found a small gain.",
+   "safety_label": null,
+   "effect_number": "Largest review (21 studies, conference summary): standardized effect 0.12, with a range that includes no effect. A 2007 review of 4 studies: 2.6% better. A 2024 review of glycerol and salt drinks: 0.31 for lasting longer and 0.25 for time trials.",
+   "real_life": "6 trained men ran for about 68 minutes in the heat with and without glycerol. Their average times were 5 seconds apart.",
+   "groups": [
+    {
+     "group": "Starting out dehydrated",
+     "finding": "The best results. All 3 trials in men who had just lost 3% to 4% of their body weight found a gain. In one, 8 cyclists lasted 33 minutes in the heat, against 27 with water alone."
+    },
+    {
+     "group": "Loading up when already well hydrated",
+     "finding": "6 of 17 trials found a gain, most of them in the heat or in long rides. The rest found none."
+    },
+    {
+     "group": "As a fuel, without the extra water",
+     "finding": "No help. In 3 older trials it didn't work as an energy source during long rides."
+    }
+   ],
+   "dose": "About 0.45 to 0.55 g per lb of body weight, mostly in 0.3 to 0.4 oz of fluid per lb",
+   "duration": "One session, 30 minutes to 2.5 hours before exercise",
+   "plain_english": "Holding more water sounds like it should make you faster, but it mostly hasn't in studies. The wins came mainly in the heat, in long efforts, or in people who started out dehydrated. For a normal run or ride, it isn't worth it. If you race for hours in the heat and can't drink enough on the way, it's something to test in training first.",
+   "sources": [
+    {
+     "pmid": "17962713",
+     "doi": "10.1123/ijsnem.17.4.391",
+     "title": "A meta-analysis of the effects of glycerol-induced hyperhydration on fluid retention and endurance performance.",
+     "first_author": "Goulet ED",
+     "year": 2007,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Compared with WIH, GIH increased fluid retention by 7.7 +/- 2.8 mL/kg BW (P < 0.01; pooled effect size [PES]: 1.64 +/- 0.80, P < 0.01, N = 14).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38198662",
+     "doi": "10.1139/apnm-2023-0384",
+     "title": "The effect of pre-exercise oral hyperhydration on endurance exercise performance, heart rate, and thermoregulation: a meta-analytical review.",
+     "first_author": "McCubbin AJ",
+     "year": 2024,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "A small-to-moderate improvement in time-to-exhaustion (TTE)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37490269",
+     "doi": "10.1007/s40279-023-01885-2",
+     "title": "The Effect of Pre-Exercise Hyperhydration on Exercise Performance, Physiological Outcomes and Gastrointestinal Symptoms: A Systematic Review.",
+     "first_author": "Jardine WT",
+     "year": 2023,
+     "journal": "Sports Med",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "pre-exercise hyperhydration does not appear to improve time-trial performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8775573",
+     "doi": "10.1055/s-2007-972804",
+     "title": "Pre-exercise glycerol hydration improves cycling endurance time.",
+     "first_author": "Montner P",
+     "year": 1996,
+     "journal": "Int J Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Endurance time was prolonged after GEH in Study I (93.8 +/- 14 min vs. 77.4 +/- 9 min, p = 0.049)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16210441",
+     "doi": "10.1152/japplphysiol.00187.2005",
+     "title": "Rehydration with glycerol: endocrine, cardiovascular, and thermoregulatory responses during exercise in the heat.",
+     "first_author": "Kavouras SA",
+     "year": 2006,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Exercise time to exhaustion during G (33 +/- 4 min) was longer (P < 0.05) compared with both W (27 +/- 3 min) and NF (19 +/- 3 min).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22453248",
+     "doi": "10.1249/MSS.0b013e31825420f4",
+     "title": "Performance benefits of rehydration with intravenous fluid and oral glycerol.",
+     "first_author": "Van Rosendal SP",
+     "year": 2012,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "improved time to complete 40 km by 3.7%",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11591882",
+     "doi": "10.1123/ijsnem.11.3.315",
+     "title": "Effect of glycerol-induced hyperhydration on thermoregulation and metabolism during exercise in heat.",
+     "first_author": "Anderson MJ",
+     "year": 2001,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the work performed during PC was 5% greater in GLY (252 +/- 10 vs. 240 +/- 9 kJ; p < .05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10502085",
+     "doi": "10.1007/s004210050623",
+     "title": "Glycerol hyperhydration improves cycle time trial performance in hot humid conditions.",
+     "first_author": "Hitchins S",
+     "year": 1999,
+     "journal": "Eur J Appl Physiol Occup Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Glycerol treatment significantly increased performance by 5% compared with the placebo group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "More water in the body didn't mean faster times in most race-style tests. 12 cyclists in a hot 29-mile time trial, 7 riding for 90 minutes and 7 riding for an hour all did about the same with or without glycerol. 10 recreational runners weren't faster over 5 km, even though the glycerol drink left them holding far more water.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.1249/01.mss.0000761636.04994.c6",
+     "title": "The Effects Of Pre-Exercise Glycerol Hyperhydration On Subsequent Exercise Performance: A Meta-analysis",
+     "first_author": "Barefoot NT",
+     "year": 2021,
+     "journal": "Med Sci Sports Exerc",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Overall, glycerol supplementation had a negligible effect on performance compared to a placebo or control treatment (standardized mean difference [SMD] = 0.12; 95% CI: -0.01, 0.26)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1249/01.mss.0000384639.22115.75",
+     "title": "Glycerol Hyperhydration and Endurance Running Performance in the Heat",
+     "first_author": "Scheadler CM",
+     "year": 2010,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Time to complete the run was not different between trials (Gly = 4074 ±229 s, Pl = 4079 ±295 s, p > 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12695914",
+     "doi": "10.1007/s00424-003-1058-3",
+     "title": "Glycerol hyperhydration fails to improve endurance performance and thermoregulation in humans in a warm humid environment.",
+     "first_author": "Marino FE",
+     "year": 2003,
+     "journal": "Pflugers Arch",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences in total distance cycled between conditions",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24067117",
+     "doi": "10.1080/15438627.2013.825796",
+     "title": "A comparison of hyperhydration versus ad libitum fluid intake strategies on measures of oxidative stress, thermoregulation, and performance.",
+     "first_author": "Hillman AR",
+     "year": 2013,
+     "journal": "Res Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Total distance covered and power outputs were not different between interventions.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23245800",
+     "doi": "10.1186/1550-2783-9-55",
+     "title": "Effects of lowering body temperature via hyperhydration, with and without glycerol ingestion and practical precooling on cycling time trial performance in hot and humid conditions.",
+     "first_author": "Ross ML",
+     "year": 2012,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "PC+G failed to achieve a clear change in cycling performance over CON",
+     "funding_or_coi": "The authors declare that they have no competing interests."
+    },
+    {
+     "pmid": "36771308",
+     "doi": "10.3390/nu15030599",
+     "title": "Effect of Glycerol-Induced Hyperhydration on a 5-kilometer Running Time-Trial Performance in the Heat in Recreationally Active Individuals.",
+     "first_author": "Jolicoeur Desroches A",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the additional body water and plasma volume gains provided by GIH do not improve 5-km running TT performance in the heat in recreationally active individuals",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40139199",
+     "doi": "10.1123/ijspp.2024-0268",
+     "title": "The Addition of Glycerol and Sodium Chloride to a Hyperhydration Protocol Does Not Improve Half-Marathon Time-Trial Performance in Trained Runners in Warm Conditions.",
+     "first_author": "Jardine WT",
+     "year": 2025,
+     "journal": "Int J Sports Physiol Perform",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not improve half-marathon performance",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "8775573",
+     "who": "Montner 1996, study 1 (11)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8775573",
+     "who": "Montner 1996, study 2 (7)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10502085",
+     "who": "Hitchins 1999 (8)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11591882",
+     "who": "Anderson 2001 (6)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11255137",
+     "who": "Scheett 2001 (8)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11993618",
+     "who": "Coutts 2002 (10)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16210441",
+     "who": "Kavouras 2006 (8)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Dini 2007 (14) (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22453248",
+     "who": "van Rosendal 2012 (9)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "6353128",
+     "who": "Miller 1983 (10)",
+     "result": "none"
+    },
+    {
+     "pmid": "3536495",
+     "who": "Gleeson 1986 (6)",
+     "result": "none"
+    },
+    {
+     "pmid": "3396574",
+     "who": "Maughan 1988 (5)",
+     "result": "none"
+    },
+    {
+     "pmid": "9609777",
+     "who": "Latzka 1998 (8, against the same water)",
+     "result": "none"
+    },
+    {
+     "pmid": "9710867",
+     "who": "Inder 1998 (8)",
+     "result": "none"
+    },
+    {
+     "pmid": "12695914",
+     "who": "Marino 2003 (7)",
+     "result": "none"
+    },
+    {
+     "pmid": "15173869",
+     "who": "Wingo 2004 (12)",
+     "result": "none"
+    },
+    {
+     "pmid": "16604127",
+     "who": "Goulet 2006 (6)",
+     "result": "none"
+    },
+    {
+     "pmid": "17460334",
+     "who": "Easton 2007 (24)",
+     "result": "none"
+    },
+    {
+     "pmid": "20527308",
+     "who": "Knight 2010 (from a later paper)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Scheadler 2010 (6)",
+     "result": "none"
+    },
+    {
+     "pmid": "23245800",
+     "who": "Ross 2012 (12)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "McCullagh 2013 (6) (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "24067117",
+     "who": "Hillman 2013 (7)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "muscle-endurance",
+   "claim": "Muscle Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "Targeted searches of PubMed and OpenAlex (glycerol with reps, resistance exercise, bench press, muscle pump, muscle thickness, and the powder brand names) found no trial that gave people glycerol by itself and counted reps or measured the pump.",
+   "participants": 0,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "We found no trial that tested glycerol by itself for reps.",
+   "safety_label": null,
+   "effect_number": null,
+   "real_life": "A shirt that feels tighter in the mirror is the most you can expect. Nobody has shown it adds a rep.",
+   "groups": [
+    {
+     "group": "Blends that include glycerol",
+     "finding": "In 28 active adults, a pump product with 3 g of citrulline and 1.2 g of glycerol did about as well as 8 g of citrulline. There was no version without glycerol, so nobody knows if the glycerol did anything."
+    }
+   ],
+   "dose": null,
+   "duration": null,
+   "plain_english": "Glycerol is sold for the pump, and the pitch is that a better pump means more reps. We found no study that tested it. A pump is extra fluid in the muscle for a short while. It can feel great, but it isn't strength, extra reps or new muscle.",
+   "sources": [],
+   "counter_evidence": "One small study hints at a bigger pump, but not from glycerol alone. After an arm workout, 8 men's arms swelled more with a blend of beta-alanine, arginine, creatine and glycerol monostearate than with a placebo (up 13.5% against 7.6%). Everyone did the same sets, so it says nothing about extra reps.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.53520/jen2023.103144",
+     "title": "A Randomized, Single-Blind, Crossover Study to Evaluate the Efficacy of a Novel Dietary Supplement Blend with L-Citrulline on Biomarkers of Hydration, Muscle Size, Affect, Inflammation, and Muscular Endurance",
+     "first_author": "La Monica M",
+     "year": 2023,
+     "journal": "J Exerc Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "3g L-citrulline, 1.2g glycerol, 165mg Amla fruit extract",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1186/1550-2783-5-s1-p16",
+     "title": "Effect of a supplement containing primarily beta alanine, arginine, creatine malate, and glycerol monostearate on exercise-induced changes in lean mass of the arms",
+     "first_author": "Ziegenfuss TN",
+     "year": 2008,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Acute resistance exercise increased the lean mass (LM) of the arms in both trials",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "One small published trial of glycerol by itself, found by a targeted PubMed search.",
+   "participants": 8,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One study of 8 people, and it found no change in strength.",
+   "safety_label": null,
+   "effect_number": "No change in biceps force, either holding still or moving (8 people).",
+   "real_life": "Don't expect a heavier max from the extra water.",
+   "groups": [],
+   "dose": "Enough glycerol and water to hold extra fluid (the summary doesn't give the amount)",
+   "duration": "One session",
+   "plain_english": "The only study we found loaded 8 people up with water and glycerol, then tested how hard their biceps could pull. They held more fluid, but they weren't any stronger.",
+   "sources": [
+    {
+     "pmid": "15574077",
+     "doi": "10.1519/14743.1",
+     "title": "The effect of glycerol on torque, electromyography, and mechanomyography.",
+     "first_author": "Evetovich TK",
+     "year": 2004,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the analyses indicated no change in torque",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: glycerol AND (muscle strength OR isokinetic OR torque OR grip strength) AND (ingestion OR supplementation OR hyperhydration)",
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "15574077",
+     "who": "Evetovich 2004 (8)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "claim": "Power Output",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: 2 trials that compared glycerol with the same amount of water and measured power in short, hard efforts. Both found no difference. Average power during long rides is counted under endurance. A 20-day study in 40 men is left out because it did not say how the groups were picked and they did not start out equal.",
+   "participants": 14,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only 2 small trials, and neither found a difference.",
+   "safety_label": null,
+   "effect_number": "College wrestlers, average power in an all-out test after rehydrating: 638 watts with glycerol, 660 with water. That gap was small enough to be chance.",
+   "real_life": "7 wrestlers sweated off 3% of their weight, then drank water with or without glycerol for an hour. Their power was about the same either way.",
+   "groups": [],
+   "dose": "About 0.45 to 0.55 g per lb of body weight, in about 0.4 oz of fluid per lb",
+   "duration": "One session",
+   "plain_english": "Two small studies looked at short, all-out efforts, and glycerol didn't add any power. That fits what it does: it holds water, and it doesn't make a muscle push harder.",
+   "sources": [
+    {
+     "pmid": "28240714",
+     "doi": "10.1519/JSC.0000000000001871",
+     "title": "Effects of Exercise Induced Dehydration and Glycerol Rehydration on Anaerobic Power in Male Collegiate Wrestlers.",
+     "first_author": "McKenna ZJ",
+     "year": 2017,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not differ across time (p = 0.87) nor condition (p = 0.80)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12695914",
+     "doi": "10.1007/s00424-003-1058-3",
+     "title": "Glycerol hyperhydration fails to improve endurance performance and thermoregulation in humans in a warm humid environment.",
+     "first_author": "Marino FE",
+     "year": 2003,
+     "journal": "Pflugers Arch",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Power output was not different at any time between conditions.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial of 6 cyclists did reach a higher peak power after glycerol, but they also drank much more water than the comparison group, so the glycerol can't take the credit.",
+   "counter_sources": [
+    {
+     "pmid": "18838842",
+     "doi": "10.2114/jpa2.27.263",
+     "title": "Pre-exercise hyperhydration delays dehydration and improves endurance capacity during 2 h of cycling in a temperate climate.",
+     "first_author": "Goulet ED",
+     "year": 2008,
+     "journal": "J Physiol Anthropol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Pre-exercise hyperhydration significantly increased time to exhaustion and peak power output, compared with pre-exercise euhydration.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "12695914",
+     "who": "Marino 2003 (7)",
+     "result": "none"
+    },
+    {
+     "pmid": "28240714",
+     "who": "McKenna 2017 (7)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "sprint",
+   "claim": "Sprint Performance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: 2 trials that compared glycerol with the same amount of fluid and timed sprints or measured sprint efforts. Neither found a difference.",
+   "participants": 18,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only 2 small trials, and neither found a difference.",
+   "safety_label": null,
+   "effect_number": null,
+   "real_life": "11 tennis players held about 30 oz more water with glycerol, but their short sprints, direction changes and shots were no better.",
+   "groups": [],
+   "dose": "About 0.45 to 0.55 g per lb of body weight",
+   "duration": "One session",
+   "plain_english": "Glycerol didn't make anyone faster in the two small studies we found. One timed tennis players over 5 and 10 meters, and the other had cyclists do six 1-minute sprints during a hot ride. Losing water did slow the tennis players down, but plain water fixed that just as well.",
+   "sources": [
+    {
+     "pmid": "12544649",
+     "doi": "10.1097/00005768-200301000-00023",
+     "title": "Comparison of glycerol and water hydration regimens on tennis-related performance.",
+     "first_author": "Magal M",
+     "year": 2003,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "sprint times were significantly slower after the EID ( P<or= 0.05) compared with post hyperhydration and post rehydration but were not significantly different between trials",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12695914",
+     "doi": "10.1007/s00424-003-1058-3",
+     "title": "Glycerol hyperhydration fails to improve endurance performance and thermoregulation in humans in a warm humid environment.",
+     "first_author": "Marino FE",
+     "year": 2003,
+     "journal": "Pflugers Arch",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Power output was not different at any time between conditions.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: glycerol AND (sprint OR tennis OR soccer OR anaerobic OR power)",
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "12544649",
+     "who": "Magal 2003 (11)",
+     "result": "none"
+    },
+    {
+     "pmid": "12695914",
+     "who": "Marino 2003 (7)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Counted by hand from PubMed: 8 trials that gave the same amount of fluid with and without glycerol and asked how hard exercise felt. None found a difference.",
+   "participants": 77,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "All 8 trials found exercise felt just as hard, and a 2024 review of glycerol and salt drinks agrees.",
+   "safety_label": null,
+   "effect_number": "No difference in effort ratings in any of 8 trials (77 people).",
+   "real_life": "A hot ride or run felt just as hard with glycerol in the bottle.",
+   "groups": [
+    {
+     "group": "When you also drink more water",
+     "finding": "30 trained runners rated an easy 15-minute run about 1 point easier on a 6 to 20 scale. They had also drunk far more water, and they knew which drink they'd had."
+    }
+   ],
+   "dose": "About 0.45 to 0.7 g per lb of body weight in most trials",
+   "duration": "One session",
+   "plain_english": "This is about how hard exercise feels. In 8 small studies, exercise felt just as hard with glycerol as with the same drink without it.",
+   "sources": [
+    {
+     "pmid": "38198662",
+     "doi": "10.1139/apnm-2023-0384",
+     "title": "The effect of pre-exercise oral hyperhydration on endurance exercise performance, heart rate, and thermoregulation: a meta-analytical review.",
+     "first_author": "McCubbin AJ",
+     "year": 2024,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No effects were found for perceived exertion or thermal comfort.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22453248",
+     "doi": "10.1249/MSS.0b013e31825420f4",
+     "title": "Performance benefits of rehydration with intravenous fluid and oral glycerol.",
+     "first_author": "Van Rosendal SP",
+     "year": 2012,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences in HR, tympanic/skin temperatures, sweat rate, blood lactate concentration, thermal stress, or RPE between groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16604127",
+     "doi": "10.1139/h05-006",
+     "title": "Effect of glycerol-induced hyperhydration on thermoregulatory and cardiovascular functions and endurance performance during prolonged cycling in a 25 degrees C environment.",
+     "first_author": "Goulet ED",
+     "year": 2006,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "nor did it decrease heart rate, rectal temperature, or perceived exertion during exercise as compared with WIH",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10502085",
+     "doi": "10.1007/s004210050623",
+     "title": "Glycerol hyperhydration improves cycle time trial performance in hot humid conditions.",
+     "first_author": "Hitchins S",
+     "year": 1999,
+     "journal": "Eur J Appl Physiol Occup Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "subjects maintained a higher power output without increased perception of effort or thermal strain",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1917736",
+     "doi": "10.1152/jappl.1991.71.1.144",
+     "title": "Physiological responses to glycerol ingestion during exercise.",
+     "first_author": "Murray R",
+     "year": 1991,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no differences among beverage treatments were observed for heart rate, esophageal temperature, sweat rate, ratings of perceived exertion",
+     "funding_or_coi": "Some of the authors worked for Quaker Oats, a sports drink maker at the time."
+    }
+   ],
+   "counter_evidence": "One newer study of 30 runners did find an easy run felt a little easier. But the glycerol group also drank much more water than the comparison group, and nobody was blinded, so it doesn't show the glycerol did it.",
+   "counter_sources": [
+    {
+     "pmid": "40880737",
+     "doi": "10.3389/fnut.2025.1630462",
+     "title": "Effects of glycerol hyperhidration on the running economy of long-distance runners: a randomized crossover clinical trial.",
+     "first_author": "Herrera-Amante CA",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Glycerol supplementation significantly improved running economy, reducing CCU (p = 0.025, d = 0.43), OCU (p = 0.011, r = 0.46), HR (p = 0.029, d = 0.42), and RPE (p = 0.003, d = 0.60).",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "1917736",
+     "who": "Murray 1991 (9)",
+     "result": "none"
+    },
+    {
+     "pmid": "10502085",
+     "who": "Hitchins 1999 (8)",
+     "result": "none"
+    },
+    {
+     "pmid": "12695914",
+     "who": "Marino 2003 (7) (from a later paper)",
+     "result": "none"
+    },
+    {
+     "pmid": "16604127",
+     "who": "Goulet 2006 (6)",
+     "result": "none"
+    },
+    {
+     "pmid": "17460334",
+     "who": "Easton 2007 (24, on top of creatine)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Scheadler 2010 (6)",
+     "result": "none"
+    },
+    {
+     "pmid": "22453248",
+     "who": "van Rosendal 2012 (9)",
+     "result": "none"
+    },
+    {
+     "pmid": "38676933",
+     "who": "Martínez-Noguera 2024 (8)",
+     "result": "none"
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "There's no proven dose for a pump or more reps. The scoop is tiny next to the studies: one tested pump product had 1.2 g of glycerol per serving. The hydration studies used 0.45 to 0.55 g per lb, which is about 80 to 100 g for a 180 lb person, with 55 to 75 oz of water. We don't suggest that for the gym. If you race for hours in the heat, try it in training first, or use salt, which holds more water.",
+  "timing": "For a long, hot event, the sports medicine guideline is to drink it over about an hour and finish 30 minutes before the start. Studies stopped anywhere from 30 minutes to 2.5 hours before. Don't keep forcing water after that. Drink when you're thirsty.",
+  "with_food": "We didn't find a study comparing it with and without food. Mixing it into plenty of water matters more, because gulping it concentrated is what made people feel sick.",
+  "sources": [
+   {
+    "pmid": "20092365",
+    "doi": "10.2165/11530760-000000000-00000",
+    "title": "Guidelines for glycerol use in hyperhydration and rehydration associated with exercise.",
+    "first_author": "van Rosendal SP",
+    "year": 2010,
+    "journal": "Sports Med",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "endurance athletes intending to hyperhydrate with glycerol should ingest glycerol 1.2 g/kg BW in 26 mL/kg BW of fluid over a period of 60 minutes, 30 minutes prior to exercise",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": null,
+    "doi": "10.53520/jen2023.103144",
+    "title": "A Randomized, Single-Blind, Crossover Study to Evaluate the Efficacy of a Novel Dietary Supplement Blend with L-Citrulline on Biomarkers of Hydration, Muscle Size, Affect, Inflammation, and Muscular Endurance",
+    "first_author": "La Monica M",
+    "year": 2023,
+    "journal": "J Exerc Nutr",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "3g L-citrulline, 1.2g glycerol, 165mg Amla fruit extract",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29140136",
+    "doi": "10.1123/ijsnem.2017-0310",
+    "title": "Salt + Glycerol-Induced Hyperhydration Enhances Fluid Retention More Than Salt- or Glycerol-Induced Hyperhydration.",
+    "first_author": "Goulet EDB",
+    "year": 2018,
+    "journal": "Int J Sport Nutr Exerc Metab",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "SGIH reduces urine production and provides more fluid retention than either SIH or GIH",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32097926",
+    "doi": "10.1159/000493247",
+    "title": "Exercise-Associated Hyponatremia",
+    "first_author": "Hew-Butler T",
+    "year": 2019,
+    "journal": "Front Horm Res",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Drinking according to the dictates of thirst is the most individualized strategy to prevent life-threatening dysnatremia during exercise, regardless of sport.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32625431",
+    "doi": "10.2903/j.efsa.2017.4720",
+    "title": "Re-evaluation of glycerol (E 422) as a food additive.",
+    "first_author": "EFSA ANS Panel",
+    "year": 2017,
+    "journal": "EFSA J",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "there is no need for a numerical ADI and no safety concern regarding the use of glycerol (E 422) as a food additive",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Liquid glycerol (vegetable glycerin)",
+   "what_we_know": "The same thing under another name. It's a thick, sweet syrup that mixes into water, which is how studies gave it. Only buy bottles labeled food grade or USP from a brand that tests them. In Panama in 2006, cough syrup made with glycerin that was contaminated with a poison, diethylene glycol, led to deadly kidney failure.",
+   "sources": [
+    {
+     "pmid": "18949211",
+     "doi": "10.2471/blt.07.049965",
+     "title": "Outbreak of acute renal failure in Panama in 2006: a case-control study.",
+     "first_author": "Rentz ED",
+     "year": 2008,
+     "journal": "Bull World Health Organ",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "22% contamination in the glycerin used to prepare the cough syrup",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "High-yield powder (HydroMax, GlycerSize)",
+   "what_we_know": "Liquid glycerol dried onto a carrier, so it scoops and mixes like other powders. Makers list it at about 65% glycerol, so 3 g of powder gives you roughly 2 g. To reach a study dose, a 180 lb person would need about 125 to 150 g of powder. We found no published trial of these powders by themselves.",
+   "sources": []
+  },
+  {
+   "form": "Glycerol monostearate (GMS)",
+   "what_we_know": "Another powder used in pump products. It's glycerol joined to a fat, so each gram gives you less glycerol than the liquid. European food safety reviewers think digestion very likely splits the two apart. The only exercise study we found used it inside a blend with creatine, arginine and beta-alanine, so it proves nothing about GMS.",
+   "sources": [
+    {
+     "pmid": "32625340",
+     "doi": "10.2903/j.efsa.2017.5045",
+     "title": "Re-evaluation of mono- and di-glycerides of fatty acids (E 471) as food additives.",
+     "first_author": "EFSA ANS Panel",
+     "year": 2017,
+     "journal": "EFSA J",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "it is very likely that hydrolysis of mono- and di-glycerides of fatty acids by lipases in the gastrointestinal tract would occur, resulting in the release of glycerol and fatty acids",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1186/1550-2783-5-s1-p16",
+     "title": "Effect of a supplement containing primarily beta alanine, arginine, creatine malate, and glycerol monostearate on exercise-induced changes in lean mass of the arms",
+     "first_author": "Ziegenfuss TN",
+     "year": 2008,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Acute resistance exercise increased the lean mass (LM) of the arms in both trials",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Pre-workout and pump blends",
+   "what_we_know": "Usually a small scoop of glycerol next to citrulline. In the one study we found, a blend with 1.2 g of glycerol and 3 g of citrulline did about as well as 8 g of citrulline. If the label hides the amounts in a \"pump blend\", you can't tell what you're paying for.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.53520/jen2023.103144",
+     "title": "A Randomized, Single-Blind, Crossover Study to Evaluate the Efficacy of a Novel Dietary Supplement Blend with L-Citrulline on Biomarkers of Hydration, Muscle Size, Affect, Inflammation, and Muscular Endurance",
+     "first_author": "La Monica M",
+     "year": 2023,
+     "journal": "J Exerc Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "3g L-citrulline, 1.2g glycerol, 165mg Amla fruit extract",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Salt instead",
+   "what_we_know": "If holding water is the goal, salt does it better. In 15 to 17 men per study, a drink with about 7.5 g of table salt per liter (roughly a quart) held 12 to 13 oz more than glycerol after 3 hours. It tastes very salty, and it's a bad idea if you have high blood pressure. Salt tablets with the same water only tied with glycerol.",
+   "sources": [
+    {
+     "pmid": "29140136",
+     "doi": "10.1123/ijsnem.2017-0310",
+     "title": "Salt + Glycerol-Induced Hyperhydration Enhances Fluid Retention More Than Salt- or Glycerol-Induced Hyperhydration.",
+     "first_author": "Goulet EDB",
+     "year": 2018,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SGIH reduces urine production and provides more fluid retention than either SIH or GIH",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26849790",
+     "doi": "10.1519/JSC.0000000000001371",
+     "title": "Comparison of Sodium Chloride Tablets-Induced, Sodium Chloride Solution-Induced, and Glycerol-Induced Hyperhydration on Fluid Balance Responses in Healthy Men.",
+     "first_author": "Savoie FA",
+     "year": 2016,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fluid retention was significantly greater with NaCl-SolIH (1150 ± 287 ml) than NaCl-TabIH (905 ± 340 ml) or GIH (800 ± 211 ml)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25494972",
+     "doi": "10.1139/apnm-2014-0243",
+     "title": "Sodium-induced hyperhydration decreases urine output and improves fluid balance compared with glycerol- and water-induced hyperhydration.",
+     "first_author": "Savoie FA",
+     "year": 2015,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SIH was associated with significantly (p < 0.05) lower hemoglobin, hematocrit (SIH: 43.1% ± 2.8%; GIH: 44.9% ± 2.4%), and urine production, as well as greater BW, fluid retention",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "There's no daily limit for glycerol in food. For one drink, European food safety reviewers set a cautious line in 2026: about 57 mg per lb (125 mg per kg), or about 10 g for a 180 lb person. A pre-workout scoop is well under that. The amounts used in sports studies are 8 to 10 times over it. Healthy young athletes in those studies mostly had mild stomach trouble, but they were picked for being healthy and drank a lot of water with it.",
+  "side_effects": "A gram or two in a pre-workout is unlikely to bother you. Big doses can cause nausea, bloating, diarrhea, headache or light-headedness, especially when you drink it too concentrated. In many athlete studies nobody had a problem, but a few people threw up or dropped out. The other risk is the water: forcing down far more than you're thirsty for can drop your blood sodium to a dangerous level. Get emergency help for confusion, repeated vomiting, a seizure or collapse.",
+  "interactions": "Glycerol can make a triglyceride blood test read far too high. One woman taking large daily amounts for glaucoma went from 77 to over 1,800 mg/dL on paper, and it was back to normal 3 days after she stopped. Tell your doctor, and skip it for a few days before blood work. A big dose also raises blood sugar a little, by roughly 18 mg/dL in one study, which matters if you take diabetes medicine. If you take water pills, ask your doctor before trying a big dose. Tested athletes: glycerol was on the World Anti-Doping Agency's banned list from 2010 and came off in 2018. Check the current list, and pick a batch tested for sport.",
+  "talk_to_clinician_first": "Ask a doctor first if you have diabetes, kidney disease, liver disease or heart failure, get migraines or frequent headaches, or have been told to limit fluids. A 29-year-old man with diabetes and kidney failure went into a coma after repeated medical doses. Doctors have used large doses to pull fluid out of the eye and brain, so treat big amounts like a drug. Pregnant or breastfeeding: we found no human research on supplement doses, so leave it out. Keep it away from young children. 21 of them, aged 2 to 6, got sick after slushy drinks made with glycerol, and most had low blood sugar and became drowsy or passed out.",
+  "sources": [
+   {
+    "pmid": "42095189",
+    "doi": "10.2903/j.efsa.2026.10057",
+    "title": "Safety of acute exposure to the food additive glycerol (E 422) from beverages.",
+    "first_author": "EFSA FAF Panel",
+    "year": 2026,
+    "journal": "EFSA J",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Based on Wald and McLaurin (1982) study, the Panel derived an ARfD of 125 mg glycerol/kg body weight for a single consumption event.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32625431",
+    "doi": "10.2903/j.efsa.2017.4720",
+    "title": "Re-evaluation of glycerol (E 422) as a food additive.",
+    "first_author": "EFSA ANS Panel",
+    "year": 2017,
+    "journal": "EFSA J",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "there is no need for a numerical ADI and no safety concern regarding the use of glycerol (E 422) as a food additive",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20092365",
+    "doi": "10.2165/11530760-000000000-00000",
+    "title": "Guidelines for glycerol use in hyperhydration and rehydration associated with exercise.",
+    "first_author": "van Rosendal SP",
+    "year": 2010,
+    "journal": "Sports Med",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "Side effects from glycerol ingestion are rare, but include nausea, gastrointestinal discomfort and light-headedness.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "1917736",
+    "doi": "10.1152/jappl.1991.71.1.144",
+    "title": "Physiological responses to glycerol ingestion during exercise.",
+    "first_author": "Murray R",
+    "year": 1991,
+    "journal": "J Appl Physiol (1985)",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "the frequency of gastrointestinal distress was greatest for G",
+    "funding_or_coi": "Some of the authors worked for Quaker Oats, a sports drink maker at the time."
+   },
+   {
+    "pmid": "19799601",
+    "doi": "10.1111/j.1742-7843.2009.00462.x",
+    "title": "The effects of peroral glycerol on plasma osmolarity in diabetic patients and healthy individuals.",
+    "first_author": "Thornit DN",
+    "year": 2009,
+    "journal": "Basic Clin Pharmacol Toxicol",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Nausea, fatigue and headache were common side effects.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "1266926",
+    "doi": "10.1016/0002-9394(76)90303-2",
+    "title": "Glycerol and hyperosmolar nonketotic coma.",
+    "first_author": "Oakley DE",
+    "year": 1976,
+    "journal": "Am J Ophthalmol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Hyperosmolar nonketotic coma occurred in a 29-year-old diabetic man with chronic renal failure after the repeated use of oral glycerol",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20649069",
+    "doi": null,
+    "title": "Pseudohypertriglyceridemia from oral glycerine.",
+    "first_author": "Charoenhirunyingyos W",
+    "year": 2010,
+    "journal": "J Med Assoc Thai",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "High blood glycerol level can interfere with enzymatic methods commonly used in the measurement of TG in most laboratories and result in falsely elevated levels of TG.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40068898",
+    "doi": "10.1136/archdischild-2024-328109",
+    "title": "Glycerol intoxication syndrome in young children, following the consumption of slush ice drinks.",
+    "first_author": "Brothwell SL",
+    "year": 2025,
+    "journal": "Arch Dis Child",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Consumption of slush ice drinks containing glycerol may cause a clinical syndrome of glycerol intoxication in young children",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "6927604",
+    "doi": "10.1002/j.1875-9114.1981.tb03562.x",
+    "title": "Glycerol: a review of its pharmacology, pharmacokinetics, adverse reactions, and clinical use.",
+    "first_author": "Frank MS",
+    "year": 1981,
+    "journal": "Pharmacotherapy",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Glycerol is a potent osmotic dehydrating agent with additional effects on brain metabolism.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41637472",
+    "doi": "10.1371/journal.pone.0341245",
+    "title": "Combined glycerol and sodium bicarbonate elicits improvements in fluid retention and blood buffering capacity.",
+    "first_author": "Patrick B",
+    "year": 2026,
+    "journal": "PLoS One",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "At 180 min post-ingestion, fluid retention of the initial ingested fluid volume was 31.6% for CON, compared to 58.1% for G",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32097926",
+    "doi": "10.1159/000493247",
+    "title": "Exercise-Associated Hyponatremia",
+    "first_author": "Hew-Butler T",
+    "year": 2019,
+    "journal": "Front Horm Res",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Drinking according to the dictates of thirst is the most individualized strategy to prevent life-threatening dysnatremia during exercise, regardless of sport.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37490269",
+    "doi": "10.1007/s40279-023-01885-2",
+    "title": "The Effect of Pre-Exercise Hyperhydration on Exercise Performance, Physiological Outcomes and Gastrointestinal Symptoms: A Systematic Review.",
+    "first_author": "Jardine WT",
+    "year": 2023,
+    "journal": "Sports Med",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "glycerol was removed from this list",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24353192",
+    "doi": "10.1002/dta.1580",
+    "title": "Meta-analysis: Effects of glycerol administration on plasma volume, haemoglobin, and haematocrit.",
+    "first_author": "Koehler K",
+    "year": 2013,
+    "journal": "Drug Test Anal",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "glycerol hyperhydration has a very limited potential in increasing plasma volume and altering doping-relevant blood parameters",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "A bigger pump means more reps and more muscle",
+   "reality": "Nobody has shown that for glycerol. We found no study that gave people glycerol alone and counted reps, measured the pump or tracked muscle growth. The pump is water moving into the muscle, and it fades. The one study that saw a bigger arm pump used a blend with creatine, arginine and beta-alanine, and it only looked at a single workout.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1186/1550-2783-5-s1-p16",
+     "title": "Effect of a supplement containing primarily beta alanine, arginine, creatine malate, and glycerol monostearate on exercise-induced changes in lean mass of the arms",
+     "first_author": "Ziegenfuss TN",
+     "year": 2008,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Acute resistance exercise increased the lean mass (LM) of the arms in both trials",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "The scoop in a pre-workout does what the studies found",
+   "reality": "Not even close. The water-holding studies used about 80 to 100 g for a 180 lb person, with half a gallon of water. One tested pump product had 1.2 g. A small scoop is fine to take, but don't expect the results from those studies.",
+   "sources": [
+    {
+     "pmid": "20092365",
+     "doi": "10.2165/11530760-000000000-00000",
+     "title": "Guidelines for glycerol use in hyperhydration and rehydration associated with exercise.",
+     "first_author": "van Rosendal SP",
+     "year": 2010,
+     "journal": "Sports Med",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "endurance athletes intending to hyperhydrate with glycerol should ingest glycerol 1.2 g/kg BW in 26 mL/kg BW of fluid over a period of 60 minutes, 30 minutes prior to exercise",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.53520/jen2023.103144",
+     "title": "A Randomized, Single-Blind, Crossover Study to Evaluate the Efficacy of a Novel Dietary Supplement Blend with L-Citrulline on Biomarkers of Hydration, Muscle Size, Affect, Inflammation, and Muscular Endurance",
+     "first_author": "La Monica M",
+     "year": 2023,
+     "journal": "J Exerc Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "3g L-citrulline, 1.2g glycerol, 165mg Amla fruit extract",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Glycerol is banned in sports",
+   "reality": "It used to be. The World Anti-Doping Agency added it in 2010, because of worry that the extra water could hide blood doping. Later research found it barely changes those blood tests, and it came off the list in 2018. Lists change every year, so check the current one before you compete.",
+   "sources": [
+    {
+     "pmid": "37490269",
+     "doi": "10.1007/s40279-023-01885-2",
+     "title": "The Effect of Pre-Exercise Hyperhydration on Exercise Performance, Physiological Outcomes and Gastrointestinal Symptoms: A Systematic Review.",
+     "first_author": "Jardine WT",
+     "year": 2023,
+     "journal": "Sports Med",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "glycerol was removed from this list",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24353192",
+     "doi": "10.1002/dta.1580",
+     "title": "Meta-analysis: Effects of glycerol administration on plasma volume, haemoglobin, and haematocrit.",
+     "first_author": "Koehler K",
+     "year": 2013,
+     "journal": "Drug Test Anal",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "glycerol hyperhydration has a very limited potential in increasing plasma volume and altering doping-relevant blood parameters",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's the best way to stay hydrated",
+   "reality": "Salt beats it. In three studies of 15 to 17 men who drank the same amount of fluid, a salty drink held more water than glycerol every time. For everyday training, water and normal meals are enough.",
+   "sources": [
+    {
+     "pmid": "25494972",
+     "doi": "10.1139/apnm-2014-0243",
+     "title": "Sodium-induced hyperhydration decreases urine output and improves fluid balance compared with glycerol- and water-induced hyperhydration.",
+     "first_author": "Savoie FA",
+     "year": 2015,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SIH was associated with significantly (p < 0.05) lower hemoglobin, hematocrit (SIH: 43.1% ± 2.8%; GIH: 44.9% ± 2.4%), and urine production, as well as greater BW, fluid retention",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26849790",
+     "doi": "10.1519/JSC.0000000000001371",
+     "title": "Comparison of Sodium Chloride Tablets-Induced, Sodium Chloride Solution-Induced, and Glycerol-Induced Hyperhydration on Fluid Balance Responses in Healthy Men.",
+     "first_author": "Savoie FA",
+     "year": 2016,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fluid retention was significantly greater with NaCl-SolIH (1150 ± 287 ml) than NaCl-TabIH (905 ± 340 ml) or GIH (800 ± 211 ml)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29140136",
+     "doi": "10.1123/ijsnem.2017-0310",
+     "title": "Salt + Glycerol-Induced Hyperhydration Enhances Fluid Retention More Than Salt- or Glycerol-Induced Hyperhydration.",
+     "first_author": "Goulet EDB",
+     "year": 2018,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SGIH reduces urine production and provides more fluid retention than either SIH or GIH",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "The weight you gain is muscle",
+   "reality": "It's water. In one study, 30 runners were about 3 lb heavier 2 hours after a big glycerol drink. You pee it out later. If you run or do pull-ups, that's also extra weight to carry.",
+   "sources": [
+    {
+     "pmid": "40880737",
+     "doi": "10.3389/fnut.2025.1630462",
+     "title": "Effects of glycerol hyperhidration on the running economy of long-distance runners: a randomized crossover clinical trial.",
+     "first_author": "Herrera-Amante CA",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Glycerol supplementation significantly improved running economy, reducing CCU (p = 0.025, d = 0.43), OCU (p = 0.011, r = 0.46), HR (p = 0.029, d = 0.42), and RPE (p = 0.003, d = 0.60).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's natural and in lots of foods, so any amount is safe",
+   "reality": "Small amounts are fine: food safety reviewers saw no problem with it as a food ingredient. Large doses act like a drug. They pull water out of tissues, which is why doctors have used glycerol to lower pressure in the eye and brain, and why it can cause headaches and nausea.",
+   "sources": [
+    {
+     "pmid": "32625431",
+     "doi": "10.2903/j.efsa.2017.4720",
+     "title": "Re-evaluation of glycerol (E 422) as a food additive.",
+     "first_author": "EFSA ANS Panel",
+     "year": 2017,
+     "journal": "EFSA J",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "there is no need for a numerical ADI and no safety concern regarding the use of glycerol (E 422) as a food additive",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "6927604",
+     "doi": "10.1002/j.1875-9114.1981.tb03562.x",
+     "title": "Glycerol: a review of its pharmacology, pharmacokinetics, adverse reactions, and clinical use.",
+     "first_author": "Frank MS",
+     "year": 1981,
+     "journal": "Pharmacotherapy",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Glycerol is a potent osmotic dehydrating agent with additional effects on brain metabolism.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19799601",
+     "doi": "10.1111/j.1742-7843.2009.00462.x",
+     "title": "The effects of peroral glycerol on plasma osmolarity in diabetic patients and healthy individuals.",
+     "first_author": "Thornit DN",
+     "year": 2009,
+     "journal": "Basic Clin Pharmacol Toxicol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Nausea, fatigue and headache were common side effects.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Muscle Pump",
+   "why": "It is the main reason people buy glycerol (and citrulline and nitrate products). It would be a D with 0 studies here: the only placebo result is for a blend. For now it is explained inside Muscle Endurance, the forms and the myths."
+  }
+ ],
+ "unsure": [
+  "SAFETY: the sport dose (1 to 1.2 g/kg) is about 8 to 10 times the 125 mg/kg single-drink reference dose EFSA set in 2026. The page says so and does not recommend the sport dose for the gym. Should it go further and advise against it for everyone without a sports dietitian?",
+  "SAFETY: no study of glycerol with common medicines was found (30 PubMed hits read by title). The water-pill and diabetes-medicine lines rest on how glycerol works, a small blood sugar rise in Thornit 2009, one coma case (Oakley 1976) and the exclusion list in Patrick 2026. The heart failure line is caution about the large water load, not a study result.",
+  "SAFETY: low blood sodium was not reported in the glycerol trials we read. The warning is about overdrinking in general (Hew-Butler 2019).",
+  "WADA: removal in 2018 comes from Jardine 2023 and web search summaries of WADA, USADA and UEFA pages. The 2027 list could not be opened directly. Search summaries of the 2027 changes to section S5 do not mention glycerol. Check the live list before publishing.",
+  "The 65% glycerol figure for HydroMax and GlycerSize comes from maker and seller pages seen only as web search summaries. No journal source, so the form has none.",
+  "La Monica 2023 was read as an abstract only (the PDF site was blocked). Funding was not seen, and the authors work at a contract research lab. Its finding that the blend matched citrulline cannot isolate glycerol.",
+  "The false triglyceride reading is in the safety text, not a row, because the human evidence we found is one case report. Biotin and vitamin C have a Blood Test Errors row, so the lead may want one here too.",
+  "Unpublished as a paper: Aphamis 2011 (PhD thesis, Loughborough; OpenAlex W658125071, no DOI) found concentrated glycerol had no short-term effect on quadriceps or handgrip force, no effect on 8 weeks of handgrip training, and a shorter time to fatigue in very hard cycling. It fits the Strength and Endurance grades. Not cited because it has no DOI or PMID.",
+  "Endurance could be argued down to a D with no effect: the largest pooled review (Barefoot 2021, 21 studies, conference abstract only) has a range that touches zero, and 14 of 23 trials (61%) found nothing. Kept mixed because Goulet 2007 and McCubbin 2024 both show a small pooled gain and 61% is under the two-thirds line.",
+  "McCullagh 2013: the abstract claims 2.04% better overall performance, but gives no test. Jardine 2023 read the full paper and reports no difference in the 5 km time trial, so it is counted as no benefit for Endurance. Whether the order was randomized is not stated.",
+  "Hydration size: the pooled standardized effect (1.64) would allow large. Kept moderate to match electrolytes, because salt holds more fluid than glycerol and the newer trials vary. The letter is a B either way.",
+  "Marino 2003 for Hydration: the lower urine volume before exercise (312 against 430 mL) comes from Martinez-Noguera 2024, not from the abstract. Its 24-hour urine was no different.",
+  "Montner 1999 (6 people) and Dini 2007 for Hydration, and Knight 2010 for its sample size, could not be checked, so they are left out of those counts. Dini 2007 is counted for Endurance from Jardine 2023.",
+  "Most trials were read as abstracts. Full text read: Jardine 2023, Ross 2012, Jolicoeur Desroches 2023, Martinez-Noguera 2024, Herrera-Amante 2025, Patrick 2026, Patlar 2012 (excluded), and the relevant sections of EFSA 2026.",
+  "Cited DOIs were checked in OpenAlex, with no retractions flagged for the 60 papers checked. Scite check pending."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "glycerol AND (meta-analysis[pt] OR systematic review[pt]) AND (exercise OR performance OR hydration)",
+   "results": "Goulet 2007, Koehler 2013, Jardine 2023, McCubbin 2024 used"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "9 wordings together: glycerol with hyperhydration, resistance exercise, bench press, muscular endurance, monostearate, HydroMax/GlycerPump/GlycerSize, muscle thickness, muscle pump, time trial, sprint",
+   "results": "166 titles read; no trial of glycerol alone on reps or pump"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(pre-workout OR preworkout) AND glycerol AND (resistance OR repetitions OR pump) AND randomized",
+   "results": "0"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(glycerol OR glycerine) AND (\"muscle pump\" OR \"muscle thickness\" OR \"bench press\" OR \"repetitions to failure\" OR \"resistance exercise\") AND (hyperhydration OR supplement OR ingestion) AND (randomized OR placebo)",
+   "results": "4, none a glycerol supplement trial"
+  },
+  {
+   "tool": "PubMed",
+   "query": "glycerol[Title] AND (muscle strength OR isokinetic OR torque OR \"grip strength\" OR Wingate OR \"anaerobic power\") AND (ingestion OR supplementation OR hyperhydration) AND humans",
+   "results": "1 (Evetovich 2004)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "\"glycerol monostearate\" AND (humans OR ingestion) AND (absorption OR digestion OR plasma glycerol OR supplement)",
+   "results": "10, no exercise trial"
+  },
+  {
+   "tool": "PubMed",
+   "query": "glycerol AND (hyperhydration OR hyperhydrate OR rehydration) AND exercise, 2024 onward",
+   "results": "9 read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(glycerol OR glycerin) AND (hyponatremia OR \"water intoxication\") AND (hyperhydration OR exercise OR oral) AND humans",
+   "results": "9, no case linked to glycerol drinks"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(oral glycerol OR oral glycerin) AND (drug interactions OR diuretic OR lithium OR metformin OR insulin) AND (hyperosmolar OR hyperglycemia OR dehydration) AND humans",
+   "results": "30"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(glycerol OR glycerin) AND oral AND (pregnancy OR lactation OR breastfeeding) AND (safety OR supplement) AND humans AND (hydration OR osmotic OR glaucoma)",
+   "results": "0"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "glycerol WADA prohibited list 2018 removed; WADA 2027 prohibited list changes S5; HydroMax 65% glycerol",
+   "results": "summaries only, sites blocked"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "resolve_references on 60 cited and counted papers",
+   "results": "60 found, 0 flagged as retracted"
+  }
+ ]
+}
