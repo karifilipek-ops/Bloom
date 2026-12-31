@@ -1,0 +1,351 @@
+{
+ "slug": "cinnamon",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "14633804",
+   "who": "American Diabetes Association, the journal that published it",
+   "in": "Expression of Concern, Diabetes Care 2025 Sep;48(9):1646 (PMID 40834253, doi 10.2337/dc25-ec09), on Khan 2003, Cinnamon Improves Glucose and Lipids of People With Type 2 Diabetes",
+   "effect_on_us": "The page cites neither Khan 2003 nor the notice, so no number on the page comes from it directly. It is inside Jafari 2025's included list (rated poor quality) and inside Fateh 2024, so it sits inside the pooled figures the page quotes. Worth one clause in counter_evidence; no grade changes."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "40611215",
+   "doi": "10.1186/s41043-025-00967-3",
+   "how": "full_text",
+   "for": "per-outcome trial counts, GRADE, species subgroups, sensitivity analyses, whether Khan 2003 is included",
+   "confirms": "Counts and pooled SMDs used on the page match the tables: LDL 28 trials/1674, TG 30/1780, HDL 30/1780, SBP 11/725, weight 16 comparisons/1038, CRP 7/462, HOMA-IR 17/1211, fasting glucose 39/1998 (30 trials/1578 in prediabetes or diabetes). GRADE very low for every outcome.",
+   "note": "Khan 2003 is in the included table (C. cassia, 1/3/6 g, quality rated Poor). Species subgroups: cassia lowered fasting glucose, LDL, TC and TG; C. verum and C. zeylanicum did not. The SBP result loses significance when Al Daheri is removed, which is what the page's \"not significant without one trial\" refers to; weight becomes -0.25 (-0.46 to -0.03) when Pishdad is removed."
+  },
+  {
+   "pmid": "38917435",
+   "doi": "10.1093/nutrit/nuae058",
+   "how": "abstract",
+   "for": "the glucose, HbA1c, HOMA-IR, LDL and TG figures and the 28-trial count",
+   "confirms": "All quoted numbers match, including FBG -15.26 (-22.23 to -8.30), HOMA-IR -0.76, capsule LDL -6.49 and TG -19.75, and 28 RCTs with 3,054 patients.",
+   "note": "Search ended 10 November 2022, so it is older than Jafari 2025."
+  },
+  {
+   "pmid": "23717759",
+   "doi": null,
+   "how": "full_text",
+   "for": "the muscle soreness p-value",
+   "confirms": "Cinnamon against placebo for soreness is P < 0.1, ginger P < 0.01, as the row says; 60 randomized, 49 finished.",
+   "note": "The discussion of the same paper gives P < 0.5 for the cinnamon comparison, and the conclusion says the soreness finding \"was not supported by 3 g of cinnamon consumption\". The row's \"didn't clearly ease\" is right."
+  },
+  {
+   "pmid": "41983255",
+   "doi": "10.1002/ptr.70324",
+   "how": "full_text",
+   "for": "a newer dysmenorrhea review and the Amanak trial's numbers",
+   "confirms": "Its table gives Amanak 2020 as placebo-controlled with a cinnamon arm, 420 mg three times a day, and the Jaafarpour 2015 entry with 114 students and cinnamon 1.8 vs placebo 4.0, the same values as the Iranian paper the page counts, which supports counting those two papers as one trial.",
+   "note": "The review pools plant therapies together (placebo comparison MD -1.83, -2.32 to -1.34, I2 92%), not cinnamon on its own, and rates the certainty very low."
+  },
+  {
+   "pmid": "33320461",
+   "doi": null,
+   "how": "abstract",
+   "for": "whether Amanak 2020 is a placebo-controlled cinnamon trial",
+   "confirms": "99 students randomized to placebo (32), cinnamon (34) or dried fig (33) over 3 cycles; the fig group had lower pain than the cinnamon and placebo groups.",
+   "note": "It reports no direct cinnamon-against-placebo test, so the result for cinnamon counts as none. It has a correction (PMID 33876922)."
+  },
+  {
+   "pmid": "35569314",
+   "doi": "10.1016/j.ijscr.2022.107179",
+   "how": "full_text",
+   "for": "whether a human bleeding case exists with cinnamon alone",
+   "confirms": "A 49-year-old with no anticoagulant use bled after colectomy with PT 22.5 s and INR 1.59, and had taken one tablespoon of Ceylon cinnamon daily for ten months; INR fell to 1.32 after plasma and 1.2 a week after discharge.",
+   "note": "Ceylon, not cassia, which the authors call surprising. Single case."
+  },
+  {
+   "pmid": "31508385",
+   "doi": "10.12890/2019_001190",
+   "how": "full_text",
+   "for": "the same question with a direct oral anticoagulant",
+   "confirms": "An 80-year-old on dabigatran died of upper gastrointestinal bleeding after three days of a boiled ginger-and-cinnamon drink, with INR 1.9 and diffuse mucosal haemorrhage.",
+   "note": "Ginger is also implicated as a P-glycoprotein inhibitor, so cinnamon is not the only suspect."
+  },
+  {
+   "pmid": "35346499",
+   "doi": "10.1016/j.clinthera.2022.02.012",
+   "how": "abstract",
+   "for": "bleeding risk in a trial of cinnamon with an antiplatelet drug",
+   "confirms": "122 patients on aspirin with or without cinnamon for 90 days: one mild-to-moderate upper gastrointestinal bleed in each group.",
+   "note": "Reassuring but small; it is the only controlled bleeding data found."
+  },
+  {
+   "pmid": "30828560",
+   "doi": "10.5005/jp-journals-10018-1284",
+   "how": "abstract",
+   "for": "how many cinnamon liver injury cases are published",
+   "confirms": "A severe case (PT 45%, AST 1104 IU/L, total bilirubin 14.7 mg/dL, multilobular necrosis) from over-the-counter products containing cinnamon and fennel, and the authors' count of 13 reported cases of cinnamon-induced liver disease.",
+   "note": "The products contained fennel as well as cinnamon."
+  },
+  {
+   "pmid": "41158894",
+   "doi": "10.7759/cureus.93328",
+   "how": "abstract",
+   "for": "whether a newer liver case exists",
+   "confirms": "A 34-year-old woman who took cinnamon for weight loss over a long period presented with abdominal pain, jaundice and dark urine, with liver biochemistry back to normal after stopping.",
+   "note": "Not cited on the page."
+  },
+  {
+   "pmid": "40273027",
+   "doi": "10.15585/mmwr.mm7414a2",
+   "how": "full_text",
+   "for": "the applesauce lead figures",
+   "confirms": "566 cases in 44 states, 311 (55.2%) in children under 2, median maximum venous blood lead 7.2 ug/dL (range 3.5 to 39.3), about 20% with symptoms. Both page figures are right.",
+   "note": "Cataldo 2026 gives 556 CDC cases for the same event; the page uses MMWR's 566, which is the later count."
+  },
+  {
+   "pmid": "43083270",
+   "doi": "10.3390/jox16070216",
+   "how": "abstract",
+   "for": "the 20-product lead test",
+   "confirms": "Of 20 ground cinnamon products, 19 held lead at or above 0.04 ug/g, one above 1 ug/g and two above 0.6 ug/g, word for word as quoted.",
+   "note": null
+  },
+  {
+   "pmid": "42516822",
+   "doi": "10.70387/001c.164879",
+   "how": "abstract",
+   "for": "the FDA traceback",
+   "confirms": "Lead chromate in ground cinnamon from an Ecuadorian processor; product lead 100 to 600 times the FDA action level.",
+   "note": null
+  },
+  {
+   "pmid": "39854533",
+   "doi": "10.1371/journal.pone.0317904",
+   "how": "full_text",
+   "for": "the Ceylon extract trial on the Forms and LDL rows",
+   "confirms": "1 g/day Ceylon extract, 12 weeks, 150 randomized and 127 analyzed: LDL difference 6.05 (-2.43 to 14.52), not significant; adjusted fasting sugar difference 8.59 mg/dL (0.59 to 16.59, p=0.036).",
+   "note": "The fasting-sugar win is the adjusted analysis only (unadjusted p=0.225), and the extract was measured at 0.01% coumarin."
+  },
+  {
+   "pmid": "40834253",
+   "doi": "10.2337/dc25-ec09",
+   "how": "abstract",
+   "for": "the Khan 2003 notice",
+   "confirms": "Diabetes Care published an Expression of Concern in September 2025 naming the 2003 cinnamon trial.",
+   "note": "No reason is given in the record."
+  }
+ ],
+ "changes": [
+  {
+   "id": "F7",
+   "where": "data/cinnamon.json rows[blood-glucose].studies, .participants, .studies_basis",
+   "now": "28 trials, 3,054 people, from de Moura 2025",
+   "should_be": "30 trials, 1,578 people, from Jafari 2025's prediabetes-and-diabetes subgroup for fasting glucose, studies_min kept true",
+   "why": "Counts come from the newest good meta-analysis for that outcome. Jafari 2025 searched to July 2024, de Moura only to November 2022, and every other row on the page already uses Jafari. The row is graded on people with high blood sugar, which is Jafari's prediabetes-and-diabetes subgroup.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "40611215",
+     "doi": "10.1186/s41043-025-00967-3",
+     "quote": "Prediabetes/Diabetes 30 1578 - 1.90 (- 2.43, - 1.37)"
+    }
+   ]
+  },
+  {
+   "id": "F6",
+   "where": "data/cinnamon.json rows[period-pain].studies and .counted_trials",
+   "now": "2 trials; counted_trials lists Jaafarpour 2015 and Jahangirifar 2018",
+   "should_be": "3 trials; add {\"pmid\":\"33320461\",\"who\":\"Amanak 2020\",\"result\":\"none\"}",
+   "why": "Amanak 2020 is a third placebo-controlled trial with a cinnamon arm (420 mg three times a day, 3 cycles, 34 against 31 to 32 on placebo). It reports no clear cinnamon-against-placebo win, so it counts as none. The grade stays C because the count is still under 4.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "33320461",
+     "doi": null,
+     "quote": "Each student was randomly assigned to the placebo (n = 32), cinnamon (n = 34), or dried fig (n = 33) groups."
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "where": "data/cinnamon.json rows[liver-injury].duration",
+   "now": "1 week in the one case report",
+   "should_be": "About a week to several months of use in the published cases",
+   "why": "The cases span a week (Brancheau) to months of daily use (Higaki about 4 months, Yesukumar prolonged use), so a single week understates it.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "30828560",
+     "doi": "10.5005/jp-journals-10018-1284",
+     "quote": "About 4 months later after taking medicine, jaundice appeared."
+    },
+    {
+     "pmid": "41158894",
+     "doi": "10.7759/cureus.93328",
+     "quote": "attributed to prolonged ingestion of cinnamon for weight loss purposes"
+    }
+   ]
+  },
+  {
+   "id": "F1b",
+   "where": "data/cinnamon.json rows[liver-injury].plain_english and .grade_reason",
+   "now": "We found just one case report of hepatitis",
+   "should_be": "About a dozen cases of liver injury have been reported, some of them severe, and they are case reports rather than proof",
+   "why": "Higaki 2018 counts 13 reported cases and describes a severe one; Yesukumar 2025 adds another. Every other Liver Injury row on the site gives the published case count.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "30828560",
+     "doi": "10.5005/jp-journals-10018-1284",
+     "quote": "In the reported 13 cases of cinnamon-induced liver diseases, there has been a severe abnormality of PT and T-bil."
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "where": "data/cinnamon.json safety.interactions and safety.talk_to_clinician_first",
+   "now": "no mention of blood thinners or surgery",
+   "should_be": "A line saying to tell your doctor if you take warfarin or another blood thinner or have surgery coming up, naming the two case reports as case reports, with the usual advice to stop herbal supplements about two weeks before planned surgery",
+   "why": "Two published human cases: a raised INR with bleeding after a tablespoon of Ceylon cinnamon a day for ten months, and a fatal gut bleed in a man on dabigatran who drank boiled ginger and cinnamon. The page's unsure line saying no human case exists is wrong.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "35569314",
+     "doi": "10.1016/j.ijscr.2022.107179",
+     "quote": "Investigations revealed an INR of 1.59, which led to further questioning into dietary practices."
+    },
+    {
+     "pmid": "31508385",
+     "doi": "10.12890/2019_001190",
+     "quote": "The interaction of ginger and cinnamon with dabigatran led to fatal bleeding."
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "where": "data/cinnamon.json rows[liver-injury].real_life and safety.upper_limit",
+   "now": "about 2 grams of cassia a day reaches the European coumarin limit for a 132-pound person",
+   "should_be": "Keep the 2 g figure but add that it assumes average cassia, that strong batches reach the limit at about 0.6 g, and that the label does not say which you have, so daily users should buy Ceylon or keep cassia to a sprinkle",
+   "why": "0.1 mg/kg x 60 kg = 6 mg a day. At the average 3 mg of coumarin per gram that is 2 g, but cassia has been measured up to 1% (10 mg per gram), which is about 0.6 g, and content varies between brands and within one tree.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "21462332",
+     "doi": "10.1002/mnfr.201000394",
+     "quote": "Cassia cinnamon contains high levels (up to 1 %) of coumarin."
+    },
+    {
+     "pmid": "20024932",
+     "doi": "10.1002/mnfr.200900281",
+     "quote": "Heavy consumers of cassia cinnamon may reach a daily coumarin intake corresponding to the TDI."
+    }
+   ]
+  },
+  {
+   "id": "F4",
+   "where": "data/cinnamon.json forms[Ceylon] and rows[blood-glucose]",
+   "now": "Ceylon \"has fewer trials\"",
+   "should_be": "Say that the blood sugar and lipid results come mostly from cassia trials and that Ceylon trials have not shown the same, so choosing Ceylon buys lower coumarin, not a proven benefit",
+   "why": "In Jafari 2025's species subgroups, cassia lowered fasting glucose, LDL, total cholesterol and triglycerides while C. verum and C. zeylanicum did not, with the between-subgroup difference for fasting glucose at P < 0.001.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40611215",
+     "doi": "10.1186/s41043-025-00967-3",
+     "quote": "C. cassia significantly reduced fasting glucose, LDL-C, TC, and TG. C. verum lowered DBP"
+    }
+   ]
+  },
+  {
+   "id": "F9",
+   "where": "data/cinnamon.json rows[blood-glucose].counter_evidence",
+   "now": "no mention of the 2003 trial's status",
+   "should_be": "Add that the 2003 trial reporting the largest drops is under an expression of concern from its journal",
+   "why": "Diabetes Care published an Expression of Concern on Khan 2003 in September 2025, and that trial sits inside the pooled figures the page quotes.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "40834253",
+     "doi": "10.2337/dc25-ec09",
+     "quote": "Expression of Concern. Alam Khan ... Cinnamon Improves Glucose and Lipids of People With Type 2 Diabetes. Diabetes Care 2003;26:3215-3218."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Pregnancy and breastfeeding advice from NCCIH, seen only as a search extract",
+   "verdict": "matters",
+   "note": "Still unresolved: www.nccih.nih.gov is unreachable from this session too (DNS refused), and a web search returned NCCIH's coumarin and cinnamon-challenge points but nothing on pregnancy. Independent sources agree culinary amounts are fine and supplement-strength doses should be avoided in pregnancy, but I could not verify the sentence attributed to NCCIH. Open the page or attribute the advice to a source that can be opened."
+  },
+  {
+   "line": "About 2 g of cassia for a 60 kg person, our sum from 0.1 mg/kg and 3 mg/g",
+   "verdict": "matters",
+   "note": "The arithmetic is right and a BfR search extract gives the same figure for a 60 kg adult on average content, with 3,000 mg/kg average and up to 10,000 mg/kg measured. See finding F3: the visitor-facing text needs the spread, not just the 2 g."
+  },
+  {
+   "line": "No human case of cinnamon with a blood thinner was found, so the page doesn't mention them",
+   "verdict": "matters",
+   "note": "Wrong. Chase 2022 and Maadarani 2019 are human cases; see finding F2. The PubMed screen missed them because neither uses the word warfarin in the title."
+  },
+  {
+   "line": "Recheck the FDA lead list before launch",
+   "verdict": "settled",
+   "note": "Checked on 2026-12-31: the page is dated 14 December 2026, the table holds 23 entries covering 22 brands, and lead runs 2.03 ppm (Shahzada) to 10.7 ppm (BaiLiFeng). The row's \"2.03 to 10.7 parts per million, about 22 brands\" is right as of today."
+  },
+  {
+   "line": "The dry-cinnamon warning cites a Pediatrics paper seen only by title",
+   "verdict": "accept",
+   "note": "The title and index terms carry the claim (ingesting and aspirating dry cinnamon), and the warning is about a dare, not a dose. Low stakes."
+  },
+  {
+   "line": "The CiNNaMON military trial has registry results but no paper",
+   "verdict": "accept",
+   "note": "I found no publication either. clinicaltrials.gov is unreachable here, so the registry numbers cannot be used; leaving it out is right, and the page already says so in counter_evidence."
+  },
+  {
+   "line": "The 2027 ADA Standards could not be opened",
+   "verdict": "accept",
+   "note": "The 2026 edition's sentence is quoted and still current for a page dated today. Worth a recheck when the 2027 edition can be opened."
+  },
+  {
+   "line": "Akhavan Amjadi 2009 named in Cochrane but result not seen",
+   "verdict": "accept",
+   "note": "I could not see a between-group result either, and the newest dysmenorrhea review (Wu 2026) does not include it. Leaving it uncounted is right. Amanak 2020 is the trial that should be added instead; see F6."
+  },
+  {
+   "line": "Body Weight could be argued as trivial (C)",
+   "verdict": "matters",
+   "note": "This is finding F5. Five sibling pages give C with a trivial benefit for smaller pooled losses than cinnamon's older pools show, so the D is out of step even though the rule text allows it."
+  },
+  {
+   "line": "Jafari 2025's abstract and table disagree on some pooled numbers",
+   "verdict": "settled",
+   "note": "Confirmed in the full text: fasting glucose is -1.28 in the results text and -1.45 in Table 3, LDL -0.71 in the text and -0.56 in the table. Using the table consistently is a defensible choice; the row should say which was used, as it does."
+  },
+  {
+   "line": "Repeat papers in Jafari 2025 matched by size and setting",
+   "verdict": "accept",
+   "note": "I could not confirm or refute the Tangvarasittichai 2015 / Sengsuk 2016 pairing; their participant numbers (106 and 99) and ages differ slightly, so treating them as separate is the safer reading, which is what the counts do."
+  },
+  {
+   "line": "Al Dhaheri 2024 has a correction to its baseline table",
+   "verdict": "settled",
+   "note": "A correction to a baseline table does not change any pooled figure the page quotes. Worth knowing that removing this trial is what flips Jafari's systolic blood pressure result, which the Blood Pressure row already reflects."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.nccih.nih.gov/health/cinnamon",
+   "would_settle": "The pregnancy and breastfeeding sentence the safety section attributes to NCCIH, and the \"below 6 g a day does not appear to pose a health risk\" line that a search extract reports",
+   "matters": true
+  },
+  {
+   "url": "https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/faq-on-coumarin-in-cinnamon-and-other-foods/",
+   "would_settle": "The official wording behind the 2 g figure and the average and maximum coumarin content of cassia, which would let the page cite a regulator rather than a Japanese decoction study",
+   "matters": true
+  },
+  {
+   "url": "https://clinicaltrials.gov/study/NCT01301521",
+   "would_settle": "Whether the year-long US military trial has a usable main result",
+   "matters": false
+  }
+ ],
+ "grades": "Fourteen rows re-graded blind before the data file was opened. One letter differed: Body Weight, where I had C with a trivial benefit and the page has D with none (three pools clear of zero at or just under our 1 kg line against the newest pool, which includes zero; five sibling pages grade smaller losses as C). Two effect sizes differed without changing the letter: Blood Glucose, where I read -15.3 mg/dL as moderate, as berberine's row does, and Inflammation, where I read the CRP pools as moderate rather than mixed. One count differed: Period Pain, 3 placebo-controlled trials rather than 2, because Amanak 2020 in Turkey has a cinnamon arm. Blood Glucose stays at C on the letter rules whichever way the size is read, because consistency is low and certainty very low; the Blood Glucose rule's C-hold for situational benefits does not decide it. Triglycerides small with low consistency is what the rule allows when pools fall on both sides of the 10 mg/dL line. The two safety grades (Caution, Caution) match, though the liver row understates the published cases."
+}
