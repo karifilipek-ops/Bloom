@@ -118,5 +118,50 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Baker 2026 re-opened (abstract) and counted: 29 trials, 21 with a benefit, 306 people. Added a Smaller doses group with the size and PepsiCo's role. The B stays. The benefit is a model estimate, which the page and the notes say.",
+   "evidence_pmids": [
+    "41138915"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Added a Muscle Pump row (D, too little research, 0 studies) with the blend result as counter evidence. The new searches found no pump trial of glycerol alone. They did find Drake 2003 (doi 10.1097/00005768-200305001-00808, 10 people, 25 all-out biceps reps, no difference), so Muscle Endurance goes from 0 to 1 study and stays a D.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Dosing and forms now give the total (about 15 g of salt; 1,948 mL at 7.5 g per liter), forms compares it with the 2,300 mg daily sodium figure, and both warn people with high blood pressure, kidney disease or heart failure, with sources.",
+   "evidence_pmids": [
+    "26849790",
+    "25494972",
+    "29140136",
+    "34092814",
+    "40507517",
+    "38783593"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Dosing now says the study amounts are 8 to 10 times the European one-drink limit, not to copy them for a gym pump, and to talk to a doctor or sports dietitian first. The safety section says the same.",
+   "evidence_pmids": [
+    "42095189"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The myth now says most of the studies used 80 to 100 g and that one newer study estimated about 12 g helps a little.",
+   "evidence_pmids": [
+    "41138915"
+   ]
+  }
+ ]
 }

@@ -3,7 +3,7 @@
  "name": "Glycerol",
  "updated": "2026-12-31",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Glycerol is sold for the pump, but nobody has shown it gets you more reps. What it really does is help you hold on to water before a long, hot event, and only at doses far bigger than a pre-workout scoop. Plain salt does that better.",
  "rows": [
   {
@@ -13,14 +13,14 @@
    "applies_to": null,
    "effect": "moderate",
    "direction": "improves",
-   "studies": 28,
-   "studies_basis": "Counted by hand from PubMed and a 2023 review: 28 trials that gave glycerol with the same amount of fluid as the comparison drink, and measured urine, body water or blood volume. 20 found people held on to more fluid, 2 were split and 6 found no difference. Left out: trials where the glycerol group simply drank more water, trials that compared glycerol only with salt, and one arm-strength study that did not say how much the comparison group drank. One trial does not give its size in the summary, so the head count is slightly low.",
-   "participants": 269,
+   "studies": 29,
+   "studies_basis": "Counted by hand from PubMed and a 2023 review: 29 trials that gave glycerol with the same amount of fluid as the comparison drink, and measured urine, body water or blood volume. 21 found people held on to more fluid, 2 were split and 6 found no difference. Left out: trials where the glycerol group simply drank more water, trials that compared glycerol only with salt, trials that gave glycerol only mixed with salt or electrolytes, and one arm-strength study that did not say how much the comparison group drank. One trial does not give its size in the summary, so the head count is slightly low.",
+   "participants": 306,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "20 of 28 trials found people held on to more fluid, and a review that combined 14 comparisons agrees. It isn't an A because the trials are tiny, 6 found no difference, and plain salt does the same job better.",
+   "grade_reason": "21 of 29 trials found people held on to more fluid, and a review that combined 14 comparisons agrees. It isn't an A because most trials are tiny, 6 found no difference, and plain salt does the same job better.",
    "safety_label": null,
    "effect_number": "In a review of 14 comparisons, glycerol added about 7.7 mL of retained fluid per kg of body weight over the same amount of water, measured a little over 2 hours in (standardized effect 1.64). In a 2026 trial of 11 people, they still held 58% of the drink after 3 hours, against 32% of plain sweetened water.",
    "real_life": "For a 180 lb person, a full dose keeps about 21 oz (630 mL) more water in the body than drinking the water alone. It also means carrying more than a pound of extra water.",
@@ -34,6 +34,10 @@
      "finding": "In 15 men, the two together held about 49 oz, against 38 oz for salt and 25 oz for glycerol. But 13 trained runners who used the combination weren't faster over a half marathon."
     },
     {
+     "group": "Smaller doses",
+     "finding": "In 37 people, 28 oz of water with about 12 g or more of glycerol held slightly more fluid than the same drink without it, by the study's own estimate. For a 180 lb person, that's about 4 to 8 oz more after 3.5 hours. PepsiCo, which makes Gatorade, ran the study."
+    },
+    {
      "group": "Refilling after a hard sweat",
      "finding": "Results are split. Blood volume came back faster in 3 trials of 8 or 9 men who had lost 3% to 4% of their weight. In 7 college wrestlers it did no better than water."
     },
@@ -42,7 +46,7 @@
      "finding": "No help. 8 of them lost slightly more weight during a hot walking test with glycerol (5.5 lb) than without (4.9 lb)."
     }
    ],
-   "dose": "About 0.45 to 0.55 g per lb of body weight, in 0.3 to 0.4 oz of fluid per lb (about 55 to 75 oz for a 180 lb person)",
+   "dose": "About 0.45 to 0.55 g per lb of body weight, in 0.3 to 0.4 oz of fluid per lb (about 55 to 75 oz for a 180 lb person), in most trials",
    "duration": "One session, drunk over about an hour",
    "plain_english": "This is what glycerol really does. Drink a lot of water with a big dose and you pee less of it out for the next few hours. That can matter before a long, hot event where you can't drink enough. For a normal gym session it isn't worth the trouble, and the scoop in a pre-workout is far smaller than what these studies used.",
    "sources": [
@@ -57,6 +61,18 @@
      "read": "abstract",
      "finding_quote": "Compared with WIH, GIH increased fluid retention by 7.7 +/- 2.8 mL/kg BW (P < 0.01; pooled effect size [PES]: 1.64 +/- 0.80, P < 0.01, N = 14).",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41138915",
+     "doi": "10.1016/j.ajcnut.2025.10.011",
+     "title": "A randomized trial modeling the effects of solutions with low to moderate glycerol and sodium concentrations on fluid balance in healthy, active adults.",
+     "first_author": "Baker LB",
+     "year": 2026,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Relatively low concentrations of GLY by itself (≥1.5%) or in combination with electrolytes (≥0.75% GLY plus ≥15 mM SOD) promoted better fluid balance than placebo.",
+     "funding_or_coi": "All authors worked for PepsiCo, the maker of Gatorade."
     },
     {
      "pmid": "41637472",
@@ -281,6 +297,11 @@
     {
      "pmid": "41637472",
      "who": "Patrick 2026 (11)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41138915",
+     "who": "Baker 2026 (37, smaller doses)",
      "result": "benefit"
     },
     {
@@ -670,29 +691,39 @@
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "neutral",
-   "studies": 0,
-   "studies_basis": "Targeted searches of PubMed and OpenAlex (glycerol with reps, resistance exercise, bench press, muscle pump, muscle thickness, and the powder brand names) found no trial that gave people glycerol by itself and counted reps or measured the pump.",
-   "participants": 0,
+   "studies": 1,
+   "studies_basis": "One small trial, published only as a conference summary, that compared glycerol and water with the same amount of water over 25 all-out reps. The summary doesn't say if the order was randomized. No trial of glycerol by itself counted reps to failure or total sets and reps.",
+   "participants": 10,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "We found no trial that tested glycerol by itself for reps.",
+   "grade_reason": "One study of 10 people, and it found no difference.",
    "safety_label": null,
-   "effect_number": null,
-   "real_life": "A shirt that feels tighter in the mirror is the most you can expect. Nobody has shown it adds a rep.",
+   "effect_number": "No difference in biceps force from the first reps to the last (25 all-out reps, 10 people).",
+   "real_life": "Don't expect an extra rep from it. Nobody has shown one.",
    "groups": [
     {
      "group": "Blends that include glycerol",
      "finding": "In 28 active adults, a pump product with 3 g of citrulline and 1.2 g of glycerol did about as well as 8 g of citrulline. There was no version without glycerol, so nobody knows if the glycerol did anything."
     }
    ],
-   "dose": null,
-   "duration": null,
-   "plain_english": "Glycerol is sold for the pump, and the pitch is that a better pump means more reps. We found no study that tested it. A pump is extra fluid in the muscle for a short while. It can feel great, but it isn't strength, extra reps or new muscle.",
-   "sources": [],
-   "counter_evidence": "One small study hints at a bigger pump, but not from glycerol alone. After an arm workout, 8 men's arms swelled more with a blend of beta-alanine, arginine, creatine and glycerol monostearate than with a placebo (up 13.5% against 7.6%). Everyone did the same sets, so it says nothing about extra reps.",
-   "counter_sources": [
+   "dose": "About 0.45 g per lb of body weight with about 0.35 oz of water per lb",
+   "duration": "One session, drunk over 2.5 hours",
+   "plain_english": "The pitch is that more water in the muscle means more reps. The one study we found had 10 people do 25 all-out biceps reps after a lot of water, with and without a big dose of glycerol in it. Their force dropped off the same way both times. Nobody has tested it on normal sets taken to failure.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1097/00005768-200305001-00808",
+     "title": "The Effect of Hyperhydration on Mechanomyography During Fatiguing Isokinetic Muscle Actions of the Biceps Brachii",
+     "first_author": "Drake S",
+     "year": 2003,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the subjects responded similarly in an euhydrated and hyperhydrated state for torque and MMG",
+     "funding_or_coi": null
+    },
     {
      "pmid": null,
      "doi": "10.53520/jen2023.103144",
@@ -704,7 +735,48 @@
      "read": "abstract",
      "finding_quote": "3g L-citrulline, 1.2g glycerol, 165mg Amla fruit extract",
      "funding_or_coi": null
-    },
+    }
+   ],
+   "counter_evidence": "none found after searching: glycerol AND (repetitions to failure OR bench press OR resistance exercise OR muscular endurance OR muscle fatigue) AND (hyperhydration OR supplement OR ingestion)",
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Drake 2003 (10)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "muscle-pump",
+   "claim": "Muscle Pump",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "No trial we found gave people glycerol by itself and measured how full or swollen the muscle got. We looked under muscle pump, muscle size, thickness and swelling, arm size, and the names of the common powders.",
+   "participants": 0,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "We found no trial that tested glycerol by itself for the pump.",
+   "safety_label": null,
+   "effect_number": null,
+   "real_life": "If your arms look fuller after a scoop, the workout itself could be the reason. In the one placebo test of a blend, arms swelled without the supplement too.",
+   "groups": [
+    {
+     "group": "Blends that include glycerol",
+     "finding": "In a small study of 8 men, arms swelled 13.5% after a workout with a blend of beta-alanine, arginine, creatine and glycerol monostearate, against 7.6% with a placebo. Nobody can say which ingredient did it."
+    }
+   ],
+   "dose": null,
+   "duration": null,
+   "plain_english": "The pump is the main reason people buy glycerol, and nobody has tested it alone for that. The idea is that extra water in the body ends up in the muscle. It might, but the scoop in most products is tiny next to the amounts that hold water. A pump also fades, and it isn't new muscle.",
+   "sources": [],
+   "counter_evidence": "The blend result is the best sign that it could work, but it wasn't glycerol alone. In another study, 28 adults took a product with citrulline and 1.2 g of glycerol, and it did about as well as citrulline alone. That doesn't show the glycerol added anything.",
+   "counter_sources": [
     {
      "pmid": null,
      "doi": "10.1186/1550-2783-5-s1-p16",
@@ -715,6 +787,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Acute resistance exercise increased the lean mass (LM) of the arms in both trials",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.53520/jen2023.103144",
+     "title": "A Randomized, Single-Blind, Crossover Study to Evaluate the Efficacy of a Novel Dietary Supplement Blend with L-Citrulline on Biomarkers of Hydration, Muscle Size, Affect, Inflammation, and Muscular Endurance",
+     "first_author": "La Monica M",
+     "year": 2023,
+     "journal": "J Exerc Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "3g L-citrulline, 1.2g glycerol, 165mg Amla fruit extract",
      "funding_or_coi": null
     }
    ]
@@ -1053,7 +1137,7 @@
   }
  ],
  "dosing": {
-  "typical": "There's no proven dose for a pump or more reps. The scoop is tiny next to the studies: one tested pump product had 1.2 g of glycerol per serving. The hydration studies used 0.45 to 0.55 g per lb, which is about 80 to 100 g for a 180 lb person, with 55 to 75 oz of water. We don't suggest that for the gym. If you race for hours in the heat, try it in training first, or use salt, which holds more water.",
+  "typical": "There's no proven dose for a pump or more reps. The scoop is tiny next to the studies: one tested pump product had 1.2 g of glycerol per serving. Most hydration studies used 0.45 to 0.55 g per lb, which is about 80 to 100 g for a 180 lb person, with 55 to 75 oz of water. That's 8 to 10 times the cautious one-drink limit European reviewers set in 2026, so don't copy it for a gym pump. If you race for hours in the heat, talk to a doctor or sports dietitian first, then test it in training. Salty drinks hold more water, but those studies used about 15 g of salt. Skip that if you have high blood pressure, kidney disease or heart failure.",
   "timing": "For a long, hot event, the sports medicine guideline is to drink it over about an hour and finish 30 minutes before the start. Studies stopped anywhere from 30 minutes to 2.5 hours before. Don't keep forcing water after that. Drink when you're thirsty.",
   "with_food": "We didn't find a study comparing it with and without food. Mixing it into plenty of water matters more, because gulping it concentrated is what made people feel sick.",
   "sources": [
@@ -1082,6 +1166,30 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "42095189",
+    "doi": "10.2903/j.efsa.2026.10057",
+    "title": "Safety of acute exposure to the food additive glycerol (E 422) from beverages.",
+    "first_author": "EFSA FAF Panel",
+    "year": 2026,
+    "journal": "EFSA J",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Based on Wald and McLaurin (1982) study, the Panel derived an ARfD of 125 mg glycerol/kg body weight for a single consumption event.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26849790",
+    "doi": "10.1519/JSC.0000000000001371",
+    "title": "Comparison of Sodium Chloride Tablets-Induced, Sodium Chloride Solution-Induced, and Glycerol-Induced Hyperhydration on Fluid Balance Responses in Healthy Men.",
+    "first_author": "Savoie FA",
+    "year": 2016,
+    "journal": "J Strength Cond Res",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Fluid retention was significantly greater with NaCl-SolIH (1150 ± 287 ml) than NaCl-TabIH (905 ± 340 ml) or GIH (800 ± 211 ml)",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "29140136",
     "doi": "10.1123/ijsnem.2017-0310",
     "title": "Salt + Glycerol-Induced Hyperhydration Enhances Fluid Retention More Than Salt- or Glycerol-Induced Hyperhydration.",
@@ -1091,6 +1199,30 @@
     "type": "RCT",
     "read": "abstract",
     "finding_quote": "SGIH reduces urine production and provides more fluid retention than either SIH or GIH",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40507517",
+    "doi": "10.3390/jcm14113755",
+    "title": "Managing Hypertension in Chronic Kidney Disease: The Role of Diet and Guideline Recommendations.",
+    "first_author": "Stambolliu E",
+    "year": 2025,
+    "journal": "J Clin Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "there may be a consensus about restraining the daily sodium intake to <2 g per day",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38783593",
+    "doi": "10.1002/ehf2.14706",
+    "title": "Salt substitute recommendations for heart failure patients may influence guideline-directed medical therapies titration.",
+    "first_author": "Tartière JM",
+    "year": 2024,
+    "journal": "ESC Heart Fail",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Reducing sodium intake is necessary for patients with chronic heart failure (CHF).",
     "funding_or_coi": null
    },
    {
@@ -1193,7 +1325,7 @@
   },
   {
    "form": "Salt instead",
-   "what_we_know": "If holding water is the goal, salt does it better. In 15 to 17 men per study, a drink with about 7.5 g of table salt per liter (roughly a quart) held 12 to 13 oz more than glycerol after 3 hours. It tastes very salty, and it's a bad idea if you have high blood pressure. Salt tablets with the same water only tied with glycerol.",
+   "what_we_know": "If holding water is the goal, salt does it better. In 15 to 17 men per study, a drink with about 7.5 g of table salt per liter (roughly a quart) held 12 to 13 oz more than glycerol after 3 hours. That came to about 15 g of salt in an hour, more than twice the sodium suggested for a whole day (2,300 mg). It tastes very salty, and it's a bad idea if you have high blood pressure, kidney disease or heart failure. Salt tablets with the same water only tied with glycerol.",
    "sources": [
     {
      "pmid": "29140136",
@@ -1230,14 +1362,50 @@
      "read": "abstract",
      "finding_quote": "SIH was associated with significantly (p < 0.05) lower hemoglobin, hematocrit (SIH: 43.1% ± 2.8%; GIH: 44.9% ± 2.4%), and urine production, as well as greater BW, fluid retention",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "34092814",
+     "doi": "10.1097/nt.0000000000000375",
+     "title": "Moving the Needle on Hypertension: What Knowledge Is Needed?",
+     "first_author": "Frame AA",
+     "year": 2019,
+     "journal": "Nutr Today",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "include a Chronic Disease Risk Reduction sodium intake level of 2300 mg/d",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40507517",
+     "doi": "10.3390/jcm14113755",
+     "title": "Managing Hypertension in Chronic Kidney Disease: The Role of Diet and Guideline Recommendations.",
+     "first_author": "Stambolliu E",
+     "year": 2025,
+     "journal": "J Clin Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "there may be a consensus about restraining the daily sodium intake to <2 g per day",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38783593",
+     "doi": "10.1002/ehf2.14706",
+     "title": "Salt substitute recommendations for heart failure patients may influence guideline-directed medical therapies titration.",
+     "first_author": "Tartière JM",
+     "year": 2024,
+     "journal": "ESC Heart Fail",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Reducing sodium intake is necessary for patients with chronic heart failure (CHF).",
+     "funding_or_coi": null
     }
    ]
   }
  ],
  "safety": {
-  "upper_limit": "There's no daily limit for glycerol in food. For one drink, European food safety reviewers set a cautious line in 2026: about 57 mg per lb (125 mg per kg), or about 10 g for a 180 lb person. A pre-workout scoop is well under that. The amounts used in sports studies are 8 to 10 times over it. Healthy young athletes in those studies mostly had mild stomach trouble, but they were picked for being healthy and drank a lot of water with it.",
+  "upper_limit": "There's no daily limit for glycerol in food. For one drink, European food safety reviewers set a cautious line in 2026: about 57 mg per lb (125 mg per kg), or about 10 g for a 180 lb person. A pre-workout scoop is well under that. Most sports studies used 8 to 10 times that much. Don't copy those amounts for a gym pump. Healthy young athletes in those studies mostly had mild stomach trouble, but they were picked for being healthy and drank a lot of water with it.",
   "side_effects": "A gram or two in a pre-workout is unlikely to bother you. Big doses can cause nausea, bloating, diarrhea, headache or light-headedness, especially when you drink it too concentrated. In many athlete studies nobody had a problem, but a few people threw up or dropped out. The other risk is the water: forcing down far more than you're thirsty for can drop your blood sodium to a dangerous level. Get emergency help for confusion, repeated vomiting, a seizure or collapse.",
-  "interactions": "Glycerol can make a triglyceride blood test read far too high. One woman taking large daily amounts for glaucoma went from 77 to over 1,800 mg/dL on paper, and it was back to normal 3 days after she stopped. Tell your doctor, and skip it for a few days before blood work. A big dose also raises blood sugar a little, by roughly 18 mg/dL in one study, which matters if you take diabetes medicine. If you take water pills, ask your doctor before trying a big dose. Tested athletes: glycerol was on the World Anti-Doping Agency's banned list from 2010 and came off in 2018. Check the current list, and pick a batch tested for sport.",
+  "interactions": "Glycerol can make a triglyceride blood test read far too high. One woman taking large daily amounts for glaucoma went from 77 to over 1,800 mg/dL on paper, and it was back to normal 3 days after she stopped. Tell your doctor, and skip it for a few days before blood work. A big dose also raises blood sugar a little, by roughly 18 mg/dL in one study, which matters if you take diabetes medicine. If you take water pills, ask your doctor before trying a big dose. Tested athletes: glycerol was on the World Anti-Doping Agency's banned list from 2010 and came off for 2018. The latest source we could check is a 2025 study, which still called it allowed. We couldn't open the list itself, and a new one starts each January, so check the current one. Pick a batch tested for sport.",
   "talk_to_clinician_first": "Ask a doctor first if you have diabetes, kidney disease, liver disease or heart failure, get migraines or frequent headaches, or have been told to limit fluids. A 29-year-old man with diabetes and kidney failure went into a coma after repeated medical doses. Doctors have used large doses to pull fluid out of the eye and brain, so treat big amounts like a drug. Pregnant or breastfeeding: we found no human research on supplement doses, so leave it out. Keep it away from young children. 21 of them, aged 2 to 6, got sick after slushy drinks made with glycerol, and most had low blood sugar and became drowsy or passed out.",
   "sources": [
    {
@@ -1385,6 +1553,18 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "40880737",
+    "doi": "10.3389/fnut.2025.1630462",
+    "title": "Effects of glycerol hyperhidration on the running economy of long-distance runners: a randomized crossover clinical trial.",
+    "first_author": "Herrera-Amante CA",
+    "year": 2025,
+    "journal": "Front Nutr",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "glycerol was removed from this list in 2017, reinstating its acceptance for use in sports",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "24353192",
     "doi": "10.1002/dta.1580",
     "title": "Meta-analysis: Effects of glycerol administration on plasma volume, haemoglobin, and haematocrit.",
@@ -1401,7 +1581,7 @@
  "myths": [
   {
    "claim": "A bigger pump means more reps and more muscle",
-   "reality": "Nobody has shown that for glycerol. We found no study that gave people glycerol alone and counted reps, measured the pump or tracked muscle growth. The pump is water moving into the muscle, and it fades. The one study that saw a bigger arm pump used a blend with creatine, arginine and beta-alanine, and it only looked at a single workout.",
+   "reality": "Nobody has shown that for glycerol. We found no study that gave people glycerol alone and measured the pump or muscle growth. In the one small test of repeated efforts, 10 people did no better with it. The pump is water moving into the muscle, and it fades. The one study that saw a bigger arm pump used a blend with creatine, arginine and beta-alanine, and it only looked at a single workout.",
    "sources": [
     {
      "pmid": null,
@@ -1414,12 +1594,24 @@
      "read": "abstract",
      "finding_quote": "Acute resistance exercise increased the lean mass (LM) of the arms in both trials",
      "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1097/00005768-200305001-00808",
+     "title": "The Effect of Hyperhydration on Mechanomyography During Fatiguing Isokinetic Muscle Actions of the Biceps Brachii",
+     "first_author": "Drake S",
+     "year": 2003,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the subjects responded similarly in an euhydrated and hyperhydrated state for torque and MMG",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "claim": "The scoop in a pre-workout does what the studies found",
-   "reality": "Not even close. The water-holding studies used about 80 to 100 g for a 180 lb person, with half a gallon of water. One tested pump product had 1.2 g. A small scoop is fine to take, but don't expect the results from those studies.",
+   "reality": "Not even close. Most of the water-holding studies used about 80 to 100 g for a 180 lb person, with half a gallon of water. One newer study estimated that about 12 g helps, but only a little. One tested pump product had 1.2 g. A small scoop is fine to take, but don't expect the results from those studies.",
    "sources": [
     {
      "pmid": "20092365",
@@ -1432,6 +1624,18 @@
      "read": "abstract",
      "finding_quote": "endurance athletes intending to hyperhydrate with glycerol should ingest glycerol 1.2 g/kg BW in 26 mL/kg BW of fluid over a period of 60 minutes, 30 minutes prior to exercise",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41138915",
+     "doi": "10.1016/j.ajcnut.2025.10.011",
+     "title": "A randomized trial modeling the effects of solutions with low to moderate glycerol and sodium concentrations on fluid balance in healthy, active adults.",
+     "first_author": "Baker LB",
+     "year": 2026,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Relatively low concentrations of GLY by itself (≥1.5%) or in combination with electrolytes (≥0.75% GLY plus ≥15 mM SOD) promoted better fluid balance than placebo.",
+     "funding_or_coi": "All authors worked for PepsiCo, the maker of Gatorade."
     },
     {
      "pmid": null,
@@ -1449,7 +1653,7 @@
   },
   {
    "claim": "Glycerol is banned in sports",
-   "reality": "It used to be. The World Anti-Doping Agency added it in 2010, because of worry that the extra water could hide blood doping. Later research found it barely changes those blood tests, and it came off the list in 2018. Lists change every year, so check the current one before you compete.",
+   "reality": "It used to be. The World Anti-Doping Agency added it in 2010, because of worry that the extra water could hide blood doping. Later research found it barely changes those blood tests, and it came off the list for 2018. A 2025 study still called it allowed. A new list starts each January, so check the current one before you compete.",
    "sources": [
     {
      "pmid": "37490269",
@@ -1461,6 +1665,18 @@
      "type": "systematic review",
      "read": "full_text",
      "finding_quote": "glycerol was removed from this list",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40880737",
+     "doi": "10.3389/fnut.2025.1630462",
+     "title": "Effects of glycerol hyperhidration on the running economy of long-distance runners: a randomized crossover clinical trial.",
+     "first_author": "Herrera-Amante CA",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "glycerol was removed from this list in 2017, reinstating its acceptance for use in sports",
      "funding_or_coi": null
     },
     {
@@ -1580,17 +1796,16 @@
    ]
   }
  ],
- "proposed_claims": [
-  {
-   "name": "Muscle Pump",
-   "why": "It is the main reason people buy glycerol (and citrulline and nitrate products). It would be a D with 0 studies here: the only placebo result is for a blend. For now it is explained inside Muscle Endurance, the forms and the myths."
-  }
- ],
+ "proposed_claims": [],
  "unsure": [
-  "SAFETY: the sport dose (1 to 1.2 g/kg) is about 8 to 10 times the 125 mg/kg single-drink reference dose EFSA set in 2026. The page says so and does not recommend the sport dose for the gym. Should it go further and advise against it for everyone without a sports dietitian?",
+  "SAFETY: the sport dose (1 to 1.2 g/kg) is about 8 to 10 times the 125 mg/kg single-drink reference dose EFSA set in 2026. The lead decided: the page says so plainly in dosing and safety, advises against copying it for a gym pump, and sends endurance racers to a doctor or sports dietitian first. Baker 2026 found a small effect from about 12 g, which is just over the EFSA line for a 180 lb person.",
   "SAFETY: no study of glycerol with common medicines was found (30 PubMed hits read by title). The water-pill and diabetes-medicine lines rest on how glycerol works, a small blood sugar rise in Thornit 2009, one coma case (Oakley 1976) and the exclusion list in Patrick 2026. The heart failure line is caution about the large water load, not a study result.",
   "SAFETY: low blood sodium was not reported in the glycerol trials we read. The warning is about overdrinking in general (Hew-Butler 2019).",
-  "WADA: removal in 2018 comes from Jardine 2023 and web search summaries of WADA, USADA and UEFA pages. The 2027 list could not be opened directly. Search summaries of the 2027 changes to section S5 do not mention glycerol. Check the live list before publishing.",
+  "WADA: no edition of the list could be opened (WADA pages come back empty, mirrors are blocked). Removal rests on Jardine 2023 (says 2018) and Herrera-Amante 2025 (says 2017, the year the 2018 list was published). Search excerpts of the 2026 list name albumin, dextran, hydroxyethyl starch and mannitol as plasma expanders, not glycerol. The 2027 list starts January 1, 2027 and changed section S5: someone should open it before publishing.",
+  "Baker 2026 (37 people) counts for Hydration although its benefit from 1.5% glycerol comes from a fitted model, not a direct comparison, and only the abstract was read. Grams on the page are our arithmetic: 1.5% to 4.6% of 828 mL is about 12 to 38 g, and 0.14 to 0.29% of 180 lb is about 4 to 8 oz.",
+  "A second PepsiCo trial (Baker 2026, PMID 42393112, 25 people) gave 0.75% glycerol only together with electrolytes, so it is not counted. Otsuka 2024 and 2025 (PMID 38377479, 40472198) also mixed glycerol with sodium.",
+  "Drake 2003 (conference abstract, 10 people, 1 g/kg with the same 22 mL/kg of water) was missed in the first draft and is now the one Muscle Endurance trial. It measured torque over 25 maximal reps, not reps to failure. It shares authors with Evetovich 2004 (8 people), so some people may be in both. It is not also counted for Strength or Hydration.",
+  "Salt total: 1,948 mL at 7.5 g/L is 14.6 g of salt, about 5,700 mg of sodium (our arithmetic).",
   "The 65% glycerol figure for HydroMax and GlycerSize comes from maker and seller pages seen only as web search summaries. No journal source, so the form has none.",
   "La Monica 2023 was read as an abstract only (the PDF site was blocked). Funding was not seen, and the authors work at a contract research lab. Its finding that the blend matched citrulline cannot isolate glycerol.",
   "The false triglyceride reading is in the safety text, not a row, because the human evidence we found is one case report. Biotin and vitamin C have a Blood Test Errors row, so the lead may want one here too.",
@@ -1606,13 +1821,33 @@
  "search_log": [
   {
    "tool": "PubMed",
+   "query": "(glycerol OR glycerin OR \"glycerol monostearate\") AND (\"muscle swelling\" OR girth OR \"arm circumference\" OR \"muscle size\" OR \"muscle pump\" OR \"muscle thickness\") AND (supplement OR ingestion OR oral OR drink)",
+   "results": "1, in chickens"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "8 wordings together: glycerol with muscle pump, muscle or cell swelling, HydroMax/GlycerSize/GlycerPump, monostearate, arm circumference, girth, pre-workout, bodybuilding",
+   "results": "4 titles; no pump trial of glycerol alone; Ziegenfuss 2008 and La Monica 2023 are blends; Drake 2003 found"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "5 wordings together: glycerol hyperhydration with torque, isokinetic, muscle endurance, muscle fatigue, bench press, EMG",
+   "results": "8 titles; Drake 2003 and Evetovich 2004 used"
+  },
+  {
+   "tool": "PubMed",
+   "query": "glycerol AND beverage AND (fluid balance OR fluid retention OR hydration) AND randomized AND (low concentration OR electrolytes OR amino acids), 2019 onward",
+   "results": "5; Baker 2026 (PMID 41138915) added, 3 mixes left out, 1 in cattle"
+  },
+  {
+   "tool": "PubMed",
    "query": "glycerol AND (meta-analysis[pt] OR systematic review[pt]) AND (exercise OR performance OR hydration)",
    "results": "Goulet 2007, Koehler 2013, Jardine 2023, McCubbin 2024 used"
   },
   {
    "tool": "OpenAlex",
    "query": "9 wordings together: glycerol with hyperhydration, resistance exercise, bench press, muscular endurance, monostearate, HydroMax/GlycerPump/GlycerSize, muscle thickness, muscle pump, time trial, sprint",
-   "results": "166 titles read; no trial of glycerol alone on reps or pump"
+   "results": "166 titles read; no trial of glycerol alone on the pump. Drake 2003 was overlooked here and found on review"
   },
   {
    "tool": "PubMed",
