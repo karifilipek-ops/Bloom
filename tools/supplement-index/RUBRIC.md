@@ -67,6 +67,7 @@ Record five inputs; `validate.py` works out the letter from them.
    | Pain (0 to 100) | 10, house rule | 5 |
    | Testosterone (ng/dL, men) | 100, house rule | 50 |
    | Urinary Symptoms (prostate score, IPSS 0 to 35) | 3, the usual smallest change men notice | 1.5 |
+   | Parkinson's Symptoms (MDS-UPDRS parts I to III, 0 to 236) | 6.7 points better or 5.2 worse, the clinically important changes used by the largest trial (NOPARK, PMID 42848371) | the same values |
    | Abdominal Pain, Bloating, Nausea when scored 0 to 100 | 10, same as Pain | 5 |
    | Nausea, Goiter, Low Blood Sugar when counted as people who had it | the "happen or don't" line below | |
    | Physical Function, WOMAC function (0 to 100) | 10, same as Pain; walking speed 0.1 m/s | 5; 0.05 m/s |

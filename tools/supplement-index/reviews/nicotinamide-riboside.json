@@ -176,9 +176,9 @@
  "findings": [
   {
    "id": "F1",
-   "severity": "high",
+   "severity": "medium",
    "where": "rows (missing Parkinson's Symptoms)",
-   "problem": "The largest and longest NR trial (NOPARK, 410 people, a year) tested exactly this and has no row. The page also never says that symptoms beyond movement got worse (4.22 points, P = .009).",
+   "problem": "The largest and longest NR trial (NOPARK, 410 people, a year) tested exactly this and has no row, only the one-liner, safety and myth mentions. The page also never says that symptoms beyond movement got worse (4.22 points, P = .009).",
    "fix": "Add the row in checks c3: D, trivial worsening, 3 trials, 460 people. The text must say 'slightly worse', because a D alone reads as 'does nothing'. Add a cut-off line to the rubric (c4).",
    "evidence_pmids": [
     "42848371",
@@ -218,6 +218,18 @@
    "fix": "Checks c6 to c9. No letter changes.",
    "evidence_pmids": [
     "42009009"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "low",
+   "where": "myths (NR slows Parkinson's)",
+   "problem": "'Two small trials looked hopeful, so researchers in Norway ran a proper one' has the order wrong. The big trial started enrolling in May 2020; the two small ones were published in 2022 and 2023.",
+   "fix": "Drop the 'so' (checks c11).",
+   "evidence_pmids": [
+    "42848371",
+    "35235774",
+    "38016950"
    ]
   }
  ],

@@ -575,5 +575,205 @@
    "matters": false
   }
  ],
- "grades": "all hold"
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Chaves Santos (49 people, no effect on strength) belongs in the count and is in. The final numbers are higher than proposed, 27 trials and 21 null, because the author's wider search added four more trials that I also opened.",
+   "evidence_pmids": [
+    "42785008",
+    "29772844",
+    "36259583",
+    "6399927"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "The newer pool in the 12-month trial reads grip -0.4 kg (-2.4 to 1.5) and thigh strength -0.7 kg (-2.6 to 1.3). Both are on the page, with the older pool beside them.",
+   "evidence_pmids": [
+    "35174663",
+    "35845777"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "The newer muscle pool (5 trials, 289 people, -0.04, -0.27 to 0.19) is on the page.",
+   "evidence_pmids": [
+    "35174663"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Change in walking time p = 0.011, walking time at the end p = 0.285. Split is right and is in the file.",
+   "evidence_pmids": [
+    "32230954"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Walking 0.05 m/s overall (p = 0.008), not clear without vitamin D (p = 0.18). The studies include protein drinks. The page says all of it.",
+   "evidence_pmids": [
+    "40805998"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Both sources open and are listed under safety. The kidney guideline covers protein in general, not leucine.",
+   "evidence_pmids": [
+    "41542879",
+    "32829751"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "7 of 15 on leucine didn't tolerate it and 4 of 15 on placebo refused the set amount. Both are on the page.",
+   "evidence_pmids": [
+    "25926725"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "The paper says 'characteristic taste' and one lemon-lime flavoring. The page now matches.",
+   "evidence_pmids": [
+    "25926725"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "partly",
+   "why": "The count was kept because the author named the fourth test, which found no effect of leucine on blood sugar. Two of the other three gave it into the stomach, as the page says.",
+   "evidence_pmids": [
+    "31689951",
+    "27655440",
+    "34064996",
+    "19013300"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "The position stand says 700 to 3000 mg of leucine per protein dose. The unsourced food line is gone.",
+   "evidence_pmids": [
+    "28642676",
+    "37537134"
+   ]
+  },
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "See c1.",
+   "evidence_pmids": [
+    "42785008"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "See c2 and c3.",
+   "evidence_pmids": [
+    "35174663",
+    "35845777"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "See c4.",
+   "evidence_pmids": [
+    "32230954"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "See c5. Also named under Muscle Strength.",
+   "evidence_pmids": [
+    "40805998"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "See c6.",
+   "evidence_pmids": [
+    "41542879",
+    "32829751"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "See c7 and c8.",
+   "evidence_pmids": [
+    "25926725"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "partly",
+   "why": "See c9.",
+   "evidence_pmids": [
+    "31689951"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "See c10.",
+   "evidence_pmids": [
+    "28642676"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "Arm muscle area P = 0.002, calf size P = 0.071 at 12 weeks. Split is fair, and Muscle Mass stays none (21 of 29).",
+   "evidence_pmids": [
+    "25926725"
+   ]
+  },
+  {
+   "id": "Endurance",
+   "verdict": "refused",
+   "why": "The move from D to C doesn't hold. The conference summary (Iwashita 2006) is fine to count and is a null. The C rested on calling Crowe 2006 a benefit, but its abstract only gives the leucine group's own gain and an unchanged placebo group, which the rubric counts as none. With English 2016 added the count is 0 benefit, 1 split, 4 none, so the effect is none and the grade is D. The blind reviewer also gave a D. Crowe's full text couldn't be opened; a clear win over placebo there would make it a C.",
+   "evidence_pmids": [
+    "16265600",
+    "41745577",
+    "32191600",
+    "26718415"
+   ]
+  },
+  {
+   "id": "s1",
+   "verdict": "confirmed",
+   "why": "Missed trial: English 2016 also measured peak fitness and found no group difference. Added to Endurance.",
+   "evidence_pmids": [
+    "26718415"
+   ]
+  },
+  {
+   "id": "s2",
+   "verdict": "confirmed",
+   "why": "Arentson-Lantz 2020: knee torque on one test fell more with leucine (24.8 against 16.3 Nm, P = 0.05). The page only said leucine didn't protect strength. Now stated. The grade stays D.",
+   "evidence_pmids": [
+    "32191600"
+   ]
+  },
+  {
+   "id": "grades",
+   "verdict": "confirmed",
+   "why": "No blind grade differs from the page in letter once Endurance is back at D. The page has no A, B, Caution or Harm row. Every other letter was worked out again from the rubric and holds.",
+   "evidence_pmids": [
+    "16265600"
+   ]
+  }
+ ]
 }
