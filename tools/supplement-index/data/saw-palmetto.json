@@ -1,0 +1,1801 @@
+{
+ "slug": "saw-palmetto",
+ "name": "Saw Palmetto",
+ "updated": "2026-12-31",
+ "rubric": "1.4",
+ "status": "draft",
+ "one_liner": "It might help thinning hair a little, but only two small trials say so. For prostate trouble, it barely beats a dummy pill. Skip it if you're pregnant or breastfeeding, and stop it 2 weeks before surgery.",
+ "rows": [
+  {
+   "id": "hair-growth",
+   "claim": "Hair Growth",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 2,
+   "studies_basis": "Counted by hand: placebo trials of saw palmetto swallowed on its own. Pills that mix it with other ingredients are left out.",
+   "counted_trials": [
+    {
+     "pmid": "41652806",
+     "who": "60 adults with thinning hair, half of them women, 160 mg, 6 months (Ablon 2026)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38021422",
+     "who": "40 adults with pattern hair loss, enriched oil or dummy capsule, 16 weeks (Sudeep 2023)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 100,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Only two small placebo trials tested it alone. Both came out ahead, but each tested a company's own branded extract, and neither ran past 6 months.",
+   "safety_label": null,
+   "effect_number": "In two small spots of scalp, thick hairs went from about 300 to 319 on saw palmetto and fell by about 10 on placebo, over 6 months.",
+   "real_life": "About 6 more thick hairs for every 100 you started with, after 6 months. That can be hard to see in a mirror.",
+   "groups": [
+    {
+     "group": "Men with pattern hair loss",
+     "finding": "In a 2-year trial of 100 men, 38% improved on saw palmetto and 68% on finasteride, a prescription hair loss drug. Nobody took a dummy pill."
+    },
+    {
+     "group": "Women",
+     "finding": "Half the people in the 6-month trial were women, and those past menopause gained hair too."
+    },
+    {
+     "group": "Hair oils and serums",
+     "finding": "A saw palmetto liquid put on the scalp beat a dummy liquid in one 16-week trial with about 20 people per group."
+    }
+   ],
+   "dose": "160 mg a day of a fatty acid extract, or a 400 mg enriched oil capsule",
+   "duration": "4 to 6 months",
+   "plain_english": "It might help a little with thinning hair. Two small trials found more hair or less shedding than a dummy pill, but both tested a company's own product. If you want the stronger option, finasteride did clearly better in the one trial that compared them.",
+   "sources": [
+    {
+     "pmid": "41652806",
+     "doi": "10.1111/jocd.70717",
+     "title": "The Safety and Efficacy of a Novel Saw Palmetto (Serenoa repens) Extract for Promoting Hair Growth in Adults With Self-Perceived Thinning Hair: 180-Day Results",
+     "first_author": "Ablon G",
+     "year": 2026,
+     "journal": "J Cosmet Dermatol",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Tested a branded extract sold by Valensa International. The author declared no conflict of interest.",
+     "finding_quote": "Mean (SD) change in baseline total terminal hair count was +18.6 (29.6) with active vs. -10.1 (30.5) with placebo"
+    },
+    {
+     "pmid": "38021422",
+     "doi": "10.2147/CCID.S435795",
+     "title": "Oral and Topical Administration of a Standardized Saw Palmetto Oil Reduces Hair Fall and Improves the Hair Growth in Androgenetic Alopecia Subjects - A 16-Week Randomized, Placebo-Controlled Study.",
+     "first_author": "Sudeep HV",
+     "year": 2023,
+     "journal": "Clin Cosmet Investig Dermatol",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "The extract comes from Vidya Herbs, which employed authors of the trial.",
+     "finding_quote": "Hair density increased by 5.17% and 7.61% in the oral and topical VISPO groups, respectively"
+    },
+    {
+     "pmid": "23298508",
+     "doi": "10.1177/039463201202500435",
+     "title": "Comparitive effectiveness of finasteride vs Serenoa repens in male androgenetic alopecia: a two-year study.",
+     "first_author": "Rossi A",
+     "year": 2012,
+     "journal": "Int J Immunopathol Pharmacol",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "only 38% of patients treated with Serenoa repens had an increase in hair growth, while 68% of those treated with finasteride noted an improvement"
+    }
+   ],
+   "counter_evidence": "The 2-year comparison had no dummy pill and still found saw palmetto well behind finasteride. The 16-week trial found no clear change in the share of hairs in their growth phase.",
+   "counter_sources": [
+    {
+     "pmid": "23298508",
+     "doi": "10.1177/039463201202500435",
+     "title": "Comparitive effectiveness of finasteride vs Serenoa repens in male androgenetic alopecia: a two-year study.",
+     "first_author": "Rossi A",
+     "year": 2012,
+     "journal": "Int J Immunopathol Pharmacol",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "only 38% of patients treated with Serenoa repens had an increase in hair growth, while 68% of those treated with finasteride noted an improvement"
+    },
+    {
+     "pmid": "38021422",
+     "doi": "10.2147/CCID.S435795",
+     "title": "Oral and Topical Administration of a Standardized Saw Palmetto Oil Reduces Hair Fall and Improves the Hair Growth in Androgenetic Alopecia Subjects - A 16-Week Randomized, Placebo-Controlled Study.",
+     "first_author": "Sudeep HV",
+     "year": 2023,
+     "journal": "Clin Cosmet Investig Dermatol",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "The extract comes from Vidya Herbs, which employed authors of the trial.",
+     "finding_quote": "the effect of the VISPO formulations on the anagen/telogen ratio was insignificant"
+    }
+   ]
+  },
+  {
+   "id": "urinary-symptoms",
+   "claim": "Urinary Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 19,
+   "studies_min": true,
+   "studies_basis": "Placebo trials of saw palmetto on its own in the 2023 Cochrane review. At least four small trials have come out since or fell outside it.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "There are plenty of trials, and together they show a gain too small to notice. The two careful, government-funded trials of a year or more found nothing.",
+   "safety_label": null,
+   "effect_number": "About 0.9 points better than placebo on a 35-point symptom score at 3 to 6 months (range 0.1 to 1.7). People start to notice at about 3 points. No gain after a year or more.",
+   "real_life": "Most men couldn't tell it from a dummy pill. In a 72-week trial, men on placebo improved slightly more.",
+   "groups": [
+    {
+     "group": "Permixon (hexane extract)",
+     "finding": "Reviews of this one brand found about one fewer night trip every 2 to 3 nights than placebo. Cochrane compared hexane extracts with the rest and found no clear difference."
+    },
+    {
+     "group": "Higher doses",
+     "finding": "Going up to 960 mg a day, three times the usual dose, worked no better than placebo."
+    },
+    {
+     "group": "Adults without a prostate problem",
+     "finding": "A few small Japanese trials, one in women, found slightly fewer daytime trips. Night trips didn't clearly change in the one we could read in full."
+    },
+    {
+     "group": "Long-lasting pelvic pain",
+     "finding": "One 12-week trial of 221 men found less pain and fewer symptoms than placebo. An older 1-year trial found no lasting gain."
+    }
+   ],
+   "dose": "320 mg a day of extract in most trials, up to 960 mg",
+   "duration": "3 to 17 months",
+   "plain_english": "If you get up at night to pee because of your prostate, don't expect much. Across 19 trials it beat a dummy pill by less than most men can feel. See a doctor about new trouble peeing, so an infection or prostate cancer isn't missed.",
+   "sources": [
+    {
+     "pmid": "37345871",
+     "doi": "10.1002/14651858.CD001423.pub4",
+     "title": "Serenoa repens for the treatment of lower urinary tract symptoms due to benign prostatic enlargement.",
+     "first_author": "Franco JV",
+     "year": 2023,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "funding_or_coi": "Ten of the included trials were paid for by drug companies and two by government agencies.",
+     "finding_quote": "Serenoa repens results in little to no difference in urologic symptoms at short-term follow-up"
+    },
+    {
+     "pmid": "38164033",
+     "doi": "10.5534/wjmh.230222",
+     "title": "Serenoa repens for the Treatment of Lower Urinary Tract Symptoms Due to Benign Prostatic Enlargement: An Updated Cochrane Review.",
+     "first_author": "Franco JVA",
+     "year": 2024,
+     "journal": "World J Mens Health",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "funding_or_coi": "Ten of the included trials were paid for by drug companies and two by government agencies.",
+     "finding_quote": "Serenoa repens alone provides little to no benefits for men with LUTS due to benign prostatic enlargement."
+    },
+    {
+     "pmid": "34488251",
+     "doi": "10.4111/icu.20210254",
+     "title": "Serenoa repens for the treatment of lower urinary tract symptoms due to benign prostatic enlargement: A systematic review and meta-analysis.",
+     "first_author": "Trivisonno LF",
+     "year": 2021,
+     "journal": "Investig Clin Urol",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "S. repens alone may result in no clinical benefits for men with LUTS."
+    },
+    {
+     "pmid": "21954478",
+     "doi": "10.1001/jama.2011.1364",
+     "title": "Effect of increasing doses of saw palmetto extract on lower urinary tract symptoms: a randomized trial.",
+     "first_author": "Barry MJ",
+     "year": 2011,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Funded by the US National Institutes of Health.",
+     "finding_quote": "Increasing doses of a saw palmetto fruit extract did not reduce lower urinary tract symptoms more than placebo."
+    },
+    {
+     "pmid": "16467543",
+     "doi": "10.1056/NEJMoa053085",
+     "title": "Saw palmetto for benign prostatic hyperplasia.",
+     "first_author": "Bent S",
+     "year": 2006,
+     "journal": "N Engl J Med",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": "Supported by the US National Institutes of Health.",
+     "finding_quote": "In this study, saw palmetto did not improve symptoms or objective measures of benign prostatic hyperplasia."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1201/9781003760719-23",
+     "title": "Saw Palmetto",
+     "first_author": "Mahady GB",
+     "year": 2026,
+     "journal": "CRC Press (Botanical Dietary Supplements)",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "to rule out urinary tract infections or prostate cancer"
+    }
+   ],
+   "counter_evidence": "Reviews of the Permixon brand say it cuts night trips and works about as well as the drug tamsulosin, and a 354-man trial in China found a clear gain. Those head-to-head drug trials mostly had no dummy pill.",
+   "counter_sources": [
+    {
+     "pmid": "28723522",
+     "doi": "10.1016/j.euf.2016.04.002",
+     "title": "Efficacy and Safety of Hexanic Lipidosterolic Extract of Serenoa repens (Permixon) in the Treatment of Lower Urinary Tract Symptoms Due to Benign Prostatic Hyperplasia: Systematic Review and Meta-analysis of Randomized Controlled Trials.",
+     "first_author": "Novara G",
+     "year": 2016,
+     "journal": "Eur Urol Focus",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "The conclusions of the recent Cochrane meta-analysis on Serenoa repens in the treatment of LUTS/BPH apparently do not apply to Permixon."
+    },
+    {
+     "pmid": "29694707",
+     "doi": "10.1111/bju.14362",
+     "title": "Efficacy and safety of a hexanic extract of Serenoa repens (Permixon® ) for the treatment of lower urinary tract symptoms associated with benign prostatic hyperplasia (LUTS/BPH): systematic review and meta-analysis of randomised controlled trials and observational studies.",
+     "first_author": "Vela-Navarrete R",
+     "year": 2018,
+     "journal": "BJU Int",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "the HESr (Permixon) reduced nocturia and improved Q_max_ compared with placebo and had a similar efficacy to tamsulosin"
+    },
+    {
+     "pmid": "30880074",
+     "doi": "10.1016/j.urology.2019.02.030",
+     "title": "Efficacy and Safety of Serenoa repens Extract Among Patients with Benign Prostatic Hyperplasia in China: A Multicenter, Randomized, Double-blind, Placebo-controlled Trial.",
+     "first_author": "Ye Z",
+     "year": 2019,
+     "journal": "Urology",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "The Serenoa repens extract was effective, safe, well-tolerated, and clinically and statistically superior to placebo in the target LUTS/BPH population."
+    },
+    {
+     "pmid": null,
+     "doi": "10.4236/fns.2026.173021",
+     "title": "Efficacy and Safety of a Proprietary Free Fatty Acid Rich Saw Palmetto Extract (USPlus® PRO) for Lower Urinary Tract Symptoms in Males: A Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Rao A",
+     "year": 2026,
+     "journal": "Food and Nutrition Sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": "Tested a branded extract, USPlus PRO.",
+     "finding_quote": "At Week 12, a statistically significant between group difference in IPSS total score was observed (p = 0.047)."
+    },
+    {
+     "pmid": "39042923",
+     "doi": "10.1177/02601060241265389",
+     "title": "Beneficial effects of saw palmetto (Serenoa repens) fruit extract on the urinary symptoms of healthy Japanese adults with possible lower urinary tract symptoms: A randomized, double-blind, placebo-controlled study.",
+     "first_author": "Kimura M",
+     "year": 2025,
+     "journal": "Nutr Health",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "the score of symptom bother by frequent urination during the daytime hours was significantly improved"
+    },
+    {
+     "pmid": "35334848",
+     "doi": "10.3390/nu14061190",
+     "title": "Beneficial Effects of Saw Palmetto Fruit Extract on Urinary Symptoms in Japanese Female Subjects by a Multicenter, Randomized, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Yamada S",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "The daytime frequency of urination in overactive bladder symptom score (OABSS) Q1 was also significantly improved by the SPE treatment."
+    },
+    {
+     "pmid": "33452912",
+     "doi": "10.1007/s00345-020-03577-2",
+     "title": "The efficacy and safety of Serenoa repens extract for the treatment of patients with chronic prostatitis/chronic pelvic pain syndrome: a multicenter, randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Zhang K",
+     "year": 2021,
+     "journal": "World J Urol",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "Compared to the placebo, SRE led to statistically significant improvements in the NIH-CPSI total score and sub-scores."
+    },
+    {
+     "pmid": "14665895",
+     "doi": "10.1097/01.ju.0000101487.83730.80",
+     "title": "A prospective, 1-year trial using saw palmetto versus finasteride in the treatment of category III prostatitis/chronic pelvic pain syndrome.",
+     "first_author": "Kaplan SA",
+     "year": 2004,
+     "journal": "J Urol",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "CP/CPPS treated with saw palmetto had no appreciable long-term improvement."
+    }
+   ]
+  },
+  {
+   "id": "dht-levels",
+   "claim": "DHT Levels",
+   "type": "benefit",
+   "applies_to": "A blood test, not a hair result",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: placebo trials of saw palmetto on its own that measured DHT in the blood.",
+   "counted_trials": [
+    {
+     "pmid": "7805711",
+     "who": "32 healthy men aged 20 to 30, 1 week; 11 took saw palmetto (Strauch 1994)",
+     "result": "none"
+    },
+    {
+     "pmid": "38021422",
+     "who": "40 adults with pattern hair loss, enriched oil or dummy capsule, 16 weeks (Sudeep 2023)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 72,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two small trials disagree. One week of Permixon did nothing to blood DHT, while 16 weeks of an enriched oil lowered it in a trial run by the company that makes the oil.",
+   "safety_label": null,
+   "effect_number": "Permixon for a week: no change, while finasteride cut DHT by 65%. Enriched oil for 16 weeks: blood DHT fell by roughly a fifth.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Inside the prostate",
+     "finding": "Men who took Permixon for 3 months before surgery had less DHT in part of their prostate tissue than untreated men. That isn't a blood test, and there was no dummy pill."
+    }
+   ],
+   "dose": "320 mg a day, or a 400 mg enriched oil capsule",
+   "duration": "1 to 16 weeks",
+   "plain_english": "DHT is the hormone tied to pattern hair loss, and lowering it is the whole sales pitch. In people, the proof is thin. One trial saw a drop and one saw nothing, so don't count on it to act like finasteride.",
+   "sources": [
+    {
+     "pmid": "7805711",
+     "doi": "10.1159/000475388",
+     "title": "Comparison of finasteride (Proscar) and Serenoa repens (Permixon) in the inhibition of 5-alpha reductase in healthy male volunteers.",
+     "first_author": "Strauch G",
+     "year": 1994,
+     "journal": "Eur Urol",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "there was no effect of Permixon on the serum dihydrotestosterone level"
+    },
+    {
+     "pmid": "38021422",
+     "doi": "10.2147/CCID.S435795",
+     "title": "Oral and Topical Administration of a Standardized Saw Palmetto Oil Reduces Hair Fall and Improves the Hair Growth in Androgenetic Alopecia Subjects - A 16-Week Randomized, Placebo-Controlled Study.",
+     "first_author": "Sudeep HV",
+     "year": 2023,
+     "journal": "Clin Cosmet Investig Dermatol",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "The extract comes from Vidya Herbs, which employed authors of the trial.",
+     "finding_quote": "oral ingestion of VISPO resulted in a marked reduction in serum dihydrotestosterone (DHT) levels in the subjects compared to placebo"
+    },
+    {
+     "pmid": "9759701",
+     "doi": "10.1002/(sici)1097-0045(19981001)37:2<77::aid-pros3>3.0.co;2-i",
+     "title": "Effects of long-term treatment with Serenoa repens (Permixon) on the concentrations and regional distribution of androgens and epidermal growth factor in benign prostatic hyperplasia.",
+     "first_author": "Di Silverio F",
+     "year": 1998,
+     "journal": "Prostate",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "a statistically significant reduction was observed, mainly in the periurethral region of DHT"
+    }
+   ],
+   "counter_evidence": "A separate report on a 7-day trial also saw no drop with Permixon, and 2 years of Permixon left blood DHT unchanged in a study with no comparison group.",
+   "counter_sources": [
+    {
+     "pmid": "8381228",
+     "doi": "10.1002/pros.2990220107",
+     "title": "Comparison of finasteride (Proscar), a 5 alpha reductase inhibitor, and various commercial plant extracts in in vitro and in vivo 5 alpha reductase inhibition.",
+     "first_author": "Rhodes L",
+     "year": 1993,
+     "journal": "Prostate",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "in a 7 day human clinical trial, finasteride, but not Permixon or placebo, decreased serum DHT in men"
+    },
+    {
+     "pmid": "15114742",
+     "doi": null,
+     "title": "[The results of long-term permixon treatment in patients with symptoms of lower urinary tracts dysfunction due to benign prostatic hyperplasia].",
+     "first_author": "Pytel' IuA",
+     "year": 2004,
+     "journal": "Urologiia",
+     "type": "observational",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "Plasma hormones (testosterone, DHT, estradiol, LH, androstendion) did not change."
+    },
+    {
+     "pmid": "42575271",
+     "doi": "10.1016/j.phrs.2026.108377",
+     "title": "Analysis of androgen modulation by natural products.",
+     "first_author": "Sharma K",
+     "year": 2026,
+     "journal": "Pharmacol Res",
+     "type": "systematic review",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "Serenoa repens illustrates the frequent disconnect between plausible 5α-reductase inhibition and largely negative trials for benign prostatic hyperplasia"
+    }
+   ]
+  },
+  {
+   "id": "testosterone",
+   "claim": "Testosterone",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: placebo trials of saw palmetto on its own that measured testosterone in the blood.",
+   "counted_trials": [
+    {
+     "pmid": "7805711",
+     "who": "32 healthy men aged 20 to 30, 1 week; 11 took saw palmetto (Strauch 1994)",
+     "result": "none"
+    },
+    {
+     "pmid": "32620155",
+     "who": "99 men with prostate symptoms, 12 weeks: free testosterone up slightly on enriched oil, total unchanged (Sudeep 2020)",
+     "result": "split"
+    }
+   ],
+   "participants": 131,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only two placebo trials measured it. One saw no real change. The other saw a tiny rise in free testosterone but not in the total.",
+   "safety_label": null,
+   "effect_number": "Free testosterone rose 0.23 ng/dL on an enriched oil and fell 0.19 on placebo. Total testosterone showed no clear difference.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Men who took it for 2 years",
+     "finding": "Blood testosterone didn't change, though that study had no comparison group."
+    }
+   ],
+   "dose": "320 mg to 1,000 mg a day",
+   "duration": "1 to 12 weeks",
+   "plain_english": "Don't buy it to raise testosterone. The usual pitch is that it stops testosterone turning into DHT, but total testosterone didn't clearly move in either trial.",
+   "sources": [
+    {
+     "pmid": "7805711",
+     "doi": "10.1159/000475388",
+     "title": "Comparison of finasteride (Proscar) and Serenoa repens (Permixon) in the inhibition of 5-alpha reductase in healthy male volunteers.",
+     "first_author": "Strauch G",
+     "year": 1994,
+     "journal": "Eur Urol",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "the corresponding serum testosterone levels remained within the normal ranges"
+    },
+    {
+     "pmid": "32620155",
+     "doi": "10.1186/s12894-020-00648-9",
+     "title": "A double blind, placebo-controlled randomized comparative study on the efficacy of phytosterol-enriched and conventional saw palmetto oil in mitigating benign prostate hyperplasia and androgen deficiency.",
+     "first_author": "Sudeep HV",
+     "year": 2020,
+     "journal": "BMC Urol",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "The extract comes from Vidya Herbs, which employed authors of the trial.",
+     "finding_quote": "serum free testosterone level of subjects treated with enriched saw palmetto oil as compared to placebo"
+    }
+   ],
+   "counter_evidence": "The trial that saw free testosterone rise tested the maker's own enriched oil. Two years on Permixon changed nothing in the blood.",
+   "counter_sources": [
+    {
+     "pmid": "15114742",
+     "doi": null,
+     "title": "[The results of long-term permixon treatment in patients with symptoms of lower urinary tracts dysfunction due to benign prostatic hyperplasia].",
+     "first_author": "Pytel' IuA",
+     "year": 2004,
+     "journal": "Urologiia",
+     "type": "observational",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "Plasma hormones (testosterone, DHT, estradiol, LH, androstendion) did not change."
+    }
+   ]
+  },
+  {
+   "id": "erectile-function",
+   "claim": "Erectile Function",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Counted by hand: placebo trials of saw palmetto on its own that scored erections or sexual function.",
+   "counted_trials": [
+    {
+     "pmid": "21954478",
+     "who": "369 men, up to 960 mg, 72 weeks (Barry 2011)",
+     "result": "none"
+    },
+    {
+     "pmid": "16467543",
+     "who": "225 men, 1 year (Bent 2006) (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "12887481",
+     "who": "100 men, 12 weeks (Willetts 2003)",
+     "result": "none"
+    },
+    {
+     "pmid": "11744467",
+     "who": "85 men, 6 months (Gerber 2001)",
+     "result": "none"
+    },
+    {
+     "pmid": "33452912",
+     "who": "221 men with pelvic pain, 12 weeks (Zhang 2021)",
+     "result": "none"
+    },
+    {
+     "pmid": "30880074",
+     "who": "354 men, 24 weeks (Ye 2019)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "80 men, 12 weeks (Rao 2026, DOI 10.4236/fns.2026.173021)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 1434,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Five of seven placebo trials found no change, including the longest one. A 2026 review that pooled six trials found no clear effect either way.",
+   "safety_label": null,
+   "effect_number": "On a 30-point erection score, men on saw palmetto slipped 0.5 points and men on placebo 1.1 over 72 weeks. No real difference.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Men worried about side effects",
+     "finding": "Trials didn't find it hurting erections on average. A few people have reported lasting sexual problems after taking it, covered under Safety."
+    },
+    {
+     "group": "Compared with finasteride",
+     "finding": "In a 6-month trial of 1,098 men, fewer men on Permixon complained of low sex drive or impotence than on finasteride."
+    }
+   ],
+   "dose": "320 mg a day in most trials, up to 960 mg",
+   "duration": "3 to 17 months",
+   "plain_english": "It won't fix erections. Most trials found men on saw palmetto did the same as men on a dummy pill. The upside is that they didn't do worse either.",
+   "sources": [
+    {
+     "pmid": "42751554",
+     "doi": "10.1093/sexmed/qfag088",
+     "title": "Effects of Serenoa repens extract on sexual function in patients with benign prostatic hyperplasia: a systematic review and meta-analysis.",
+     "first_author": "Dong C",
+     "year": 2026,
+     "journal": "Sex Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "Current evidence does not support a clinically meaningful benefit of S. repens extract over placebo for improving sexual function or quality of life in men with BPH."
+    },
+    {
+     "pmid": "21954478",
+     "doi": "10.1001/jama.2011.1364",
+     "title": "Effect of increasing doses of saw palmetto extract on lower urinary tract symptoms: a randomized trial.",
+     "first_author": "Barry MJ",
+     "year": 2011,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Funded by the US National Institutes of Health.",
+     "finding_quote": "Saw palmetto extract was no more effective than placebo for any secondary outcome."
+    },
+    {
+     "pmid": "12887481",
+     "doi": "10.1046/j.1464-410x.2003.04316.x",
+     "title": "Serenoa repens extract for benign prostate hyperplasia: a randomized controlled trial.",
+     "first_author": "Willetts KE",
+     "year": 2003,
+     "journal": "BJU Int",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "There was no significant difference between the treatments over the 12 weeks of the study in the IPSS, peak urinary flow rate or for the IIEF questionnaire."
+    },
+    {
+     "pmid": "11744467",
+     "doi": "10.1016/s0090-4295(01)01442-x",
+     "title": "Randomized, double-blind, placebo-controlled trial of saw palmetto in men with lower urinary tract symptoms.",
+     "first_author": "Gerber GS",
+     "year": 2001,
+     "journal": "Urology",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "No change occurred in the sexual function questionnaire results in either group."
+    },
+    {
+     "pmid": "8876706",
+     "doi": "10.1002/(SICI)1097-0045(199610)29:4<231::AID-PROS4>3.0.CO;2-E",
+     "title": "Comparison of phytotherapy (Permixon) with finasteride in the treatment of benign prostate hyperplasia: a randomized international study of 1,098 patients.",
+     "first_author": "Carraro JC",
+     "year": 1996,
+     "journal": "Prostate",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "Permixon fared better than finasteride in a sexual function questionnaire and gave rise to less complaints of decreased libido and impotence."
+    }
+   ],
+   "counter_evidence": "A 24-week trial of 354 men in China and a 12-week trial of a branded extract both found better sexual function scores than placebo.",
+   "counter_sources": [
+    {
+     "pmid": "30880074",
+     "doi": "10.1016/j.urology.2019.02.030",
+     "title": "Efficacy and Safety of Serenoa repens Extract Among Patients with Benign Prostatic Hyperplasia in China: A Multicenter, Randomized, Double-blind, Placebo-controlled Trial.",
+     "first_author": "Ye Z",
+     "year": 2019,
+     "journal": "Urology",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "International Index of Erectile Function score were observed in the Serenoa repens extract group compared with those in the placebo group"
+    },
+    {
+     "pmid": null,
+     "doi": "10.4236/fns.2026.173021",
+     "title": "Efficacy and Safety of a Proprietary Free Fatty Acid Rich Saw Palmetto Extract (USPlus® PRO) for Lower Urinary Tract Symptoms in Males: A Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Rao A",
+     "year": 2026,
+     "journal": "Food and Nutrition Sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": "Tested a branded extract, USPlus PRO.",
+     "finding_quote": "BSFI total scores (p = 0.041), and erection domain scores (p = 0.039)"
+    }
+   ]
+  },
+  {
+   "id": "bleeding",
+   "claim": "Bleeding",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 3,
+   "studies_basis": "Counted by hand: trials that measured bleeding in prostate surgery after men took saw palmetto or nothing. The caution comes from reports of single patients.",
+   "counted_trials": [
+    {
+     "pmid": "19921983",
+     "who": "48 men, 5 weeks before surgery, same blood loss (Tuncel 2009)",
+     "result": "none"
+    },
+    {
+     "pmid": "15195032",
+     "who": "108 men, 8 weeks before surgery, less blood loss (Pecoraro 2004)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20940691",
+     "who": "144 men, 2 months before surgery, fewer transfusions (Anceschi 2010)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 300,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Three surgery trials found no extra bleeding, but none used a dummy pill. Against that are a few reports of serious bleeding, and a US side effect database where bleeding was reported more often in people also on aspirin.",
+   "safety_label": "Rare bleeding reports",
+   "effect_number": "In a US database of 634 reports, the odds that bleeding was reported were about 2.3 times higher with aspirin and 3.9 times higher at 75 or older. That can't show cause.",
+   "real_life": "One man bled badly during an operation. His clotting test was off, then went back to normal a few days after he stopped the herb.",
+   "groups": [
+    {
+     "group": "Before surgery",
+     "finding": "Tell your surgeon. One review says to stop any supplement you don't need 2 weeks before."
+    },
+    {
+     "group": "People on aspirin or blood thinners",
+     "finding": "Ask your doctor first, above all if you're 75 or older."
+    },
+    {
+     "group": "Healthy adults",
+     "finding": "Two weeks of saw palmetto didn't change how blood cells clot in 10 volunteers."
+    }
+   ],
+   "dose": "160 to 320 mg a day in the trials",
+   "duration": "5 to 8 weeks",
+   "plain_english": "Trials don't show that it thins your blood, but a few people have bled badly while taking it. Stop it 2 weeks before any surgery, and check with your doctor if you take aspirin or a blood thinner. Blood in your urine always needs a doctor.",
+   "sources": [
+    {
+     "pmid": "11489067",
+     "doi": "10.1046/j.1365-2796.2001.00851.x",
+     "title": "Intraoperative haemorrhage associated with the use of extract of Saw Palmetto herb: a case report and review of literature.",
+     "first_author": "Cheema P",
+     "year": 2001,
+     "journal": "J Intern Med",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "His bleeding time which was prolonged, normalized few days after he stopped the herb."
+    },
+    {
+     "pmid": "20120986",
+     "doi": null,
+     "title": "Coagulopathy induced by saw palmetto: a case report.",
+     "first_author": "Villanueva S",
+     "year": 2009,
+     "journal": "Bol Asoc Med P R",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "We present a case of hematuria and coagulopathy in a patient who was using saw palmetto."
+    },
+    {
+     "pmid": "42480876",
+     "doi": "10.1016/j.jep.2026.122221",
+     "title": "Post-marketing safety profile and potential aspirin interaction of Serenoa repens extract: A real-world study using FAERS and network toxicology.",
+     "first_author": "Guo B",
+     "year": 2027,
+     "journal": "J Ethnopharmacol",
+     "type": "observational",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "age ≥75 and concomitant aspirin were associated with significantly elevated reporting odds for haemorrhage (OR 3.89; 2.28)"
+    },
+    {
+     "pmid": "19921983",
+     "doi": "10.3109/00365590903164498",
+     "title": "Effects of short-term dutasteride and Serenoa repens on perioperative bleeding and microvessel density in patients undergoing transurethral resection of the prostate.",
+     "first_author": "Tuncel A",
+     "year": 2009,
+     "journal": "Scand J Urol Nephrol",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "Dutasteride and S. repens therapies were not superior to control in terms of the decrease in total blood loss during TURP."
+    },
+    {
+     "pmid": "15195032",
+     "doi": null,
+     "title": "[Efficacy of pretreatment with Serenoa repens on bleeding associated with transurethral resection of prostate].",
+     "first_author": "Pecoraro S",
+     "year": 2004,
+     "journal": "Minerva Urol Nefrol",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "In the pretreated group the perioperative bleeding was significantly lower than in the control one (respectively 124 vs 287 ml)"
+    },
+    {
+     "pmid": "20940691",
+     "doi": null,
+     "title": "Serenoa repens (Permixon®) reduces intra- and postoperative complications of surgical treatments of benign prostatic hyperplasia.",
+     "first_author": "Anceschi R",
+     "year": 2010,
+     "journal": "Minerva Urol Nefrol",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "transfusion needs were remarkably lower (0% in G1vs. 38.33% in G2; P<0.001)"
+    },
+    {
+     "pmid": "36304597",
+     "doi": "10.1080/08998280.2022.2121575",
+     "title": "Dietary supplements and bleeding.",
+     "first_author": "Hatfield J",
+     "year": 2022,
+     "journal": "Proc (Bayl Univ Med Cent)",
+     "type": "systematic review",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "is best to discontinue nonessential supplement use 2 weeks prior to surgery"
+    }
+   ],
+   "counter_evidence": "A 2022 review lists saw palmetto among supplements not linked to bleeding, and a test in 10 volunteers found no effect on clotting cells.",
+   "counter_sources": [
+    {
+     "pmid": "36304597",
+     "doi": "10.1080/08998280.2022.2121575",
+     "title": "Dietary supplements and bleeding.",
+     "first_author": "Hatfield J",
+     "year": 2022,
+     "journal": "Proc (Bayl Univ Med Cent)",
+     "type": "systematic review",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "Fish oil, ginseng, and saw palmetto are not associated with bleeding."
+    },
+    {
+     "pmid": "18090773",
+     "doi": "10.1097/01.prs.0000295972.18570.0b",
+     "title": "The effect of herbal medicines on platelet function: an in vivo experiment and review of the literature.",
+     "first_author": "Beckert BW",
+     "year": 2007,
+     "journal": "Plast Reconstr Surg",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "In vivo platelet function was not affected by the administration of any herbal agent and was markedly inhibited with the administration of aspirin."
+    }
+   ]
+  },
+  {
+   "id": "liver-injury",
+   "claim": "Liver Injury",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 2,
+   "studies_basis": "Counted by hand: long placebo trials that ran blood tests and tracked side effects. The caution comes from reports of single patients.",
+   "counted_trials": [
+    {
+     "pmid": "23063633",
+     "who": "369 men, up to 960 mg, 18 months (Avins 2013)",
+     "result": "none"
+    },
+    {
+     "pmid": "18534327",
+     "who": "225 men, 320 mg, 1 year (Avins 2008)",
+     "result": "none"
+    }
+   ],
+   "participants": 594,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Two long trials found no sign of harm in blood tests. But there are a few published cases of liver injury, and in one the trouble came back when the man restarted.",
+   "safety_label": "Rare liver injury reports",
+   "effect_number": "No meaningful difference in blood tests in 594 men over 12 to 18 months. The harm is known from single cases.",
+   "real_life": "A 55-year-old man had an inflamed liver and pancreas that cleared when he stopped and came back when he took saw palmetto again.",
+   "groups": [
+    {
+     "group": "Warning signs",
+     "finding": "Yellow skin or eyes, itching or pale stools. Stop taking it and see a doctor right away."
+    },
+    {
+     "group": "Bad pain high in the belly",
+     "finding": "Three men got a suddenly inflamed pancreas while taking it. If you get this pain with nausea or vomiting, get medical help fast."
+    }
+   ],
+   "dose": "320 to 960 mg a day in the trials",
+   "duration": "12 to 18 months in the trials; one liver case came after about 4 months",
+   "plain_english": "Liver trouble looks very rare, and long trials didn't see it. It has still happened to a few people, so stop if your skin or eyes turn yellow, you itch all over or your stools go pale, and get checked.",
+   "sources": [
+    {
+     "pmid": "42812739",
+     "doi": "10.7759/cureus.115418",
+     "title": "A Case of Drug-Induced Liver Injury Associated With Saw Palmetto.",
+     "first_author": "Jayasree Rajendran R",
+     "year": 2026,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "This case highlights SP as a rare but important suspected cause of cholestatic DILI."
+    },
+    {
+     "pmid": "16800417",
+     "doi": "10.1097/01.smj.0000215642.76198.44",
+     "title": "Saw palmetto-induced pancreatitis.",
+     "first_author": "Jibrin I",
+     "year": 2006,
+     "journal": "South Med J",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "Simultaneous and sustained response of hepatitis and pancreatitis to Saw palmetto abstinence with reoccurrence on reinstitution strongly favors drug effect."
+    },
+    {
+     "pmid": "18534327",
+     "doi": "10.1016/j.ctim.2007.10.005",
+     "title": "A detailed safety assessment of a saw palmetto extract.",
+     "first_author": "Avins AL",
+     "year": 2008,
+     "journal": "Complement Ther Med",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "these data do not rule out potential rare adverse effects associated with the use of saw palmetto"
+    },
+    {
+     "pmid": "23063633",
+     "doi": "10.1016/j.juro.2012.10.002",
+     "title": "Safety and toxicity of saw palmetto in the CAMUS trial.",
+     "first_author": "Avins AL",
+     "year": 2013,
+     "journal": "J Urol",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "From the CAMUS trial, funded by the US National Institutes of Health.",
+     "finding_quote": "there were no significant intergroup differences in laboratory test abnormalities"
+    },
+    {
+     "pmid": "20531057",
+     "doi": "10.1097/SMJ.0b013e3181e1e3ee",
+     "title": "A possible case of saw palmetto-induced pancreatitis.",
+     "first_author": "Wargo KA",
+     "year": 2010,
+     "journal": "South Med J",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "The most likely cause of pancreatitis in this case was saw palmetto."
+    },
+    {
+     "pmid": "21867545",
+     "doi": "10.1186/1752-1947-5-414",
+     "title": "Acute pancreatitis with saw palmetto use: a case report.",
+     "first_author": "Bruminhent J",
+     "year": 2011,
+     "journal": "J Med Case Rep",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "a relationship between saw palmetto and the onset of acute pancreatitis is plausible"
+    },
+    {
+     "pmid": "42480876",
+     "doi": "10.1016/j.jep.2026.122221",
+     "title": "Post-marketing safety profile and potential aspirin interaction of Serenoa repens extract: A real-world study using FAERS and network toxicology.",
+     "first_author": "Guo B",
+     "year": 2027,
+     "journal": "J Ethnopharmacol",
+     "type": "observational",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "hepatobiliary and blood/lymphatic disorders emerged as significant signals"
+    }
+   ],
+   "counter_evidence": "The 18-month trial, which went up to three times the usual dose, found no evidence of toxicity.",
+   "counter_sources": [
+    {
+     "pmid": "23063633",
+     "doi": "10.1016/j.juro.2012.10.002",
+     "title": "Safety and toxicity of saw palmetto in the CAMUS trial.",
+     "first_author": "Avins AL",
+     "year": 2013,
+     "journal": "J Urol",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "From the CAMUS trial, funded by the US National Institutes of Health.",
+     "finding_quote": "The saw palmetto extract used in the CAMUS trial showed no evidence of toxicity at doses up to 3 times the usual clinical dose during an 18-month period."
+    }
+   ]
+  },
+  {
+   "id": "blood-test-errors",
+   "claim": "Blood Test Errors",
+   "type": "safety",
+   "applies_to": "PSA, the prostate blood test",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: placebo trials of saw palmetto on its own that reported PSA results.",
+   "counted_trials": [
+    {
+     "pmid": "23253958",
+     "who": "369 men, up to 960 mg, 72 weeks (Andriole 2013)",
+     "result": "none"
+    },
+    {
+     "pmid": "16467543",
+     "who": "225 men, 320 mg, 1 year (Bent 2006)",
+     "result": "none"
+    },
+    {
+     "pmid": "32620155",
+     "who": "99 men, 12 weeks: tiny drop on enriched oil (Sudeep 2020)",
+     "result": "split"
+    }
+   ],
+   "participants": 693,
+   "consistency": "moderate",
+   "quality": "good",
+   "grade": "Likely Safe",
+   "grade_override": null,
+   "grade_reason": "The two longest trials found PSA moved the same on saw palmetto and placebo, even at triple the usual dose. A small trial of an enriched oil saw a tiny drop.",
+   "safety_label": "Doesn't hide PSA results",
+   "effect_number": "PSA rose 0.23 on saw palmetto and 0.16 on placebo (ng/mL) over 72 weeks. No clear difference.",
+   "real_life": "Your doctor doesn't need to adjust your PSA number for saw palmetto. Finasteride is different: it cut PSA by 41% in one trial.",
+   "groups": [
+    {
+     "group": "Men on finasteride too",
+     "finding": "Finasteride lowers PSA by itself, so make sure your doctor knows about it."
+    }
+   ],
+   "dose": "320 to 960 mg a day",
+   "duration": "12 to 72 weeks",
+   "plain_english": "PSA is the blood test used to check for prostate problems, including cancer. Saw palmetto doesn't seem to hide a high result. Tell your doctor you take it anyway.",
+   "sources": [
+    {
+     "pmid": "23253958",
+     "doi": "10.1016/j.juro.2012.09.037",
+     "title": "The effect of increasing doses of saw palmetto fruit extract on serum prostate specific antigen: analysis of the CAMUS randomized trial.",
+     "first_author": "Andriole GL",
+     "year": 2013,
+     "journal": "J Urol",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "From the CAMUS trial, funded by the US National Institutes of Health.",
+     "finding_quote": "Saw palmetto extract does not affect serum prostate specific antigen more than placebo, even at relatively high doses."
+    },
+    {
+     "pmid": "16467543",
+     "doi": "10.1056/NEJMoa053085",
+     "title": "Saw palmetto for benign prostatic hyperplasia.",
+     "first_author": "Bent S",
+     "year": 2006,
+     "journal": "N Engl J Med",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": "Supported by the US National Institutes of Health.",
+     "finding_quote": "quality of life, or serum prostate-specific antigen levels during the one-year study"
+    },
+    {
+     "pmid": "8876706",
+     "doi": "10.1002/(SICI)1097-0045(199610)29:4<231::AID-PROS4>3.0.CO;2-E",
+     "title": "Comparison of phytotherapy (Permixon) with finasteride in the treatment of benign prostate hyperplasia: a randomized international study of 1,098 patients.",
+     "first_author": "Carraro JC",
+     "year": 1996,
+     "journal": "Prostate",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "Finasteride markedly decreased prostate volume (-18%) and serum PSA levels (-41%)"
+    }
+   ],
+   "counter_evidence": "In one 12-week trial, PSA fell slightly on an enriched oil (by 0.07) and rose on placebo (by 0.18).",
+   "counter_sources": [
+    {
+     "pmid": "32620155",
+     "doi": "10.1186/s12894-020-00648-9",
+     "title": "A double blind, placebo-controlled randomized comparative study on the efficacy of phytosterol-enriched and conventional saw palmetto oil in mitigating benign prostate hyperplasia and androgen deficiency.",
+     "first_author": "Sudeep HV",
+     "year": 2020,
+     "journal": "BMC Urol",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "The extract comes from Vidya Herbs, which employed authors of the trial.",
+     "finding_quote": "PSA (p < 0.01) and 5α-reductase from baseline to end of 12-week treatment as compared to placebo"
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "320 mg a day of an extract that is 70% to 95% fatty acids, in one dose or split into two. The best hair trial used 160 mg. Taking more hasn't worked better.",
+  "timing": "Any time of day. For hair, trials ran 4 to 6 months, so if you see nothing by then, stop.",
+  "with_food": "We found no trial comparing it with and without food. Nausea and stomach pain are among the common complaints, so stop if it upsets your stomach.",
+  "sources": [
+   {
+    "pmid": null,
+    "doi": "10.1201/9781003760719-23",
+    "title": "Saw Palmetto",
+    "first_author": "Mahady GB",
+    "year": 2026,
+    "journal": "CRC Press (Botanical Dietary Supplements)",
+    "type": "other",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "is 320 mg per day, either 160 mg twice daily or 320 mg in a single dose"
+   },
+   {
+    "pmid": "41652806",
+    "doi": "10.1111/jocd.70717",
+    "title": "The Safety and Efficacy of a Novel Saw Palmetto (Serenoa repens) Extract for Promoting Hair Growth in Adults With Self-Perceived Thinning Hair: 180-Day Results",
+    "first_author": "Ablon G",
+    "year": 2026,
+    "journal": "J Cosmet Dermatol",
+    "type": "RCT",
+    "read": "full_text",
+    "funding_or_coi": "Tested a branded extract sold by Valensa International. The author declared no conflict of interest.",
+    "finding_quote": "Mean (SD) change in baseline total terminal hair count was +18.6 (29.6) with active vs. -10.1 (30.5) with placebo"
+   },
+   {
+    "pmid": "21954478",
+    "doi": "10.1001/jama.2011.1364",
+    "title": "Effect of increasing doses of saw palmetto extract on lower urinary tract symptoms: a randomized trial.",
+    "first_author": "Barry MJ",
+    "year": 2011,
+    "journal": "JAMA",
+    "type": "RCT",
+    "read": "full_text",
+    "funding_or_coi": "Funded by the US National Institutes of Health.",
+    "finding_quote": "Increasing doses of a saw palmetto fruit extract did not reduce lower urinary tract symptoms more than placebo."
+   },
+   {
+    "pmid": "19591529",
+    "doi": "10.2165/00002018-200932080-00003",
+    "title": "Serenoa repens (saw palmetto): a systematic review of adverse events.",
+    "first_author": "Agbabiaka TB",
+    "year": 2009,
+    "journal": "Drug Saf",
+    "type": "systematic review",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "The majority of adverse events are mild, infrequent and reversible, and include abdominal pain, diarrhoea, nausea and fatigue, headache, decreased libido and rhinitis."
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Hexane extract (Permixon)",
+   "what_we_know": "The brand with the most prostate research, and saw palmetto extract is sold as a medicine in Europe. Reviews of it look better than reviews of saw palmetto overall, but Cochrane found no clear difference between hexane extracts and the rest.",
+   "sources": [
+    {
+     "pmid": "28723522",
+     "doi": "10.1016/j.euf.2016.04.002",
+     "title": "Efficacy and Safety of Hexanic Lipidosterolic Extract of Serenoa repens (Permixon) in the Treatment of Lower Urinary Tract Symptoms Due to Benign Prostatic Hyperplasia: Systematic Review and Meta-analysis of Randomized Controlled Trials.",
+     "first_author": "Novara G",
+     "year": 2016,
+     "journal": "Eur Urol Focus",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "The conclusions of the recent Cochrane meta-analysis on Serenoa repens in the treatment of LUTS/BPH apparently do not apply to Permixon."
+    },
+    {
+     "pmid": "29694707",
+     "doi": "10.1111/bju.14362",
+     "title": "Efficacy and safety of a hexanic extract of Serenoa repens (Permixon® ) for the treatment of lower urinary tract symptoms associated with benign prostatic hyperplasia (LUTS/BPH): systematic review and meta-analysis of randomised controlled trials and observational studies.",
+     "first_author": "Vela-Navarrete R",
+     "year": 2018,
+     "journal": "BJU Int",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "the HESr (Permixon) reduced nocturia and improved Q_max_ compared with placebo and had a similar efficacy to tamsulosin"
+    },
+    {
+     "pmid": "31807332",
+     "doi": "10.1007/s10068-019-00605-9",
+     "title": "Use of saw palmetto (Serenoa repens) extract for benign prostatic hyperplasia.",
+     "first_author": "Kwon Y",
+     "year": 2019,
+     "journal": "Food Sci Biotechnol",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "A hexane extract (free fatty acids, > 80%) provided more consistent results."
+    },
+    {
+     "pmid": "37345871",
+     "doi": "10.1002/14651858.CD001423.pub4",
+     "title": "Serenoa repens for the treatment of lower urinary tract symptoms due to benign prostatic enlargement.",
+     "first_author": "Franco JV",
+     "year": 2023,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "funding_or_coi": "Ten of the included trials were paid for by drug companies and two by government agencies.",
+     "finding_quote": "Serenoa repens results in little to no difference in urologic symptoms at short-term follow-up"
+    },
+    {
+     "pmid": "32884683",
+     "doi": "10.1002/fsn3.1654",
+     "title": "Effects of saw palmetto fruit extract intake on improving urination issues in Japanese men: A randomized, double-blind, parallel-group, placebo-controlled study.",
+     "first_author": "Ishii I",
+     "year": 2020,
+     "journal": "Food Sci Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Sponsored by companies that make the extract.",
+     "finding_quote": "is approved as a drug to treat lower urinary tract symptoms (LUTS) in men with mild-to-moderate benign prostatic hypertrophy (BPH) in Europe"
+    }
+   ]
+  },
+  {
+   "form": "Other oily extracts",
+   "what_we_know": "Extracts made without hexane, usually with alcohol or carbon dioxide. The big government-funded trials used extracts like these and found nothing for the prostate. Look for a label that says how much is fatty acids.",
+   "sources": [
+    {
+     "pmid": "21954478",
+     "doi": "10.1001/jama.2011.1364",
+     "title": "Effect of increasing doses of saw palmetto extract on lower urinary tract symptoms: a randomized trial.",
+     "first_author": "Barry MJ",
+     "year": 2011,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Funded by the US National Institutes of Health.",
+     "finding_quote": "Increasing doses of a saw palmetto fruit extract did not reduce lower urinary tract symptoms more than placebo."
+    },
+    {
+     "pmid": "16467543",
+     "doi": "10.1056/NEJMoa053085",
+     "title": "Saw palmetto for benign prostatic hyperplasia.",
+     "first_author": "Bent S",
+     "year": 2006,
+     "journal": "N Engl J Med",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": "Supported by the US National Institutes of Health.",
+     "finding_quote": "In this study, saw palmetto did not improve symptoms or objective measures of benign prostatic hyperplasia."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1201/9781003760719-23",
+     "title": "Saw Palmetto",
+     "first_author": "Mahady GB",
+     "year": 2026,
+     "journal": "CRC Press (Botanical Dietary Supplements)",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "standardized to contain 70-95% free fatty acids, esters and sterols"
+    }
+   ]
+  },
+  {
+   "form": "Oil enriched with beta-sitosterol (VISPO)",
+   "what_we_know": "Saw palmetto oil with 2% to 3% beta-sitosterol, a plant fat. It did well for hair and prostate symptoms in small trials, all from the company that makes it.",
+   "sources": [
+    {
+     "pmid": "38021422",
+     "doi": "10.2147/CCID.S435795",
+     "title": "Oral and Topical Administration of a Standardized Saw Palmetto Oil Reduces Hair Fall and Improves the Hair Growth in Androgenetic Alopecia Subjects - A 16-Week Randomized, Placebo-Controlled Study.",
+     "first_author": "Sudeep HV",
+     "year": 2023,
+     "journal": "Clin Cosmet Investig Dermatol",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "The extract comes from Vidya Herbs, which employed authors of the trial.",
+     "finding_quote": "a standardized saw palmetto oil (2-3% β-sitosterol), in subjects with mild-to-moderate AGA"
+    },
+    {
+     "pmid": "32620155",
+     "doi": "10.1186/s12894-020-00648-9",
+     "title": "A double blind, placebo-controlled randomized comparative study on the efficacy of phytosterol-enriched and conventional saw palmetto oil in mitigating benign prostate hyperplasia and androgen deficiency.",
+     "first_author": "Sudeep HV",
+     "year": 2020,
+     "journal": "BMC Urol",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "The extract comes from Vidya Herbs, which employed authors of the trial.",
+     "finding_quote": "efficacy of β-sitosterol enriched saw palmetto oil superior to conventional oil"
+    }
+   ]
+  },
+  {
+   "form": "Hair and prostate blends",
+   "what_we_know": "If a blend works, you can't tell which ingredient did it. An early hair trial everyone quotes used a blend, and it rests on 10 men taking it, 6 of whom looked better.",
+   "sources": [
+    {
+     "pmid": "12006122",
+     "doi": "10.1089/acm.2002.8.143",
+     "title": "A randomized, double-blind, placebo-controlled trial to determine the effectiveness of botanically derived inhibitors of 5-alpha-reductase in the treatment of androgenetic alopecia.",
+     "first_author": "Prager N",
+     "year": 2002,
+     "journal": "J Altern Complement Med",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "60% of (6/10) study subjects dosed with the active study formulation were rated as improved at the final visit"
+    }
+   ]
+  },
+  {
+   "form": "Scalp serums",
+   "what_we_know": "One small placebo trial found more hair after 16 weeks. A second study of 50 men saw gains too, but had nothing to compare them with.",
+   "sources": [
+    {
+     "pmid": "38021422",
+     "doi": "10.2147/CCID.S435795",
+     "title": "Oral and Topical Administration of a Standardized Saw Palmetto Oil Reduces Hair Fall and Improves the Hair Growth in Androgenetic Alopecia Subjects - A 16-Week Randomized, Placebo-Controlled Study.",
+     "first_author": "Sudeep HV",
+     "year": 2023,
+     "journal": "Clin Cosmet Investig Dermatol",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "The extract comes from Vidya Herbs, which employed authors of the trial.",
+     "finding_quote": "Hair density increased by 5.17% and 7.61% in the oral and topical VISPO groups, respectively"
+    },
+    {
+     "pmid": "26010505",
+     "doi": "10.1111/ajd.12352",
+     "title": "Treatment of male androgenetic alopecia with topical products containing Serenoa repens extract.",
+     "first_author": "Wessagowit V",
+     "year": 2016,
+     "journal": "Australas J Dermatol",
+     "type": "observational",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "prospective, open, within-subject comparison limited to 24 weeks using no placebo controls"
+    }
+   ]
+  },
+  {
+   "form": "Fakes",
+   "what_we_know": "Saw palmetto oil is expensive, and some of it is swapped for cheaper fat. One lab tested 9 store-bought extracts and none matched the real thing. Pick a brand with outside testing.",
+   "sources": [
+    {
+     "pmid": "30372936",
+     "doi": "10.1016/j.foodchem.2018.08.093",
+     "title": "The use of stable isotope ratio analysis to characterise saw palmetto (Serenoa Repens) extract.",
+     "first_author": "Perini M",
+     "year": 2019,
+     "journal": "Food Chem",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "The isotopic values of all the commercial SPEs were out of these ranges and more similar to those of meat fat and pure fatty acids."
+    },
+    {
+     "pmid": "29689331",
+     "doi": "10.1016/j.fitote.2018.04.011",
+     "title": "Combined use of isotopic fingerprint and metabolomics analysis for the authentication of saw palmetto (Serenoa repens) extracts.",
+     "first_author": "Perini M",
+     "year": 2018,
+     "journal": "Fitoterapia",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "the presence of fatty acids of animal origin turned out to be widespread in commercial samples of saw palmetto oil"
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "No official limit that we found. The highest dose tested for long was 960 mg a day, for the last 24 weeks of a 72-week trial, with no more side effects than placebo.",
+  "side_effects": "Usually mild: stomach pain, diarrhea, nausea, tiredness, headache, a runny nose or a lower sex drive. Trials found these about as often on a dummy pill. Rarely, people have had liver injury, an inflamed pancreas or serious bleeding. Doctors in Italy also described people with sexual and mood problems that lasted years after taking it. They came from an online forum, so this can't show how common it is or prove the cause. Stop and see a doctor if your sex drive, erections or mood change.",
+  "interactions": "Aspirin and blood thinners: ask your doctor first, because serious bleeding has been reported. Cyclosporine (a transplant drug): don't mix them. Finasteride: people who took both and had lasting sexual or mood problems tended to have worse ones. With most other medicines, a problem looks unlikely.",
+  "talk_to_clinician_first": "Skip it if you're pregnant, trying to get pregnant or breastfeeding, because it may act on hormones. Don't give it to children: two girls, aged 10 and 11, got hot flashes while taking it. Ask first if you've had liver or pancreas trouble, have a bleeding problem or have surgery coming up. If you have trouble peeing, get it checked before you try this.",
+  "sources": [
+   {
+    "pmid": "23063633",
+    "doi": "10.1016/j.juro.2012.10.002",
+    "title": "Safety and toxicity of saw palmetto in the CAMUS trial.",
+    "first_author": "Avins AL",
+    "year": 2013,
+    "journal": "J Urol",
+    "type": "RCT",
+    "read": "full_text",
+    "funding_or_coi": "From the CAMUS trial, funded by the US National Institutes of Health.",
+    "finding_quote": "The saw palmetto extract used in the CAMUS trial showed no evidence of toxicity at doses up to 3 times the usual clinical dose during an 18-month period."
+   },
+   {
+    "pmid": "19591529",
+    "doi": "10.2165/00002018-200932080-00003",
+    "title": "Serenoa repens (saw palmetto): a systematic review of adverse events.",
+    "first_author": "Agbabiaka TB",
+    "year": 2009,
+    "journal": "Drug Saf",
+    "type": "systematic review",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "The majority of adverse events are mild, infrequent and reversible, and include abdominal pain, diarrhoea, nausea and fatigue, headache, decreased libido and rhinitis."
+   },
+   {
+    "pmid": "41507085",
+    "doi": "10.1002/bcp.70442",
+    "title": "Can we identify a post-Serenoa syndrome (PSS)? A case series on sexual and psychiatric side effects of Serenoa repens.",
+    "first_author": "Firenzuoli F",
+    "year": 2026,
+    "journal": "Br J Clin Pharmacol",
+    "type": "observational",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "Symptoms were severe and persistent (mean duration 4.7 years), with complete remission in only three patients."
+   },
+   {
+    "pmid": "41507085",
+    "doi": "10.1002/bcp.70442",
+    "title": "Can we identify a post-Serenoa syndrome (PSS)? A case series on sexual and psychiatric side effects of Serenoa repens.",
+    "first_author": "Firenzuoli F",
+    "year": 2026,
+    "journal": "Br J Clin Pharmacol",
+    "type": "observational",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "combined therapies (e.g., S. repens plus finasteride) were associated with increased severity and persistence"
+   },
+   {
+    "pmid": "16800417",
+    "doi": "10.1097/01.smj.0000215642.76198.44",
+    "title": "Saw palmetto-induced pancreatitis.",
+    "first_author": "Jibrin I",
+    "year": 2006,
+    "journal": "South Med J",
+    "type": "other",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "responded clinically and biochemically to withdrawal of Saw palmetto"
+   },
+   {
+    "pmid": "11489067",
+    "doi": "10.1046/j.1365-2796.2001.00851.x",
+    "title": "Intraoperative haemorrhage associated with the use of extract of Saw Palmetto herb: a case report and review of literature.",
+    "first_author": "Cheema P",
+    "year": 2001,
+    "journal": "J Intern Med",
+    "type": "other",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "We report a case of severe intraoperative haemorrhage in a patient who was taking the herb Saw Palmetto."
+   },
+   {
+    "pmid": "42480876",
+    "doi": "10.1016/j.jep.2026.122221",
+    "title": "Post-marketing safety profile and potential aspirin interaction of Serenoa repens extract: A real-world study using FAERS and network toxicology.",
+    "first_author": "Guo B",
+    "year": 2027,
+    "journal": "J Ethnopharmacol",
+    "type": "observational",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "concurrent use in high-risk populations requires careful monitoring"
+   },
+   {
+    "pmid": "24527031",
+    "doi": "10.1155/2014/145325",
+    "title": "Cyclosporine and herbal supplement interactions.",
+    "first_author": "Colombo D",
+    "year": 2014,
+    "journal": "J Toxicol",
+    "type": "other",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "Effects of Echinacea and Serenoa repens on CyA levels have not been shown consistently, but concomitant use should be avoided."
+   },
+   {
+    "pmid": "28762712",
+    "doi": null,
+    "title": "Common Herbal Dietary Supplement-Drug Interactions.",
+    "first_author": "Asher GN",
+    "year": 2017,
+    "journal": "Am Fam Physician",
+    "type": "other",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "Some supplements have a low likelihood of drug interactions and, with certain caveats, can safely be taken with most medications"
+   },
+   {
+    "pmid": null,
+    "doi": "10.1201/9781003760719-23",
+    "title": "Saw Palmetto",
+    "first_author": "Mahady GB",
+    "year": 2026,
+    "journal": "CRC Press (Botanical Dietary Supplements)",
+    "type": "other",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "administration during pregnancy, nursing or to young children is contraindicated"
+   },
+   {
+    "pmid": "26043832",
+    "doi": "10.1159/000431327",
+    "title": "Serenoa repens as an Endocrine Disruptor in a 10-Year-Old Young Girl: A New Case Report.",
+    "first_author": "Morabito P",
+    "year": 2015,
+    "journal": "Pharmacology",
+    "type": "other",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "When the girl discontinued the treatment, the hot flashes stopped."
+   },
+   {
+    "pmid": "23027164",
+    "doi": "10.1542/peds.2011-2679",
+    "title": "Hot flashes in a young girl: a wake-up call concerning Serenoa repens use in children.",
+    "first_author": "Miroddi M",
+    "year": 2012,
+    "journal": "Pediatrics",
+    "type": "other",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "When use of the product was discontinued, the hot flashes no longer occurred."
+   },
+   {
+    "pmid": "36304597",
+    "doi": "10.1080/08998280.2022.2121575",
+    "title": "Dietary supplements and bleeding.",
+    "first_author": "Hatfield J",
+    "year": 2022,
+    "journal": "Proc (Bayl Univ Med Cent)",
+    "type": "systematic review",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "is best to discontinue nonessential supplement use 2 weeks prior to surgery"
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It's natural finasteride",
+   "reality": "Not close. Finasteride cut DHT in the blood by 65% after one dose, while a week of saw palmetto did nothing. In a 2-year hair trial, 68% improved on finasteride and 38% on saw palmetto.",
+   "sources": [
+    {
+     "pmid": "7805711",
+     "doi": "10.1159/000475388",
+     "title": "Comparison of finasteride (Proscar) and Serenoa repens (Permixon) in the inhibition of 5-alpha reductase in healthy male volunteers.",
+     "first_author": "Strauch G",
+     "year": 1994,
+     "journal": "Eur Urol",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "there was no effect of Permixon on the serum dihydrotestosterone level"
+    },
+    {
+     "pmid": "7805711",
+     "doi": "10.1159/000475388",
+     "title": "Comparison of finasteride (Proscar) and Serenoa repens (Permixon) in the inhibition of 5-alpha reductase in healthy male volunteers.",
+     "first_author": "Strauch G",
+     "year": 1994,
+     "journal": "Eur Urol",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "a single dose of finasteride 5 mg reduced the serum dihydrotestosterone level by 65%"
+    },
+    {
+     "pmid": "23298508",
+     "doi": "10.1177/039463201202500435",
+     "title": "Comparitive effectiveness of finasteride vs Serenoa repens in male androgenetic alopecia: a two-year study.",
+     "first_author": "Rossi A",
+     "year": 2012,
+     "journal": "Int J Immunopathol Pharmacol",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "only 38% of patients treated with Serenoa repens had an increase in hair growth, while 68% of those treated with finasteride noted an improvement"
+    }
+   ]
+  },
+  {
+   "claim": "It shrinks your prostate",
+   "reality": "Barely, if at all. Over 6 months, prostates shrank 6% on saw palmetto and 18% on finasteride. A 1-year placebo trial found no difference in size.",
+   "sources": [
+    {
+     "pmid": "8876706",
+     "doi": "10.1002/(SICI)1097-0045(199610)29:4<231::AID-PROS4>3.0.CO;2-E",
+     "title": "Comparison of phytotherapy (Permixon) with finasteride in the treatment of benign prostate hyperplasia: a randomized international study of 1,098 patients.",
+     "first_author": "Carraro JC",
+     "year": 1996,
+     "journal": "Prostate",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "Permixon improved symptoms with little effect on volume (-6%) and no change in PSA levels."
+    },
+    {
+     "pmid": "16467543",
+     "doi": "10.1056/NEJMoa053085",
+     "title": "Saw palmetto for benign prostatic hyperplasia.",
+     "first_author": "Bent S",
+     "year": 2006,
+     "journal": "N Engl J Med",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": "Supported by the US National Institutes of Health.",
+     "finding_quote": "prostate size, residual volume after voiding, quality of life"
+    }
+   ]
+  },
+  {
+   "claim": "If it isn't working, take more",
+   "reality": "A government-funded trial went from 320 to 640 to 960 mg a day over 72 weeks. Men on the dummy pill still did slightly better.",
+   "sources": [
+    {
+     "pmid": "21954478",
+     "doi": "10.1001/jama.2011.1364",
+     "title": "Effect of increasing doses of saw palmetto extract on lower urinary tract symptoms: a randomized trial.",
+     "first_author": "Barry MJ",
+     "year": 2011,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Funded by the US National Institutes of Health.",
+     "finding_quote": "Increasing doses of a saw palmetto fruit extract did not reduce lower urinary tract symptoms more than placebo."
+    }
+   ]
+  },
+  {
+   "claim": "It can hide prostate cancer on a PSA test",
+   "reality": "It didn't in trials. PSA moved the same on saw palmetto and on placebo, even at 960 mg a day. Finasteride is the one that lowers it.",
+   "sources": [
+    {
+     "pmid": "23253958",
+     "doi": "10.1016/j.juro.2012.09.037",
+     "title": "The effect of increasing doses of saw palmetto fruit extract on serum prostate specific antigen: analysis of the CAMUS randomized trial.",
+     "first_author": "Andriole GL",
+     "year": 2013,
+     "journal": "J Urol",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "From the CAMUS trial, funded by the US National Institutes of Health.",
+     "finding_quote": "Changes in prostate specific antigen during the study were similar"
+    },
+    {
+     "pmid": "8876706",
+     "doi": "10.1002/(SICI)1097-0045(199610)29:4<231::AID-PROS4>3.0.CO;2-E",
+     "title": "Comparison of phytotherapy (Permixon) with finasteride in the treatment of benign prostate hyperplasia: a randomized international study of 1,098 patients.",
+     "first_author": "Carraro JC",
+     "year": 1996,
+     "journal": "Prostate",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "Finasteride markedly decreased prostate volume (-18%) and serum PSA levels (-41%)"
+    }
+   ]
+  },
+  {
+   "claim": "It's a plant, so it can't hurt you",
+   "reality": "Most people do fine on it. But there are published cases of liver injury, an inflamed pancreas and bad bleeding, and it isn't for pregnancy or children.",
+   "sources": [
+    {
+     "pmid": "16800417",
+     "doi": "10.1097/01.smj.0000215642.76198.44",
+     "title": "Saw palmetto-induced pancreatitis.",
+     "first_author": "Jibrin I",
+     "year": 2006,
+     "journal": "South Med J",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "\"Natural\" medicinal preparations are therefore not necessarily safe"
+    },
+    {
+     "pmid": "11489067",
+     "doi": "10.1046/j.1365-2796.2001.00851.x",
+     "title": "Intraoperative haemorrhage associated with the use of extract of Saw Palmetto herb: a case report and review of literature.",
+     "first_author": "Cheema P",
+     "year": 2001,
+     "journal": "J Intern Med",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "We report a case of severe intraoperative haemorrhage in a patient who was taking the herb Saw Palmetto."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1201/9781003760719-23",
+     "title": "Saw Palmetto",
+     "first_author": "Mahady GB",
+     "year": 2026,
+     "journal": "CRC Press (Botanical Dietary Supplements)",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "administration during pregnancy, nursing or to young children is contraindicated"
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Prostatitis Symptoms",
+   "why": "Pain and urinary symptoms in chronic prostatitis or pelvic pain. One solid placebo trial (Zhang 2021, 221 men, score 4.2 points better than placebo, 73% vs 33% responding) and one older open-label 1-year trial with no gain (Kaplan 2004). Kept as a group inside Urinary Symptoms for now."
+  }
+ ],
+ "unsure": [
+  "SAFETY: lasting sexual and mood symptoms after saw palmetto rest on one case series of people recruited from an online post-finasteride forum (Firenzuoli 2026, abstract only) and a 2022 letter without an abstract (Gallo). It is described under side effects with that limit, not as its own row. Confirm that is strong enough.",
+  "SAFETY: pregnancy and breastfeeding advice rests on a 2026 handbook chapter abstract (Mahady) that calls it contraindicated because of possible hormone effects. No human pregnancy data were found. \"Trying to get pregnant\" is our cautious extension. Confirm.",
+  "SAFETY: pancreatitis has no vocabulary claim, so the three cases sit inside Liver Injury and side effects. Confirm that placement.",
+  "SAFETY: the 2 weeks before surgery comes from a general review of supplements (Hatfield 2022), which itself lists saw palmetto as not linked to bleeding. Bleeding is Caution because of case reports and the FDA report database.",
+  "SAFETY: people on blood thinners are told to ask first. This rests on case reports and the aspirin signal; no trial tested saw palmetto with warfarin.",
+  "NIH (NCCIH, LiverTox), Memorial Sloan Kettering and European Medicines Agency pages could not be opened here (hosts blocked or captcha). They should be checked against Liver Injury, Bleeding and pregnancy.",
+  "Urinary Symptoms count is the 19 single-ingredient trials in Cochrane 2023. Outside it: Ishii 2020 (better at 8 weeks, not at 12), Sekikawa 2020 (no DOI or PMID), Hisajima 2024, Kimura 2025, Yamada 2022 in women and Rao 2026. All are short, small and mostly tied to a maker. Adding them would not change the letter.",
+  "Cochrane calls the 0.9 point result \"little to no difference\". Our rubric gives trivial, because the range just clears zero, and that makes a C. An expert could argue for no effect and D.",
+  "Hair Growth: the 90-day and 180-day Ablon papers are one trial and counted once. The combined trial size counts only the oral arms of Sudeep 2023 (40 of 80 people).",
+  "DHT Levels: Rhodes 1993 describes a 7-day human trial that looks like the same one as Strauch 1994, so it is not counted twice.",
+  "Erectile Function: Bent 2006 was read through the 2026 pooled review; Gerber 2001 and Ye 2019 used general sexual function questionnaires as well as or instead of erection scores. Sudeep 2020 measured an aging symptom scale and is left out.",
+  "Bleeding: Pecoraro 2004 and Anceschi 2010 compared pretreatment with no treatment, not a dummy pill, so less bleeding is not presented as a benefit.",
+  "Two saw palmetto papers are retracted (Iacono 2012 blend trial, PMID 23173650; Minutoli 2014 rat study). Neither is used."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "(saw palmetto OR serenoa OR permixon OR sabal serrulata) AND (randomized OR placebo OR randomised OR double-blind)",
+   "results": "244, all titles read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "same names AND (meta-analysis OR systematic review OR Cochrane)",
+   "results": "56"
+  },
+  {
+   "tool": "PubMed",
+   "query": "same names AND (hair OR alopecia)",
+   "results": "48; two placebo trials of oral saw palmetto alone, the rest blends, topical or without placebo"
+  },
+  {
+   "tool": "PubMed",
+   "query": "same names AND (dihydrotestosterone OR testosterone) AND human serum, plasma or tissue",
+   "results": "43"
+  },
+  {
+   "tool": "PubMed",
+   "query": "same names AND (libido OR sexual function OR erectile OR ejaculation)",
+   "results": "64"
+  },
+  {
+   "tool": "PubMed",
+   "query": "same names AND (hepatitis OR liver injury OR pancreatitis OR hepatotoxicity)",
+   "results": "14"
+  },
+  {
+   "tool": "PubMed",
+   "query": "same names AND (hemorrhage OR bleeding OR warfarin OR platelet OR coagulation OR anticoagulant)",
+   "results": "95, first 50 read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "same names AND (case report OR adverse effects)",
+   "results": "268, first 120 titles read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "same names AND (hirsutism OR PCOS OR pregnancy OR women OR acne); and pregnancy OR lactation OR breastfeeding",
+   "results": "33 and 2; no human pregnancy study"
+  },
+  {
+   "tool": "PubMed",
+   "query": "same names AND (adulteration OR quality)",
+   "results": "40"
+  },
+  {
+   "tool": "PubMed",
+   "query": "same names, retraction, correction and erratum filters",
+   "results": "15; two retracted papers, neither used"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "saw palmetto placebo randomized, since 2020",
+   "results": "25; found Hisajima 2024, Rao 2026 and Sekikawa 2020, which PubMed does not list"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "saw palmetto hair placebo randomized",
+   "results": "32"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "saw palmetto BPH placebo, before 2020",
+   "results": "120, first 50 read"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "saw palmetto pregnancy safety",
+   "results": "5"
+  }
+ ]
+}

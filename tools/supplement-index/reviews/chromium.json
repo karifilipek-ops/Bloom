@@ -287,5 +287,145 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Cravings is now D, too little research, with both trials counted as split. Anton 2008, read in full, says carb and sweet cravings didn't fall more than on placebo; only fatty food did, by 0.2 points. The maker is named, cravings are out of the one-liner and the Compare summary, and a myth line says it plainly.",
+   "evidence_pmids": [
+    "18715218",
+    "16184071"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Wan 2023 (64 trials) is now cited under Blood Glucose, LDL, Triglycerides, HDL and Blood Pressure, and the untrue lines are corrected to say reviews disagree. Its text gives no sizes, so no letter changes and no number is taken from its figure.",
+   "evidence_pmids": [
+    "38938494"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "partly",
+   "what": "Jamilian 2015 is out of both counts and the sources, and the note is corrected. Triglycerides is 35. Insulin Sensitivity stays at 23, not 22: Anton 2008's full text also reports no change in its insulin sensitivity score, so it is added as no effect (7 wins, 2 split, 14 none). C holds.",
+   "evidence_pmids": [
+    "26279073",
+    "37334989",
+    "18715218"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "The NIH line is gone from the row and the safety text. The warning now rests on a 2004 review and a trial where medicine doses fell. The warning signs that came from search extracts are removed too.",
+   "evidence_pmids": [
+    "14983576",
+    "11376359"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The visible text now says only the titles could be read, and that we don't know if those people took diabetes medicine.",
+   "evidence_pmids": [
+    "9664781",
+    "20687403"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "LiverTox is gone from both rows, and the liver row quotes Cerulli's liver results.",
+   "evidence_pmids": [
+    "9562138"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The text now describes a very high dose, a man with one kidney on a workout blend, and a third report known only by its title.",
+   "evidence_pmids": [
+    "9562138",
+    "16492795",
+    "9054292"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Added: only 3 of 9 weight loss trials reported side effects, with a serious problem in 3 people on chromium and 1 on placebo. The placebo comparison now names diabetes trials.",
+   "evidence_pmids": [
+    "24293292",
+    "24635480"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The dosing and limit text now say 250 mcg is the total from food and pills.",
+   "evidence_pmids": [
+    "42004120"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "HDL now leads with the type 2 diabetes finding.",
+   "evidence_pmids": [
+    "28677892",
+    "33813266"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Both rows now say their reviews cite questioned trials. The notes list which pooled reviews cite which flagged trial, going by OpenAlex reference lists.",
+   "evidence_pmids": [
+    "26613790",
+    "26279073",
+    "39671146",
+    "33321447",
+    "41067797",
+    "28929602"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Now says the 1990 drop was only compared with the start.",
+   "evidence_pmids": [
+    "2408233"
+   ]
+  },
+  {
+   "id": "Cravings",
+   "action": "fixed",
+   "what": "C to D, as in F1.",
+   "evidence_pmids": [
+    "18715218",
+    "16184071"
+   ]
+  },
+  {
+   "id": "PCOS Symptoms",
+   "action": "disputed",
+   "what": "Kept at D, which the reviewer accepts. The row covers periods and ovulation only, and the two placebo trials of chromium alone disagree.",
+   "evidence_pmids": [
+    "26663540",
+    "16359984"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "disputed",
+   "what": "Same letter, C. Kept as mixed, not moderate: 18 of 26 hand-counted trials didn't beat the comparison group, and the pooled trials vary widely.",
+   "evidence_pmids": [
+    "32730903",
+    "24293356",
+    "33783683"
+   ]
+  }
+ ]
 }

@@ -388,5 +388,177 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Label is now 'Rare heart rhythm reports'. The row counts four reports, leads with the healthy 43-year-old (long QT, 6 months of heavy daily use), and gives the 83-year-old's kidney disease and the 39-year-old's smoking and coffee. Long QT is in 'ask first'.",
+   "evidence_pmids": [
+    "20888003",
+    "26045681",
+    "41377791",
+    "15385077"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Effect is mixed and direction neutral; C stays. The 401-person trial leads the row. The 7 mg/dL figure is off the page because its pool mixes in American ginseng and gives no figure by species; the Panax-only pool found nothing on fasting sugar or HbA1c.",
+   "evidence_pmids": [
+    "33201232",
+    "35509826",
+    "35745129"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "partly",
+   "what": "'Not ginseng alone' is gone and the healthy 45-year-old is in the row. We say three reports, not four: the atorvastatin case could be read only as a title and no opened review backs it, so it went, by the lead's rule.",
+   "evidence_pmids": [
+    "30186097",
+    "20332334",
+    "23092794"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Haloperidol, antidepressants (mania and serotonin syndrome) and lamotrigine added, most serious first. All three come from abstracts; the haloperidol abstract doesn't name the ginseng species, which 'unsure' says.",
+   "evidence_pmids": [
+    "10675182",
+    "30659561",
+    "25756365",
+    "26457296"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Mania row added: Caution, 0 trials, five cases. It says what else each person took or had stopped: lithium and amitriptyline just stopped, cannabis, yohimbine, and past depression with no medicine named. The fifth had nothing else mentioned. Bipolar disorder is named in 'ask first'.",
+   "evidence_pmids": [
+    "30034348",
+    "24689505",
+    "12086230",
+    "26457296",
+    "26045681"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Chung 2021 added: 22 trials, 10 helped, 5 split, 7 none. The 438-person chemo trial is in the cancer line. C holds.",
+   "evidence_pmids": [
+    "34578969",
+    "32172198"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Choi 2013 counted and shown with its small gain: 11 trials. B and small hold.",
+   "evidence_pmids": [
+    "23254461",
+    "33871063"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Testosterone is 7 trials, 6 with no change (D). Libido is 9: 7 helped, 1 split, 1 none (C). The full text of Shin 2024 confirms sexual desire was better than placebo, not only than before.",
+   "evidence_pmids": [
+    "16855773",
+    "37652660",
+    "38333335"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The heart surgery bleed and the second womb bleeding report are in. 'Doesn't seem to thin the blood' now refers only to the trial in healthy people.",
+   "evidence_pmids": [
+    "28784871",
+    "15385077",
+    "26045681"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "partly",
+   "what": "The valve clot case is removed, not reworded: only its title could be read and no opened review describes it. The warfarin warning stays on reviews. The two people whose clotting test shot up are added, and so is one lung clot in a man on a three-herb mix.",
+   "evidence_pmids": [
+    "26045681",
+    "22864323",
+    "23760126",
+    "15916450"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Water pills sentence and source cut.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "26045681 now backs blood pressure, bleeding, heart rhythm, blood clots, mania and safety. For phenelzine we used 26457296, read in full, which describes the two cases themselves; 28698154 only lists them. All title-only sources are gone.",
+   "evidence_pmids": [
+    "26045681",
+    "26457296"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Counted: 13 trials. C holds.",
+   "evidence_pmids": [
+    "42943019"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "Rash and itching in the 401-person trial added, and the line on children reworded. No attention claim made.",
+   "evidence_pmids": [
+    "33201232",
+    "25369174"
+   ]
+  },
+  {
+   "id": "F15",
+   "action": "fixed",
+   "what": "Now says a 2001 US test of 25 products, some of them Siberian ginseng.",
+   "evidence_pmids": [
+    "11382666"
+   ]
+  },
+  {
+   "id": "F16",
+   "action": "fixed",
+   "what": "Urinary Symptoms added as a D row with 1 trial; the claim name was already in claims.json. The lead can drop it.",
+   "evidence_pmids": [
+    "37652660"
+   ]
+  },
+  {
+   "id": "Cognition",
+   "action": "disputed",
+   "what": "C stays, as the reviewer agrees: 3 clear wins, 9 split and 3 null out of 15 is mixed under the rubric, though the main pool found no overall effect.",
+   "evidence_pmids": [
+    "39474788",
+    "40774237"
+   ]
+  },
+  {
+   "id": "Bleeding",
+   "action": "disputed",
+   "what": "Caution stays, as the reviewer agrees: 2 of 28 women bled in one trial and there are three published reports, one of them massive bleeding in heart surgery.",
+   "evidence_pmids": [
+    "20141583",
+    "28784871",
+    "15385077"
+   ]
+  }
+ ]
 }
