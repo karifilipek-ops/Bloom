@@ -625,6 +625,18 @@
      "read": "abstract",
      "finding_quote": "pregabalin monotherapy is non-inferior to combination therapy",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "24362907",
+     "doi": "10.1007/s00520-013-2075-1",
+     "title": "Oral alpha-lipoic acid to prevent chemotherapy-induced peripheral neuropathy: a randomized, double-blind, placebo-controlled trial",
+     "first_author": "Guo Y",
+     "year": 2014,
+     "journal": "Supportive care in cancer : official journal of the Multinational Association of Supportive Care in Cancer",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This strategy of oral ALA administration was ineffective at preventing neurotoxicity caused by oxaliplatin or cisplatin.",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "Hsieh 2023 pooled 10 trials of pills and found a clear drop in the symptom score, bigger at higher doses. An older review (Mijnhout 2012) also found a drop with pills but said it was unclear whether patients would notice it.",
@@ -2104,7 +2116,7 @@
   }
  ],
  "dosing": {
-  "typical": "600 mg a day is the most tested dose. In diabetic nerve damage it worked as well as 1,200 or 1,800 mg and caused less nausea, vomiting and dizziness. There's no proven dose for healthy people. Don't take extra to make up for a missed dose.",
+  "typical": "600 mg a day is the most tested dose. In diabetic nerve damage it worked as well as 1,200 or 1,800 mg and caused less nausea, vomiting and dizziness. There's no proven dose for healthy people.",
   "timing": "Once a day is how the main trials gave it. It's in and out of your blood fast, with levels halving in about half an hour, but nobody has shown that splitting the dose works better. For nerve symptoms, trials saw a change within 3 to 5 weeks. If you notice nothing by about 3 months, stop.",
   "with_food": "The usual advice is an empty stomach, about 30 minutes before your first meal, because food slows it down and may cut how much you absorb. If you take insulin or diabetes pills, ask your doctor about timing first, since low blood sugar is more of a risk when you haven't eaten.",
   "sources": [
@@ -2161,7 +2173,7 @@
  "forms": [
   {
    "form": "Regular alpha-lipoic acid (R,S or racemic)",
-   "what_we_know": "The ordinary kind: a half-and-half mix of two mirror-image forms, R and S. If the label doesn't say R, assume it's this one. Nearly all the trials used it, so it's the one the grades are about. Only about 29% of a 200 mg pill reached the blood in 12 healthy people.",
+   "what_we_know": "The ordinary kind: a half-and-half mix of two mirror-image forms, R and S. If the label doesn't say R, assume it's this one. Most supplements are thought to be this kind. Only about 29% of a 200 mg pill reached the blood in 12 healthy people.",
    "sources": [
     {
      "pmid": "9876998",
@@ -2174,12 +2186,24 @@
      "read": "abstract",
      "finding_quote": "The absolute bioavailability after the 200 mg dose was 29.1 +/- 10.3%.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "34122657",
+     "doi": "10.2903/j.efsa.2021.6577",
+     "title": "Scientific opinion on the relationship between intake of alpha-lipoic acid (thioctic acid) and the risk of insulin autoimmune syndrome",
+     "first_author": "EFSA NDA Panel",
+     "year": 2021,
+     "journal": "EFSA journal. European Food Safety Authority",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "The Panel assumes that most industrially produced ALA is a racemic mixture rather than the pure R‐(+)‐enantiomer.",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "form": "R-alpha-lipoic acid (R-form)",
-   "what_we_know": "The form your body makes, sold at a higher price. In 20 people with multiple sclerosis, 600 mg of it gave the same blood level of the R-form as 1,200 mg of the regular kind, with about half as many stomach complaints. It lowered BMI a little in one 24-week trial. We found no trial showing it works better than the regular kind.",
+   "what_we_know": "The natural form, the one found in food. In 20 people with multiple sclerosis, 600 mg of it gave the same blood level of the R-form as 1,200 mg of the regular kind, with about half as many stomach complaints. It lowered BMI a little in one 24-week trial. We found no trial showing it works better than the regular kind.",
    "sources": [
     {
      "pmid": "32212340",
@@ -2239,7 +2263,7 @@
   },
   {
    "form": "Infusion (IV)",
-   "what_we_know": "A medical treatment given at a clinic, not a supplement. Three weeks of 600 mg into a vein eased diabetic nerve symptoms by about a quarter more than placebo. Websites often quote those results to sell pills, but they don't tell you what a pill does.",
+   "what_we_know": "A medical treatment given at a clinic, not a supplement. Three weeks of 600 mg into a vein eased diabetic nerve symptoms by about a quarter more than placebo. Those results don't tell you what a pill does.",
    "sources": [
     {
      "pmid": "14984445",
@@ -2270,9 +2294,9 @@
  ],
  "safety": {
   "upper_limit": "There's no agreed safe upper limit. Europe's food safety agency looked for one in 2021 and couldn't set it, because the rare low blood sugar reaction has been seen at 200 mg a day and nobody knows if lower doses are safe. Danish advisers set 42 mg a day for a 154 lb adult, based on rat studies. Most trials used 600 mg. Never swallow several pills at once: about 6 g, or ten 600 mg pills, has killed a teen and an adult.",
-  "side_effects": "Usually mild: nausea, heartburn or a burning throat, dizziness, and itching or hives. They're more common at 1,200 to 1,800 mg. The serious ones are rare: blood sugar crashes (see Low Blood Sugar) and one report of liver injury at 600 mg a day that came back when the man restarted it. Stop and see a doctor if your skin or eyes turn yellow. An overdose can cause vomiting, confusion and seizures within hours. If someone takes too much or a child swallows any, call Poison Control at 1-800-222-1222 right away, or 911 if they collapse, have a seizure or can't be woken.",
+  "side_effects": "Usually mild: nausea, heartburn or a burning throat, dizziness, and itching or hives. They're more common at 1,200 to 1,800 mg. The serious ones are rare: blood sugar crashes (see Low Blood Sugar) and one report of liver injury at 600 mg a day that came back when the man restarted it. He had fever, itching, nausea and tiredness, so stop and see a doctor if you get those. An overdose can cause vomiting, confusion and seizures within hours. If someone takes too much or a child swallows any, call Poison Control (1-800-222-1222 in the US) right away, even if they seem fine. Call 911 if they collapse, have a seizure, have trouble breathing or can't be woken.",
   "interactions": "Insulin and diabetes pills: it may add to them and push your blood sugar too low. Cancer treatment: it may work against some chemotherapy, so ask your cancer team first. Thyroid medicine: it may affect how well it works. Iron, calcium, magnesium and some antibiotics: it can bind to minerals and may cut how much you absorb, so ask a pharmacist how to space them. Most of this comes from a review of lab work and small studies, not from good trials in people. Captopril and methimazole can cause the same low blood sugar reaction, so don't add this to them without asking.",
-  "talk_to_clinician_first": "Don't take it if you've ever had the low blood sugar reaction (insulin autoimmune syndrome, or Hirata disease). Never give it to a child unless a doctor says so: a 14-month-old had nonstop seizures after swallowing some, and no safe dose for children is known. Store it locked and out of reach. Ask your doctor first if you're pregnant or breastfeeding, take diabetes, thyroid or cancer medicine, have liver disease or an autoimmune condition, or drink heavily. Heavy drinking can leave you low in vitamin B1, and high doses may make that worse. Check multivitamins too, since some contain it.",
+  "talk_to_clinician_first": "Don't take it if you've ever had the low blood sugar reaction (insulin autoimmune syndrome, or Hirata disease). Never give it to a child unless a doctor says so: a 14-month-old had nonstop seizures after swallowing some, and no safe dose for children is known. Store it locked and out of reach. Ask your doctor first if you're pregnant or breastfeeding, take diabetes, thyroid or cancer medicine, have liver disease or an autoimmune condition, or drink heavily. Heavy drinkers can be very low in vitamin B1, and this supplement killed rats that were. Check multivitamins too, since some contain it.",
   "sources": [
    {
     "pmid": "34122657",
@@ -2383,6 +2407,18 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "43200105",
+    "doi": "10.1186/s13098-026-02372-0",
+    "title": "α-lipoic acid-induced insulin autoimmune syndrome: a pooled analysis of published case reports",
+    "first_author": "Chen KQ",
+    "year": 2026,
+    "journal": "Diabetology & metabolic syndrome",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "the median age was 56.5 years",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "42707574",
     "doi": "10.1177/11795476261485260",
     "title": "Dual Thiol Drug-Induced Insulin Autoimmune Syndrome in a Non-Asian Patient Carrying HLA-DRB1*04:06: A Case Report and Literature Review",
@@ -2489,7 +2525,7 @@
   },
   {
    "claim": "You can get the same dose from food",
-   "reality": "Not even close. One of the richest foods measured, pig heart, has about 1.1 to 1.6 mg per kg (2.2 lb). You'd need hundreds of pounds to match one 600 mg pill. That cuts both ways: none of the reported blood sugar crashes came from food.",
+   "reality": "Not even close. One of the richest foods measured, pig heart, has about 1.1 to 1.6 mg per kg (2.2 lb). You'd need more than 800 pounds of it to match one 600 mg pill. That cuts both ways: none of the reported blood sugar crashes came from food.",
    "sources": [
     {
      "pmid": "34122657",

@@ -165,5 +165,103 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "The page no longer says plain GABA failed. Plain tablets at 80 mg a day now lead the row (88 people, 12 weeks; a second 8-week trial), next to the trials that found nothing and the one that found higher readings. Also covers c1 to c3.",
+   "evidence_pmids": [
+    "34444905"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The prediabetes trial, the 90-day trial in women and the single-dose trial moved out of the headline and counter evidence into a group called 'People not picked for high blood pressure'.",
+   "evidence_pmids": [
+    "37495019",
+    "40345658",
+    "19483370"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The tension and anxiety quote is now credited to Hepsomali 2020, whose table it comes from. Yoto keeps a quote from its own abstract. All 82 quotes were then checked by script against the text we opened.",
+   "evidence_pmids": [
+    "33041752",
+    "22203366"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Effect is now none and the grade D. Yamatsu 2016 is a split (feelings on waking better, total score only a trend). Guimaraes 2024 is not counted: its abstract never says GABA beat placebo and the full text is paywalled.",
+   "evidence_pmids": [
+    "30263304",
+    "38321713",
+    "33041752"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The row now gives both changes, about 8 minutes quicker on GABA and about 8 slower on the dummy pill, the gap of about 16, and why we read it cautiously. Yamatsu 2015 is now counted as no clear difference, so 3 trials.",
+   "evidence_pmids": [
+    "29856155",
+    "26052150"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "The dose and number of people for Leonte 2018 are gone from the row and the forms. Kanehira 2011 was added as a third trial after opening its abstract (math task). Still D.",
+   "evidence_pmids": [
+    "29222993",
+    "21512285"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Abdou 2006 is now typed 'other'. The USP review and Gurley 2024 were too, because neither is a systematic review by PubMed's label.",
+   "evidence_pmids": [
+    "16971751"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Okita 2009 is now a source on the row, with its own sentence on blood pressure.",
+   "evidence_pmids": [
+    "19483370"
+   ]
+  },
+  {
+   "id": "Sleep Quality",
+   "action": "fixed",
+   "what": "C to D, as the reviewer graded it. Six trials: four none, two split.",
+   "evidence_pmids": [
+    "29856155",
+    "37495019",
+    "26052150",
+    "30263304",
+    "33041752"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "action": "disputed",
+   "what": "Stays C, not the blind B, which the reviewer also accepted later. Nine trials: five lower, one split, two none, one higher, from a 17-point fall to about 5 percent higher, with no pooled result. That is low consistency, and the rubric gives C.",
+   "evidence_pmids": [
+    "12627188",
+    "19811362",
+    "26870683",
+    "26579797",
+    "19590713",
+    "34444905"
+   ]
+  }
+ ]
 }
