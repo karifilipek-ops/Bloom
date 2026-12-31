@@ -7,22 +7,31 @@
   <meta name="description" content="The terms for using Bodymath.io's free calculators and optional account.">
   <link rel="canonical" href="https://www.bodymath.io/terms/">
   <link rel="icon" href="/assets/img/favicon-32.png?v=3" sizes="32x32">
-  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/vt323-bm-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <script src="/assets/js/monitor.js"></script>
   <script>(function(h){h.classList.add("loading");window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/day.css">
+  <meta name="theme-color" content="#e7ebf8">
   <style>
-    .privacy { max-width: 680px; margin: 40px auto 64px; font-size: 15px; line-height: 1.65; }
-    .privacy h1 { font-size: 30px; font-weight: 600; margin: 0 0 4px; }
-    .privacy h2 { font-size: 18px; font-weight: 600; margin: 28px 0 6px; }
-    .privacy .updated { color: var(--ink-soft); margin: 0 0 20px; }
-    .privacy ul { padding-left: 20px; }
-    .privacy li { margin-bottom: 6px; }
-    .privacy a { color: var(--lav-dark); }
+    html body.clean main.wrap { padding-left: 16px; padding-right: 16px; }
+    .privacy { max-width: 720px; margin: 24px auto 64px; padding: 26px 20px 28px; background: #fff; border: 1px solid var(--tile-edge); border-radius: 18px;
+      font-family: var(--f-type); font-size: 22px; line-height: 1.3; letter-spacing: .01em; color: var(--text); overflow-wrap: anywhere; }
+    html body main.wrap .privacy h1 { margin: 0 0 10px; line-height: 1.05; }
+    html body main.wrap .privacy h2 { margin: 34px 0 10px; line-height: 1.15; letter-spacing: .03em; text-shadow: none; }
+    .privacy p { margin: 0 0 14px; }
+    .privacy .updated { color: var(--ink-soft); font-size: 20px; margin: 0 0 22px; }
+    .privacy ul { padding-left: 22px; margin: 0 0 14px; }
+    .privacy li { margin-bottom: 8px; }
+    .privacy strong, .privacy code { font: inherit; }
+    .privacy strong { color: #5a4aa8; }
+    .privacy a { color: #5a4aa8; text-underline-offset: 3px; }
+    @media (min-width: 700px) { .privacy { padding: 36px 44px 40px; } }
   </style>
 </head>
-<body>
+<body class="clean">
+  <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <article class="privacy">
       <h1>Terms</h1>
@@ -85,5 +94,6 @@
   </main>
   <script src="/assets/js/legal.js"></script>
   <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/sky.js"></script>
 </body>
 </html>

@@ -1311,3 +1311,88 @@ html body.clean:has(main.wrap > form.calc.split) .site-header .brand-mark {
   position: relative;
   left: calc(round(nearest, 50%, 1px) - 50%);
 }
+
+/* TDEE results: the target comes right after maintenance; what it's made of comes after both */
+html body.clean .results .bd-h { margin: 34px 0 12px; font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); line-height: 1; text-transform: uppercase; }
+html body.clean .results .bd-stats { margin-bottom: 16px; }
+
+/* the diet chart: a flat white panel (no lip: it isn't a button) */
+html body.clean main .results svg.chart#r-chart { box-shadow: none; border: 1px solid var(--tile-edge); border-radius: 14px; background: #fff; }
+html body.clean main .results svg.chart#r-chart + .callout { margin-top: 14px; }
+#r-chart .dl-end { transition: opacity .2s ease-out; }
+#r-chart .dl-end.is-waiting { opacity: 0; }
+
+/* the 404: one night panel, the joke, and the way back */
+html body.clean .lost { position: relative; max-width: 440px; margin: 34px auto 0; padding: 30px 20px 0; border-radius: 18px; background: #1d1b2e; box-shadow: 0 6px 0 var(--accent-lip); text-align: center; color: #fff; overflow: hidden; }
+html body.clean main .lost h1 { margin: 0; font-family: var(--f-type); font-weight: 400; font-size: 92px; line-height: .9; letter-spacing: .04em; color: #fff; text-shadow: .06em .05em 0 #655d9f; }
+html body.clean .lost p { max-width: 22ch; margin: 14px auto 20px; font-family: var(--f-type); font-size: 23px; line-height: 1.2; color: #e3defa; text-wrap: balance; }
+html body.clean .lost img { display: block; margin: 0 auto; width: 100px; height: 104px; image-rendering: pixelated; }
+html body.clean .lost-go { margin: 28px 0 56px; text-align: center; }
+html body.clean .lost-go .btn { font-size: 24px; min-height: 52px; padding: 13px 26px 12px; }
+
+/* the main button: Calculate and "Start tracking free", 56px with a 5px lip (members.css has the rest) */
+html body.clean .calc .actions .btn, html body .wt-ctabox .wt-cta.btn { min-height: 56px; box-shadow: 0 5px 0 var(--accent-lip); border: 1px solid var(--accent-edge); border-radius: 12px; }
+html body.clean .calc .actions .btn:active, html body .wt-ctabox .wt-cta.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--accent-lip); }
+@media (min-width: 700px) { html body .bm-save.bm-beta .bm-savebtn { max-width: 440px; margin-inline: auto; } }
+
+/* VO2 max: where you are between Poor and Superior. The levels fill up to you, with the number each one starts at */
+.v-scale { margin: 46px 0 22px; font-family: var(--f-type); color: var(--text); }
+.vs-track { position: relative; display: flex; gap: 3px; height: 16px; }
+.vs-track i { flex: 1; background: linear-gradient(var(--accent-lip), var(--accent-lip)) no-repeat left / calc(var(--fill, 0) * 100%) 100% #dcdef0; }
+.vs-track i:first-child { border-radius: 5px 0 0 5px; } .vs-track i:nth-child(5) { border-radius: 0 5px 5px 0; }
+.vs-track b { position: absolute; bottom: calc(100% + 9px); transform: translateX(-50%); padding: 4px 9px 3px; border-radius: 6px; background: #1d1b2e; color: #fff; font-weight: 400; font-size: 20px; line-height: 1; }
+.vs-track b::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top: 7px solid #1d1b2e; border-bottom: 0; }
+.vs-at { position: relative; height: 24px; margin-top: 5px; font-size: 19px; line-height: 24px; color: var(--ink-soft); }
+.vs-at span { position: absolute; transform: translateX(-50%); }
+.vs-names { display: flex; gap: 3px; font-size: 19px; line-height: 1.1; }
+.vs-names span { flex: 1 1 0; min-width: 0; text-align: center; white-space: nowrap; }
+.vs-next { margin: 12px 0 0; text-align: center; font-size: 22px; line-height: 1.2; }
+@media (max-width: 440px) { .vs-names { font-size: 17px; letter-spacing: -.02em; } }
+@media (max-width: 374px) { .vs-names { font-size: 15.5px; letter-spacing: -.03em; } .vs-at { font-size: 17px; } }
+
+/* from a tablet up, a question with one control is a 440px column in the middle (as wide as Calculate), its label on the
+   column's left edge: the way 1-Rep Max sets its weight ruler. Where questions sit two to a row, it takes one of the two columns. */
+@media (min-width: 700px) {
+  html body.clean main .form-left .field.full:is(.half-seg, :has(> :is(.stepper, .unit-wrap, input[type="range"], .row, .unit-row.solo))) { width: 100%; max-width: 440px; margin-left: auto; margin-right: auto; }
+  html body.clean main .form-left .fields > .field.full.half-seg > .seg { width: 100%; }
+  html body.clean.fiber main .form-left .field.full[data-mode="estimate"]:has(> .stepper) { align-self: end; }      /* Weight's lb / kg tab makes its label row taller than Height's */
+  html body.clean main .form-left .fields:has(> .field:not(.full):not([hidden])) > .field.full:not(.half-seg):has(> :is(.stepper, .unit-wrap, input[type="range"], .row, .unit-row.solo)) { grid-column: auto; max-width: none; margin-left: 0; margin-right: 0; }
+}
+
+/* the figures under an answer: one white strip, a column each, like Trend / Latest / Per week on the weight tracker */
+html body.clean .results .stats:not(.fb-range) { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; border: 1px solid var(--tile-edge); border-radius: 14px; background: #fff; }
+html body.clean .results .stats:not(.fb-range) > .stat, html body.clean .results .stats:not(.fb-range) > .stat:last-child:nth-child(odd) { grid-column: auto; min-width: 0; padding: 13px 12px 11px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html body.clean .results .stats.stats:not(.fb-range) > .stat + .stat.stat { border-left: 1px solid var(--tile-edge); }
+html body.clean .results .stats:not(.fb-range) .k { min-height: 24px; line-height: 24px; white-space: nowrap; }
+html body.clean .results .stats:not(.fb-range) .v { margin: 3px 0 4px; line-height: 1; }
+@media (max-width: 560px) {
+  html body.clean .results .stats:not(.fb-range):has(> .stat:nth-child(3)) > .stat { padding: 12px 8px 10px 9px; }
+  html body.clean .results .stats:has(> .stat:nth-child(3)) .k { font-size: 16px; letter-spacing: 0; }
+  html body.clean .results .stats:has(> .stat:nth-child(3)) .v { font-size: 21px; letter-spacing: -.02em; white-space: nowrap; }
+  html body.clean .results .stats:not(.fb-range):has(> .stat:nth-child(3)) { grid-auto-columns: minmax(min-content, 1fr); }
+}
+@media (max-width: 380px) { html body.clean .results .stats:has(> .stat:nth-child(3)) .v { font-size: 19px; } }
+@media (max-width: 340px) { html body.clean .results .stats:has(> .stat:nth-child(3)) .k { font-size: 14px; } }
+
+/* hints, notes and explanations: lines close enough to read as one paragraph, and further from the next thing */
+html body.clean .field .hint, html body.clean .calc .hint, html body.clean .goal-foot, html body.clean .sec-p, html body.clean .note { line-height: 1.18; }
+html body.clean .field .hint { margin-top: 9px; }
+html body.clean .callout, html body.clean .test-info p, html body.clean .learn-sub { line-height: 1.22; }
+html body.clean .faq .body, html body.clean .method .body, html body.clean .test-info ol, html body.clean .faq .body p.tldr, html body.clean .parts .part p { line-height: 1.26; }
+html body.clean .faq .body p, html body.clean .method .body p { margin-bottom: 14px; }
+
+/* units keep their own spelling: lb, kg, g, cal, ml/kg/min */
+html body.clean .results :is(.big .v small, .stat .v, .goal-target .u, .gauge-tick) { text-transform: none; }
+html body.clean .results .big .v small { letter-spacing: .03em; }
+
+/* FAQ questions, and "How this is calculated": sentence case, set like the sentences they are */
+html body.clean .faq summary, html body.clean .method summary { text-transform: none; font-size: 23px; line-height: 1.15; letter-spacing: .01em; padding-top: 14px; padding-bottom: 14px; min-height: 52px; }
+html body.clean .faq details, html body.clean details.method { border-bottom: 1px solid #b9b6cc; }
+html body.clean .faq details:first-of-type, html body.clean details.method { border-top: 1px solid #b9b6cc; }
+html body.clean main .lvl details.method + details.method { border-top: 0; }
+html body.clean .faq details[open] > summary { color: #5a4aa8; }
+
+/* left-aligned forms: the goal question and slider ends follow the labels */
+html body.clean main .form-left :is(.goal-k, .goal-ask) { text-align: left; }
+html body.clean main .form-left .seg:not(.hr-tiles):not(.seg-tab):not(.chips) { justify-content: flex-start; }
+html body.clean main .form-left :is(.bm-title, .bm-description) { text-align: left; margin-left: 0; margin-right: 0; max-width: none; }

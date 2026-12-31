@@ -8,18 +8,25 @@
   <link rel="icon" href="/assets/img/favicon-32.png?v=3" sizes="32x32">
   <link rel="preload" href="/assets/fonts/vt323-bm-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <script src="/assets/js/monitor.js"></script>
   <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). */
   (function(h){h.classList.add("loading");window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/day.css">
+  <meta name="theme-color" content="#e7ebf8">
 </head>
-<body>
-  <main class="wrap" style="text-align:center;padding-top:80px">
-    <header class="hero sm"><h1>404</h1><p>This page skipped leg day and never showed up.</p></header>
-    <p style="margin-top:32px"><a class="btn" href="/">See all calculators</a></p>
+<body class="clean">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main class="wrap">
+    <section class="lost">
+      <h1>404</h1>
+      <p>This page skipped leg day and never showed up.</p>
+      <img src="/assets/img/tiny-build-4.png?v=4" alt="" width="100" height="104">
+    </section>
+    <p class="lost-go"><a class="btn" href="/">See all calculators</a></p>
   </main>
   <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/sky.js"></script>
 </body>
 </html>
