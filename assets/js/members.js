@@ -862,7 +862,7 @@
   // 0-400 ms, the arriving card's over 450-950 ms (3t^2-2t^3). At the end the frame and line sit exactly on the real
   // card, which takes over in the same frame. When the two lines don't cover the same days (another range on Weight,
   // missing days), nothing pretends to match: the frame moves and the details cross-fade.
-  var GROW = "bm.grow", D = 860, FADE_OUT = 400, IN_A = 450, IN_B = 950, END = 1700;
+  var GROW = "bm.grow", D = 860, FADE_OUT = 400, IN_A = 450, IN_B = 950, END = 1700, TURN_A = 150, TURN_B = 450;
   function boxOf(el) { var r = el.getBoundingClientRect(), f = footOf(el); return { x: r.left, y: r.top, w: r.width, h: (f ? f.getBoundingClientRect().bottom : r.bottom) - r.top }; }
   // the Weight card while its chart grows with the scroll: its foot has slid down over it (weight-chart.js, slide()), so
   // the card ends where the foot does, and a copy of it needs to know how far
@@ -872,10 +872,12 @@
     if (pin) copy.style.setProperty("--wt-g", Math.max(0, pin.getBoundingClientRect().top - pin.parentNode.getBoundingClientRect().top).toFixed(2) + "px");
     return copy;
   }
-  // the card's outline: edge colour, lip depth and lip colour (the frame takes them over on the way)
+  // the card's surface: its ground, edge colour, lip depth and lip colour (the frame takes them over on the way: Profile's
+  // panel is night, Weight's chart card is white)
   function edgeOf(card) {
     var cs = getComputedStyle(footOf(card) || card), m = /^(rgba?\([^)]*\)) 0px (\d+(?:\.\d+)?)px/.exec(cs.boxShadow) || [0, "rgb(201,203,230)", 4];
-    return { c: rgb(cs.borderBottomColor), y: +m[2], lip: rgb(m[1]) };
+    var bg = cs.backgroundColor; bg = bg === "transparent" || /, ?0\)$/.test(bg) ? [255, 255, 255] : rgb(bg);   // the growing chart's foot paints its white as a picture
+    return { bg: bg, c: rgb(cs.borderBottomColor), y: +m[2], lip: rgb(m[1]) };
   }
   function ease5(t) { t = Math.max(0, Math.min(1, t)); return t * t * t * (10 + t * (-15 + 6 * t)); }
   function ease3(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
@@ -1030,10 +1032,17 @@
     r.old.style.opacity = String(1 - ease3(ms / FADE_OUT));
     r.nu.style.opacity = String(ease3((ms - IN_A) / (IN_B - IN_A)));
     r.nu.style.transform = "translate(" + (b.x - box.x).toFixed(2) + "px," + (b.y - box.y).toFixed(2) + "px)";
-    var cur = { box: box, line: null, edge: null };
+    var cur = { box: box, line: null, edge: null }, k = e;      // k: how far the colours have come
     if (r.edge && r.edgeTo) {
-      var E = r.edge, F = r.edgeTo, tone = function (p, q) { return p.map(function (v, i) { return Math.round(lerp(v, q[i], e)); }); };
-      cur.edge = { c: tone(E.c, F.c), y: lerp(E.y, F.y, e), lip: tone(E.lip, F.lip) };
+      var E = r.edge, F = r.edgeTo, tone = function (p, q) { return p.map(function (v, i) { return Math.round(lerp(v, q[i], k)); }); };
+      var B = E.bg || [255, 255, 255], G = F.bg || B;
+      // night to white (Profile's panel, Weight's card) turns quickly, after the old words have gone and before the new
+      // ones come: no numbers on the grey between the two
+      if (String(B) !== String(G)) { r.old.style.opacity = String(1 - ease3(ms / 260)); k = Math.min(1, Math.max(0, (ms - TURN_A) / (TURN_B - TURN_A))); k = k * k * (3 - 2 * k); }
+      var sky = r.ov.querySelector(".mb-grow > .sky-pane");
+      cur.edge = { bg: tone(B, G), c: tone(E.c, F.c), y: lerp(E.y, F.y, e), lip: tone(E.lip, F.lip) };
+      st.backgroundColor = "rgb(" + cur.edge.bg + ")";
+      if (sky) sky.style.opacity = lerp(B[0] < 128 ? 1 : 0, G[0] < 128 ? 1 : 0, k).toFixed(3);      // a night card's stars leave, or come, with its ground
       st.borderColor = "rgb(" + cur.edge.c + ")"; st.boxShadow = "0 " + cur.edge.y.toFixed(2) + "px 0 rgb(" + cur.edge.lip + ")";
     }
     if (r.match) {
@@ -1041,11 +1050,11 @@
       var xy = pts.map(function (p) { return [p[1], p[2]]; }), base = lerp(S.base, T.base, e), d = curve(xy);
       var first = xy[0], last = xy[xy.length - 1], sw = lerp(S.sw, T.sw, e), dr = lerp(S.dr, T.dr, e);
       r.area.setAttribute("d", d + "L" + last[0].toFixed(2) + " " + base.toFixed(2) + "L" + first[0].toFixed(2) + " " + base.toFixed(2) + "Z");
-      r.area.setAttribute("fill", mix(S.fill, T.fill, e));
+      r.area.setAttribute("fill", mix(S.fill, T.fill, k));
       r.area.setAttribute("transform", "translate(" + (-box.x - 1).toFixed(2) + " " + (-box.y - 1).toFixed(2) + ")");   // inside the 1 px border
-      r.ln.setAttribute("d", d); r.ln.setAttribute("stroke", mix(S.line, T.line, e)); r.ln.setAttribute("stroke-width", sw.toFixed(2));
-      r.dt.setAttribute("cx", last[0].toFixed(2)); r.dt.setAttribute("cy", last[1].toFixed(2)); r.dt.setAttribute("r", dr.toFixed(2)); r.dt.setAttribute("fill", mix(S.dot, T.dot, e));
-      cur.line = { pts: pts, base: base, sw: sw, dr: dr, line: S.line.map(function (v, i) { return lerp(v, T.line[i], e); }), fill: S.fill.map(function (v, i) { return lerp(v, T.fill[i], e); }), dot: S.dot.map(function (v, i) { return lerp(v, T.dot[i], e); }) };
+      r.ln.setAttribute("d", d); r.ln.setAttribute("stroke", mix(S.line, T.line, k)); r.ln.setAttribute("stroke-width", sw.toFixed(2));
+      r.dt.setAttribute("cx", last[0].toFixed(2)); r.dt.setAttribute("cy", last[1].toFixed(2)); r.dt.setAttribute("r", dr.toFixed(2)); r.dt.setAttribute("fill", mix(S.dot, T.dot, k));
+      cur.line = { pts: pts, base: base, sw: sw, dr: dr, line: S.line.map(function (v, i) { return lerp(v, T.line[i], k); }), fill: S.fill.map(function (v, i) { return lerp(v, T.fill[i], k); }), dot: S.dot.map(function (v, i) { return lerp(v, T.dot[i], k); }) };
     }
     r.cur = cur;
     (r.reveal || []).forEach(function (x) {
@@ -1055,7 +1064,7 @@
       }
       x.el.style.opacity = x.at == null ? "0" : String(ease3((ms - x.at) / 500));
     });
-    if (window.__BM_GROW_LOG) window.__BM_GROW_LOG.push({ ms: Math.round(ms), match: r.match, box: box, pts: cur.line ? [cur.line.pts[0], cur.line.pts[cur.line.pts.length - 1]] : null, old: +r.old.style.opacity, nu: +r.nu.style.opacity });   // tests only
+    if (window.__BM_GROW_LOG) window.__BM_GROW_LOG.push({ ms: Math.round(ms), match: r.match, turn: k, box: box, pts: cur.line ? [cur.line.pts[0], cur.line.pts[cur.line.pts.length - 1]] : null, old: +r.old.style.opacity, nu: +r.nu.style.opacity });   // tests only
   }
   function finish() {
     var r = run; if (!r || r.done) return;

@@ -821,7 +821,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     await m.ctx.route("**/assets/js/character-items.js", (r) => r.fulfill({ contentType: "application/javascript", body: items }));
     const act = () => p.evaluate(() => { const e = document.activeElement; return e === document.body ? "BODY" : e.tagName + JSON.stringify(Object.assign({}, e.dataset)) + (e.id ? "#" + e.id : ""); });
     await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
-    ok((await p.title()) === "Edit profile | Bodymath.io", "the page title is 'Edit profile | Bodymath.io'");
+    ok((await p.title()) === "Edit character | Bodymath.io", "the page title is 'Edit character | Bodymath.io'");
     await p.focus("#pf-name"); await p.keyboard.press("Tab");
     let a = await act();
     ok(/"char":"tiny"/.test(a) && (await p.getAttribute("[data-char=tiny]", "aria-checked")) === "true", "Tab into the Character group lands on the checked character (" + a + ")");

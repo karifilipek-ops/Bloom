@@ -33,7 +33,7 @@ const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail+
 const step = async (fn) => { try { await fn(); } catch (e) { ok(false, "threw: " + String(e && e.message || e).split("\n")[0]); } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const RATE = 4, RUNS = 5, SWITCH_MS = 1300, TAP_MS = 250;
-const TABS = { profile: ["/profile/", "#profile .mb-hero"], weight: ["/trending-weight-tracker/", "#tracker .mb-title"], habits: ["/habits/", "#habits .mb-title"], calc: ["/", "main.home h1"] };
+const TABS = { profile: ["/profile/", "#profile .mb-hero"], weight: ["/trending-weight-tracker/", "#tracker .wt-head h1"], habits: ["/habits/", "#habits .mb-title"], calc: ["/", "main.home h1"] };
 const ORDER = ["profile", "weight", "habits", "calc"];
 const ICONS = path.join(__dirname, "..", "assets", "icons");
 const fileD = (f) => /\sd="([^"]+)"/.exec(fs.readFileSync(path.join(ICONS, f), "utf8"))[1];

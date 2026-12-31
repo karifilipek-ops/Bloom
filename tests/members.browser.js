@@ -79,7 +79,7 @@ const dbRules = { weight_log: (row, op) => {
     ok(tabs.join(",") === "Profile,Weight,Habits,Calculators", "allowlisted: tabs " + tabs.join(", "));
     // Profile keeps the three-tab layout (no habits row); today's real count is on the Habits tab
     const prof4 = await m.page.evaluate(() => [...document.querySelectorAll("#profile .mb-page > :not([data-a9a])")].map((e) => e.className.split(" ")[0]).join(","));
-    ok(prof4 === "mb-hero,mb-card,mb-sechead,mb-list,mb-sechead,mb-list" && !(await m.page.locator(".mb-habrow").count()), "allowlisted: Profile has the same layout as with three tabs (" + prof4 + ")");
+    ok(prof4 === "mb-hero,mb-sechead,mb-card,mb-sechead,mb-list,mb-sechead,mb-list" && !(await m.page.locator(".mb-habrow").count()), "allowlisted: Profile has the same layout as with three tabs (" + prof4 + ")");
     await m.page.click(".mb-tab:has-text('Habits')"); await sleep(2600);
     const hday = await m.page.getAttribute(".hb-daypanel", "aria-label").catch(() => "");
     ok(/1 of 2 done/.test(hday || ""), "allowlisted: Habits shows today's real count (" + hday + ")");
@@ -355,6 +355,8 @@ const dbRules = { weight_log: (row, op) => {
     for (const [name, s] of [["into Weight", "/trending-weight-tracker/"], ["back to Profile", "/profile/"]]) {
       await go(s); await sleep(1700);
       const log = await p.evaluate(() => window.__BM_GROW_LOG), r = await p.evaluate(real), L = log[log.length - 1];
+      const grey = log.filter((x) => x.turn > 0.1 && x.turn < 0.9);
+      ok(grey.length > 0 && grey.every((x) => x.old <= 0.15 && x.nu <= 0.15), "the card turns between night and white with no words on it (" + grey.length + " frames, words at most " + Math.max(0, ...grey.map((x) => Math.max(x.old, x.nu))).toFixed(2) + ")");
       const dl = Math.max(Math.abs(L.pts[0][1] - r.a[0]), Math.abs(L.pts[0][2] - r.a[1]), Math.abs(L.pts[1][1] - r.z[0]), Math.abs(L.pts[1][2] - r.z[1]));
       const db = Math.max(Math.abs(L.box.x - r.box[0]), Math.abs(L.box.y - r.box[1]), Math.abs(L.box.w - r.box[2]), Math.abs(L.box.h - r.box[3]));
       ok(L.match && dl < 0.5 && db < 0.5, name + ": the same 30 days, line ends on the real chart (" + dl.toFixed(2) + " px), frame on the real card (" + db.toFixed(2) + " px)");
@@ -393,7 +395,7 @@ const dbRules = { weight_log: (row, op) => {
       tiny: document.querySelector(".site-footer .peek-guy").getBoundingClientRect().top, links: document.querySelector(".site-footer .bm-legal").getBoundingClientRect().bottom, figures: document.querySelectorAll(".site-footer .peek-guy").length, navs: document.querySelectorAll(".bm-legal").length }));
     ok(sc.figures === 1 && sc.navs === 1 && sc.tiny - sc.end >= 24 && sc.tiny - sc.end <= 70, "Profile: scrolled to the end, the site's footer (one Tiny, one set of legal links) starts " + Math.round(sc.tiny - sc.end) + " px under the last section (24-70)");
     ok(sc.tabs - sc.links >= 20 && sc.tabs - sc.links <= 32, "Profile: and its links end " + Math.round(sc.tabs - sc.links) + " px above the tabs (20-32)");
-    // Tony, Dec 30: Your stats is a dark panel with the sky's stars in it, readable in every row; the weight card is a standard card
+    // Tony, Dec 30: Your stats is a dark panel with the sky's stars in it, readable in every row; so are the weight card and Current goals (Dec 31), with every title outside its box
     const look = await p.evaluate(() => {
       const rgb = (c) => (c.match(/[\d.]+/g) || []).map(Number), lum = (c) => { const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
       const list = document.querySelector(".pf-statlist"), bg = rgb(getComputedStyle(list).backgroundColor), low = [];
@@ -401,25 +403,41 @@ const dbRules = { weight_log: (row, op) => {
       const pane = list.querySelector("canvas.sky-pane"), c = pane && pane.getContext("2d").getImageData(0, 0, pane.width, pane.height).data, seen = new Set();
       if (c) for (let i = 0; i < c.length; i += 4) seen.add(c[i] << 16 | c[i + 1] << 8 | c[i + 2]);
       const of = (s) => { const x = getComputedStyle(document.querySelector(s)); return [x.backgroundColor, x.borderColor, x.borderWidth, x.borderRadius, x.boxShadow].join(" / "); };
-      return { bg: bg.join(), low, colours: seen.size, panes: list.querySelectorAll(".sky-pane").length, w: of("#mb-wcard"), g: of(".pf-goalrow") };
+      return { bg: bg.join(), low, colours: seen.size, panes: list.querySelectorAll(".sky-pane").length, w: of("#mb-wcard"), g: of(".pf-goalrow"), s: of(".pf-statlist"),
+        heads: ["#mb-wcard", ".pf-goalrow", ".pf-statlist"].map((q) => { const e = document.querySelector(q), h = e.previousElementSibling; return h && h.matches(".mb-sechead") && !e.querySelector("h2") ? h.querySelector("h2").textContent : ""; }).join(),
+        stars: ["#mb-wcard", ".pf-goalrow"].every((q) => document.querySelectorAll(q + " > .sky-pane").length === 1) };
     });
     ok(look.bg === "29,27,46" && !look.low.length, "Your stats: the dark panel, its words, icons, chevrons and + at 7:1 or better" + (look.low.length ? " " + look.low.join(" | ") : ""));
     ok(look.panes === 1 && look.colours > 2, "Your stats: one night sky painted inside it, stars and all (" + look.colours + " colours)");
-    ok(look.w === look.g, "the weight card has Current goals' background, border, corners and lip (" + look.w + ")");
+    ok(look.w === look.s && look.g === look.s && look.stars, "Weight trend, Current goals and Your stats are one dark panel: ground, border, corners, lip and stars (" + look.w + ")");
+    ok(look.heads === "Weight trend,Current goals,Your stats", "each title is outside its box, above it (" + look.heads + ")");
+    // the name in the middle, and on its own line the way to change the character
+    const nm = await p.evaluate(() => { const a = document.querySelector(".mb-name"), n = a.querySelector(".pf-nametext"), e = a.querySelector(".pf-editchar"), t = e.lastElementChild, mid = (x) => { const r = document.createRange(); r.selectNodeContents(x); const b = r.getBoundingClientRect(); return b.left + b.width / 2; }, room = document.querySelector(".pf-room").getBoundingClientRect(), A = getComputedStyle(a, "::after");
+      return { off: Math.abs(mid(n) - (room.left + room.width / 2)), below: e.getBoundingClientRect().top - n.getBoundingClientRect().bottom, words: t.textContent, line: getComputedStyle(t).textDecorationLine, pen: !!e.querySelector("svg"), href: a.getAttribute("href"), h: a.getBoundingClientRect().height }; });
+    ok(nm.off <= 1.5 && nm.below >= 4 && nm.words === "Edit character" && nm.line === "underline" && nm.pen && nm.href === "/profile/character/" && nm.h >= 48, "the name is centred, with the pen and an underlined 'Edit character' on the line below (" + JSON.stringify(nm) + ")");
     await p.evaluate(() => scrollTo(0, 0)); await sleep(200);
-    ok(pf.card <= 222, "Profile: the weight card is " + Math.round(pf.card) + " px (was 234)");
+    ok(pf.card <= 180, "Profile: the weight card is " + Math.round(pf.card) + " px (its title is outside it now)");
     ok(pf.bg === "rgb(255, 255, 255)", "the tab bar is opaque");
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
     const wt = await p.evaluate(() => ({ card: document.querySelector("#mb-wchart").getBoundingClientRect().height, ms: document.querySelector(".mb-msc").getBoundingClientRect().bottom + 6, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top, fine: document.querySelectorAll("#mb-wchart .wc-fine, #mb-wchart .wc-band").length, tail: document.querySelectorAll("#mb-wchart .wc-tail").length,
       fill: (() => { const u = document.querySelector("#mb-wchart .wc-under"), t = document.querySelector("#mb-wchart path[data-pts]"); return u && t ? u.getBBox().y + u.getBBox().height <= +t.getAttribute("data-base") + 0.5 : false; })(), unit: document.querySelector("#mb-wchart .wt-st:last-child b").textContent }));
-    ok(wt.card <= 360 && wt.ms <= wt.tabs, "Weight: chart card " + Math.round(wt.card) + " px (was 446); the next milestone ends above the tabs (" + Math.round(wt.ms) + " ≤ " + Math.round(wt.tabs) + ")");
+    const hd = await p.evaluate(() => { const T = document.querySelector("#tracker"), r = (q) => T.querySelector(q).getBoundingClientRect(), w = innerWidth / 2, mid = (b) => Math.abs(b.left + b.width / 2 - w);
+      const small = [], tw = document.createTreeWalker(T, NodeFilter.SHOW_TEXT); while (tw.nextNode()) { const e = tw.currentNode.parentElement; if (tw.currentNode.data.trim() && e.getClientRects().length && !e.closest(".sr-only") && parseFloat(getComputedStyle(e).fontSize) < 17) small.push(tw.currentNode.data.trim().slice(0, 20)); }
+      const li = [...T.querySelectorAll(".wt-predlist li")].map((e) => { const b = e.getBoundingClientRect(); return [...e.children].map((c) => { const k = c.getBoundingClientRect(); return Math.abs((k.top - b.top) - (b.bottom - k.bottom)); }); }).flat();
+      const wk = r(".mb-msc .pf-char, .mb-msc canvas:not(.sky-pane), .mb-msc img, .mb-msc svg.wk"), row = r(".mb-msrow");
+      return { icon: r(".wt-hicon").height, mids: [mid(r(".wt-hicon")), mid(r(".wt-head h1")), mid(r(".wt-lede"))], h1: T.querySelector("h1").textContent, small, li, card: r("#mb-wchart").bottom + 4, walker: wk.height, clear: wk.top - row.bottom }; });
+    ok(hd.icon === 38 && hd.mids.every((x) => x < 1) && hd.h1 === "Trending Weight Tracker", "Weight has a tool's header: icon, name and line, centred (" + JSON.stringify(hd.mids) + ")");
+    ok(!hd.small.length, "Weight: no words under 17 px" + (hd.small.length ? " " + hd.small.join(" | ") : ""));
+    ok(hd.li.length >= 4 && hd.li.every((x) => x <= 2), "predictions: both sides of each row are centred between its rules (" + hd.li.map((x) => x.toFixed(1)) + ")");
+    ok(hd.walker >= 84 && hd.clear >= 4, "the next milestone: the character is " + Math.round(hd.walker) + " px tall and " + Math.round(hd.clear) + " px clear of the words above");
+    ok(wt.card <= 370 && hd.card <= wt.tabs, "Weight: chart card " + Math.round(wt.card) + " px (was 446), all of it above the tabs (" + Math.round(hd.card) + " ≤ " + Math.round(wt.tabs) + ")");
     // Tony's order and one card style (2026-12-30): the trend, the next milestone on the night panel, predictions, the logbook
     const od = await p.evaluate(() => { const T = document.querySelector("#tracker"), at = (q) => T.querySelector(q), l = [["trend", "#mb-wchart"], ["milestone", ".mb-msc"], ["predictions", ".wt-predict"], ["logbook", ".mb-booklink"]].map(([n, q]) => [n, at(q).getBoundingClientRect().top]);
       const edge = (e) => { const c = getComputedStyle(e); return [c.borderLeftColor, c.borderLeftWidth, c.borderBottomLeftRadius, c.boxShadow].join(" "); };
-      return { order: l.sort((a, b) => a[1] - b[1]).map((x) => x[0]).join(), foot: edge(at(".wt-foot")), predict: edge(at(".wt-predict")), night: getComputedStyle(at(".mb-msc")).backgroundColor, stars: !!at(".mb-msc canvas") }; });
+      return { order: l.sort((a, b) => a[1] - b[1]).map((x) => x[0]).join(), foot: edge(at(".wt-foot")), predict: edge(at(".wt-predict")), night: getComputedStyle(at(".mb-msc")).backgroundColor, nightP: getComputedStyle(at(".wt-predict")).backgroundColor, ms: edge(at(".mb-msc")), stars: !!at(".mb-msc .sky-pane") && !!at(".wt-predict .sky-pane") }; });
     ok(od.order === "trend,milestone,predictions,logbook", "Weight: the trend, the next milestone, predictions, then the logbook (" + od.order + ")");
-    ok(od.foot === od.predict && /^rgb\(214, 216, 236\) 1px 17px rgb\(201, 203, 230\) 0px 4px 0px/.test(od.foot), "Weight: the chart and the predictions have the standard card's soft edge and lip (" + od.foot + ")");
-    ok(od.night === "rgb(29, 27, 46)" && od.stars, "Weight: the next milestone is on the night panel, with its stars");
+    ok(/^rgb\(214, 216, 236\) 1px 17px rgb\(201, 203, 230\) 0px 4px 0px/.test(od.foot), "Weight: the chart has the standard card's soft edge and lip (" + od.foot + ")");
+    ok(od.night === "rgb(29, 27, 46)" && od.nightP === od.night && od.ms === od.predict && od.stars, "Weight: the next milestone and the predictions are one night panel, with its stars (" + od.predict + ")");
     // the lines go right across, over the fill and under the data, for every range and in the predictions
     const lines = () => p.evaluate(() => ["#wt-chart", ".wt-predict .wt-chart"].map((q) => { const h = document.querySelector(q), all = [...h.querySelectorAll("*")], ix = (s) => all.map((e, i) => (e.matches(s) ? i : -1)).filter((i) => i >= 0);
       const g = [...h.querySelectorAll(".wc-grid:not(.wc-vgrid)")], bg = h.querySelector(".wc-plotbg"), w = bg ? +bg.getAttribute("width") : 0, back = ix(".wc-under, .wc-fill, .wc-future, .wc-plotbg"), gi = ix(".wc-grid"), data = ix("path[data-pts], .wc-dot, .wc-stem, .wc-tip-dot, .wc-trend2");

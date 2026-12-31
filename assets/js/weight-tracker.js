@@ -113,7 +113,7 @@
     landed = null;
     recompute();
     var n = S.entries.length, h = "";
-    h += '<header class="wt-head"><h1>' + esc(C.title) + '</h1><p class="wt-intro">' + esc(C.intro) + "</p></header>";
+    h += pageHead('<p class="wt-intro">' + esc(C.intro) + "</p>");
     h += whereNote();
     if (ui.logOpen == null) ui.logOpen = !n;              // no weigh-ins yet: the log starts open
     // Tony's order (2026-12-30): the graph, the milestone, predictions, the logbook
@@ -122,6 +122,12 @@
     root.innerHTML = h + (n ? trendCard() + below(rest) : rest);
     afterRender();
   }
+
+  // the page's own header, the same as every tool's (day.css, .hero.sm): its icon, its name and one line on what it does
+  function pageHead(more) {
+    return '<header class="wt-head"><img class="wt-hicon" src="/assets/icons/weight.svg" alt="" width="38" height="38"><h1>' + esc(C.title) + "</h1>" + more + "</header>";
+  }
+  function lede() { return '<p class="wt-lede">' + esc(C.landHook) + ".</p>"; }
 
   // everything after the trend card: it stands still while the chart grows with the scroll (weight-chart.js, slide())
   function below(h) { return '<div class="wt-below"><div class="wt-rest">' + h + "</div></div>"; }
@@ -154,7 +160,7 @@
       if (ui.goalEdit == null || ui.goalEdit === false && !ui.goalShown) { ui.goalEdit = true; ui.goalShown = true; }
       h = '<h1 class="mb-title">' + esc(C.goalTitle) + "</h1>" + (n ? goalCard() : '<p class="mb-note">Log a weigh-in first, then set a goal from your trend.</p>');
     } else {
-      h = '<div class="mb-titlerow"><h1 class="mb-title">Trending weight</h1></div>';
+      h = pageHead(lede());
       h += t ? '<div class="mb-logged mb-loggedtop">' + M.ICON.tick + "<span>" + esc(fmtW(goalUnitConv(t.weight, t.unit))) + ' logged today</span><button type="button" data-act="sheet" data-date="' + t.date + '">Edit</button></div>'
         : '<button type="button" class="mb-btn mb-logfirst" data-act="sheet">+ Log today&rsquo;s weight</button>';
       if (n) h += trendCard().replace('<section class="pf-box wt-trend">', '<section class="pf-box wt-trend mb-wtcard" id="mb-wchart">') + below(milestoneCard() + predictCard() +   // Tony's order (2026-12-30)
@@ -193,11 +199,9 @@
     var p = progress(g, trend);
     if (p.wrongSide) return h + '<h2 class="mb-k">Next milestone</h2><p class="mb-note">' + esc(C.targetWrongSide(g.mode)) + ' <a class="mb-link" href="/trending-weight-tracker/?view=goal">Edit goal</a></p></section>';
     if (p.reached >= p.stones.length) return h + '<h2 class="mb-k">' + CHECK + 'Goal reached</h2><p class="mb-note">' + esc(C.goalReached) + "</p></section>";
-    return h + '<h2 class="mb-k">Next milestone</h2><div class="mb-kline" style="align-items:center;margin-top:8px"><div class="mb-msv">' + esc(fmtW(p.next)) + '</div><div class="mb-togo">' + esc(toGoTxt(trend - p.next)) + "</div></div>" +
+    return h + '<h2 class="mb-k">Next milestone</h2><div class="mb-kline mb-msrow"><div class="mb-msv">' + esc(fmtW(p.next)) + '</div><div class="mb-togo">' + esc(toGoTxt(trend - p.next)) + "</div></div>" +
       '<div class="wt-track mb-track" role="img" aria-label="' + esc(C.milestoneDone(Math.min(p.reached, p.stones.length), p.stones.length) + ", " + p.pct + "% " + C.complete) + '">' +
-      '<div class="wt-track-line"><i style="width:' + p.pct + '%"></i></div><span class="wt-node on" style="left:0"></span>' +
-      p.stones.map(function (x, k) { return '<span class="wt-node' + (k < p.reached ? " on" : "") + (k === p.stones.length - 1 ? " last" : "") + '" style="left:' + p.pos[k] + '%" title="' + esc(fmtW(x)) + '"></span>'; }).join("") +
-      '<div class="wt-walker" id="wt-walker" style="left:' + p.pct + '%"></div></div>' +
+      trackLine(p) + "</div>" +
       '<div class="mb-kline mb-msends"><span>Start ' + esc(fmt(p.start, 0) + " " + C.units[unit]) + "</span><span>Goal " + esc(fmt(g.target, 0) + " " + C.units[unit]) + "</span></div></section>";
   }
   function openSheet(date, mode) {
@@ -281,14 +285,14 @@
     if (M) {                                              // members beta: the preview (mockup 22)
       var line = exampleLine();
       card = card.replace('<p class="wt-extag">' + esc(C.landExample) + "</p>", '<div class="mb-kline mb-exhead"><h2 class="mb-k">' + esc(C.landExample) + '</h2><span class="mb-small">' + esc(rangeWords()) + "</span></div>");
-      return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + ".</p></header>" + (inApp() ? whereNote() : "") + card + below(
+      return pageHead(lede()) + (inApp() ? whereNote() : "") + card + below(
         '<p class="wt-hook wt-caption">' + esc(line) + "</p>" +
         '<div class="wt-ctabox"><button type="button" class="btn pf-log wt-cta" data-act="start">Start tracking free</button><p class="wt-ctanote">' + esc(C.landCtaNoteFree) + "</p>" +
         '<button type="button" class="mb-link mb-link--btn" data-act="try-local">' + esc(C.tryLocal) + "</button></div>" +
         '<section class="pf-box wt-why"><h2>' + esc(C.landWhyTitle) + '</h2><ul class="wt-points">' +
         C.landPoints.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul></section>");
     }
-    return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + '</p><p class="wt-intro">' + esc(C.landIntro) + "</p></header>" +
+    return pageHead(lede() + '<p class="wt-intro">' + esc(C.landIntro) + "</p>") +
       (inApp() ? whereNote() : "") + cta() + card + below(
       '<section class="pf-box wt-why"><h2>' + esc(C.landWhyTitle) + '</h2><ul class="wt-points">' +
       C.landPoints.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul></section>" + cta());
@@ -457,6 +461,18 @@
     return { stones: stones, reached: reached, next: stones[Math.min(reached, stones.length - 1)], pct: pct, start: start, step: g.step,
       pos: stones.map(function (x) { return Math.round(Math.abs(x - start) / total * 1000) / 10; }) };
   }
+  // the milestone line: a dot for each milestone, a ring at the goal, and the character standing at the progress so far.
+  // Two dots never touch: one that would land on the dot before it, or under the goal's ring, isn't drawn (176 on the way to 175)
+  function trackLine(p) {
+    var gap = 6, at = 0, n = p.stones.length;             // % of the line: one dot and its clear space at 320px
+    return '<div class="wt-track-line"><i style="width:' + p.pct + '%"></i></div><span class="wt-node on" style="left:0"></span>' +
+      p.stones.map(function (x, k) {
+        var last = k === n - 1;
+        if (!last && (p.pos[k] - at < gap || 100 - p.pos[k] < gap)) return "";
+        at = p.pos[k];
+        return '<span class="wt-node' + (k < p.reached ? " on" : "") + (last ? " last" : "") + '" style="left:' + p.pos[k] + '%" title="' + esc(fmtW(x)) + '"></span>';
+      }).join("") + '<div class="wt-walker" id="wt-walker" style="left:' + p.pct + '%"></div>';
+  }
   function goalCard() {
     var g = goalNumbers(), lock = lockedMode(), trend = fromKg(res.trend);
     if (ui.goalEdit) return goalForm(g, lock, trend);
@@ -490,10 +506,7 @@
           "<div><dd>" + (p.reached >= p.stones.length ? "0" : Math.abs(trend - p.next) < 0.05 ? esc(C.almost) : esc(fmt(Math.abs(trend - p.next)))) + "</dd><dt>" + esc(C.toGo) + "</dt></div></dl>";
         // the milestone line, with the character standing at the current progress
         h += '<div class="wt-track" role="img" aria-label="' + esc(C.milestoneDone(Math.min(p.reached, p.stones.length), p.stones.length) + ", " + p.pct + "% " + C.complete) + '">' +
-          '<div class="wt-track-line"><i style="width:' + p.pct + '%"></i></div>' +
-          '<span class="wt-node on" style="left:0"></span>' +
-          p.stones.map(function (x, k) { return '<span class="wt-node' + (k < p.reached ? " on" : "") + (k === p.stones.length - 1 ? " last" : "") + '" style="left:' + p.pos[k] + '%" title="' + esc(fmtW(x)) + '"></span>'; }).join("") +
-          '<div class="wt-walker" id="wt-walker" style="left:' + p.pct + '%"></div></div>' +
+          trackLine(p) + "</div>" +
           '<p class="wt-msdone">' + esc(C.milestoneDone(Math.min(p.reached, p.stones.length), p.stones.length)) + "</p>" +
           '<p class="pf-note wt-center">' + esc(C.targetLine(fmtW(g.target))) + " · " + esc(C.stepLine(fmtW(p.step))) + "</p>";
       }
@@ -550,7 +563,7 @@
   // d4. predictions, small: the next milestone and the goal (or 4 and 12 weeks out) at the current or overall rate
   function predictCard() {
     var rate = res.weeklyRate, trend = fromKg(res.trend);
-    var h = '<section class="pf-box wt-predict"><div class="pf-box-h"><h2>' + esc(C.predictTitle) + "</h2></div>" +
+    var h = '<section class="pf-box wt-predict mb-night"><div class="pf-box-h"><h2>' + esc(C.predictTitle) + "</h2></div>" +
       '<div class="wt-predtop"><div><span>' + esc(C.currentTrend) + "</span><b>" + esc(fmtW(trend)) + "</b></div>" +
       (rate != null ? "<div><span>" + esc(C.pace) + "</span><b>" + esc(signedNum(rate) + " " + C.units[unit] + " / " + C.wk) + "</b></div>" : "") + "</div>";
     ui.proj = null;
@@ -585,7 +598,7 @@
     if (!rows.length) return h + "</section>";
     return h + '<ul class="wt-predlist">' + rows.map(function (r) {
       return "<li><span>" + esc(r[0]) + " <b>" + esc(r[1]) + "</b></span>" + (r[2] != null ? '<b class="wt-predwhen">' + esc(C.daysAway(r[2])) + "<small>" + esc(dateIn(r[2])) + "</small></b>" : "") + "</li>";
-    }).join("") + "</ul>" + '<p class="wt-prednote">' + esc(ui.proj.noGoal ? C.predictNoteNoGoal : C.predictNote) + "</p></section>";
+    }).join("") + "</ul>" + '<p class="wt-prednote">' + esc(ui.proj.noGoal ? C.predictNoteNoGoal : C.predictNote).replace(" An estimate", "<br>An estimate") + "</p></section>";
   }
 
   // ---------- charts and character after the HTML is in place ----------
@@ -605,6 +618,9 @@
     drawPictures();
   }
   // What is drawn to the page's width: again when that changes, on the same HTML (what afterRender puts in the page would be there twice)
+  // Full height on the milestone line: one art pixel to one CSS pixel (they are 88 tall), or the nearest crisp size to it
+  // on a screen between whole numbers. (He was given 42, half of that: "microscopic", Tony, 2026-12-31.)
+  var WALKER = 102;
   function drawPictures() {
     var base = chartBase();
     var demo = root.querySelector("#wt-demo-chart");
@@ -622,7 +638,7 @@
     }
     var wk = root.querySelector("#wt-walker");
     if (walker) { walker.stop(); walker = null; }
-    if (wk && window.BMCharacters) walker = P.avatar(wk, charSpec || { id: "tiny" }, 42);
+    if (wk && window.BMCharacters) walker = P.avatar(wk, charSpec || { id: "tiny" }, WALKER);
     var a = root.querySelector("#wt-avatar");
     if (a && window.BMCharacters) { if (av) av.stop(); av = P.avatar(a, charSpec || { id: "tiny" }, a.classList.contains("wt-avatar-s") ? 52 : 84); }
   }
@@ -639,7 +655,7 @@
       var compact = !!M && (!!root.querySelector(".wt-member") || LAND);   // members beta: the card of mockups 8 and 22
       // The chart starts small enough for the first screen (rest) and grows by GROW as the page scrolls. With reduced
       // motion the members card stays at its starting size.
-      var rest = !compact ? plainRest() : LAND ? 150 : 160, full = Math.round(rest * GROW), calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var rest = !compact ? plainRest() : LAND ? 140 : 160, full = Math.round(rest * GROW), calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       // members beta: the trend leads (no minor grid, softer weigh-ins, no dashed tail: the forecast has its own card)
       CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: compact ? null : m === "lose" ? true : m === "gain" ? false : null, label: chartLabel(days), fineGrid: true, quiet: compact, softDots: compact, tail: compact ? null : tail,
         height: compact && calm ? rest : full, expand: calm ? null : { min: rest, hold: compact, card: big.closest(".wt-trend"), foot: big.closest(".wt-slide").querySelector(".wt-foot"), below: root.querySelector(".wt-below") }, area: compact ? "under" : null,

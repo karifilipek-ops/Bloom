@@ -412,10 +412,10 @@
   }
 
   // ---------- night windows ----------
-  // The site's dark boxes (a calculator's main result, the TDEE daily target, the Habits panels, Your stats on Profile, the rulers) are windows onto
+  // The site's dark boxes (a calculator's main result, the TDEE daily target, the Habits panels, the panels on Profile and Weight, the rulers) are windows onto
   // the same sky at night: each gets its own canvas, painted with the stars that sit behind it on screen right
   // now. So the stars keep their place while the box scrolls over them, exactly as the page sky does.
-  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .mb-night, .mb-ruler, .pf-statlist, .rk-hero, .hb-game, .hb-device, .dial, .orm-night, .lvl-card, .tbl-night, .sx-rank-card, .sx-compare-panel, .sx-data, .sx-dirlist";
+  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .mb-night:not(.mb-grow *), .mb-grow, .mb-ruler, .pf-statlist, .rk-hero, .hb-game, .hb-device, .dial, .orm-night, .lvl-card, .tbl-night, .sx-rank-card, .sx-compare-panel, .sx-data, .sx-dirlist";
   // Longer than a screen: one canvas, a screen high at most, that stays in view as they go by. It holds one dot per CSS pixel,
   // which the pixel stars look the same in, and a phone paints it nine times faster. (.sx-dirlist lays it over a list of dark buttons: sx.css.)
   var TALL = ".tbl-night, .sx-compare-panel, .sx-data, .sx-dirlist";
@@ -450,9 +450,9 @@
     lastHoles = 0;
   }
   // where the box's own text sits (relative to the box), so no star lands on a letter
-  // (a wide berth on a panel that is all numbers: a star beside one is a decimal point)
+  // (a wide berth on a panel that is all numbers: a star beside one is a decimal point, and on Profile a + means "set this")
   function paneHoles(p, r) {
-    var far = p.el.matches(".dial, .mb-ruler, .lvl-card") ? 24 : p.el.matches(".tbl-night") ? 14 : 0, tall = far / 4, out = [], w = document.createTreeWalker(p.el, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
+    var far = p.el.matches(".dial, .mb-ruler, .lvl-card") ? 24 : p.el.matches(".mb-night, .pf-statlist") ? 20 : p.el.matches(".tbl-night") ? 14 : 0, tall = far / 4, out = [], w = document.createTreeWalker(p.el, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
     while ((n = w.nextNode())) {
       if (!/\S/.test(n.nodeValue)) continue;
       rg.selectNodeContents(n);
