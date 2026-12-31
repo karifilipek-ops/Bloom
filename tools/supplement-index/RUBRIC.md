@@ -66,6 +66,10 @@ Record five inputs; `validate.py` works out the letter from them.
    | Sleep Quality (PSQI, 0 to 21) | 3, house rule | 1.5 |
    | Pain (0 to 100) | 10, house rule | 5 |
    | Testosterone (ng/dL, men) | 100, house rule | 50 |
+   | Urinary Symptoms (prostate score, IPSS 0 to 35) | 3, the usual smallest change men notice | 1.5 |
+   | Abdominal Pain, Bloating, Nausea when scored 0 to 100 | 10, same as Pain | 5 |
+   | Nausea, Goiter, Low Blood Sugar when counted as people who had it | the "happen or don't" line below | |
+   | Physical Function, WOMAC function (0 to 100) | 10, same as Pain; walking speed 0.1 m/s | 5; 0.05 m/s |
    | Metabolic Rate (extra calories a day) | 150, house rule | 50 |
    | Things that happen or don't (deaths, cancer, heart attacks, cataracts, broken bones, small babies) | 20% fewer, house rule | 5% fewer |
    | Anything reported only as a standardized effect | house rule, 0.5 | 0.2 |
@@ -136,6 +140,11 @@ Sent twice. A correction from Tony is applied, or Tony is told plainly that it w
 - Two that Tony chose not to match, 2026-12-30: BCAAs Endurance stays a D (Examine: B) and Vitamin D Period Pain stays a B (Examine: C).
 - When Tony shows or quotes an Examine grade and asks for a match, apply it.
 - Sleep Deprivation: a row of its own, at Tony's request, so the Cognition row doesn't hide the sleep-loss trials.
+
+## The 38 added on 2026-12-31 (`expansion-order.json`, brief in `EXPANSION.md`)
+- Protein Powder was split into Whey, Casein and Plant-Based Protein. Its research stays in `retired/` and is no longer built; its web address leads to the three.
+- The same rules, unchanged. New outcomes got the cut-offs above before any grading.
+- Blood markers a product is sold on (NAD+, DHT, folate, iodine or selenium levels) are rows of their own with `applies_to` saying it's a blood test. They never lift another row's grade.
 
 ## Safety rows (`type: safety`)
 The studies number counts controlled trials that checked for the harm, never case reports, record studies or lab tests. If there are none it is 0, which the page shows as a
