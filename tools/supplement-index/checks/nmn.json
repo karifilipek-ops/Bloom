@@ -150,10 +150,10 @@
   {
    "pmid": "36740954",
    "doi": "10.1210/clinem/dgad027",
-   "how": "abstract",
-   "for": "LDL, Body Weight, Endurance",
+   "how": "full_text",
+   "for": "LDL, Body Weight, Endurance, Muscle Strength, Muscle Mass, Blood Glucose, Insulin Sensitivity, NAD inside muscle",
    "confirms": true,
-   "note": ""
+   "note": "Second reader read it in full (PMC11491622)."
   },
   {
    "pmid": "42787547",
@@ -614,5 +614,241 @@
    "matters": false
   }
  ],
- "grades": "all hold (2 of 18 blind grades differed, Endurance and Blood Pressure, both C against D; the rubric supports the D's). One row to add: Heart Disease, Unclear."
+ "grades": "all hold (2 of 18 blind grades differed, Endurance and Blood Pressure, both C against D; the rubric supports the D's). One row to add: Heart Disease, Unclear.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "The European opinion, read in full, reports the 2022 refusal and the 2025 change. The page no longer mentions the lawsuit.",
+   "evidence_pmids": [
+    "42125559"
+   ]
+  },
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "In the file. Every sentence about the FDA position matches the European opinion.",
+   "evidence_pmids": [
+    "42125559"
+   ]
+  },
+  {
+   "id": "c1b",
+   "verdict": "confirmed",
+   "why": "The source is attached and the quote is in the text.",
+   "evidence_pmids": [
+    "42125559"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "NMN raises 2PY and 4PY, but nobody measured heart events on NMN, and the human evidence conflicts. That is Unclear, not Caution.",
+   "evidence_pmids": [
+    "38374343",
+    "40009360",
+    "41177359"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "The row is in and all its numbers match. Changed \"heart patients\" to \"people having their hearts checked\": Ferrell enrolled stable people having elective heart tests.",
+   "evidence_pmids": [
+    "38374343",
+    "40009360",
+    "41177359"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "The abstract calls for careful safety monitoring, and the page now says so.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.1038/s41514-026-00482-7"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "In the file. The side-effect numbers match Yang 2026: 58 of 230 against 38 of 153.",
+   "evidence_pmids": [
+    "42514320"
+   ],
+   "evidence_dois": [
+    "10.1038/s41514-026-00482-7"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Yi Table 3 reports both blood fats against placebo.",
+   "evidence_pmids": [
+    "36482258"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "LDL counts Yi 2023: 8 trials, 340 people. Still D.",
+   "evidence_pmids": [
+    "36482258"
+   ]
+  },
+  {
+   "id": "c4b",
+   "verdict": "confirmed",
+   "why": "Follows c4.",
+   "evidence_pmids": [
+    "36482258"
+   ]
+  },
+  {
+   "id": "c4c",
+   "verdict": "confirmed",
+   "why": "Follows c4.",
+   "evidence_pmids": [
+    "36482258"
+   ]
+  },
+  {
+   "id": "c4d",
+   "verdict": "partly",
+   "why": "Count is right. \"A real drop\" became \"a drop\", see n5.",
+   "evidence_pmids": [
+    "36482258",
+    "36740954"
+   ]
+  },
+  {
+   "id": "c4e",
+   "verdict": "confirmed",
+   "why": "146 vs 119 at day 60, 133 vs 114 at the start.",
+   "evidence_pmids": [
+    "36482258"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Triglycerides counts Yi 2023: 7 trials, 310 people. No dose differed from placebo.",
+   "evidence_pmids": [
+    "36482258"
+   ]
+  },
+  {
+   "id": "c5b",
+   "verdict": "confirmed",
+   "why": "Follows c5.",
+   "evidence_pmids": [
+    "36482258"
+   ]
+  },
+  {
+   "id": "c5c",
+   "verdict": "confirmed",
+   "why": "Follows c5.",
+   "evidence_pmids": [
+    "36482258"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Abe 2026 gave 3,000 mg a day for 42 days, open label.",
+   "evidence_pmids": [
+    "43030118"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "In the file. 9 people took NMN alone.",
+   "evidence_pmids": [
+    "43030118"
+   ]
+  },
+  {
+   "id": "grade-endurance",
+   "verdict": "refused",
+   "why": "Blind C refused, D kept. 3 of 4 trials found nothing and the fourth gained only at the threshold. The pooled gain in Gao 2026 mixes in walking tests, including Yi 2023.",
+   "evidence_pmids": [
+    "34238308",
+    "41651893",
+    "36740954",
+    "42774067"
+   ]
+  },
+  {
+   "id": "grade-blood-pressure",
+   "verdict": "refused",
+   "why": "Blind C refused, D kept. The main pooled top number is unclear in both reviews. Disputable: without two trials at high risk of bias Zhang finds -2.73 (-5.11 to -0.35), and the bottom number falls clearly. Both are now on the page.",
+   "evidence_pmids": [
+    "41901064",
+    "42514320"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "NAD Levels said one trial looked inside muscle. Two did, and neither found a rise. Grade A checked again: 10 of 11 rose, for the blood test only.",
+   "evidence_pmids": [
+    "33888596",
+    "36740954"
+   ]
+  },
+  {
+   "id": "n2",
+   "verdict": "confirmed",
+   "why": "Muscle Strength missed Morifuji 2024, whose grip result is in the Prokopidis forest plot (-0.80 kg, -4.56 to 2.96). 7 trials, 327 people, still D.",
+   "evidence_pmids": [
+    "38789831",
+    "40275690"
+   ]
+  },
+  {
+   "id": "n3",
+   "verdict": "confirmed",
+   "why": "Removed \"leg press reps worse than placebo\". Prokopidis says so, but the Pencina paper says reps rose slightly more on NMN with no significant difference.",
+   "evidence_pmids": [
+    "36740954",
+    "40275690"
+   ]
+  },
+  {
+   "id": "n4",
+   "verdict": "confirmed",
+   "why": "Two missed trials with no effect: Akasaka 2023 in Muscle Mass (6 trials, 189 people) and Pencina 2023 in Blood Glucose (7 trials, 260 people). Both stay D.",
+   "evidence_pmids": [
+    "36443648",
+    "40275690",
+    "36740954"
+   ]
+  },
+  {
+   "id": "n5",
+   "verdict": "confirmed",
+   "why": "The one LDL drop started from 121 mg/dL on NMN against 95 on placebo. The page now says so, as it does for Yi 2023.",
+   "evidence_pmids": [
+    "36740954"
+   ]
+  },
+  {
+   "id": "n6",
+   "verdict": "confirmed",
+   "why": "Kim 2022 \"PM\" doses were taken from 6 pm to bedtime, so \"afternoon\" became \"evening\".",
+   "evidence_pmids": [
+    "35215405"
+   ]
+  },
+  {
+   "id": "n7",
+   "verdict": "confirmed",
+   "why": "Cognition now says only 20 of 42 men had usable 12-week results.",
+   "evidence_pmids": [
+    "35927255"
+   ]
+  }
+ ]
 }

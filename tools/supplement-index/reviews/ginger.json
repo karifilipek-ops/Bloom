@@ -1,0 +1,148 @@
+{
+ "slug": "ginger",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "",
+ "right_conclusion": true,
+ "blind_note": "The job message named two of our grades (Nausea B, Period Pain B moderate) before grading, so those two were not fully blind.",
+ "blind_grades": [
+  {
+   "claim": "Nausea",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small benefit, moderate consistency: clear for nausea in pregnancy, modest after surgery, recent chemotherapy pools null, 2026 motion sickness review says it does not prevent it",
+   "my_studies": "60+ (no single review covers every cause)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Period Pain",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "moderate to large (about 1.5 to 2.9 points out of 10), high scatter",
+   "my_studies": "7+ against placebo",
+   "why_if_different": null
+  },
+  {
+   "claim": "Joint Pain",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small (about 8 points out of 100, SMD -0.30)",
+   "my_studies": "6+",
+   "why_if_different": null
+  },
+  {
+   "claim": "Indigestion",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, two positive symptom trials of special extracts, two small null ones",
+   "my_studies": "4",
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small to moderate in type 2 diabetes, 14 to 16 mg/dL",
+   "my_studies": "about 9 to 13",
+   "why_if_different": null
+  },
+  {
+   "claim": "Inflammation",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "moderate (CRP -0.86 mg/L), wide scatter",
+   "my_studies": "count for CRP needs the full paper, 16+",
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small to moderate (-2.7 to -5.0 mmHg), borderline C because the diabetes pool is only -1.6",
+   "my_studies": "12",
+   "why_if_different": null
+  },
+  {
+   "claim": "Body Weight",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed: 27-trial pool -1.5 kg, newer 36-trial pool no change",
+   "my_studies": "27+",
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed: two positive (Black 2010), several null",
+   "my_studies": "6+",
+   "why_if_different": null
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "4",
+   "why_if_different": null
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "about 5 mg/dL, on the trivial line, reviews split",
+   "my_studies": "20+",
+   "why_if_different": null
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small, 12 to 17 mg/dL, moderate consistency",
+   "my_studies": "20+",
+   "why_if_different": null
+  },
+  {
+   "claim": "Migraines",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "too few trials of ginger alone against placebo",
+   "my_studies": "3 to 5",
+   "why_if_different": null
+  },
+  {
+   "claim": "IBS Symptoms",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too little research, one null pilot",
+   "my_studies": "1",
+   "why_if_different": null
+  },
+  {
+   "claim": "Metabolic Rate",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "4",
+   "why_if_different": null
+  },
+  {
+   "claim": "Milk Supply",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed: works after vaginal birth, not after C-section",
+   "my_studies": "2",
+   "why_if_different": null
+  },
+  {
+   "claim": "Bleeding",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "case reports and one cohort signal with blood thinners, platelet trials split",
+   "my_studies": "8 platelet trials, none on bleeding itself",
+   "why_if_different": null
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}
