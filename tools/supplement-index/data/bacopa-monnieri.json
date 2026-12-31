@@ -14,7 +14,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 15,
-   "studies_basis": "Counted by hand: 15 placebo-controlled trials that gave adults bacopa on its own for 6 weeks or longer and tested memory. Blends, trials without a placebo and single doses aren't counted. Three others are left out (84 people in 2011, 20 in 2012 and 26 in 2026) because their summaries don't clearly say how bacopa did against placebo.",
+   "studies_basis": "Counted by hand: 15 placebo-controlled trials that gave adults bacopa on its own for 6 weeks or longer and tested memory. Blends, trials without a placebo and single doses aren't counted. A few others are left out because their summaries don't clearly say how bacopa did against placebo.",
    "counted_trials": [
     {
      "pmid": "11498727",
@@ -104,7 +104,7 @@
    "groups": [
     {
      "group": "Over 55",
-     "finding": "Most of the wins are here. Five of the seven trials in healthy older adults beat placebo, often on remembering a word list or a story later. A 2021 trial that added brain training to both groups found no extra gain."
+     "finding": "Most of the wins are here. Five of the seven trials in older adults without dementia beat placebo, often on remembering a word list or a story later. A 2021 trial that added brain training to both groups found no extra gain."
     },
     {
      "group": "Healthy working-age adults",
@@ -1604,7 +1604,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 1,
-   "studies_basis": "One placebo-controlled trial of bacopa on its own that reports ADHD behavior. A second, from 2000, isn't counted because we know only its memory results. Other studies in children had no placebo group, used blends or didn't test ADHD.",
+   "studies_basis": "One placebo-controlled trial of bacopa on its own that reports ADHD behavior. An older one isn't counted, because we know it only from a short description in a 2017 paper, and that covers memory, not behavior. Other studies in children had no placebo group, used blends or didn't test ADHD.",
    "counted_trials": [
     {
      "pmid": "35041248",
@@ -1617,7 +1617,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The one trial we found that tested behavior against placebo saw no change. An older placebo trial in 36 children with ADHD reported better memory, but we couldn't open it to see whether it measured behavior.",
+   "grade_reason": "The one trial we found that tested behavior against placebo saw no change. A 2017 paper describes an older placebo trial in 36 children with ADHD that found better memory. It doesn't say whether behavior changed.",
    "safety_label": null,
    "effect_number": "Kean 2022, 14 weeks: no difference in hyperactivity or inattention; fewer errors on thinking tests (p = .04) and better cognitive flexibility (p = .01).",
    "real_life": "Parents shouldn't expect calmer or more focused behavior. The boys on bacopa did make fewer mistakes on a test.",
@@ -1628,7 +1628,7 @@
     },
     {
      "group": "Children with ADHD, memory",
-     "finding": "In a placebo trial from 2000, 36 children took 50 mg twice a day or placebo. After 12 weeks, the bacopa group did better on three memory and learning tests."
+     "finding": "We know this one only secondhand. A 2017 paper describes an older placebo trial in 36 children, where 12 weeks of 50 mg twice a day led to better scores on three memory and learning tests."
     },
     {
      "group": "Adults with ADHD",
@@ -1698,7 +1698,7 @@
      "year": 2025,
      "journal": "Nutrients",
      "type": "systematic review",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Bacopa monnieri consistently improved inattention, hyperactivity, and memory",
      "funding_or_coi": null
     },
@@ -2015,7 +2015,7 @@
   }
  ],
  "safety": {
-  "upper_limit": "We found no official maximum. Most trials in adults used 600 mg of extract a day or less, for about 12 weeks, without serious problems. One placebo trial gave a 750 mg caplet daily for 16 weeks with no serious side effects, but its summary doesn't say how much of that was extract. A small trial ran for a year, but fewer than half the people on bacopa finished it. So long-term safety is still largely unknown.",
+  "upper_limit": "We found no official maximum. Most trials in adults used 600 mg of extract a day or less, for about 12 weeks, without serious problems. A small trial in people with Alzheimer's or memory problems ran for a year, but fewer than half the people on bacopa finished it. So long-term safety is still largely unknown.",
   "side_effects": "Mostly your stomach: nausea, cramps and more trips to the bathroom. In the 2025 trial, people on bacopa reported more side effects than people on placebo, mainly stomach complaints and headaches. In a 2010 trial, 13 people on bacopa dropped out against 4 on placebo, and side effects were the reason for 9 of the 13. In one early trial, dry mouth, thirst and a pounding or racing heartbeat were also more common than on placebo.",
   "interactions": "Ask your doctor or pharmacist first if you take any daily medicine. Lab tests suggest bacopa can slow how your body clears some drugs. Take extra care with thyroid hormone, antidepressants, and medicines for Alzheimer's or dry mouth that raise or copy a nerve chemical called acetylcholine. There are single reports of a bad reaction with cevimeline, a dry-mouth medicine, and of a heart attack in a man taking the antidepressant moclobemide. Those reports can't prove bacopa was the cause.",
   "talk_to_clinician_first": "Pregnant or breastfeeding: skip it, because we found no studies showing it's safe then. Check with a doctor first if you have an overactive thyroid, a slow heartbeat, stomach ulcers, asthma, COPD or trouble passing urine. Trying for a baby? In male mice, high doses lowered sperm count until they stopped. We found no study of that in men.",
@@ -2325,7 +2325,7 @@
   },
   {
    "claim": "It's a natural ADHD treatment",
-   "reality": "In a placebo trial of 93 boys, behavior didn't change after 14 weeks. An older placebo trial in 36 children reported better memory, but that isn't the same as calmer or more focused behavior.",
+   "reality": "In a placebo trial of 93 boys, behavior didn't change after 14 weeks. A 2017 paper describes an older placebo trial in 36 children that found better memory, but that isn't the same as calmer or more focused behavior.",
    "sources": [
     {
      "pmid": "35041248",
@@ -2377,9 +2377,9 @@
   "Cortisol kept inside Stress: Eraiah and Gowda (one team) and Benson (one dose) all lower; add a row if the lead wants parity with ashwagandha.",
   "Synapsa: only vendor pages say it is the same extract as CDRI 08, so the brand name isn't on the page.",
   "2015 corrigenda opened (abstracts): Stough 2008 capsules held 160 mg, not 150 (10.1002/ptr.5441); that one, Benson 2014 (.5439) and Downey 2013 (.5440) all correct the solvent to 75% ethanol. Dutta 2022 has a 2024 corrigendum (38549676), contents not opened.",
-  "Left out of Memory: Mandal 2011 (OpenAlex W166354446, no DOI or PMID, so it can't be listed as a source; 84 people, one 750 mg caplet a day or placebo, 16 weeks; summary says scores 'significantly improved' without naming placebo, and doesn't give ages). If counted as a benefit, Memory is 8 of 16 and stays C, mixed. Also Hingorani 2012 (20 adults) and Singh 2026 (42102930; 9, 9 and 8 people, before-and-after tests).",
-  "ADHD: Negi 2000 and Sharma 1987 are known only from Mitra-Ganguli 2017 (29204115). If Negi measured behavior, ADHD becomes 2 trials and stays D. The ADHD dose is the planned one from the 2015 protocol.",
-  "SAFETY: longer placebo studies may exist: a 12-month trial in older adults was planned (ARCLI, 22390677), no bacopa result found; a 6-month placebo study in 286 children with intellectual disability sits on ResearchGate only (10.13140/rg.2.2.24802.76485). So the page says 'one placebo trial ran 16 weeks', not 'the longest'."
+  "Left out of Memory: Mandal 2011 (OpenAlex W166354446, no DOI or PMID, so it can't be listed as a source; 84 people, one 750 mg caplet a day or placebo, 16 weeks; summary says scores 'significantly improved' without naming placebo, and doesn't give ages). If counted as a benefit, Memory is 8 of 16 and stays C, mixed. Also Hingorani 2012 (20 adults) and Singh 2026 (42102930; 9, 9 and 8 people, before-and-after tests). Its details were taken off the page on the second read (84 people, 750 mg, 16 weeks) because there is no page a visitor could check them on.",
+  "ADHD: Negi 2000 and Sharma 1987 are known only from Mitra-Ganguli 2017 (29204115). If Negi measured behavior, ADHD becomes 2 trials and stays D. The ADHD dose is the planned one from the 2015 protocol. The page now says each time that it is described in the 2017 paper.",
+  "SAFETY: longer placebo studies may exist: a 12-month trial in older adults was planned (ARCLI, 22390677), no bacopa result found; a 6-month placebo study in 286 children with intellectual disability sits on ResearchGate only (10.13140/rg.2.2.24802.76485). Mandal 2011 ran 16 weeks. The page therefore makes no claim about the longest placebo trial."
  ],
  "search_log": [
   {

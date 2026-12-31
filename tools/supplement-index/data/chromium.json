@@ -1,0 +1,3810 @@
+{
+ "slug": "chromium",
+ "name": "Chromium",
+ "updated": "2026-12-31",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Most people can skip it. Chromium might ease cravings, though only two small trials have checked. It may lower blood sugar in type 2 diabetes, but trials disagree. It won't build muscle, and any weight loss is about 1 to 2 pounds.",
+ "rows": [
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": "People with high blood sugar",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 26,
+   "studies_basis": "Counted by hand: randomized trials of chromium by itself in people with type 2 diabetes that reported fasting blood sugar or HbA1c (a 3-month average). 8 beat the comparison group and 18 didn't. In 4 of the 18, sugar fell in the chromium group but the summary gives no direct comparison with placebo, so they don't count as a win. Guimarães published the same trial twice, so it counts once. Left out: Sherman 1968 and Hunt 1985 (no results we could open), Vrtovec 2005 (heart tracing trial), Mahmoud 2026 (sugar spikes after steroid shots), and trials that mixed chromium with something else. The pooled number is from Asbaghi 2020, which covered 28 trials.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Reviews disagree. Several find a clear drop in people with type 2 diabetes, two find none, and only 8 of the 26 trials we counted beat the comparison group. The bigger drops tend to come from weaker studies.",
+   "safety_label": null,
+   "effect_number": "Type 2 diabetes: fasting glucose -19.0 mg/dL (95% CI -36.2 to -1.9; 28 trials, I2 99.8%) and HbA1c -0.71 points (-1.19 to -0.23) in Asbaghi 2020. Other reviews: about -18 mg/dL (-0.99 mmol/L, 28 trials, Huang 2018), no clear change in fasting glucose (10 trials, Zhao 2022), and SMD 0.02 (-0.12 to 0.16; 16 trials, with or without diabetes, Bailey 2014). Overweight people: -1.60 mg/dL (-3.28 to 0.07).",
+   "real_life": "Reviews put the average drop near 19 mg/dL in type 2 diabetes, but most single trials didn't beat placebo. You might see nothing.",
+   "groups": [
+    {
+     "group": "Normal blood sugar",
+     "finding": "No benefit. A review of 41 trials found none in people without diabetes."
+    },
+    {
+     "group": "Prediabetes or high risk",
+     "finding": "Not much hope here. In 59 adults at risk of diabetes, 500 or 1,000 mcg a day did nothing for blood sugar over 6 months."
+    },
+    {
+     "group": "Poorly controlled diabetes",
+     "finding": "A trial of 137 people found no overall change. Those who did respond started with higher sugar, but the groups were sorted after the fact, so it proves little."
+    },
+    {
+     "group": "Form",
+     "finding": "In one review of 14 trials, only brewer's yeast lowered fasting sugar. Picolinate, the common pill, didn't clearly do it."
+    }
+   ],
+   "dose": "42 to 1,000 mcg a day, most often 200 to 1,000 mcg",
+   "duration": "4 weeks to 16 months, usually 2 to 6 months",
+   "plain_english": "If your blood sugar is normal, don't expect chromium to change it. If you have type 2 diabetes, it may lower it a bit, but it doesn't replace your medicine, and most trials found no clear gain. The results jump around so much that nobody can promise you a number.",
+   "sources": [
+    {
+     "pmid": "32730903",
+     "doi": "10.1016/j.phrs.2020.105098",
+     "title": "Effects of chromium supplementation on glycemic control in patients with type 2 diabetes: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Asbaghi O",
+     "year": 2020,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Results revealed significant reduction in FPG (weighted mean difference (WMD): -19.00 mg/dl, 95% CI: -36.15, -1.85, P = 0.030; I^2^: 99.8%, p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28677892",
+     "doi": "10.1002/mnfr.201700438",
+     "title": "Chromium supplementation for adjuvant treatment of type 2 diabetes mellitus: Results from a pooled analysis.",
+     "first_author": "Huang H",
+     "year": 2018,
+     "journal": "Mol Nutr Food Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Chromium reduced levels of fasting plasma glucose (WMD, -0.99 mmol/L; 95% CI, -1.72 to -0.25; p = 0.008)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24635480",
+     "doi": "10.1111/jcpt.12147",
+     "title": "Systematic review and meta-analysis of the efficacy and safety of chromium supplementation in diabetes.",
+     "first_author": "Suksomboon N",
+     "year": 2014,
+     "journal": "J Clin Pharm Ther",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "HbA1c and FPG also improved in patients with inadequate glycaemic control at baseline.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17519436",
+     "doi": "10.2337/dc06-0996",
+     "title": "Effect of chromium supplementation on glucose metabolism and lipids: a systematic review of randomized controlled trials.",
+     "first_author": "Balk EM",
+     "year": 2007,
+     "journal": "Diabetes Care",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "There was no benefit in individuals without diabetes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25971249",
+     "doi": "10.1186/1475-2891-14-14",
+     "title": "Effect of chromium supplementation on glycated hemoglobin and fasting plasma glucose in patients with diabetes mellitus.",
+     "first_author": "Yin RV",
+     "year": 2015,
+     "journal": "Nutr J",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "brewer’s yeast demonstrated a statistically significant decrease in FPG -19.23 mg/dL (95% CI = -35.30 to -3.16, I^2^ = 21%) (Figure 3) in patients with T2DM compared to placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9356027",
+     "doi": "10.2337/diab.46.11.1786",
+     "title": "Elevated intakes of supplemental chromium improve glucose and insulin variables in individuals with type 2 diabetes.",
+     "first_author": "Anderson RA",
+     "year": 1997,
+     "journal": "Diabetes",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fasting glucose was lower in the 19.2-micromol group after 2 and 4 months (4-month values: placebo, 8.8 +/- 0.3 mmol/l; 19.2 micromol Cr, 7.1 +/- 0.2 mmol/l).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26302914",
+     "doi": "10.1016/j.jtemb.2015.05.006",
+     "title": "Beneficial effects of oral chromium picolinate supplementation on glycemic control in patients with type 2 diabetes: A randomized clinical study.",
+     "first_author": "Paiva AN",
+     "year": 2015,
+     "journal": "J Trace Elem Med Biol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CrPic supplementation had a beneficial effect on glycemic control in patients with poorly controlled T2DM, without affecting the lipid profile.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31243685",
+     "doi": "10.1007/s12011-019-01783-7",
+     "title": "The Influences of Chromium Supplementation on Metabolic Status in Patients with Type 2 Diabetes Mellitus and Coronary Heart Disease.",
+     "first_author": "Farrokhian A",
+     "year": 2020,
+     "journal": "Biol Trace Elem Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "fasting glucose (β - 11.03 mg/dL; 95% CI, - 18.97, - 3.09; P = 0.007)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16632892",
+     "doi": "10.1385/BTER:109:3:215",
+     "title": "Influence of chromium-enriched yeast on blood glucose and insulin variables, blood lipids, and markers of oxidative stress in subjects with type 2 diabetes mellitus.",
+     "first_author": "Racek J",
+     "year": 2006,
+     "journal": "Biol Trace Elem Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with Cr-enriched yeast was associated with a significant decrease in fasting serum glucose compared to placebo (p < 0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40245649",
+     "doi": "10.1016/j.jtemb.2025.127645",
+     "title": "The effect of chromium supplementation on cardio-metabolic risk factors in overweight and obese patients. A systematic review and meta-analysis of randomized controlled trial.",
+     "first_author": "Monfared V",
+     "year": 2025,
+     "journal": "J Trace Elem Med Biol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Fasting blood glucose (FBG) ([WMD]: -1.60 mg/dl; 95 % [CI]: -3.28, 0.07; p = 0.06)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2014 review built to avoid the flaws of earlier ones found no effect with or without diabetes. A 2022 review of 10 trials found no change in fasting sugar. A 2016 review found only 5 of 20 trials reached the fasting sugar goal and saw little reason to recommend it. A 41-trial review found bigger effects in the weaker studies.",
+   "counter_sources": [
+    {
+     "pmid": "24293356",
+     "doi": "10.1007/s12011-013-9863-9",
+     "title": "Improved meta-analytic methods show no effect of chromium supplements on fasting glucose.",
+     "first_author": "Bailey CH",
+     "year": 2014,
+     "journal": "Biol Trace Elem Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33783683",
+     "doi": "10.1007/s12011-021-02693-3",
+     "title": "Effect of Chromium Supplementation on Blood Glucose and Lipid Levels in Patients with Type 2 Diabetes Mellitus: a Systematic Review and Meta-analysis.",
+     "first_author": "Zhao F",
+     "year": 2022,
+     "journal": "Biol Trace Elem Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "it cannot effectively improve the fasting blood glucose and blood lipid levels of type 2 diabetic patients",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27261273",
+     "doi": "10.1093/nutrit/nuw011",
+     "title": "Chromium supplements for glycemic control in type 2 diabetes: limited evidence of effectiveness.",
+     "first_author": "Costello RB",
+     "year": 2016,
+     "journal": "Nutr Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "chromium supplements have limited effectiveness, and there is little rationale to recommend their use for glycemic control in patients with existing T2DM",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17519436",
+     "doi": "10.2337/dc06-0996",
+     "title": "Effect of chromium supplementation on glucose metabolism and lipids: a systematic review of randomized controlled trials.",
+     "first_author": "Balk EM",
+     "year": 2007,
+     "journal": "Diabetes Care",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Larger effects were more commonly observed in poor-quality studies.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20022616",
+     "doi": "10.1016/j.metabol.2009.09.023",
+     "title": "Characterization of the metabolic and physiologic response to chromium supplementation in subjects with type 2 diabetes mellitus.",
+     "first_author": "Cefalu WT",
+     "year": 2010,
+     "journal": "Metabolism",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "differences between placebo and Cr groups for A1c (Δ = 0.12 %) and fasting glucose (Δ = 5.4 mg/dl) were not felt to be statistically significant",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16505499",
+     "doi": "10.2337/diacare.29.03.06.dc05-1453",
+     "title": "Chromium treatment has no effect in patients with poorly controlled, insulin-treated type 2 diabetes in an obese Western population: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Kleefstra N",
+     "year": 2006,
+     "journal": "Diabetes Care",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There is no evidence that high-dose chromium treatment is effective in obese Western patients with type 2 diabetes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17303791",
+     "doi": "10.2337/dc06-2192",
+     "title": "Chromium treatment has no effect in patients with type 2 diabetes in a Western population: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Kleefstra N",
+     "year": 2007,
+     "journal": "Diabetes Care",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There is no evidence that chromium in the form of chromium yeast is effective in improving glycemic control in Western patients with type 2 diabetes who are taking oral hypoglycemic agents.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20634174",
+     "doi": "10.4158/EP10131.OR",
+     "title": "Chromium effects on glucose tolerance and insulin sensitivity in persons at risk for diabetes mellitus.",
+     "first_author": "Ali A",
+     "year": 2011,
+     "journal": "Endocr Pract",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No changes were observed in FPG, 2-hour plasma glucose levels, fasting or 2-hour post–oral glucose tolerance test insulin levels, or HOMA-IR as compared with placebo after 6 months",
+     "funding_or_coi": "Capsules donated by Nutrition 21, which sells chromium picolinate"
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "9356027",
+     "who": "Anderson 1997 (180 people in China)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12550067",
+     "who": "Ghosh 2002",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16873787",
+     "who": "Martin 2006 (added to a diabetes pill, 3-month average sugar)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16784965",
+     "who": "Pei 2006 (chromium milk powder)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16632892",
+     "who": "Racek 2006 (chromium yeast)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19015754",
+     "who": "Lai 2008 (chromium yeast)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26302914",
+     "who": "Paiva 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31243685",
+     "who": "Farrokhian 2020 (people who also had heart disease)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "6351586",
+     "who": "Uusitupa 1983",
+     "result": "none"
+    },
+    {
+     "pmid": "6352208",
+     "who": "Rabinowitz 1983",
+     "result": "none"
+    },
+    {
+     "pmid": "1619996",
+     "who": "Abraham 1992 (some people didn't have diabetes)",
+     "result": "none"
+    },
+    {
+     "pmid": "7882815",
+     "who": "Lee 1994",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Dinarto 1998 (17 people, Indonesia)",
+     "result": "none"
+    },
+    {
+     "pmid": "11376359",
+     "who": "Bahijiri 2000 (fell on chromium, no direct comparison given)",
+     "result": "none"
+    },
+    {
+     "pmid": "11444416",
+     "who": "Anderson 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "16505499",
+     "who": "Kleefstra 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "17303791",
+     "who": "Kleefstra 2007 (chromium yeast)",
+     "result": "none"
+    },
+    {
+     "pmid": "20022616",
+     "who": "Cefalu 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "21170603",
+     "who": "Król 2011 (brewer's yeast)",
+     "result": "none"
+    },
+    {
+     "pmid": "21570271",
+     "who": "Sharma 2011 (fell on chromium, no direct comparison given)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Parsaeyan 2012 (fell on chromium, no direct comparison given)",
+     "result": "none"
+    },
+    {
+     "pmid": "22674882",
+     "who": "Jain 2012 (picolinate group)",
+     "result": "none"
+    },
+    {
+     "pmid": "24024769",
+     "who": "Guimarães 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "27734127",
+     "who": "Yanni 2018 (chromium bread, fell on chromium, no direct comparison given)",
+     "result": "none"
+    },
+    {
+     "pmid": "31593637",
+     "who": "Imanparast 2020 (chromium-only group)",
+     "result": "none"
+    },
+    {
+     "pmid": "32395440",
+     "who": "Talab 2020",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "cravings",
+   "claim": "Cravings",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 2,
+   "studies_basis": "Counted by hand: placebo-controlled trials of chromium by itself that asked about food cravings. There are only two. Brownley 2013 (24 people with binge eating disorder) counted binges, not cravings, and Cefalu 2010 tracked hunger, not cravings, so both are left out.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Only two trials asked, and neither is strong proof. One saw fewer fat cravings. The other saw fewer carb cravings, but only among the people who took their pills as told, and not on its main goals.",
+   "safety_label": null,
+   "effect_number": "No size given in the summaries we could read. Anton 2008: fat cravings lower than placebo (P < 0.0001). Docherty 2005: carb craving item better in the 75 people who followed the plan; no difference on the main scores in all 110.",
+   "real_life": "Some people may feel less pull toward snacks. Nobody has shown how much less.",
+   "groups": [
+    {
+     "group": "Overweight women who crave carbs",
+     "finding": "42 women took 1,000 mcg a day for 8 weeks. They ate less, felt less hungry and craved fat less. The drop in weight wasn't clear."
+    },
+    {
+     "group": "Depression with overeating",
+     "finding": "113 adults took 600 mcg a day or placebo. Carb cravings eased, but overall depression didn't improve more than on placebo."
+    },
+    {
+     "group": "Binge eating disorder",
+     "finding": "In 24 people over 6 months, binges didn't drop clearly more than on placebo."
+    }
+   ],
+   "dose": "600 to 1,000 mcg a day, as picolinate",
+   "duration": "8 weeks",
+   "plain_english": "This is the most interesting thing chromium might do, and it's barely been tested. Two small trials saw fewer cravings: one for fat, one for carbs. Both ran 8 weeks in people who already had strong cravings or depression, and both used far more than a multivitamin has.",
+   "sources": [
+    {
+     "pmid": "18715218",
+     "doi": "10.1089/dia.2007.0292",
+     "title": "Effects of chromium picolinate on food intake and satiety.",
+     "first_author": "Anton SD",
+     "year": 2008,
+     "journal": "Diabetes Technol Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CrPic, as compared to placebo, reduced food intake (P<0.0001), hunger levels (P<0.05), and fat cravings (P<0.0001) and tended to decrease body weight (P=0.08)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16184071",
+     "doi": "10.1097/00131746-200509000-00004",
+     "title": "A double-blind, placebo-controlled, exploratory trial of chromium picolinate in atypical depression: effect on carbohydrate craving.",
+     "first_author": "Docherty JP",
+     "year": 2005,
+     "journal": "J Psychiatr Pract",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the CrPic group showed significant improvements from baseline compared with the placebo group on 4 HAM-D-29 items: appetite increase, increased eating, carbohydrate craving, and diurnal variation of feelings",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Docherty 2005 missed both of its main goals, and the craving result comes from a smaller group picked after the fact. In a 137-person diabetes trial at 1,000 mcg a day, hunger and the desire to eat didn't differ from placebo. In people with binge eating disorder, binges didn't fall clearly more than on placebo.",
+   "counter_sources": [
+    {
+     "pmid": "16184071",
+     "doi": "10.1097/00131746-200509000-00004",
+     "title": "A double-blind, placebo-controlled, exploratory trial of chromium picolinate in atypical depression: effect on carbohydrate craving.",
+     "first_author": "Docherty JP",
+     "year": 2005,
+     "journal": "J Psychiatr Pract",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference between the CrPic and placebo groups in both the ITT and evaluable populations on the primary efficacy measures",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20022616",
+     "doi": "10.1016/j.metabol.2009.09.023",
+     "title": "Characterization of the metabolic and physiologic response to chromium supplementation in subjects with type 2 diabetes mellitus.",
+     "first_author": "Cefalu WT",
+     "year": 2010,
+     "journal": "Metabolism",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "change in hunger, desire to eat, fullness, and prospective food consumption did not differ by group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23751236",
+     "doi": "10.1016/j.jpsychores.2013.03.092",
+     "title": "A double-blind, randomized pilot trial of chromium picolinate for binge eating disorder: results of the Binge Eating and Chromium (BEACh) study.",
+     "first_author": "Brownley KA",
+     "year": 2013,
+     "journal": "J Psychosom Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant differences were found in pairwise comparisons between either the high dose group",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "16184071",
+     "who": "Docherty 2005 (113 adults with depression)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18715218",
+     "who": "Anton 2008 (42 overweight women with carb cravings)",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "insulin-sensitivity",
+   "claim": "Insulin Sensitivity",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 23,
+   "studies_basis": "Counted by hand: randomized trials of chromium by itself that measured insulin sensitivity or insulin resistance. 8 beat the comparison group, 2 were split and 13 found no clear difference. Two PCOS trials (Jamilian 2016 and 2020) are left out because their journals published formal warnings about them. The pooled numbers are from Asbaghi 2020 and Monfared 2025.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Trials split. Most of the good results are in people with diabetes, PCOS or fatty liver, and several come from one research group with other papers under a formal warning. The trials that used the most careful insulin tests found no change.",
+   "safety_label": null,
+   "effect_number": "HOMA-IR, a score of insulin resistance: -1.53 (95% CI -2.35 to -0.72) in type 2 diabetes and -0.26 (-0.48 to -0.03) in overweight people, which is under the line we count as worth having.",
+   "real_life": "In type 2 diabetes the average gain is worth having, but it isn't reliable. In healthy people, expect nothing.",
+   "groups": [
+    {
+     "group": "Healthy adults",
+     "finding": "No gain in 31 lean adults on 1,000 mcg a day for 16 weeks. Those with the highest chromium in their blood got a bit worse."
+    },
+    {
+     "group": "Metabolic syndrome",
+     "finding": "No gain in 63 obese adults on 1,000 mcg a day for 16 weeks."
+    },
+    {
+     "group": "Type 2 diabetes",
+     "finding": "Better on average when trials are pooled, but the largest careful trial, 137 people, found no clear change."
+    }
+   ],
+   "dose": "50 to 1,000 mcg a day",
+   "duration": "8 weeks to 6 months",
+   "plain_english": "Chromium is sold as a helper for insulin, the hormone that moves sugar out of your blood. In people with type 2 diabetes or PCOS some trials back that up. In healthy or simply overweight people, the careful trials found no real change.",
+   "sources": [
+    {
+     "pmid": "32730903",
+     "doi": "10.1016/j.phrs.2020.105098",
+     "title": "Effects of chromium supplementation on glycemic control in patients with type 2 diabetes: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Asbaghi O",
+     "year": 2020,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "HOMA-IR (WMD: -1.53, 95% CI: -2.35, -0.72, P < 0.001; I^2^: 89.9%, p < 0.001) after chromium supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40245649",
+     "doi": "10.1016/j.jtemb.2025.127645",
+     "title": "The effect of chromium supplementation on cardio-metabolic risk factors in overweight and obese patients. A systematic review and meta-analysis of randomized controlled trial.",
+     "first_author": "Monfared V",
+     "year": 2025,
+     "journal": "J Trace Elem Med Biol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "HOMO-IR ([WMD]: -0.26; 95 % [CI]: 0.48, -0.03; p = 0.02)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16873787",
+     "doi": "10.2337/dc06-0254",
+     "title": "Chromium picolinate supplementation attenuates body weight gain and increases insulin sensitivity in subjects with type 2 diabetes.",
+     "first_author": "Martin J",
+     "year": 2006,
+     "journal": "Diabetes Care",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CrPic supplementation in subjects with type 2 diabetes who are taking sulfonylurea agents significantly improves insulin sensitivity and glucose control",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32395440",
+     "doi": "10.7762/cnr.2020.9.2.97",
+     "title": "Effects of Chromium Picolinate Supplementation on Cardiometabolic Biomarkers in Patients with Type 2 Diabetes Mellitus: a Randomized Clinical Trial.",
+     "first_author": "Talab AT",
+     "year": 2020,
+     "journal": "Clin Nutr Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "changes of total cholesterol, LDL-C and HOMA-IR between two groups at the end of the intervention was significant",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26279073",
+     "doi": "10.1159/000438465",
+     "title": "Chromium Supplementation and the Effects on Metabolic Status in Women with Polycystic Ovary Syndrome: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Jamilian M",
+     "year": 2015,
+     "journal": "Ann Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "homeostasis model of assessment-insulin resistance (HOMA-IR; -0.8 ± 1.6 vs. +0.9 ± 1.5, p < 0.001)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Four careful trials found no gain: 31 lean adults, 63 obese adults with metabolic syndrome, 59 adults at risk of diabetes and 137 people with type 2 diabetes. In the lean adults, higher blood chromium went with worse insulin sensitivity.",
+   "counter_sources": [
+    {
+     "pmid": "19422140",
+     "doi": "10.1089/met.2008.0048",
+     "title": "Chromium picolinate does not improve key features of metabolic syndrome in obese nondiabetic adults.",
+     "first_author": "Iqbal N",
+     "year": 2009,
+     "journal": "Metab Syndr Relat Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CrPic at 1000 microg/day does not improve key features of the metabolic syndrome in obese nondiabetic patients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23194380",
+     "doi": "10.1186/1472-6823-12-31",
+     "title": "Chromium supplementation in non-obese non-diabetic subjects is associated with a decline in insulin sensitivity.",
+     "first_author": "Masharani U",
+     "year": 2012,
+     "journal": "BMC Endocr Disord",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20634174",
+     "doi": "10.4158/EP10131.OR",
+     "title": "Chromium effects on glucose tolerance and insulin sensitivity in persons at risk for diabetes mellitus.",
+     "first_author": "Ali A",
+     "year": 2011,
+     "journal": "Endocr Pract",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "chromium supplementation, at 2 dosing levels, had no substantive effect on any direct measure of glucose metabolism or indirect measures of insulin action",
+     "funding_or_coi": "Capsules donated by Nutrition 21, which sells chromium picolinate"
+    },
+    {
+     "pmid": "20022616",
+     "doi": "10.1016/j.metabol.2009.09.023",
+     "title": "Characterization of the metabolic and physiologic response to chromium supplementation in subjects with type 2 diabetes mellitus.",
+     "first_author": "Cefalu WT",
+     "year": 2010,
+     "journal": "Metabolism",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "this difference was not considered statistically significant",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25346863",
+     "doi": "10.4172/2155-6113.1000239",
+     "title": "Chromium Therapy for Insulin Resistance Associated with HIV-Disease.",
+     "first_author": "Stein SA",
+     "year": 2013,
+     "journal": "J AIDS Clin Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no significant changes in either insulin sensitivity or glucose tolerance",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "16873787",
+     "who": "Martin 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19015754",
+     "who": "Lai 2008 (chromium yeast)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26279073",
+     "who": "Jamilian 2015 (women with PCOS)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26663540",
+     "who": "Ashoush 2016 (women with PCOS)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29307112",
+     "who": "Jamilian 2018 (women with PCOS)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31243685",
+     "who": "Farrokhian 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32395440",
+     "who": "Talab 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33045675",
+     "who": "Moradi 2021 (fatty liver)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16784965",
+     "who": "Pei 2006 (only the men improved)",
+     "result": "split"
+    },
+    {
+     "pmid": "31593637",
+     "who": "Imanparast 2020 (held steady while placebo got worse)",
+     "result": "split"
+    },
+    {
+     "pmid": "10819315",
+     "who": "Amato 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "15735214",
+     "who": "Gunton 2005 (from its title)",
+     "result": "none"
+    },
+    {
+     "pmid": "17303791",
+     "who": "Kleefstra 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "19422140",
+     "who": "Iqbal 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "20022616",
+     "who": "Cefalu 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "20163347",
+     "who": "Aghdassi 2010 (HIV, better than at the start, no direct comparison given)",
+     "result": "none"
+    },
+    {
+     "pmid": "20634174",
+     "who": "Ali 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "22674882",
+     "who": "Jain 2012 (picolinate group)",
+     "result": "none"
+    },
+    {
+     "pmid": "23194380",
+     "who": "Masharani 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "23494740",
+     "who": "Chen 2014 (better than at the start, no direct comparison given)",
+     "result": "none"
+    },
+    {
+     "pmid": "24024769",
+     "who": "Guimarães 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "25346863",
+     "who": "Stein 2013 (HIV)",
+     "result": "none"
+    },
+    {
+     "pmid": "27734127",
+     "who": "Yanni 2018 (better than at the start, no direct comparison given)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 19,
+   "studies_basis": "Tsang 2019 meta-analysis: 21 comparisons from 19 trials in 1,316 overweight or obese people. The summary doesn't say how many of the 19 measured weight, so the true number may be a little lower. The Cochrane review's weight number rests on 6 trials and 392 people.",
+   "participants": 1316,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Four reviews agree the loss is real on average, but it's only about 1 to 2 pounds. That's too small for anyone to notice.",
+   "safety_label": null,
+   "effect_number": "-0.75 kg (95% CI -1.04 to -0.45) in Tsang 2019, -0.50 kg (-0.97 to -0.03) in Onakpoya 2013, -1.1 kg (-1.7 to -0.4) in the 2013 Cochrane review and -1.1 kg (-1.8 to -0.4) in Pittler 2003. Type 2 diabetes: -0.26 kg (-0.69 to 0.16), not clear.",
+   "real_life": "About 1 to 2 pounds after 2 to 4 months. That's hard to see on a scale.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "14 pooled trials found no clear change in weight."
+    },
+    {
+     "group": "With diet or exercise",
+     "finding": "Women on a controlled diet lost the same with chromium as without it. Obese women who trained twice a week for 12 weeks didn't lose more with it."
+    },
+    {
+     "group": "Dose",
+     "finding": "More didn't work better: the Cochrane review found no pattern from 200 to 1,000 mcg."
+    }
+   ],
+   "dose": "200 to 1,000 mcg a day",
+   "duration": "8 to 26 weeks, usually 12 to 16",
+   "plain_english": "Chromium won't melt fat. Pooled trials show a loss of about 1 to 2 pounds over a few months, and taking more didn't work better. Cochrane, a group known for careful reviews, found no reliable proof to act on.",
+   "sources": [
+    {
+     "pmid": "31115179",
+     "doi": "10.1111/cob.12313",
+     "title": "A meta-analysis of the effect of chromium supplementation on anthropometric indices of subjects with overweight or obesity.",
+     "first_author": "Tsang C",
+     "year": 2019,
+     "journal": "Clin Obes",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "for weight loss (weighted mean difference [WMD]: -0.75 kg, 95% confidence interval [CI], -1.04, -0.45, P < 0.001)",
+     "funding_or_coi": "One author also ran some of the pooled Iranian trials"
+    },
+    {
+     "pmid": "23495911",
+     "doi": "10.1111/obr.12026",
+     "title": "Chromium supplementation in overweight and obesity: a systematic review and meta-analysis of randomized clinical trials.",
+     "first_author": "Onakpoya I",
+     "year": 2013,
+     "journal": "Obes Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The magnitude of the effect is small, and the clinical relevance is uncertain.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24293292",
+     "doi": "10.1002/14651858.CD010063.pub2",
+     "title": "Chromium picolinate supplementation for overweight or obese adults.",
+     "first_author": "Tian H",
+     "year": 2013,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "mean difference (MD) -1.1 kg (95% CI -1.7 to -0.4); P = 0.001; 392 participants;6 trials; low-quality evidence (GRADE))",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12664086",
+     "doi": "10.1038/sj.ijo.0802262",
+     "title": "Chromium picolinate for reducing body weight: meta-analysis of randomized trials.",
+     "first_author": "Pittler MH",
+     "year": 2003,
+     "journal": "Int J Obes Relat Metab Disord",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Sensitivity analysis suggests that this effect is largely dependent on the results of a single trial",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An older review found the result leaned on one trial and faded without it. A 24-week trial of 80 overweight adults on 1,000 mcg a day found no loss. In people with type 2 diabetes the pooled result was not clear. In one small study, young obese women gained weight on the picolinate form.",
+   "counter_sources": [
+    {
+     "pmid": "12664086",
+     "doi": "10.1038/sj.ijo.0802262",
+     "title": "Chromium picolinate for reducing body weight: meta-analysis of randomized trials.",
+     "first_author": "Pittler MH",
+     "year": 2003,
+     "journal": "Int J Obes Relat Metab Disord",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the lack of robustness means that the result has to be interpreted with caution",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20192914",
+     "doi": "10.1089/acm.2009.0286",
+     "title": "A pilot study of chromium picolinate for weight loss.",
+     "first_author": "Yazaki Y",
+     "year": 2010,
+     "journal": "J Altern Complement Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not affect weight loss in this population of overweight adults",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37952433",
+     "doi": "10.1016/j.jtemb.2023.127338",
+     "title": "Effects of chromium supplementation on body composition in patients with type 2 diabetes: A dose-response systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Vajdi M",
+     "year": 2024,
+     "journal": "J Trace Elem Med Biol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "chromium supplementation does not significantly reduce BW, BMI, WC, and FM in patients with T2DM",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17291720",
+     "doi": "10.1016/j.nut.2006.12.001",
+     "title": "Chromium picolinate supplementation in women: effects on body weight, composition, and iron status.",
+     "first_author": "Lukaski HC",
+     "year": 2007,
+     "journal": "Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CrPic supplementation of women did not independently influence body weight or composition or iron status",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9268955",
+     "doi": "10.1097/00005768-199708000-00003",
+     "title": "Chromium and exercise training: effect on obese women.",
+     "first_author": "Grant KE",
+     "year": 1997,
+     "journal": "Med Sci Sports Exerc",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Chromium picolinate supplementation resulted in significant weight gain in this population",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 20,
+   "studies_basis": "Counted by hand: randomized or placebo-controlled trials of chromium by itself that measured body fat. 2 beat placebo, 1 was split and 17 found no clear difference. Kaats 1996 and 1998 are left out because we couldn't open any results. The pooled number is from Tsang 2019.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The best review finds a real but tiny drop in body fat percentage. Most single trials, including almost every one with exercise, found nothing.",
+   "safety_label": null,
+   "effect_number": "-0.68 percentage points of body fat (95% CI -1.32 to -0.03) in overweight or obese people. Type 2 diabetes: -0.43 (-0.94 to 0.09), not clear.",
+   "real_life": "At 200 pounds, that's a bit over 1 pound of fat.",
+   "groups": [
+    {
+     "group": "People who train",
+     "finding": "Football players, wrestlers, Navy personnel, softball players and beginners lost no more fat with chromium than with placebo."
+    },
+    {
+     "group": "Type 2 diabetes",
+     "finding": "Pooled trials found no clear drop. In one trial, people on a pill that causes weight gain put on less fat with chromium."
+    }
+   ],
+   "dose": "50 to 1,000 mcg a day",
+   "duration": "6 weeks to 6 months",
+   "plain_english": "Pooled trials show body fat dropping by less than 1 percentage point. You wouldn't see that in a mirror. In 17 of the 20 trials we counted, chromium did no better than placebo, even alongside training.",
+   "sources": [
+    {
+     "pmid": "31115179",
+     "doi": "10.1111/cob.12313",
+     "title": "A meta-analysis of the effect of chromium supplementation on anthropometric indices of subjects with overweight or obesity.",
+     "first_author": "Tsang C",
+     "year": 2019,
+     "journal": "Clin Obes",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "body fat percentage (WMD: -0.68%, 95% CI, -1.32, -0.03, P = 0.04)",
+     "funding_or_coi": "One author also ran some of the pooled Iranian trials"
+    },
+    {
+     "pmid": "16873787",
+     "doi": "10.2337/dc06-0254",
+     "title": "Chromium picolinate supplementation attenuates body weight gain and increases insulin sensitivity in subjects with type 2 diabetes.",
+     "first_author": "Martin J",
+     "year": 2006,
+     "journal": "Diabetes Care",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CrPic supplementation significantly attenuated body weight gain and visceral fat accumulation compared with the placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32804855",
+     "doi": "10.1097/MEG.0000000000001830",
+     "title": "Chromium picolinate balances the metabolic and clinical markers in nonalcoholic fatty liver disease: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Kooshki F",
+     "year": 2021,
+     "journal": "Eur J Gastroenterol Hepatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were significant differences between the study groups regarding body weight and body fat mass",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 16-week trial of 95 Navy personnel found it no better than placebo. So did a tightly controlled 12-week diet trial in 83 women. In people with type 2 diabetes, 14 pooled trials found no clear drop in fat.",
+   "counter_sources": [
+    {
+     "pmid": "8776075",
+     "doi": null,
+     "title": "Effects of chromium picolinate on body composition.",
+     "first_author": "Trent LK",
+     "year": 1995,
+     "journal": "J Sports Med Phys Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "It was concluded that chromium picolinate was ineffective in enhancing body fat reduction in this group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17291720",
+     "doi": "10.1016/j.nut.2006.12.001",
+     "title": "Chromium picolinate supplementation in women: effects on body weight, composition, and iron status.",
+     "first_author": "Lukaski HC",
+     "year": 2007,
+     "journal": "Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CrPic did not affect body weight or fat, although all groups lost (P < 0.05) weight and fat",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37952433",
+     "doi": "10.1016/j.jtemb.2023.127338",
+     "title": "Effects of chromium supplementation on body composition in patients with type 2 diabetes: A dose-response systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Vajdi M",
+     "year": 2024,
+     "journal": "J Trace Elem Med Biol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "chromium supplementation did not have any significant effect on FM (WMD = -0.43%; 95% CI -0.94, 0.09)",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "16873787",
+     "who": "Martin 2006 (gained less fat on a diabetes pill)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32804855",
+     "who": "Kooshki 2021 (fatty liver)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11225649",
+     "who": "Crawford 1999 (better in one half of the trial, worse in the other)",
+     "result": "split"
+    },
+    {
+     "pmid": "1299504",
+     "who": "Hasten 1992 (skinfolds)",
+     "result": "none"
+    },
+    {
+     "pmid": "8054959",
+     "who": "Clancy 1994 (football players)",
+     "result": "none"
+    },
+    {
+     "pmid": "8776075",
+     "who": "Trent 1995 (Navy personnel)",
+     "result": "none"
+    },
+    {
+     "pmid": "8644693",
+     "who": "Lukaski 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "8775366",
+     "who": "Hallmark 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "9861607",
+     "who": "Walker 1998 (wrestlers)",
+     "result": "none"
+    },
+    {
+     "pmid": "10819315",
+     "who": "Amato 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "11506057",
+     "who": "Volpe 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "11710399",
+     "who": "Livolsi 2001 (softball players)",
+     "result": "none"
+    },
+    {
+     "pmid": "12187613",
+     "who": "Campbell 2002 (older women)",
+     "result": "none"
+    },
+    {
+     "pmid": "17291720",
+     "who": "Lukaski 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "17303791",
+     "who": "Kleefstra 2007 (type 2 diabetes)",
+     "result": "none"
+    },
+    {
+     "pmid": "20022616",
+     "who": "Cefalu 2010 (type 2 diabetes)",
+     "result": "none"
+    },
+    {
+     "pmid": "20163347",
+     "who": "Aghdassi 2010 (HIV, lower than at the start, no direct comparison given)",
+     "result": "none"
+    },
+    {
+     "pmid": "23194380",
+     "who": "Masharani 2012 (belly fat)",
+     "result": "none"
+    },
+    {
+     "pmid": "25346863",
+     "who": "Stein 2013 (HIV)",
+     "result": "none"
+    },
+    {
+     "pmid": "27259354",
+     "who": "Guimarães 2016 (type 2 diabetes)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 15,
+   "studies_basis": "Counted by hand: randomized or placebo-controlled trials of chromium by itself that measured muscle or lean mass. 13 found no clear difference and 2 were split. Kaats 1996 and 1998 are left out because we couldn't open any results.",
+   "participants": null,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "13 of 15 trials found no extra muscle and the other 2 were split. Most had people lifting weights, which was the best chance for it to work.",
+   "safety_label": null,
+   "effect_number": "No pooled number. None of the lifting trials found more lean mass than placebo.",
+   "real_life": "Don't expect any extra muscle.",
+   "groups": [
+    {
+     "group": "Older adults",
+     "finding": "Lifting twice a week for 12 weeks built muscle in older men. Adding 924 mcg of chromium a day added nothing."
+    },
+    {
+     "group": "Athletes",
+     "finding": "Football players, wrestlers and softball players gained nothing extra."
+    },
+    {
+     "group": "After a crash diet",
+     "finding": "One trial of 36 people saw more lean mass on 200 mcg of picolinate, but not on chromium yeast. It used skinfolds, a rough measure."
+    }
+   ],
+   "dose": "50 to 1,000 mcg a day",
+   "duration": "6 to 26 weeks",
+   "plain_english": "Chromium was once sold to lifters as a muscle builder. It doesn't work. In trial after trial, people who lifted gained the same muscle with or without it.",
+   "sources": [
+    {
+     "pmid": "9887110",
+     "doi": "10.1152/jappl.1999.86.1.29",
+     "title": "Effects of resistance training and chromium picolinate on body composition and skeletal muscle in older men.",
+     "first_author": "Campbell WW",
+     "year": 1999,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "high-dose CrPic supplementation did not enhance muscle size, strength, or power development or lean body mass accretion in older men during a RT program",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8644693",
+     "doi": "10.1093/ajcn/63.6.954",
+     "title": "Chromium supplementation and resistance training: effects on body composition, strength, and trace element status of men.",
+     "first_author": "Lukaski HC",
+     "year": 1996,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "routine chromium supplementation has no beneficial effects on body- composition change or strength gain in men",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8054959",
+     "doi": "10.1123/ijsn.4.2.142",
+     "title": "Effects of chromium picolinate supplementation on body composition, strength, and urinary chromium loss in football players.",
+     "first_author": "Clancy SP",
+     "year": 1994,
+     "journal": "Int J Sport Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Chromium picolinate supplementation was ineffective in bringing about changes in body composition or strength during a program of intensive weight-lifting training.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9861607",
+     "doi": "10.1097/00005768-199812000-00012",
+     "title": "Chromium picolinate effects on body composition and muscular performance in wrestlers.",
+     "first_author": "Walker LS",
+     "year": 1998,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "does not enhance body composition or performance variables beyond improvements seen with training alone",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8775366",
+     "doi": "10.1097/00005768-199601000-00025",
+     "title": "Effects of chromium and resistive training on muscle strength and body composition.",
+     "first_author": "Hallmark MA",
+     "year": 1996,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "does not promote a significant increase in strength and lean body mass, or a significant decrease in percent body fat",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12187613",
+     "doi": "10.1123/ijsnem.12.2.125",
+     "title": "Effects of resistive training and chromium picolinate on body composition and skeletal muscle size in older women.",
+     "first_author": "Campbell WW",
+     "year": 2002,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "whole body composition and skeletal muscle size were not significantly changed due to resistive training and were not influenced by supplemental chromium picolinate",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In 36 obese people after a very low calorie diet, those on chromium picolinate had more lean mass at 26 weeks, but those on chromium yeast didn't.",
+   "counter_sources": [
+    {
+     "pmid": "9480618",
+     "doi": null,
+     "title": "[Effect of chromium yeast and chromium picolinate on body composition of obese, non-diabetic patients during and after a formula diet].",
+     "first_author": "Bahadori B",
+     "year": 1997,
+     "journal": "Acta Med Austriaca",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "after 26 weeks chromium picolinate supplemented subjects showed increased lean body mass (p < 0.029) whereas the other treatment groups still had reduced lean body mass",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11225649",
+     "doi": "10.1046/j.1463-1326.1999.00055.x",
+     "title": "Effects of niacin-bound chromium supplementation on body composition in overweight African-American women.",
+     "first_author": "Crawford V",
+     "year": 1999,
+     "journal": "Diabetes Obes Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was a 'carry-over' effect",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "9480618",
+     "who": "Bahadori 1997 (picolinate kept more muscle after a crash diet, yeast didn't)",
+     "result": "split"
+    },
+    {
+     "pmid": "11225649",
+     "who": "Crawford 1999 (better in one half of the trial, worse in the other)",
+     "result": "split"
+    },
+    {
+     "pmid": "8054959",
+     "who": "Clancy 1994 (football players)",
+     "result": "none"
+    },
+    {
+     "pmid": "8776075",
+     "who": "Trent 1995 (Navy personnel)",
+     "result": "none"
+    },
+    {
+     "pmid": "8644693",
+     "who": "Lukaski 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "8775366",
+     "who": "Hallmark 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "9861607",
+     "who": "Walker 1998 (wrestlers)",
+     "result": "none"
+    },
+    {
+     "pmid": "9887110",
+     "who": "Campbell 1999 (older men)",
+     "result": "none"
+    },
+    {
+     "pmid": "10819315",
+     "who": "Amato 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "11506057",
+     "who": "Volpe 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "11710399",
+     "who": "Livolsi 2001 (softball players)",
+     "result": "none"
+    },
+    {
+     "pmid": "12187613",
+     "who": "Campbell 2002 (older women)",
+     "result": "none"
+    },
+    {
+     "pmid": "17291720",
+     "who": "Lukaski 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "20022616",
+     "who": "Cefalu 2010 (type 2 diabetes)",
+     "result": "none"
+    },
+    {
+     "pmid": "27259354",
+     "who": "Guimarães 2016 (type 2 diabetes)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Counted by hand: randomized, placebo-controlled trials of chromium by itself with strength training that tested strength. All 8 found no clear difference.",
+   "participants": null,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "All 8 trials found the same strength gains with or without chromium.",
+   "safety_label": null,
+   "effect_number": "No pooled number. In Hallmark 1996, strength rose 24% with chromium and 33% with placebo.",
+   "real_life": "Don't expect to lift any more.",
+   "groups": [
+    {
+     "group": "Older men",
+     "finding": "On 924 mcg a day, the placebo group actually gained more leg power than the chromium group."
+    }
+   ],
+   "dose": "About 170 to 924 mcg a day",
+   "duration": "6 to 14 weeks",
+   "plain_english": "Chromium doesn't make you stronger. Eight trials paired it with weight training, in athletes, beginners and older adults. Everyone got stronger from the lifting, and chromium added nothing.",
+   "sources": [
+    {
+     "pmid": "9887110",
+     "doi": "10.1152/jappl.1999.86.1.29",
+     "title": "Effects of resistance training and chromium picolinate on body composition and skeletal muscle in older men.",
+     "first_author": "Campbell WW",
+     "year": 1999,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "RT-induced increases in muscle strength (P < 0.001) were not enhanced by CrPic.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8775366",
+     "doi": "10.1097/00005768-199601000-00025",
+     "title": "Effects of chromium and resistive training on muscle strength and body composition.",
+     "first_author": "Hallmark MA",
+     "year": 1996,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The resistive training program resulted in significant increases in total body muscular strength in both the Cr and placebo groups (24% and 33%; P < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1299504",
+     "doi": "10.1123/ijsn.2.4.343",
+     "title": "Effects of chromium picolinate on beginning weight training students.",
+     "first_author": "Hasten DL",
+     "year": 1992,
+     "journal": "Int J Sport Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No treatment effects were seen for the strength measurements",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11710399",
+     "doi": null,
+     "title": "The effect of chromium picolinate on muscular strength and body composition in women athletes.",
+     "first_author": "Livolsi JM",
+     "year": 2001,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant (p < 0.05) differences in muscular strength or body composition were found after 6 weeks of resistance training.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30909645",
+     "doi": "10.3390/nu11030696",
+     "title": "The Role of Mineral and Trace Element Supplementation in Exercise and Athletic Performance: A Systematic Review.",
+     "first_author": "Heffernan SM",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Currently, there is little evidence to support the use of MTE supplementation to improve physiological markers of athletic performance",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: chromium AND (strength OR resistance training) AND randomized; chromium AND athletes",
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "1299504",
+     "who": "Hasten 1992",
+     "result": "none"
+    },
+    {
+     "pmid": "8054959",
+     "who": "Clancy 1994 (football players)",
+     "result": "none"
+    },
+    {
+     "pmid": "8644693",
+     "who": "Lukaski 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "8775366",
+     "who": "Hallmark 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "9861607",
+     "who": "Walker 1998 (wrestlers)",
+     "result": "none"
+    },
+    {
+     "pmid": "9887110",
+     "who": "Campbell 1999 (older men)",
+     "result": "none"
+    },
+    {
+     "pmid": "11710399",
+     "who": "Livolsi 2001 (softball players)",
+     "result": "none"
+    },
+    {
+     "pmid": "12187613",
+     "who": "Campbell 2002 (older women)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 28,
+   "studies_basis": "Counted by hand: randomized trials of chromium by itself that reported LDL or a full cholesterol panel. 1 beat placebo and 27 didn't. In 3 of those, LDL fell on chromium but the summary gives no direct comparison with placebo.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Three reviews agree there's no clear drop in LDL, and only 1 of the 28 trials we counted beat placebo.",
+   "safety_label": null,
+   "effect_number": "Type 2 diabetes: -8.5 mg/dL (95% CI -19.6 to 2.5; 24 trials for blood fats overall), not clear. The largest review of all adults and a review of 8 reviews also found no effect.",
+   "real_life": "Don't expect your LDL to move.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "No clear drop when 24 trials were pooled."
+    }
+   ],
+   "dose": "42 to 1,000 mcg a day",
+   "duration": "6 weeks to 6 months",
+   "plain_english": "Chromium doesn't lower LDL, the \"bad\" cholesterol. One review did see a small dip in total cholesterol, about 7 mg/dL, but not in LDL. If your LDL is high, this isn't the fix.",
+   "sources": [
+    {
+     "pmid": "33197598",
+     "doi": "10.1016/j.phrs.2020.105308",
+     "title": "The effects of chromium supplementation on lipidprofile in humans: A systematic review and meta-analysis ofrandomized controlled trials.",
+     "first_author": "Tarrahi MJ",
+     "year": 2021,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "had no effect on LDL-C",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36376714",
+     "doi": "10.1007/s12011-022-03474-2",
+     "title": "Effects of Chromium Supplementation on Lipid Profile: an Umbrella of Systematic Review and Meta-analysis.",
+     "first_author": "Vajdi M",
+     "year": 2023,
+     "journal": "Biol Trace Elem Res",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "The available evidence proposes no beneficial effects of chromium intervention on blood lipids.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33813266",
+     "doi": "10.1016/j.jtemb.2021.126741",
+     "title": "Effects of chromium supplementation on lipid profile in patients with type 2 diabetes: A systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Asbaghi O",
+     "year": 2021,
+     "journal": "J Trace Elem Med Biol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "chromium supplementation did not have significant effects on low-density lipoprotein (LDL) (WMD: -8.54 mg/dl, 95 % CI: -19.58 to 2.49, P = 0.129) level",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A few small trials saw LDL fall. In 41 people with type 2 diabetes it dropped about 30 mg/dL over 8 weeks, but that placebo group started with much higher LDL. A 1990 crossover trial of 28 people also saw a drop.",
+   "counter_sources": [
+    {
+     "pmid": "32395440",
+     "doi": "10.7762/cnr.2020.9.2.97",
+     "title": "Effects of Chromium Picolinate Supplementation on Cardiometabolic Biomarkers in Patients with Type 2 Diabetes Mellitus: a Randomized Clinical Trial.",
+     "first_author": "Talab AT",
+     "year": 2020,
+     "journal": "Clin Nutr Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "LDL-C (mg/dL)\t139.4 ± 46.3\t109.6 ± 41.1",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "2408233",
+     "doi": null,
+     "title": "The effect of chromium picolinate on serum cholesterol and apolipoprotein fractions in human subjects.",
+     "first_author": "Press RI",
+     "year": 1990,
+     "journal": "West J Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "low-density lipoprotein (LDL) cholesterol, and apolipoprotein B, the principal protein of the LDL fraction, decreased significantly while the subjects were ingesting chromium picolinate",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "32395440",
+     "who": "Talab 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "6351586",
+     "who": "Uusitupa 1983",
+     "result": "none"
+    },
+    {
+     "pmid": "7882815",
+     "who": "Lee 1994",
+     "result": "none"
+    },
+    {
+     "pmid": "8529496",
+     "who": "Wilson 1995",
+     "result": "none"
+    },
+    {
+     "pmid": "9096856",
+     "who": "Thomas 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "10819315",
+     "who": "Amato 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "11506057",
+     "who": "Volpe 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "11508317",
+     "who": "Preuss 2000 (chromium-only group)",
+     "result": "none"
+    },
+    {
+     "pmid": "12550067",
+     "who": "Ghosh 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "15735214",
+     "who": "Gunton 2005 (from its title)",
+     "result": "none"
+    },
+    {
+     "pmid": "16505499",
+     "who": "Kleefstra 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "16784965",
+     "who": "Pei 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "17303791",
+     "who": "Kleefstra 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "19422140",
+     "who": "Iqbal 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "20163347",
+     "who": "Aghdassi 2010 (HIV)",
+     "result": "none"
+    },
+    {
+     "pmid": "20634174",
+     "who": "Ali 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "21170603",
+     "who": "Król 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "23194380",
+     "who": "Masharani 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "24024769",
+     "who": "Guimarães 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "25346863",
+     "who": "Stein 2013 (HIV)",
+     "result": "none"
+    },
+    {
+     "pmid": "26302914",
+     "who": "Paiva 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "27734127",
+     "who": "Yanni 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "28856601",
+     "who": "Nussbaumerova 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31593637",
+     "who": "Imanparast 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "33045675",
+     "who": "Moradi 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "2408233",
+     "who": "Press 1990 (fell on chromium, no direct comparison given)",
+     "result": "none"
+    },
+    {
+     "pmid": "21570271",
+     "who": "Sharma 2011 (fell on chromium, no direct comparison given)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Parsaeyan 2012 (fell on chromium, no direct comparison given)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 35,
+   "studies_basis": "Counted by hand: randomized trials of chromium by itself that reported triglycerides or a full cholesterol panel. 4 beat the comparison group and the rest didn't. In 4 of those, triglycerides fell on chromium but the summary gives no direct comparison with placebo.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "For adults in general, the two broadest reviews find no clear drop, and most single trials found nothing. A small drop shows up only in type 2 diabetes.",
+   "safety_label": null,
+   "effect_number": "All adults: no clear change (Tarrahi 2021, Vajdi 2023). Type 2 diabetes: -11.7 mg/dL (95% CI -18.4 to -5.0) in Huang 2018 and -6.5 mg/dL (-13.1 to 0.0) in Asbaghi 2021.",
+   "real_life": "Without diabetes, expect no change. With type 2 diabetes, maybe 7 to 12 mg/dL lower.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "Two reviews find a drop of about 7 to 12 mg/dL. A third, of 10 trials, found no clear change."
+    },
+    {
+     "group": "High doses",
+     "finding": "One review of reviews saw a drop only above 500 mcg a day."
+    }
+   ],
+   "dose": "42 to 1,000 mcg a day",
+   "duration": "6 weeks to 16 months",
+   "plain_english": "For most people chromium doesn't change triglycerides, a type of fat in the blood. People with type 2 diabetes may see a small dip, but even there it's too small to count on.",
+   "sources": [
+    {
+     "pmid": "36376714",
+     "doi": "10.1007/s12011-022-03474-2",
+     "title": "Effects of Chromium Supplementation on Lipid Profile: an Umbrella of Systematic Review and Meta-analysis.",
+     "first_author": "Vajdi M",
+     "year": 2023,
+     "journal": "Biol Trace Elem Res",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "did not find any significant effect of chromium supplementation on triglycerides (TG)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33197598",
+     "doi": "10.1016/j.phrs.2020.105308",
+     "title": "The effects of chromium supplementation on lipidprofile in humans: A systematic review and meta-analysis ofrandomized controlled trials.",
+     "first_author": "Tarrahi MJ",
+     "year": 2021,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "show only a significant reduction in serum TC level in response to chromium supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33783683",
+     "doi": "10.1007/s12011-021-02693-3",
+     "title": "Effect of Chromium Supplementation on Blood Glucose and Lipid Levels in Patients with Type 2 Diabetes Mellitus: a Systematic Review and Meta-analysis.",
+     "first_author": "Zhao F",
+     "year": 2022,
+     "journal": "Biol Trace Elem Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "it cannot effectively improve the fasting blood glucose and blood lipid levels of type 2 diabetic patients",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In type 2 diabetes, two reviews found a small drop. In a crossover trial of 28 people with diabetes, triglycerides were 17% lower on chromium than on placebo.",
+   "counter_sources": [
+    {
+     "pmid": "28677892",
+     "doi": "10.1002/mnfr.201700438",
+     "title": "Chromium supplementation for adjuvant treatment of type 2 diabetes mellitus: Results from a pooled analysis.",
+     "first_author": "Huang H",
+     "year": 2018,
+     "journal": "Mol Nutr Food Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "triglycerides (WMD, -11.71 mg/dL; 95% CI, -18.38 to -5.04; p = 0.0006)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33813266",
+     "doi": "10.1016/j.jtemb.2021.126741",
+     "title": "Effects of chromium supplementation on lipid profile in patients with type 2 diabetes: A systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Asbaghi O",
+     "year": 2021,
+     "journal": "J Trace Elem Med Biol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the lipid-lowering properties of chromium supplementation were small and may not reach clinical importance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7882815",
+     "doi": "10.2337/diacare.17.12.1449",
+     "title": "Beneficial effect of chromium supplementation on serum triglyceride levels in NIDDM.",
+     "first_author": "Lee NA",
+     "year": 1994,
+     "journal": "Diabetes Care",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Triglyceride (TG) levels were reduced significantly (17.4%; P < 0.05) during the 2 months of chromium supplementation.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "1619996",
+     "who": "Abraham 1992",
+     "result": "benefit"
+    },
+    {
+     "pmid": "7882815",
+     "who": "Lee 1994",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29307112",
+     "who": "Jamilian 2018 (women with PCOS)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33045675",
+     "who": "Moradi 2021 (fatty liver)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "6351586",
+     "who": "Uusitupa 1983",
+     "result": "none"
+    },
+    {
+     "pmid": "8529496",
+     "who": "Wilson 1995",
+     "result": "none"
+    },
+    {
+     "pmid": "9096856",
+     "who": "Thomas 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "10819315",
+     "who": "Amato 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "11506057",
+     "who": "Volpe 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "11508317",
+     "who": "Preuss 2000 (chromium-only group)",
+     "result": "none"
+    },
+    {
+     "pmid": "12550067",
+     "who": "Ghosh 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "15735214",
+     "who": "Gunton 2005 (from its title)",
+     "result": "none"
+    },
+    {
+     "pmid": "16505499",
+     "who": "Kleefstra 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "16784965",
+     "who": "Pei 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "17303791",
+     "who": "Kleefstra 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "19422140",
+     "who": "Iqbal 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "20634174",
+     "who": "Ali 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "21170603",
+     "who": "Król 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "23194380",
+     "who": "Masharani 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "24024769",
+     "who": "Guimarães 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "25346863",
+     "who": "Stein 2013 (HIV)",
+     "result": "none"
+    },
+    {
+     "pmid": "26302914",
+     "who": "Paiva 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "27734127",
+     "who": "Yanni 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "28856601",
+     "who": "Nussbaumerova 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31593637",
+     "who": "Imanparast 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "1390605",
+     "who": "Uusitupa 1992",
+     "result": "none"
+    },
+    {
+     "pmid": "1683196",
+     "who": "Roeback 1991 (men on beta-blockers)",
+     "result": "none"
+    },
+    {
+     "pmid": "3898805",
+     "who": "Offenbacher 1985",
+     "result": "none"
+    },
+    {
+     "pmid": "11376359",
+     "who": "Bahijiri 2000 (fell on chromium, no direct comparison given)",
+     "result": "none"
+    },
+    {
+     "pmid": "11533750",
+     "who": "Bahijri 2000, second trial (fell on chromium, no direct comparison given)",
+     "result": "none"
+    },
+    {
+     "pmid": "20163347",
+     "who": "Aghdassi 2010 (HIV, fell on chromium, no direct comparison given)",
+     "result": "none"
+    },
+    {
+     "pmid": "21570271",
+     "who": "Sharma 2011 (fell on chromium, no direct comparison given)",
+     "result": "none"
+    },
+    {
+     "pmid": "26279073",
+     "who": "Jamilian 2015 (women with PCOS, borderline)",
+     "result": "none"
+    },
+    {
+     "pmid": "32395440",
+     "who": "Talab 2020",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Parsaeyan 2012 (no clear drop)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "hdl-cholesterol",
+   "claim": "HDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 32,
+   "studies_basis": "Counted by hand: randomized trials of chromium by itself that reported HDL or a full cholesterol panel. 4 beat placebo and the rest didn't.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Reviews of all adults find no clear change. In type 2 diabetes HDL goes up by about 2 mg/dL, which is too little to matter.",
+   "safety_label": null,
+   "effect_number": "All adults: no clear change (Vajdi 2023). Type 2 diabetes: +1.7 mg/dL (95% CI 0.5 to 3.0) in Huang 2018 and +2.2 (0.1 to 4.4) in Asbaghi 2021.",
+   "real_life": "No change you'd care about on a blood test.",
+   "groups": [
+    {
+     "group": "Men on beta-blockers",
+     "finding": "In 72 men, HDL rose about 6 mg/dL over 2 months. It went back down after they stopped."
+    }
+   ],
+   "dose": "50 to 1,000 mcg a day",
+   "duration": "6 weeks to 16 months",
+   "plain_english": "Chromium does little for HDL, the \"good\" cholesterol. Men on beta-blockers, a heart medicine, saw a small rise in one trial. Most other trials saw none.",
+   "sources": [
+    {
+     "pmid": "36376714",
+     "doi": "10.1007/s12011-022-03474-2",
+     "title": "Effects of Chromium Supplementation on Lipid Profile: an Umbrella of Systematic Review and Meta-analysis.",
+     "first_author": "Vajdi M",
+     "year": 2023,
+     "journal": "Biol Trace Elem Res",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "The available evidence proposes no beneficial effects of chromium intervention on blood lipids.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28677892",
+     "doi": "10.1002/mnfr.201700438",
+     "title": "Chromium supplementation for adjuvant treatment of type 2 diabetes mellitus: Results from a pooled analysis.",
+     "first_author": "Huang H",
+     "year": 2018,
+     "journal": "Mol Nutr Food Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "high-density lipoprotein cholesterol (WMD, 1.73 mg/dL; 95% CI, 0.50 to 2.96; p = 0.006)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two reviews in type 2 diabetes found a rise of about 2 mg/dL. In 72 men on beta-blockers, HDL rose 5.8 mg/dL more than on placebo.",
+   "counter_sources": [
+    {
+     "pmid": "33813266",
+     "doi": "10.1016/j.jtemb.2021.126741",
+     "title": "Effects of chromium supplementation on lipid profile in patients with type 2 diabetes: A systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Asbaghi O",
+     "year": 2021,
+     "journal": "J Trace Elem Med Biol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "chromium significantly increases high-density lipoprotein (HDL) (WMD: 2.23 mg/dl, 95 % CI: 0.07-4.40, P = 0.043) level",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1683196",
+     "doi": "10.7326/0003-4819-115-12-917",
+     "title": "Effects of chromium supplementation on serum high-density lipoprotein cholesterol levels in men taking beta-blockers. A randomized, controlled trial.",
+     "first_author": "Roeback JR",
+     "year": 1991,
+     "journal": "Ann Intern Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Two months of chromium supplementation resulted in a clinically useful increase in HDL cholesterol levels in men taking beta-blockers.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "1619996",
+     "who": "Abraham 1992",
+     "result": "benefit"
+    },
+    {
+     "pmid": "1683196",
+     "who": "Roeback 1991 (men on beta-blockers)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25346863",
+     "who": "Stein 2013 (HIV)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41840296",
+     "who": "Ebrahimzadehkour 2026 (metabolic syndrome)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "6351586",
+     "who": "Uusitupa 1983",
+     "result": "none"
+    },
+    {
+     "pmid": "7882815",
+     "who": "Lee 1994",
+     "result": "none"
+    },
+    {
+     "pmid": "8529496",
+     "who": "Wilson 1995",
+     "result": "none"
+    },
+    {
+     "pmid": "9096856",
+     "who": "Thomas 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "10819315",
+     "who": "Amato 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "11506057",
+     "who": "Volpe 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "11508317",
+     "who": "Preuss 2000 (chromium-only group)",
+     "result": "none"
+    },
+    {
+     "pmid": "12550067",
+     "who": "Ghosh 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "15735214",
+     "who": "Gunton 2005 (from its title)",
+     "result": "none"
+    },
+    {
+     "pmid": "16505499",
+     "who": "Kleefstra 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "16784965",
+     "who": "Pei 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "17303791",
+     "who": "Kleefstra 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "19422140",
+     "who": "Iqbal 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "20163347",
+     "who": "Aghdassi 2010 (HIV)",
+     "result": "none"
+    },
+    {
+     "pmid": "20634174",
+     "who": "Ali 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "21170603",
+     "who": "Król 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "23194380",
+     "who": "Masharani 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "24024769",
+     "who": "Guimarães 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "26302914",
+     "who": "Paiva 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "27734127",
+     "who": "Yanni 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "28856601",
+     "who": "Nussbaumerova 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31593637",
+     "who": "Imanparast 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "33045675",
+     "who": "Moradi 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "1390605",
+     "who": "Uusitupa 1992",
+     "result": "none"
+    },
+    {
+     "pmid": "2408233",
+     "who": "Press 1990",
+     "result": "none"
+    },
+    {
+     "pmid": "7032273",
+     "who": "Riales 1981 (rose on chromium, no direct comparison given)",
+     "result": "none"
+    },
+    {
+     "pmid": "11376359",
+     "who": "Bahijiri 2000 (rose on chromium, no direct comparison given)",
+     "result": "none"
+    },
+    {
+     "pmid": "32395440",
+     "who": "Talab 2020",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 11,
+   "studies_basis": "Lari 2021 meta-analysis: 11 randomized trials, 637 people. Another review from the same time pooled 10 trials and 624 people and got a different answer.",
+   "participants": 637,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two reviews of nearly the same trials disagree. One finds the top number about 2.5 points lower, the other finds nothing.",
+   "safety_label": null,
+   "effect_number": "Top number: -2.51 mmHg (95% CI -4.97 to -0.05) in Lari 2021, against no clear change in Ghanbari 2022 (10 trials). Type 2 diabetes: top number no clear change, bottom number -2.36 (-4.14 to -0.60).",
+   "real_life": "At best 2 or 3 points off the top number. It may be nothing.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "15 pooled trials: no clear change in the top number, about 2 points off the bottom one."
+    },
+    {
+     "group": "Metabolic syndrome",
+     "finding": "A 2026 trial with 40 finishers saw the top number fall about 5 points."
+    }
+   ],
+   "dose": "200 to 1,000 mcg a day",
+   "duration": "8 weeks to 6 months",
+   "plain_english": "It's unclear whether chromium does anything for blood pressure. One review saw a small drop and another saw none. If yours is high, don't lean on this.",
+   "sources": [
+    {
+     "pmid": "34081296",
+     "doi": "10.1007/s40292-021-00456-8",
+     "title": "The Impact of Chromium Supplementation on Blood Pressure: A Systematic Review and Dose-Response Meta‑Analysis of Randomized‑Controlled Trials.",
+     "first_author": "Lari A",
+     "year": 2021,
+     "journal": "High Blood Press Cardiovasc Prev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "significant decline in both SBP (WMD - 2.51 mmHg; 95% CI - 4.97 to - 0.05, p = 0.04)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34237387",
+     "doi": "10.1016/j.ctim.2021.102755",
+     "title": "Effects of chromium supplementation on blood pressure, body mass index, liver function enzymes and malondialdehyde in patients with type 2 diabetes: A systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Asbaghi O",
+     "year": 2021,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "chromium significantly reduced diastolic blood pressure (DBP) (WMD): -2.36 mmHg, 95 % CI: -4.14, -0.60; P = 0.008)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41840296",
+     "doi": "10.1007/s12011-025-04950-1",
+     "title": "The Effect of Chromium Picolinate Supplementation on Cardiometabolic Biomarkers, Tumor Necrosis Factor-α Gene Expression, and DNA Damage in Subjects with Metabolic Syndrome: a Randomized Placebo-Controlled Clinical Trial.",
+     "first_author": "Ebrahimzadehkour B",
+     "year": 2026,
+     "journal": "Biol Trace Elem Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SBP (-4.8 mmHg, P = 0.012)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Ghanbari 2022 pooled 10 trials and found no change in either number, whatever the dose or length.",
+   "counter_sources": [
+    {
+     "pmid": "34302131",
+     "doi": "10.1038/s41430-021-00973-8",
+     "title": "The effects of chromium supplementation on blood pressure: a systematic review and meta-analysis of randomized clinical trials.",
+     "first_author": "Ghanbari M",
+     "year": 2022,
+     "journal": "Eur J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The present meta-analysis of RCTs did not show the beneficial effects of chromium supplementation on BP in adults.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "inflammation",
+   "claim": "Inflammation",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 11,
+   "studies_basis": "Gholami 2025 meta-analysis: 11 pooled trials that measured CRP or other signs of inflammation. Its summary doesn't say how many of the 11 measured CRP, so the true number for CRP may be lower.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two reviews find lower CRP, a blood sign of inflammation. But the result depends on where the trials were run, and trials in obese adults and in people with HIV found no change.",
+   "safety_label": null,
+   "effect_number": "CRP -0.58 mg/L (95% CI -0.95 to -0.22). IL-6, another marker: no clear change.",
+   "real_life": "A small change on a blood test. Nobody has shown you'd feel it.",
+   "groups": [
+    {
+     "group": "Metabolic syndrome",
+     "finding": "No change in 63 obese adults on 1,000 mcg a day for 16 weeks."
+    },
+    {
+     "group": "Fatty liver or diabetes with heart disease",
+     "finding": "CRP fell in two small trials."
+    }
+   ],
+   "dose": "200 to 1,000 mcg a day",
+   "duration": "8 to 16 weeks",
+   "plain_english": "Pooled trials show a small drop in CRP, a blood marker of inflammation. Most of the good news comes from small trials in people who were already ill. For a healthy person it's a guess.",
+   "sources": [
+    {
+     "pmid": "39671146",
+     "doi": "10.1007/s12011-024-04486-w",
+     "title": "Effect of Chromium Supplementation on Serum Levels of Inflammatory Mediators: An Updated Systematic Review and Meta-analysis on Randomized Clinical Trials.",
+     "first_author": "Gholami A",
+     "year": 2025,
+     "journal": "Biol Trace Elem Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "CRP: weighted mean difference (WMD) = -0.58 mg/L; 95% confidence interval (CI) = -0.95, -0.22 mg/L; P = 0.002",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33321447",
+     "doi": "10.1016/j.ctcp.2020.101291",
+     "title": "Effect of chromium supplementation on hs-CRP, TNF-α and IL-6 as risk factor for cardiovascular diseases: A meta-analysis of randomized-controlled trials.",
+     "first_author": "Zhang X",
+     "year": 2021,
+     "journal": "Complement Ther Clin Pract",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "chromium supplementation significantly reduced serum high-sensitivity C-reactive protein (hs-CRP)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31243685",
+     "doi": "10.1007/s12011-019-01783-7",
+     "title": "The Influences of Chromium Supplementation on Metabolic Status in Patients with Type 2 Diabetes Mellitus and Coronary Heart Disease.",
+     "first_author": "Farrokhian A",
+     "year": 2020,
+     "journal": "Biol Trace Elem Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a significant reduction in serum high-sensitivity C-reactive protein (hs-CRP) (β - 0.49 mg/L; 95% CI, - 0.91, - 0.06; P = 0.02)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In 63 obese adults with metabolic syndrome, 1,000 mcg a day changed no marker of inflammation. In 39 people with HIV, CRP didn't change either.",
+   "counter_sources": [
+    {
+     "pmid": "19422140",
+     "doi": "10.1089/met.2008.0048",
+     "title": "Chromium picolinate does not improve key features of metabolic syndrome in obese nondiabetic adults.",
+     "first_author": "Iqbal N",
+     "year": 2009,
+     "journal": "Metab Syndr Relat Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CrPic had no significant effect on other measures of glucose metabolism, body weight, serum lipids, or measures of inflammation and oxidative stress.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25346863",
+     "doi": "10.4172/2155-6113.1000239",
+     "title": "Chromium Therapy for Insulin Resistance Associated with HIV-Disease.",
+     "first_author": "Stein SA",
+     "year": 2013,
+     "journal": "J AIDS Clin Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "serum levels of triglycerides and C- reactive protein were unchanged in both groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39671146",
+     "doi": "10.1007/s12011-024-04486-w",
+     "title": "Effect of Chromium Supplementation on Serum Levels of Inflammatory Mediators: An Updated Systematic Review and Meta-analysis on Randomized Clinical Trials.",
+     "first_author": "Gholami A",
+     "year": 2025,
+     "journal": "Biol Trace Elem Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "geographical region are strong variables that predict the effect of chromium supplementation on inflammatory mediators",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "depression-symptoms",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: placebo-controlled trials of chromium by itself that reported depression scores. Left out: a 5-person case series (McLeod 1999) and a memory trial that measured mood but doesn't report it in its summary (Krikorian 2010).",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "A tiny trial of 15 people looked great. The follow-up with 113 people found no overall difference from placebo.",
+   "safety_label": null,
+   "effect_number": "Davidson 2003: 7 of 10 improved on chromium, 0 of 5 on placebo. Docherty 2005: no difference on either main score in 110 people; in the 41 with strong carb cravings, 65% against 33% responded.",
+   "real_life": "There's no good reason to expect a lift in mood.",
+   "groups": [
+    {
+     "group": "Depression with strong carb cravings",
+     "finding": "In a side look at 41 people, 65% responded on chromium and 33% on placebo. That needs its own trial before anyone relies on it."
+    }
+   ],
+   "dose": "600 to 1,000 mcg a day, as picolinate",
+   "duration": "8 weeks to 6 months",
+   "plain_english": "Chromium isn't a proven treatment for depression. A 15-person trial raised hopes, then a bigger one found it no better than placebo overall. Don't swap it for care or medicine that works.",
+   "sources": [
+    {
+     "pmid": "12559660",
+     "doi": "10.1016/s0006-3223(02)01500-7",
+     "title": "Effectiveness of chromium in atypical depression: a placebo-controlled trial.",
+     "first_author": "Davidson JR",
+     "year": 2003,
+     "journal": "Biol Psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Seven (70%) CP and zero (0%) PBO patients met responder criteria (p =.02).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16184071",
+     "doi": "10.1097/00131746-200509000-00004",
+     "title": "A double-blind, placebo-controlled, exploratory trial of chromium picolinate in atypical depression: effect on carbohydrate craving.",
+     "first_author": "Docherty JP",
+     "year": 2005,
+     "journal": "J Psychiatr Pract",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference between the CrPic and placebo groups in both the ITT and evaluable populations on the primary efficacy measures",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The larger trial missed its main goals, and depression scores in the binge eating trial didn't fall clearly more than on placebo.",
+   "counter_sources": [
+    {
+     "pmid": "16184071",
+     "doi": "10.1097/00131746-200509000-00004",
+     "title": "A double-blind, placebo-controlled, exploratory trial of chromium picolinate in atypical depression: effect on carbohydrate craving.",
+     "first_author": "Docherty JP",
+     "year": 2005,
+     "journal": "J Psychiatr Pract",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference between the CrPic and placebo groups in both the ITT and evaluable populations on the primary efficacy measures",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23751236",
+     "doi": "10.1016/j.jpsychores.2013.03.092",
+     "title": "A double-blind, randomized pilot trial of chromium picolinate for binge eating disorder: results of the Binge Eating and Chromium (BEACh) study.",
+     "first_author": "Brownley KA",
+     "year": 2013,
+     "journal": "J Psychosom Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the pairwise differences were not statistically significant",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "12559660",
+     "who": "Davidson 2003 (15 people)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16184071",
+     "who": "Docherty 2005 (113 people)",
+     "result": "none"
+    },
+    {
+     "pmid": "23751236",
+     "who": "Brownley 2013 (24 people with binge eating disorder)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: the only placebo-controlled trial we found that tested thinking or memory.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One 12-week trial of 26 people isn't enough to say anything.",
+   "safety_label": null,
+   "effect_number": "Learning rate and retention: no gain. Mix-ups between similar words: fewer.",
+   "real_life": "Nobody knows yet.",
+   "groups": [],
+   "dose": "Chromium picolinate, amount not given in the summary",
+   "duration": "12 weeks",
+   "plain_english": "Only one small trial has looked, in older adults with some memory decline. They didn't learn or remember more, but they mixed up similar words less often. That's a hint, not a reason to buy it.",
+   "sources": [
+    {
+     "pmid": "20423560",
+     "doi": "10.1179/147683010X12611460764084",
+     "title": "Improved cognitive-cerebral function in older adults with chromium supplementation.",
+     "first_author": "Krikorian R",
+     "year": 2010,
+     "journal": "Nutr Neurosci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Although learning rate and retention were not enhanced by CrPic supplementation, we observed reduced semantic interference on learning, recall, and recognition memory tasks.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In the same trial, learning rate and how much people retained didn't improve.",
+   "counter_sources": [
+    {
+     "pmid": "20423560",
+     "doi": "10.1179/147683010X12611460764084",
+     "title": "Improved cognitive-cerebral function in older adults with chromium supplementation.",
+     "first_author": "Krikorian R",
+     "year": 2010,
+     "journal": "Nutr Neurosci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "learning rate and retention were not enhanced by CrPic supplementation",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "20423560",
+     "who": "Krikorian 2010 (26 older adults)",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "pcos-symptoms",
+   "claim": "PCOS Symptoms",
+   "type": "benefit",
+   "applies_to": "Women with PCOS",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: placebo-controlled trials of chromium by itself that tracked periods or ovulation. Jamilian 2016 is left out because its journal published a formal warning about it. Amooee 2013 compared chromium with metformin, not placebo. Trials that only did blood tests sit under Insulin Sensitivity.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two trials tracked periods or ovulation, and they disagree. One saw clear gains at a high dose, the other saw none at a low dose. A 2025 review was hopeful, while a 2018 review wasn't.",
+   "safety_label": null,
+   "effect_number": "Ashoush 2016: ovulation and regular periods almost twice as likely after 5 months on 1,000 mcg a day. Lucidi 2005: no change in how often women ovulated on 200 mcg a day.",
+   "real_life": "It might help periods become regular at a high dose, but that rests on one trial.",
+   "groups": [
+    {
+     "group": "Male hormones",
+     "finding": "In a 2018 review of 6 trials, testosterone was higher with chromium. That's the wrong direction for PCOS."
+    }
+   ],
+   "dose": "200 to 1,000 mcg a day",
+   "duration": "Up to 6 months",
+   "plain_english": "PCOS is a hormone condition that can upset periods. In one trial of 85 women, regular periods and ovulation became almost twice as likely. A small one at a lower dose saw no change, so it's too soon to count on.",
+   "sources": [
+    {
+     "pmid": "26663540",
+     "doi": "10.1111/jog.12907",
+     "title": "Chromium picolinate reduces insulin resistance in polycystic ovary syndrome: Randomized controlled trial.",
+     "first_author": "Ashoush S",
+     "year": 2016,
+     "journal": "J Obstet Gynaecol Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CrP significantly increased the chances of ovulation (P = 0.011) and regular menstruation (P = 0.002) by almost twofold after the fifth month of treatment.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16359984",
+     "doi": "10.1016/j.fertnstert.2005.06.028",
+     "title": "Effect of chromium supplementation on insulin resistance and ovarian and menstrual cyclicity in women with polycystic ovary syndrome.",
+     "first_author": "Lucidi RS",
+     "year": 2005,
+     "journal": "Fertil Steril",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "improves glucose tolerance compared with placebo but does not improve ovulatory frequency or hormonal parameters",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41067797",
+     "doi": "10.1016/j.endien.2025.501578",
+     "title": "Therapeutic effects of chromium supplementation on women with polycystic ovarian syndrome: A systematic review and meta-analysis.",
+     "first_author": "Hamsho M",
+     "year": 2025,
+     "journal": "Endocrinol Diabetes Nutr (Engl Ed)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "ovulation incidence (P=0.001)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2018 review of 6 trials found chromium may not have real benefits in PCOS, and testosterone was higher with it.",
+   "counter_sources": [
+    {
+     "pmid": "28929602",
+     "doi": "10.1111/jog.13462",
+     "title": "Chromium supplementation in women with polycystic ovary syndrome: Systematic review and meta-analysis.",
+     "first_author": "Tang XL",
+     "year": 2018,
+     "journal": "J Obstet Gynaecol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Supplementation with chromium may not have significant benefits for women with PCOS.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "26663540",
+     "who": "Ashoush 2016 (1,000 mcg)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16359984",
+     "who": "Lucidi 2005 (200 mcg)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "kidney-function",
+   "claim": "Kidney Function",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "worsens",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo-controlled trials of chromium by itself whose reports give kidney blood test results. None found harm. Separately, there are 3 published case reports of kidney failure. Those aren't in the count.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Five trials of up to 6 months found normal kidney tests. But 3 published case reports describe kidney failure in people taking chromium picolinate. Two needed dialysis. A harm that rare can slip past small trials.",
+   "safety_label": "Rare kidney failure reports",
+   "effect_number": "Trials: no change in kidney tests at 400 to 1,000 mcg a day for up to 6 months. Case reports: 3, including one woman on 1,200 to 2,400 mcg a day for 4 to 5 months.",
+   "real_life": "Most people will be fine at normal doses. If you have kidney disease, skip it unless your doctor says otherwise.",
+   "groups": [
+    {
+     "group": "The high-dose case",
+     "finding": "A 33-year-old woman took 1,200 to 2,400 mcg a day to lose weight. Her kidneys and liver were badly hurt and she needed dialysis. Tests were normal a year later."
+    },
+    {
+     "group": "The workout supplement case",
+     "finding": "A 24-year-old man needed dialysis after 2 weeks on a product with chromium picolinate and stimulants. He had only one kidney. He recovered."
+    },
+    {
+     "group": "The long-term case",
+     "finding": "A 1997 letter reports lasting kidney failure after store-bought chromium picolinate. We could read only its title."
+    }
+   ],
+   "dose": "Trials: 400 to 1,000 mcg a day. Case report: up to 2,400 mcg",
+   "duration": "Up to 6 months",
+   "plain_english": "Kidney tests stayed normal in trials. Still, doctors have reported three people whose kidneys failed while taking chromium picolinate, one of them on a very high dose. It's rare, and other causes may have played a part, but it's a good reason not to take more than the label says.",
+   "sources": [
+    {
+     "pmid": "15467101",
+     "doi": "10.1123/ijsnem.14.4.430",
+     "title": "Resistive training and chromium picolinate: effects on inositols and liver and kidney functions in older adults.",
+     "first_author": "Campbell WW",
+     "year": 2004,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Serum indices of kidney and liver functions were within clinically normal ranges at baseline and the end of the study.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12550067",
+     "doi": "10.1016/s0955-2863(02)00220-6",
+     "title": "Role of chromium supplementation in Indians with type 2 diabetes mellitus.",
+     "first_author": "Ghosh D",
+     "year": 2002,
+     "journal": "J Nutr Biochem",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Clinically significant hematological, renal or hepatic toxicity were excluded by routine hemogram",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22674882",
+     "doi": "10.1002/mnfr.201100719",
+     "title": "Effect of chromium dinicocysteinate supplementation on circulating levels of insulin, TNF-α, oxidative stress, and insulin resistance in type 2 diabetic subjects: randomized, double-blind, placebo-controlled study.",
+     "first_author": "Jain SK",
+     "year": 2012,
+     "journal": "Mol Nutr Food Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "renal function tests (BUN/creatinine ratio, serum creatinine)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23194380",
+     "doi": "10.1186/1472-6823-12-31",
+     "title": "Chromium supplementation in non-obese non-diabetic subjects is associated with a decline in insulin sensitivity.",
+     "first_author": "Masharani U",
+     "year": 2012,
+     "journal": "BMC Endocr Disord",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "subjects underwent interval measurements of electrolytes and creatinine which were unchanged",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9562138",
+     "doi": "10.1345/aph.17327",
+     "title": "Chromium picolinate toxicity.",
+     "first_author": "Cerulli J",
+     "year": 1998,
+     "journal": "Ann Pharmacother",
+     "type": "case report",
+     "read": "abstract",
+     "finding_quote": "Chromium supplements may cause serious renal impairment when ingested in excess.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16492795",
+     "doi": "10.1345/aph.1G469",
+     "title": "Acute tubular necrosis associated with chromium picolinate-containing dietary supplement.",
+     "first_author": "Wani S",
+     "year": 2006,
+     "journal": "Ann Pharmacother",
+     "type": "case report",
+     "read": "abstract",
+     "finding_quote": "He developed significant renal impairment that required hemodialysis.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9054292",
+     "doi": "10.7326/0003-4819-126-5-199703010-00019",
+     "title": "Chronic renal failure after ingestion of over-the-counter chromium picolinate.",
+     "first_author": "Wasser WG",
+     "year": 1997,
+     "journal": "Ann Intern Med",
+     "type": "case report",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31644161",
+     "doi": null,
+     "title": "Trace Elements and Metals.",
+     "first_author": "LiverTox",
+     "year": 2024,
+     "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury (NIDDK)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "at least two publications describing renal injury from ingestion of moderately high doses of chromium picolinate for 1 and 4 months",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Five controlled trials that checked kidney blood tests found no harm at 400 to 1,000 mcg a day.",
+   "counter_sources": [
+    {
+     "pmid": "15467101",
+     "doi": "10.1123/ijsnem.14.4.430",
+     "title": "Resistive training and chromium picolinate: effects on inositols and liver and kidney functions in older adults.",
+     "first_author": "Campbell WW",
+     "year": 2004,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Serum indices of kidney and liver functions were within clinically normal ranges at baseline and the end of the study.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19015754",
+     "doi": "10.3164/jcbn.2008064",
+     "title": "Antioxidant effects and insulin resistance improvement of chromium combined with vitamin C and e supplementation for type 2 diabetes mellitus.",
+     "first_author": "Lai MH",
+     "year": 2008,
+     "journal": "J Clin Biochem Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The levels of ALT, AST, creatinine and BUN were within normal range.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "12550067",
+     "who": "Ghosh 2002 (50 people, 400 mcg)",
+     "result": "none"
+    },
+    {
+     "pmid": "15467101",
+     "who": "Campbell 2004 (32 older adults, 924 mcg)",
+     "result": "none"
+    },
+    {
+     "pmid": "19015754",
+     "who": "Lai 2008 (1,000 mcg)",
+     "result": "none"
+    },
+    {
+     "pmid": "22674882",
+     "who": "Jain 2012 (picolinate group, 400 mcg)",
+     "result": "none"
+    },
+    {
+     "pmid": "23194380",
+     "who": "Masharani 2012 (31 adults, 1,000 mcg)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "liver-injury",
+   "claim": "Liver Injury",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "worsens",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo-controlled trials of chromium by itself whose reports give liver blood test results. None found harm. Separately, there is 1 published case report of liver injury, which isn't in the count.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Liver tests stayed normal in five trials, and the US government's liver database rates chromium an unlikely cause of liver injury. But one woman on a very high dose had serious liver damage along with kidney failure.",
+   "safety_label": "One serious high-dose case",
+   "effect_number": "Type 2 diabetes: no clear change in the liver enzymes ALT and AST (pooled trials, Asbaghi 2021). Case reports: 1, with liver enzymes 15 to 20 times normal on 1,200 to 2,400 mcg a day.",
+   "real_life": "Very unlikely at normal doses. Stick to the label.",
+   "groups": [
+    {
+     "group": "The one case",
+     "finding": "The woman took 1,200 to 2,400 mcg a day for 4 to 5 months. Her liver tests were back to normal before she left the hospital."
+    },
+    {
+     "group": "People with HIV",
+     "finding": "In a small study with no placebo group, 2 of 8 people had abnormal liver tests on 1,000 mcg a day."
+    }
+   ],
+   "dose": "Trials: 400 to 1,000 mcg a day. Case report: up to 2,400 mcg",
+   "duration": "Up to 6 months",
+   "plain_english": "Liver trouble from chromium looks very rare. Trials that checked found normal tests. The one serious case we found was a woman taking up to 2,400 mcg a day, and she recovered.",
+   "sources": [
+    {
+     "pmid": "15467101",
+     "doi": "10.1123/ijsnem.14.4.430",
+     "title": "Resistive training and chromium picolinate: effects on inositols and liver and kidney functions in older adults.",
+     "first_author": "Campbell WW",
+     "year": 2004,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Serum indices of kidney and liver functions were within clinically normal ranges at baseline and the end of the study.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12550067",
+     "doi": "10.1016/s0955-2863(02)00220-6",
+     "title": "Role of chromium supplementation in Indians with type 2 diabetes mellitus.",
+     "first_author": "Ghosh D",
+     "year": 2002,
+     "journal": "J Nutr Biochem",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Clinically significant hematological, renal or hepatic toxicity were excluded by routine hemogram",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34237387",
+     "doi": "10.1016/j.ctim.2021.102755",
+     "title": "Effects of chromium supplementation on blood pressure, body mass index, liver function enzymes and malondialdehyde in patients with type 2 diabetes: A systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Asbaghi O",
+     "year": 2021,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "chromium supplementation did not significantly affect BMI, systolic blood pressure (SBP), alanine aminotransferase (ALT), aspartate aminotransferase (AST)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31644161",
+     "doi": null,
+     "title": "Trace Elements and Metals.",
+     "first_author": "LiverTox",
+     "year": 2024,
+     "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury (NIDDK)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "all can be considered unlikely causes of clinically apparent liver injury",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9562138",
+     "doi": "10.1345/aph.17327",
+     "title": "Chromium picolinate toxicity.",
+     "first_author": "Cerulli J",
+     "year": 1998,
+     "journal": "Ann Pharmacother",
+     "type": "case report",
+     "read": "abstract",
+     "finding_quote": "Chromium supplements may cause serious renal impairment when ingested in excess.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18190429",
+     "doi": "10.1111/j.1463-1326.2006.00681.x",
+     "title": "Chromium picolinate for insulin resistance in subjects with HIV disease: a pilot study.",
+     "first_author": "Feiner JJ",
+     "year": 2008,
+     "journal": "Diabetes Obes Metab",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Two subjects experienced abnormalities of liver function during the study.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Five controlled trials and a pooled review in type 2 diabetes found no harm to liver tests. LiverTox, the US liver safety database, rates it an unlikely cause.",
+   "counter_sources": [
+    {
+     "pmid": "15467101",
+     "doi": "10.1123/ijsnem.14.4.430",
+     "title": "Resistive training and chromium picolinate: effects on inositols and liver and kidney functions in older adults.",
+     "first_author": "Campbell WW",
+     "year": 2004,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Serum indices of kidney and liver functions were within clinically normal ranges at baseline and the end of the study.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31644161",
+     "doi": null,
+     "title": "Trace Elements and Metals.",
+     "first_author": "LiverTox",
+     "year": 2024,
+     "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury (NIDDK)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "all can be considered unlikely causes of clinically apparent liver injury",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "12550067",
+     "who": "Ghosh 2002 (50 people, 400 mcg)",
+     "result": "none"
+    },
+    {
+     "pmid": "15467101",
+     "who": "Campbell 2004 (32 older adults, 924 mcg)",
+     "result": "none"
+    },
+    {
+     "pmid": "19015754",
+     "who": "Lai 2008 (1,000 mcg)",
+     "result": "none"
+    },
+    {
+     "pmid": "22674882",
+     "who": "Jain 2012 (picolinate group, 400 mcg)",
+     "result": "none"
+    },
+    {
+     "pmid": "32804855",
+     "who": "Kooshki 2021 (46 people with fatty liver, 400 mcg)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "low-blood-sugar",
+   "claim": "Low Blood Sugar",
+   "type": "safety",
+   "applies_to": "People who take diabetes medicine",
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "No controlled trial we found was set up to count low blood sugar on chromium. There are 2 published case reports. We could read only their titles.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Two published case reports link chromium to low blood sugar, and the US National Institutes of Health warns it might happen with insulin or diabetes medicine. No trial has measured how often.",
+   "safety_label": "Possible with diabetes drugs",
+   "effect_number": "Case reports: 2. No trial data on how often it happens.",
+   "real_life": "If you use insulin or diabetes pills, check with your doctor first and watch your numbers.",
+   "groups": [],
+   "dose": "Not known",
+   "duration": "Not known",
+   "plain_english": "Chromium might push blood sugar too low if you already take insulin or diabetes medicine. Two cases have been published. We found no trial that measured how often it happens.",
+   "sources": [
+    {
+     "pmid": "9664781",
+     "doi": "10.1016/S0033-3182(98)71351-9",
+     "title": "Chromium-induced hypoglycemia.",
+     "first_author": "Bunner SP",
+     "year": 1998,
+     "journal": "Psychosomatics",
+     "type": "case report",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20687403",
+     "doi": "10.14310/horm.2002.1269",
+     "title": "Hypoglycaemia: possible mediation by chromium salt medication.",
+     "first_author": "Bharmal SV",
+     "year": 2010,
+     "journal": "Hormones (Athens)",
+     "type": "case report",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11376359",
+     "doi": null,
+     "title": "The effects of inorganic chromium and brewer's yeast supplementation on glucose tolerance, serum lipids and drug dosage in individuals with type 2 diabetes.",
+     "first_author": "Bahijiri SM",
+     "year": 2000,
+     "journal": "Saudi Med J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The mean drug dosage decreased slightly (and significantly in case of Glibenclamide) after both supplements and some patients no longer required insulin.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A review of 25 diabetes trials found side effects were no more common than on placebo, though its summary doesn't single out low blood sugar.",
+   "counter_sources": [
+    {
+     "pmid": "24635480",
+     "doi": "10.1111/jcpt.12147",
+     "title": "Systematic review and meta-analysis of the efficacy and safety of chromium supplementation in diabetes.",
+     "first_author": "Suksomboon N",
+     "year": 2014,
+     "journal": "J Clin Pharm Ther",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The risk of adverse events did not differ between chromium and placebo.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "There's no proven dose. Trials used 200 to 1,000 mcg a day, and a review of 28 diabetes trials found more didn't work better. If you still want to try it, 200 mcg a day stays under the 250 mcg a day limit European safety experts use.",
+  "timing": "We found no trial that compared times of day. If you take levothyroxine, a thyroid medicine, take that first and wait 3 to 4 hours. Give it 2 to 3 months, then stop if nothing has changed.",
+  "with_food": "We found no trial that compared it with and without food, so take it whichever way sits better.",
+  "sources": [
+   {
+    "pmid": "28677892",
+    "doi": "10.1002/mnfr.201700438",
+    "title": "Chromium supplementation for adjuvant treatment of type 2 diabetes mellitus: Results from a pooled analysis.",
+    "first_author": "Huang H",
+    "year": 2018,
+    "journal": "Mol Nutr Food Res",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "were not dependent on the chromium dose and duration of supplementation",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24293292",
+    "doi": "10.1002/14651858.CD010063.pub2",
+    "title": "Chromium picolinate supplementation for overweight or obese adults.",
+    "first_author": "Tian H",
+    "year": 2013,
+    "journal": "Cochrane Database Syst Rev",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "No firm evidence and no dose gradient could be established when comparing different doses of CrP with placebo for various weight loss measures",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42004120",
+    "doi": "10.2903/j.efsa.2010.1883",
+    "title": "Scientific Opinion on the safety of chromium picolinate as a source of chromium added for nutritional purposes to foodstuff for particular nutritional uses and to foods intended for the general population.",
+    "first_author": "EFSA Panel on Food Additives and Nutrient Sources added to Food",
+    "year": 2010,
+    "journal": "EFSA J",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "would not be of concern provided that the amount of total chromium does not exceed 250 μg/day",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33801406",
+    "doi": "10.3390/ph14030206",
+    "title": "Levothyroxine Interactions with Food and Dietary Supplements-A Systematic Review.",
+    "first_author": "Wiesner A",
+    "year": 2021,
+    "journal": "Pharmaceuticals (Basel)",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "advise to delay intake by 3–4 h after l-T4 administration",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Chromium picolinate",
+   "what_we_know": "The most common pill and the one most trials used. More of it gets into the blood than other forms, but the body flushes most of it out again, so you end up keeping the same tiny amount. The kidney failure reports involve this form.",
+   "sources": [
+    {
+     "pmid": "17499152",
+     "doi": "10.1016/j.jtemb.2007.01.004",
+     "title": "Comparison of acute absorption of commercially available chromium supplements.",
+     "first_author": "DiSilvestro RA",
+     "year": 2007,
+     "journal": "J Trace Elem Med Biol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Cr picolinate produced significantly higher 24h urinary Cr than either of two nicotinate supplements or Cr chloride",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22814636",
+     "doi": "10.1007/s10534-012-9571-5",
+     "title": "Bioavailability of chromium(III)-supplements in rats and humans.",
+     "first_author": "Laschinsky N",
+     "year": 2012,
+     "journal": "Biometals",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "as only the same low amount of Cr is retained from this compound, it is also not more bioavailable than other Cr compounds",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9562138",
+     "doi": "10.1345/aph.17327",
+     "title": "Chromium picolinate toxicity.",
+     "first_author": "Cerulli J",
+     "year": 1998,
+     "journal": "Ann Pharmacother",
+     "type": "case report",
+     "read": "abstract",
+     "finding_quote": "Chromium supplements may cause serious renal impairment when ingested in excess.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Chromium nicotinate or polynicotinate",
+   "what_we_know": "Chromium joined to niacin (vitamin B3). Less is absorbed than from picolinate. In 56 people with type 2 diabetes, 50 or 200 mcg a day did nothing for blood sugar.",
+   "sources": [
+    {
+     "pmid": "17499152",
+     "doi": "10.1016/j.jtemb.2007.01.004",
+     "title": "Comparison of acute absorption of commercially available chromium supplements.",
+     "first_author": "DiSilvestro RA",
+     "year": 2007,
+     "journal": "J Trace Elem Med Biol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Cr picolinate produced significantly higher 24h urinary Cr than either of two nicotinate supplements or Cr chloride",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24024769",
+     "doi": "10.1080/07315724.2013.816598",
+     "title": "Chromium nicotinate has no effect on insulin sensitivity, glycemic control, and lipid profile in subjects with type 2 diabetes.",
+     "first_author": "Guimarães MM",
+     "year": 2013,
+     "journal": "J Am Coll Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation at 50 and 200 μg of chromium as chromium nicotinate did not promote glycemic control, increase insulin sensitivity, or change the lipid profile of subjects with diabetes.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Chromium chloride",
+   "what_we_know": "The cheap form, mostly found in multivitamins. When a review pooled the diabetes trials that used it, fasting blood sugar didn't clearly drop.",
+   "sources": [
+    {
+     "pmid": "17499152",
+     "doi": "10.1016/j.jtemb.2007.01.004",
+     "title": "Comparison of acute absorption of commercially available chromium supplements.",
+     "first_author": "DiSilvestro RA",
+     "year": 2007,
+     "journal": "J Trace Elem Med Biol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "chloride (the latter primarily in multivitamin-mineral supplements)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25971249",
+     "doi": "10.1186/1475-2891-14-14",
+     "title": "Effect of chromium supplementation on glycated hemoglobin and fasting plasma glucose in patients with diabetes mellitus.",
+     "first_author": "Yin RV",
+     "year": 2015,
+     "journal": "Nutr J",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Cr chloride did not have a statistically significant effect on lowering FPG in patients with T2DM when compared to placebo -6.74 mg/dL",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Brewer's yeast and chromium yeast",
+   "what_we_know": "In one review of 14 trials, brewer's yeast was the only form that clearly lowered fasting blood sugar in type 2 diabetes, by about 19 mg/dL. It has other nutrients too, so chromium may not get the credit. Yeast with added chromium wasn't clear.",
+   "sources": [
+    {
+     "pmid": "25971249",
+     "doi": "10.1186/1475-2891-14-14",
+     "title": "Effect of chromium supplementation on glycated hemoglobin and fasting plasma glucose in patients with diabetes mellitus.",
+     "first_author": "Yin RV",
+     "year": 2015,
+     "journal": "Nutr J",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "brewer’s yeast demonstrated a statistically significant decrease in FPG -19.23 mg/dL (95% CI = -35.30 to -3.16, I^2^ = 21%) (Figure 3) in patients with T2DM compared to placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25971249",
+     "doi": "10.1186/1475-2891-14-14",
+     "title": "Effect of chromium supplementation on glycated hemoglobin and fasting plasma glucose in patients with diabetes mellitus.",
+     "first_author": "Yin RV",
+     "year": 2015,
+     "journal": "Nutr J",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Cr yeast did not have a statistically significant improvement in lowering A1C",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Fat burners and blood sugar blends",
+   "what_we_know": "Chromium is often mixed with stimulants or herbs. These blends show up in several reports of harm: kidney failure, a bleeding disorder and a swollen pancreas. Nobody can say which ingredient did it, so skip the blends.",
+   "sources": [
+    {
+     "pmid": "16492795",
+     "doi": "10.1345/aph.1G469",
+     "title": "Acute tubular necrosis associated with chromium picolinate-containing dietary supplement.",
+     "first_author": "Wani S",
+     "year": 2006,
+     "journal": "Ann Pharmacother",
+     "type": "case report",
+     "read": "abstract",
+     "finding_quote": "The main ingredients in the supplement discussed here were chromium picolinate, Sida cordifolia, synephrine, and guarana.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33312809",
+     "doi": "10.7759/cureus.11413",
+     "title": "Plexus Slim®-Induced Immune Thrombocytopenic Purpura.",
+     "first_author": "Graf C",
+     "year": 2020,
+     "journal": "Cureus",
+     "type": "case report",
+     "read": "abstract",
+     "finding_quote": "contains two potential thrombocytopenia-causing compounds, garcinia cambogia fruit extract, and chromium polynicotinate",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42005010",
+     "doi": "10.14309/crj.0000000000002079",
+     "title": "Suspected Chromium-Induced Acute Pancreatitis: Highlighting the Risks of Over-the-Counter Supplements.",
+     "first_author": "Kagzi Y",
+     "year": 2026,
+     "journal": "ACG Case Rep J",
+     "type": "case report",
+     "read": "full_text",
+     "finding_quote": "The formulation contained chromium polynicotinate 500 mcg per serving (1,429% of the recommended daily value), along with basil extract, fenugreek, and ginseng.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "European safety experts say chromium picolinate isn't a concern as long as your total chromium stays at or under 250 mcg a day, a limit set by the World Health Organization for supplements. Many pills have more than that. Trials of up to 1,000 mcg a day for up to 6 months mostly went fine, but they were small.",
+  "side_effects": "Trials found side effects about as often as with placebo. People have reported loose stools, dizziness, headaches and hives. Serious reports are rare: kidney failure (3 cases), one with liver damage, muscle breakdown after 1,200 mcg in 48 hours, and skin reactions.",
+  "interactions": "Insulin and diabetes medicine: the US National Institutes of Health warns that adding chromium might drop your blood sugar too low. Levothyroxine: in 7 healthy people, chromium picolinate taken at the same time cut how much of the thyroid medicine got absorbed. Take them 3 to 4 hours apart.",
+  "talk_to_clinician_first": "Talk to a doctor first if you have kidney or liver disease, take insulin or diabetes medicine, take thyroid medicine, or have a chromium allergy. If you're pregnant or breastfeeding, skip supplement doses: we found no good human safety trials, and very high doses caused bone defects in unborn mice. Stop and get medical help if you pass much less urine, your urine turns dark, or your skin or eyes turn yellow.",
+  "sources": [
+   {
+    "pmid": "42004120",
+    "doi": "10.2903/j.efsa.2010.1883",
+    "title": "Scientific Opinion on the safety of chromium picolinate as a source of chromium added for nutritional purposes to foodstuff for particular nutritional uses and to foods intended for the general population.",
+    "first_author": "EFSA Panel on Food Additives and Nutrient Sources added to Food",
+    "year": 2010,
+    "journal": "EFSA J",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "would not be of concern provided that the amount of total chromium does not exceed 250 μg/day",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24635480",
+    "doi": "10.1111/jcpt.12147",
+    "title": "Systematic review and meta-analysis of the efficacy and safety of chromium supplementation in diabetes.",
+    "first_author": "Suksomboon N",
+    "year": 2014,
+    "journal": "J Clin Pharm Ther",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "The risk of adverse events did not differ between chromium and placebo.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "23495911",
+    "doi": "10.1111/obr.12026",
+    "title": "Chromium supplementation in overweight and obesity: a systematic review and meta-analysis of randomized clinical trials.",
+    "first_author": "Onakpoya I",
+    "year": 2013,
+    "journal": "Obes Rev",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Adverse events included watery stools, vertigo, headaches and urticaria.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9562138",
+    "doi": "10.1345/aph.17327",
+    "title": "Chromium picolinate toxicity.",
+    "first_author": "Cerulli J",
+    "year": 1998,
+    "journal": "Ann Pharmacother",
+    "type": "case report",
+    "read": "abstract",
+    "finding_quote": "Chromium supplements may cause serious renal impairment when ingested in excess.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "16492795",
+    "doi": "10.1345/aph.1G469",
+    "title": "Acute tubular necrosis associated with chromium picolinate-containing dietary supplement.",
+    "first_author": "Wani S",
+    "year": 2006,
+    "journal": "Ann Pharmacother",
+    "type": "case report",
+    "read": "abstract",
+    "finding_quote": "He developed significant renal impairment that required hemodialysis.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9054292",
+    "doi": "10.7326/0003-4819-126-5-199703010-00019",
+    "title": "Chronic renal failure after ingestion of over-the-counter chromium picolinate.",
+    "first_author": "Wasser WG",
+    "year": 1997,
+    "journal": "Ann Intern Med",
+    "type": "case report",
+    "read": "abstract",
+    "finding_quote": null,
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9692662",
+    "doi": null,
+    "title": "Suspected chromium picolinate-induced rhabdomyolysis.",
+    "first_author": "Martin WR",
+    "year": 1998,
+    "journal": "Pharmacotherapy",
+    "type": "case report",
+    "read": "abstract",
+    "finding_quote": "A 24-year-old body builder developed the disease after ingesting 1200 microg of chromium picolinate (6-24 times the daily recommended allowance of 50-200 microg) over 48 hours.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "10534658",
+    "doi": "10.1016/s0190-9622(99)70333-6",
+    "title": "Acute generalized exanthematous pustulosis induced by chromium picolinate.",
+    "first_author": "Young PC",
+    "year": 1999,
+    "journal": "J Am Acad Dermatol",
+    "type": "case report",
+    "read": "abstract",
+    "finding_quote": "A case of acute generalized exanthematous pustulosis (AGEP) due to chromium picolinate is described.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "10696566",
+    "doi": null,
+    "title": "Systemic contact dermatitis caused by oral chromium picolinate.",
+    "first_author": "Fowler JF",
+    "year": 2000,
+    "journal": "Cutis",
+    "type": "case report",
+    "read": "abstract",
+    "finding_quote": "other metals such as chromate have also been known to cause dermatitis when ingested",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24450828",
+    "doi": "10.1111/cod.12147",
+    "title": "Systemic allergic dermatitis resulting from oral administration of chromium with a food supplement.",
+    "first_author": "De Marchi S",
+    "year": 2014,
+    "journal": "Contact Dermatitis",
+    "type": "case report",
+    "read": "abstract",
+    "finding_quote": null,
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9664781",
+    "doi": "10.1016/S0033-3182(98)71351-9",
+    "title": "Chromium-induced hypoglycemia.",
+    "first_author": "Bunner SP",
+    "year": 1998,
+    "journal": "Psychosomatics",
+    "type": "case report",
+    "read": "abstract",
+    "finding_quote": null,
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20687403",
+    "doi": "10.14310/horm.2002.1269",
+    "title": "Hypoglycaemia: possible mediation by chromium salt medication.",
+    "first_author": "Bharmal SV",
+    "year": 2010,
+    "journal": "Hormones (Athens)",
+    "type": "case report",
+    "read": "abstract",
+    "finding_quote": null,
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "17725434",
+    "doi": "10.1089/thy.2007.0060",
+    "title": "New medications which decrease levothyroxine absorption.",
+    "first_author": "John-Kalarickal J",
+    "year": 2007,
+    "journal": "Thyroid",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Sevelamer hydrochloride and chromium picolinate each significantly (p < 0.05) decreased the area under the serum thyroxine concentration curve",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33801406",
+    "doi": "10.3390/ph14030206",
+    "title": "Levothyroxine Interactions with Food and Dietary Supplements-A Systematic Review.",
+    "first_author": "Wiesner A",
+    "year": 2021,
+    "journal": "Pharmaceuticals (Basel)",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "advise to delay intake by 3–4 h after l-T4 administration",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "16767758",
+    "doi": "10.1002/bdrb.20081",
+    "title": "Exposure of pregnant mice to chromium picolinate results in skeletal defects in their offspring.",
+    "first_author": "Bailey MM",
+    "year": 2006,
+    "journal": "Birth Defects Res B Dev Reprod Toxicol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "High maternal oral exposures to chromium picolinate can cause morphological defects in developing offspring of mice.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31644161",
+    "doi": null,
+    "title": "Trace Elements and Metals.",
+    "first_author": "LiverTox",
+    "year": 2024,
+    "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury (NIDDK)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "all can be considered unlikely causes of clinically apparent liver injury",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "You're probably low in chromium",
+   "reality": "Unlikely. European experts looked at whether people need chromium at all and couldn't show that they do. They set no daily target and found no benefit from it in healthy people.",
+   "sources": [
+    {
+     "pmid": "42087961",
+     "doi": "10.2903/j.efsa.2014.3845",
+     "title": "Scientific Opinion on Dietary Reference Values for chromium.",
+     "first_author": "EFSA Panel on Dietetic Products, Nutrition and Allergies",
+     "year": 2014,
+     "journal": "EFSA J",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "The Panel considered that there is no evidence of beneficial effects associated with chromium intake in healthy subjects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42087961",
+     "doi": "10.2903/j.efsa.2014.3845",
+     "title": "Scientific Opinion on Dietary Reference Values for chromium.",
+     "first_author": "EFSA Panel on Dietetic Products, Nutrition and Allergies",
+     "year": 2014,
+     "journal": "EFSA J",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "The Panel concluded that the setting of an Adequate Intake for chromium is also not appropriate.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Chromium burns fat and builds muscle",
+   "reality": "Trials don't back this up. Studies in football players, wrestlers, Navy personnel and older adults found no extra muscle and no extra fat loss.",
+   "sources": [
+    {
+     "pmid": "8054959",
+     "doi": "10.1123/ijsn.4.2.142",
+     "title": "Effects of chromium picolinate supplementation on body composition, strength, and urinary chromium loss in football players.",
+     "first_author": "Clancy SP",
+     "year": 1994,
+     "journal": "Int J Sport Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Chromium picolinate supplementation was ineffective in bringing about changes in body composition or strength during a program of intensive weight-lifting training.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8776075",
+     "doi": null,
+     "title": "Effects of chromium picolinate on body composition.",
+     "first_author": "Trent LK",
+     "year": 1995,
+     "journal": "J Sports Med Phys Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "It was concluded that chromium picolinate was ineffective in enhancing body fat reduction in this group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9861607",
+     "doi": "10.1097/00005768-199812000-00012",
+     "title": "Chromium picolinate effects on body composition and muscular performance in wrestlers.",
+     "first_author": "Walker LS",
+     "year": 1998,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "does not enhance body composition or performance variables beyond improvements seen with training alone",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9887110",
+     "doi": "10.1152/jappl.1999.86.1.29",
+     "title": "Effects of resistance training and chromium picolinate on body composition and skeletal muscle in older men.",
+     "first_author": "Campbell WW",
+     "year": 1999,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "high-dose CrPic supplementation did not enhance muscle size, strength, or power development or lean body mass accretion in older men during a RT program",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It prevents diabetes",
+   "reality": "No trial shows that. In 59 adults at high risk, 6 months of chromium changed nothing about their blood sugar. When a company asked to make a related claim, the US Food and Drug Administration called the link to insulin resistance highly uncertain.",
+   "sources": [
+    {
+     "pmid": "20634174",
+     "doi": "10.4158/EP10131.OR",
+     "title": "Chromium effects on glucose tolerance and insulin sensitivity in persons at risk for diabetes mellitus.",
+     "first_author": "Ali A",
+     "year": 2011,
+     "journal": "Endocr Pract",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Chromium therefore appears to be ineffective on markers thought to be related to the development of type 2 diabetes in these high-risk patients.",
+     "funding_or_coi": "Capsules donated by Nutrition 21, which sells chromium picolinate"
+    },
+    {
+     "pmid": "16958312",
+     "doi": "10.1111/j.1753-4887.2006.tb00220.x",
+     "title": "Chromium picolinate intake and risk of type 2 diabetes: an evidence-based review by the United States Food and Drug Administration.",
+     "first_author": "Trumbo PR",
+     "year": 2006,
+     "journal": "Nutr Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "The agency concluded that the relationship between chromium picolinate intake and insulin resistance is highly uncertain.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Chromium picolinate damages your DNA",
+   "reality": "It did in lab cells at high doses, but not in people so far. DNA damage tests didn't get worse in 10 women on 400 mcg a day for 8 weeks, or in a 12-week placebo-controlled trial that 40 adults finished. Nobody has checked years of use.",
+   "sources": [
+    {
+     "pmid": "42004120",
+     "doi": "10.2903/j.efsa.2010.1883",
+     "title": "Scientific Opinion on the safety of chromium picolinate as a source of chromium added for nutritional purposes to foodstuff for particular nutritional uses and to foods intended for the general population.",
+     "first_author": "EFSA Panel on Food Additives and Nutrient Sources added to Food",
+     "year": 2010,
+     "journal": "EFSA J",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "in vitro at high concentrations chromium picolinate might cause DNA damage",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9794131",
+     "doi": "10.1023/a:1007442203258",
+     "title": "Effect of supplementation with chromium picolinate on antibody titers to 5-hydroxymethyl uracil.",
+     "first_author": "Kato I",
+     "year": 1998,
+     "journal": "Eur J Epidemiol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "there were no changes in antibody titers at 4 or 8 weeks",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41840296",
+     "doi": "10.1007/s12011-025-04950-1",
+     "title": "The Effect of Chromium Picolinate Supplementation on Cardiometabolic Biomarkers, Tumor Necrosis Factor-α Gene Expression, and DNA Damage in Subjects with Metabolic Syndrome: a Randomized Placebo-Controlled Clinical Trial.",
+     "first_author": "Ebrahimzadehkour B",
+     "year": 2026,
+     "journal": "Biol Trace Elem Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CrPic showed no adverse effects on DNA damage markers or inflammatory cytokine expression.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Appetite",
+   "why": "Already in the vocabulary. Anton 2008 saw less hunger and Cefalu 2010 saw no change. It says the same thing as Cravings to a buyer, so both sit in that row."
+  },
+  {
+   "name": "Allergic Reactions",
+   "why": "Already in the vocabulary. Four or five skin case reports only, so it sits in the safety text."
+  },
+  {
+   "name": "Heart Rate",
+   "why": "Already in the vocabulary. One trial of 70 people (Nussbaumerova 2018) saw a lower resting heart rate. Too little for a row."
+  }
+ ],
+ "unsure": [
+  "Blood Glucose is held at C, mixed. The largest pooled number (-19 mg/dL) would be moderate, but the spread between trials is extreme (I2 99.8%), Bailey 2014 and Zhao 2022 find nothing, and 8 of 26 hand-counted trials beat the comparison group. An expert could argue for a B in poorly controlled type 2 diabetes.",
+  "Triglycerides and HDL are graded on all adults (none, D). In type 2 diabetes alone both would be trivial or small (C). An expert might prefer that.",
+  "Cravings is a C from two small trials. The Docherty craving result comes from 75 of 113 people and Anton's summary reports fat cravings, not carb cravings. The full texts weren't available. A strict reader could call it too little research (D).",
+  "Trials counted as no benefit because only a change from the start is given: Sharma 2011, Bahijiri 2000, Yanni 2018, Parsaeyan 2012, Aghdassi 2010, Chen 2014, Press 1990, Riales 1981. Full texts could move some of them.",
+  "Integrity: expressions of concern on PMID 26613790 and 30977089 (Jamilian, PCOS), and a retraction of the review PMID 37809394. None is cited or counted. Other trials from the same Iranian network (26279073, 29307112, 31243685) carry no notice and are counted. Pooled reviews probably include the flagged trials.",
+  "Kaats 1996 and 1998, positive body fat trials in older reviews, have no abstract we could open, so their results aren't used.",
+  "NIH fact sheet pages were blocked. The insulin and diabetes medicine warning was read in search excerpts of the NIH consumer fact sheet ('Taking chromium together with insulin might cause low blood sugar levels'; 'People with kidney disease or liver disease should be cautious about taking high amounts of chromium'). LiverTox (NBK548854, updated April 3, 2024) was also read only in search excerpts.",
+  "SAFETY: Wasser 1997 (kidney failure), Bunner 1998 and Bharmal 2010 (low blood sugar) and De Marchi 2014 (skin) could only be read as titles, so doses and other causes are unknown.",
+  "SAFETY: the US has no upper limit we could confirm on an official page, because the NIH professional sheet was blocked. The page gives only the European 250 mcg figure. A separate 2014 EFSA panel set a much higher tolerable intake for this kind of chromium (0.3 mg per kg a day, doi 10.2903/j.efsa.2014.3595), based on rats."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "chromium with every form name (picolinate, nicotinate, polynicotinate, chloride, yeast, brewer's yeast, GTF) AND randomized or placebo; titles read",
+   "results": "about 9,700 records kept locally across all searches"
+  },
+  {
+   "tool": "PubMed",
+   "query": "chromium AND (craving OR appetite OR binge)",
+   "results": "27; 2 craving trials, 1 binge trial"
+  },
+  {
+   "tool": "PubMed",
+   "query": "chromium AND depression trials",
+   "results": "19; 3 trials used"
+  },
+  {
+   "tool": "PubMed",
+   "query": "chromium AND levothyroxine absorption",
+   "results": "3; John-Kalarickal 2007, Wiesner 2021"
+  },
+  {
+   "tool": "PubMed",
+   "query": "chromium supplement AND liver injury",
+   "results": "5; Cerulli 1998"
+  },
+  {
+   "tool": "PubMed",
+   "query": "chromium AND (pregnancy OR gestational diabetes)",
+   "results": "32; mostly animals, no human supplement safety trial"
+  },
+  {
+   "tool": "PubMed",
+   "query": "chromium AND (picolinate OR supplement OR yeast) AND (hypoglycemia OR pancreatitis OR nephritis OR renal failure OR hepatitis) AND case reports",
+   "results": "6; added Bharmal 2010 and Kagzi 2026"
+  },
+  {
+   "tool": "PubMed",
+   "query": "chromium trials added since June 2025",
+   "results": "40; Ebrahimzadehkour 2026, Mahmoud 2026"
+  },
+  {
+   "tool": "PubMed full text",
+   "query": "Cefalu 2010, Ali 2011, Masharani 2012, Stein 2013, Jain 2012, Talab 2020, Lai 2008, Brownley 2013, Yin 2015, Wan 2023, Wiesner 2021, Kagzi 2026",
+   "results": "read"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "reference lists of the newest reviews; trials without a PubMed record; EFSA 2010 and 2014 opinions",
+   "results": "Parsaeyan 2012, Dinarto 1998, Kaats 1996 and 1998"
+  },
+  {
+   "tool": "Retraction Watch list",
+   "query": "chromium, and first authors of the trials relied on",
+   "results": "1 review retracted, 2 trials with an expression of concern"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "NIH ODS chromium fact sheets; LiverTox trace elements; EFSA chromium",
+   "results": "excerpts only; ods.od.nih.gov, efsa.europa.eu and NCBI Bookshelf could not be opened"
+  }
+ ]
+}

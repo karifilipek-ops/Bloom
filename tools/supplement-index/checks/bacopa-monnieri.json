@@ -349,5 +349,124 @@
    "matters": false
   }
  ],
- "grades": "all hold"
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "partly",
+   "why": "The 2017 full text does describe a randomized, double-blind placebo trial in 36 children with ADHD (19 bacopa, 17 placebo), so 'only proper trial' had to go. But nobody here has seen that trial, so the page now says each time that a 2017 paper describes it. Count stays 1, letter stays D: under 4 trials either way.",
+   "evidence_pmids": [
+    "29204115",
+    "35041248"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "partly",
+   "why": "The year-long trial holds: full text gives 52 weeks against donepezil, 34 people, and 46.1% finishing on bacopa. The page now says they had Alzheimer's or memory problems. The 750 mg, 16-week sentence is removed: the trial has no DOI or PMID and no source on the page backs it. The page makes no 'longest trial' claim.",
+   "evidence_pmids": [
+    "33688125"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "partly",
+   "why": "The trial's index summary never says how bacopa did against placebo, so leaving it out is right. If counted as a win, Memory is 8 of 16 and still C, mixed. The page now says only that a few trials with unclear summaries are left out; the details sit in the notes for the owner. The dosing line is fixed.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "The 2024 summary reports better concentration 3 hours after one dose. It is in the same-day group and the myth, marked as summary only.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Quotes swapped and checked against the full texts of Brimson, McPhee, Kumar and Peth-Nui and the Delfan abstract. Each now speaks to its own row.",
+   "evidence_pmids": [
+    "33436817",
+    "27803728",
+    "33692683",
+    "23320031",
+    "38538390"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "Both 450 mg results are in the BacoMind entry, with the ages. Abstracts opened for both.",
+   "evidence_pmids": [
+    "23354535"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Two full-text reviews give 13 dropouts on bacopa and 9 due to side effects; Brimson gives 4 on placebo.",
+   "evidence_pmids": [
+    "33436817",
+    "34315377",
+    "20590480"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "The corrigendum says 160 mg a capsule. The protocol gives 160 mg a day at 20 to 35 kg and 320 mg above that. Both are on the page, and the dose is marked as the planned one.",
+   "evidence_pmids": [
+    "26633481"
+   ]
+  },
+  {
+   "id": "lead-note",
+   "verdict": "confirmed",
+   "why": "Searched again for longer trials, missed bacopa-only placebo trials and new pooled reviews. Nothing new to count. The remaining 'we found no' lines (adults with ADHD, brand against brand, time of day, sperm in men) hold. All blind letters equal ours, and I worked each one out from the rubric: all hold.",
+   "evidence_pmids": [
+    "42359794",
+    "22390677"
+   ]
+  },
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Right in substance. Reworded so the older trial is credited to the 2017 paper that describes it.",
+   "evidence_pmids": [
+    "29204115"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Same reason as c1. Count stays 1.",
+   "evidence_pmids": [
+    "29204115"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "The abstract gives 93 analyzed and no behavior difference. 'We found' is honest wording.",
+   "evidence_pmids": [
+    "35041248"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "Same reason as c1.",
+   "evidence_pmids": [
+    "29204115",
+    "35041248"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "partly",
+   "why": "The year-long trial stays; the 750 mg, 16-week trial goes, because a visitor can't check it anywhere.",
+   "evidence_pmids": [
+    "33688125"
+   ]
+  }
+ ]
 }
