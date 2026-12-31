@@ -223,5 +223,100 @@
   "clarity": 9,
   "organization": 7,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "f1",
+   "action": "fixed",
+   "what": "Skin Hydration row dropped, as the lead and reviewer agreed. The skin myth now names the 2026 serum trial (doi 10.3390/cosmetics13030123, abstract re-opened): 28 healthy people, a related seaweed, compared with another moisturizer, one hour, not the gel.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f2",
+   "action": "partly",
+   "what": "The unsourced sentence is gone. The proposed wording is not used, because the NIH sheet refused again and the one readable case went the other way: a high-iodine pill made an overactive thyroid worse in a woman on methimazole. The page states that case and still says ask first.",
+   "evidence_pmids": [
+    "23529350"
+   ]
+  },
+  {
+   "id": "f3",
+   "action": "fixed",
+   "what": "Both OpenAlex records re-opened. Only the 2006 thesis (W80049263) assigned people at random. Now 1 trial, 30 people; the 2014 and 1997 studies are described as not counted. Grade stays D.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f4",
+   "action": "partly",
+   "what": "No Iron Levels row. Opened about a dozen Eucheuma and blood count studies by summary. Most had no comparison group, and none of those with one (Hanifa 2026, Salma 2021, Noflidaputri 2018, Uluwiyatun 2014, Mutiara 2021) says it was randomized. An aimed search for randomized iron trials found only one of Sargassum, a brown seaweed (doi 10.14710/jgi.5.1.7-13). A new myth covers iron in plain words, including iron pills and pregnancy.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f5",
+   "action": "fixed",
+   "what": "The full CDC list is now given, with trouble breathing first, plus the stomach signs. The CDC page was opened and is named in the row.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f6",
+   "action": "fixed",
+   "what": "The starting value and the 5% are cut.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f7",
+   "action": "fixed",
+   "what": "The line about gummies being blends is cut.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f8",
+   "action": "fixed",
+   "what": "Now says cadmium leaves the body slowly and builds up over years, attributed to the FDA. The FDA page was opened. The row still says no lead or cadmium result was found for US gels.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f9",
+   "action": "fixed",
+   "what": "Both sentences went with the dropped rows.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f10",
+   "action": "fixed",
+   "what": "Clean spoon, small batches, smell and color advice removed. Replaced with advice from FDA and CDC pages that were opened: 40°F or below, refrigerate after opening, and food can make you sick even when it looks, smells and tastes fine.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f11",
+   "action": "partly",
+   "what": "Sources added for bladderwrack iodine, potassium medicines, chaparral, overactive thyroid and thyroid storm signs. Losartan, lisinopril and spironolactone labels, the FDA higher-risk page and the CDC hepatitis signs were opened. No openable source was found for the plant milk and deli meat line, so it was cut. The line on acid now rests on the CDC page.",
+   "evidence_pmids": [
+    "33889064",
+    "39809248",
+    "29588531",
+    "9129552",
+    "40834371",
+    "33425557"
+   ]
+  },
+  {
+   "id": "f12",
+   "action": "fixed",
+   "what": "NCT07127393 re-opened: 30 men, completed March 2026, no results posted. One line added to Body Weight.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f13",
+   "action": "fixed",
+   "what": "Summary now ends: The letdown: we found no finished trial of the gel itself.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "fixed",
+   "what": "Letter was the same (D). The count went from 3 to 1 and people from 40 to 30. See f3.",
+   "evidence_pmids": []
+  }
+ ]
 }

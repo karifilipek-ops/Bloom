@@ -1,0 +1,2559 @@
+{
+ "slug": "nicotinamide-riboside",
+ "name": "Nicotinamide Riboside",
+ "updated": "2026-12-31",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Skip it for now. NR reliably raises NAD+ in your blood, but in trials that hasn't turned into better fitness, strength, blood sugar or memory. In the biggest and longest trial, people with early Parkinson's did slightly worse on it than on placebo.",
+ "rows": [
+  {
+   "id": "nad-levels",
+   "claim": "NAD Levels",
+   "type": "benefit",
+   "applies_to": "A blood test, not a benefit you'd feel",
+   "effect": "large",
+   "direction": "improves",
+   "studies": 13,
+   "studies_basis": "Counted by hand: randomized trials of NR on its own, with a control group, that measured NAD+ in blood or blood cells. 12 rose, 1 didn't. Trials of NR mixed with other ingredients are left out, and so is a Parkinson's trial that reported NAD+ in the brain. The number of people in Thomas 2026 isn't in its abstract, so there's no total.",
+   "counted_trials": [
+    {
+     "pmid": "29599478",
+     "who": "Martens 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31278280",
+     "who": "Conze 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31412242",
+     "who": "Elhassan 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36644285",
+     "who": "Wang 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38016950",
+     "who": "Berven 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37994989",
+     "who": "Orr 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39548320",
+     "who": "Norheim 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41357333",
+     "who": "Wu 2025 (long COVID)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40459998",
+     "who": "Shoji 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42478598",
+     "who": "Martens 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41540253",
+     "who": "Christen 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42048163",
+     "who": "Han 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41502156",
+     "who": "Thomas 2026",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "A",
+   "grade_override": null,
+   "grade_reason": "12 of 13 trials found more NAD+ in the blood, usually about double at 1,000 mg a day. The A is only for that blood test. It doesn't mean NR slows aging or gives you energy.",
+   "safety_label": null,
+   "effect_number": "Whole-blood NAD+ after 8 weeks: +22% at 100 mg, +51% at 300 mg, +142% at 1,000 mg a day (Conze 2019). About 2-fold at 1,000 mg for 14 days, +49.4 µM (95% CI 39.5 to 59.3) vs placebo (Christen 2026). 2.6 to 3.1-fold at 2,000 mg (Wu 2025). Up to 5-fold at 3,000 mg (Berven 2023). Null: no rise in plasma (Thomas 2026).",
+   "real_life": "A NAD test will likely look better within two weeks. You can't feel that number, and trials that raised it mostly found no change in how people performed.",
+   "groups": [
+    {
+     "group": "Lower doses",
+     "finding": "You don't need a lot to move the number. In one 8-week trial, 300 mg a day raised it by about half and 100 mg by about a fifth."
+    },
+    {
+     "group": "Inside muscle",
+     "finding": "Two trials looked inside muscle and found no extra NAD+ there, even at 2,000 mg a day for 12 weeks. A third found more of the molecules NAD+ breaks down into."
+    },
+    {
+     "group": "NR or NMN",
+     "finding": "In the one head-to-head trial, both roughly doubled it."
+    }
+   ],
+   "dose": "100 to 3,000 mg a day, most often 1,000 mg",
+   "duration": "2 to 26 weeks",
+   "plain_english": "NR does raise NAD+ in your blood. It's the one thing it does reliably. But that's a lab number, not a benefit: a higher level hasn't clearly led to more strength, stamina or a sharper mind.",
+   "sources": [
+    {
+     "pmid": "31278280",
+     "doi": "10.1038/s41598-019-46120-z",
+     "title": "Safety and Metabolism of Long-term Administration of NIAGEN (Nicotinamide Riboside Chloride) in a Randomized, Double-Blind, Placebo-controlled Clinical Trial of Healthy Overweight Adults.",
+     "first_author": "Conze D",
+     "year": 2019,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Blood NAD+ was increased in study subjects in a dose-dependent manner",
+     "funding_or_coi": "Funded by ChromaDex, which sells NR."
+    },
+    {
+     "pmid": "41540253",
+     "doi": "10.1038/s42255-025-01421-8",
+     "title": "The differential impact of three different NAD+ boosters on circulatory NAD and microbial metabolism in humans.",
+     "first_author": "Christen S",
+     "year": 2026,
+     "journal": "Nat Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "14 days of supplementation with NR and NMN, but not Nam, comparably increases circulatory NAD+ concentrations in healthy adults",
+     "funding_or_coi": "Run by Nestlé Research."
+    },
+    {
+     "pmid": "41357333",
+     "doi": "10.1016/j.eclinm.2025.103633",
+     "title": "Effects of nicotinamide riboside on NAD+ levels, cognition, and symptom recovery in long-COVID: a randomized controlled trial.",
+     "first_author": "Wu CY",
+     "year": 2025,
+     "journal": "EClinicalMedicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "In long-COVID, NR increased NAD+ within 5 weeks but did not significantly improve cognition, fatigue, sleep, or mood",
+     "funding_or_coi": "Partly funded by Niagen Bioscience, which sells NR. Its staff reviewed the paper."
+    },
+    {
+     "pmid": "41655607",
+     "doi": "10.1016/j.arr.2026.103057",
+     "title": "NAD⁺ supplementation for anti-aging and wellness: A PRISMA-guided systematic review of preclinical and clinical evidence.",
+     "first_author": "Gallagher C",
+     "year": 2026,
+     "journal": "Ageing Res Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "effects on functional, metabolic, vascular, and other healthspan-relevant outcomes were heterogeneous and often null or endpoint-specific",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial found no rise in blood plasma, and two found no extra NAD+ inside muscle.",
+   "counter_sources": [
+    {
+     "pmid": "41502156",
+     "doi": "10.1111/jns.70101",
+     "title": "Evaluation of Nicotinamide Riboside in Prevention of Small Nerve Fiber Axon Degeneration and Promotion of Nerve Regeneration.",
+     "first_author": "Thomas S",
+     "year": 2026,
+     "journal": "J Peripher Nerv Syst",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NR supplementation did not result in elevation of plasma NAD+ levels but resulted in a small increase in NAD+ in the skin samples",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31710095",
+     "doi": "10.1113/JP278752",
+     "title": "Nicotinamide riboside does not alter mitochondrial respiration, content or morphology in skeletal muscle from obese and insulin-resistant men.",
+     "first_author": "Dollerup OL",
+     "year": 2020,
+     "journal": "J Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NR supplementation does not affect NAD metabolite concentrations in skeletal muscle",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured top aerobic fitness or time to exhaustion. None found a gain. Walking tests are counted under Physical Function. Dolopikou 2020 and Lin 2026 were read as abstracts.",
+   "counted_trials": [
+    {
+     "pmid": "29599478",
+     "who": "Martens 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "30725213",
+     "who": "Dolopikou 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "37159264",
+     "who": "Ahmadi 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "42009009",
+     "who": "Lin 2026",
+     "result": "none"
+    }
+   ],
+   "participants": 139,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "None of the 4 trials found better fitness or longer time to exhaustion. They covered healthy older adults, young men and two groups of patients.",
+   "safety_label": null,
+   "effect_number": "Kidney disease: peak oxygen use 21.38 on NR vs 20.64 mL/kg/min on placebo (P = 0.36); total work P = 0.47 (Ahmadi 2023). Friedreich's ataxia: +0.10 L/min vs control (95% CI -0.05 to 0.26) (Lin 2026).",
+   "real_life": "In people with kidney disease, total work on a bike test was 58 kilojoules on NR and 60 on placebo. No gain.",
+   "groups": [
+    {
+     "group": "Healthy older adults",
+     "finding": "Six weeks at 1,000 mg a day changed neither top fitness nor how long people lasted on a treadmill."
+    },
+    {
+     "group": "Young men",
+     "finding": "One dose taken 2 hours before testing did nothing for fitness, strength or fatigue."
+    },
+    {
+     "group": "Alongside training",
+     "finding": "In people with a rare nerve disease called Friedreich's ataxia, adding NR to 12 weeks of exercise was no better than the exercise alone."
+    }
+   ],
+   "dose": "One dose, or 300 to 1,000 mg a day",
+   "duration": "One dose, or 6 to 12 weeks",
+   "plain_english": "Don't buy NR for cardio. Four trials checked and none found better fitness or longer time to exhaustion. We didn't find any trial that timed a race or tested trained athletes.",
+   "sources": [
+    {
+     "pmid": "29599478",
+     "doi": "10.1038/s41467-018-03421-7",
+     "title": "Chronic nicotinamide riboside supplementation is well-tolerated and elevates NAD+ in healthy middle-aged and older adults.",
+     "first_author": "Martens CR",
+     "year": 2018,
+     "journal": "Nat Commun",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "maximal exercise capacity, as assessed by VO2 max and treadmill time to exhaustion",
+     "funding_or_coi": "ChromaDex, which sells NR, supplied the pills and part of the funding."
+    },
+    {
+     "pmid": "37159264",
+     "doi": "10.1172/jci.insight.167274",
+     "title": "Randomized crossover clinical trial of coenzyme Q10 and nicotinamide riboside in chronic kidney disease.",
+     "first_author": "Ahmadi A",
+     "year": 2023,
+     "journal": "JCI Insight",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "did not improve VO2 peak or total work efficiency",
+     "funding_or_coi": "NIH funded. ChromaDex supplied the NR."
+    },
+    {
+     "pmid": "42009009",
+     "doi": "10.1016/S1474-4422(26)00082-7",
+     "title": "Safety and efficacy of individualised exercise and NAD+ precursor supplementation in patients with Friedreich's ataxia in the USA: a single-centre, 2 × 2 factorial, randomised controlled trial.",
+     "first_author": "Lin KY",
+     "year": 2026,
+     "journal": "Lancet Neurol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Combination therapy was not statistically different from exercise alone",
+     "funding_or_coi": "Funded by the NIH and the Friedreich's Ataxia Research Alliance."
+    },
+    {
+     "pmid": "30725213",
+     "doi": "10.1007/s00394-019-01919-4",
+     "title": "Acute nicotinamide riboside supplementation improves redox homeostasis and exercise performance in old individuals: a double-blind cross-over study.",
+     "first_author": "Dolopikou CF",
+     "year": 2020,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NR supplementation did not affect VO2max and concentric peak torque",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In the kidney disease trial, easy cycling took slightly less oxygen on NR. In 12 older men, one dose improved a muscle fatigue score by 15%.",
+   "counter_sources": [
+    {
+     "pmid": "37159264",
+     "doi": "10.1172/jci.insight.167274",
+     "title": "Randomized crossover clinical trial of coenzyme Q10 and nicotinamide riboside in chronic kidney disease.",
+     "first_author": "Ahmadi A",
+     "year": 2023,
+     "journal": "JCI Insight",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "6 weeks of NR improved submaximal exercise efficiency by reducing absolute VO2 at 30 W and 60 W",
+     "funding_or_coi": "NIH funded. ChromaDex supplied the NR."
+    }
+   ]
+  },
+  {
+   "id": "physical-function",
+   "claim": "Physical Function",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured walking, getting out of a chair or balance. 1 found a benefit, 3 found none, and in 1 the placebo group did better. Orr 2024 was read as an abstract, with its chair and balance scores taken from Prokopidis 2025.",
+   "counted_trials": [
+    {
+     "pmid": "38871717",
+     "who": "McDermott 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29599478",
+     "who": "Martens 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "36644285",
+     "who": "Wang 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "40459998",
+     "who": "Shoji 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "37994989",
+     "who": "Orr 2024",
+     "result": "worse"
+    }
+   ],
+   "participants": 170,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "4 of 5 trials found no gain. The one win is the biggest and longest of them, but only in people with clogged leg arteries, and it used a looser statistical bar than most trials.",
+   "safety_label": null,
+   "effect_number": "Peripheral artery disease, 6 months: 6-minute walk +17.6 m vs placebo (90% CI +1.8 upward, one-sided P = 0.08) (McDermott 2024). Mild cognitive impairment, 10 weeks: SPPB 10.4 to 9.5 on NR, 8.7 to 10.1 on placebo (group P = 0.01) (Orr 2024). Healthy older adults: 6-minute walk P > 0.05 (Martens 2018).",
+   "real_life": "People with clogged leg arteries walked about 58 feet farther in 6 minutes than people on placebo. Everyone else tested walked about the same.",
+   "groups": [
+    {
+     "group": "Clogged leg arteries (PAD)",
+     "finding": "The bright spot. In 90 people over 6 months, those on 1,000 mg a day of NR held steady on a walking test while the placebo group slipped. It needs a bigger trial to confirm it."
+    },
+    {
+     "group": "Mild memory problems",
+     "finding": "The placebo group got better at walking and standing up from a chair. The NR group didn't."
+    },
+    {
+     "group": "Healthy older adults",
+     "finding": "Six weeks changed nothing on walking, chair or movement tests."
+    }
+   ],
+   "dose": "1,000 to 2,000 mg a day",
+   "duration": "6 to 26 weeks",
+   "plain_english": "NR hasn't helped most people move better. The exception is people with clogged leg arteries, who walked a bit farther in one 6-month trial. If that's you, it's worth asking your doctor about, not a replacement for walking therapy.",
+   "sources": [
+    {
+     "pmid": "38871717",
+     "doi": "10.1038/s41467-024-49092-5",
+     "title": "Nicotinamide riboside for peripheral artery disease: the NICE randomized clinical trial.",
+     "first_author": "McDermott MM",
+     "year": 2024,
+     "journal": "Nat Commun",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "At 6-month follow-up, compared to placebo, NR significantly improved 6-min walk",
+     "funding_or_coi": "Funded by the American Heart Association. ChromaDex made the pills."
+    },
+    {
+     "pmid": "40275690",
+     "doi": "10.1002/jcsm.13799",
+     "title": "The Effect of Nicotinamide Mononucleotide and Riboside on Skeletal Muscle Mass and Function: A Systematic Review and Meta-Analysis.",
+     "first_author": "Prokopidis K",
+     "year": 2025,
+     "journal": "J Cachexia Sarcopenia Muscle",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Current evidence does not support NMN and NR supplementation for preserving muscle mass and function in adults with mean age of over 60 years",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37994989",
+     "doi": "10.1007/s11357-023-00999-9",
+     "title": "A randomized placebo-controlled trial of nicotinamide riboside in older adults with mild cognitive impairment.",
+     "first_author": "Orr ME",
+     "year": 2024,
+     "journal": "Geroscience",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Walking speed in the placebo group significantly improved across the study duration suggestive of a practice effect but did not change in the NR group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36644285",
+     "doi": "10.1016/j.jacbts.2022.06.012",
+     "title": "Safety and Tolerability of Nicotinamide Riboside in Heart Failure With Reduced Ejection Fraction.",
+     "first_author": "Wang DD",
+     "year": 2022,
+     "journal": "JACC Basic Transl Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No on-trial, between-group differences were detected for these exploratory endpoints",
+     "funding_or_coi": "NR and placebo supplied by ChromaDex, now Niagen Bioscience, which sells NR."
+    }
+   ],
+   "counter_evidence": "The largest and longest trial did find a gain, in people with clogged leg arteries.",
+   "counter_sources": [
+    {
+     "pmid": "38871717",
+     "doi": "10.1038/s41467-024-49092-5",
+     "title": "Nicotinamide riboside for peripheral artery disease: the NICE randomized clinical trial.",
+     "first_author": "McDermott MM",
+     "year": 2024,
+     "journal": "Nat Commun",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NR meaningfully improved 6-min walk, and resveratrol did not add benefit to NR alone in PAD",
+     "funding_or_coi": "Funded by the American Heart Association. ChromaDex made the pills."
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo-controlled trials that tested grip or leg strength. 4 found no benefit. Dolopikou 2020 is split: one of its strength tests improved in older men, the other didn't, and young men gained nothing.",
+   "counted_trials": [
+    {
+     "pmid": "29599478",
+     "who": "Martens 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31412242",
+     "who": "Elhassan 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "37994989",
+     "who": "Orr 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "40459998",
+     "who": "Shoji 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "30725213",
+     "who": "Dolopikou 2020",
+     "result": "split"
+    }
+   ],
+   "participants": 86,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "4 of 5 trials found nothing. The fifth found a gain on one test in 12 older men, but not on the other test and not in young men.",
+   "safety_label": null,
+   "effect_number": "Grip after 3 weeks: 32.5 kg on NR vs 34.7 kg on placebo (p = 0.96) (Elhassan 2019). One dose, older men: isometric torque +8% (P = 0.048), concentric torque unchanged (Dolopikou 2020).",
+   "real_life": "After 3 weeks, older men gripped about 72 lb on NR and 77 lb on placebo, a gap that could easily be chance.",
+   "groups": [
+    {
+     "group": "Older men, one dose",
+     "finding": "Pushing against something that doesn't move got 8% stronger. A normal moving lift didn't change."
+    },
+    {
+     "group": "Young men",
+     "finding": "No effect at all."
+    }
+   ],
+   "dose": "One dose, or 1,000 mg a day",
+   "duration": "One dose, or 3 to 26 weeks",
+   "plain_english": "NR hasn't made people stronger. Most trials tested grip or leg strength in older adults and found nothing. We didn't find a trial in people who lift.",
+   "sources": [
+    {
+     "pmid": "31412242",
+     "doi": "10.1016/j.celrep.2019.07.043",
+     "title": "Nicotinamide Riboside Augments the Aged Human Skeletal Muscle NAD+ Metabolome and Induces Transcriptomic and Anti-inflammatory Signatures.",
+     "first_author": "Elhassan YS",
+     "year": 2019,
+     "journal": "Cell Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "After 3 weeks of supplementation, we did not observe any differences in the participants’ peak hand-grip strengths",
+     "funding_or_coi": "ChromaDex supplied the capsules. One author owns ChromaDex stock and advises it."
+    },
+    {
+     "pmid": "40275690",
+     "doi": "10.1002/jcsm.13799",
+     "title": "The Effect of Nicotinamide Mononucleotide and Riboside on Skeletal Muscle Mass and Function: A Systematic Review and Meta-Analysis.",
+     "first_author": "Prokopidis K",
+     "year": 2025,
+     "journal": "J Cachexia Sarcopenia Muscle",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "NR supplementation (1 g/d) may not improve HGS after 3 weeks (p = 0.96) or 6 weeks (p > 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30725213",
+     "doi": "10.1007/s00394-019-01919-4",
+     "title": "Acute nicotinamide riboside supplementation improves redox homeostasis and exercise performance in old individuals: a double-blind cross-over study.",
+     "first_author": "Dolopikou CF",
+     "year": 2020,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NR supplementation did not affect VO2max and concentric peak torque, but improved isometric peak torque by 8% (P = 0.048)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One dose helped 12 older men on one of two strength tests.",
+   "counter_sources": [
+    {
+     "pmid": "30725213",
+     "doi": "10.1007/s00394-019-01919-4",
+     "title": "Acute nicotinamide riboside supplementation improves redox homeostasis and exercise performance in old individuals: a double-blind cross-over study.",
+     "first_author": "Dolopikou CF",
+     "year": 2020,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "improved isometric peak torque by 8% (P = 0.048) and the fatigue index by 15% (P = 0.012) in the old",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured lean mass or a muscle index. 1 found a benefit and 2 found none.",
+   "counted_trials": [
+    {
+     "pmid": "29992272",
+     "who": "Dollerup 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "32320006",
+     "who": "Remie 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40459998",
+     "who": "Shoji 2025",
+     "result": "none"
+    }
+   ],
+   "participants": 59,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only 3 small trials measured it. The one that found a gain had 13 people for 6 weeks, and the larger, longer one found none.",
+   "safety_label": null,
+   "effect_number": "Lean mass 62.65% of body weight on NR vs 61.32% on placebo after 6 weeks (P = 0.02), body weight unchanged (Remie 2020). No change in body composition over 12 weeks at 2,000 mg a day (Dollerup 2018).",
+   "real_life": "In the trial that found a gain, lean mass went from about 61% to 63% of body weight. The scale didn't move.",
+   "groups": [
+    {
+     "group": "Overweight adults",
+     "finding": "13 people had slightly more lean mass and less fat after 6 weeks on NR than on placebo."
+    },
+    {
+     "group": "Men with obesity",
+     "finding": "40 men took twice that dose for twice as long, and nothing changed."
+    }
+   ],
+   "dose": "1,000 to 2,000 mg a day",
+   "duration": "6 to 26 weeks",
+   "plain_english": "One tiny trial hints at slightly more lean mass, but a bigger and longer one saw nothing. Nobody has tested NR for building muscle with a lifting program. Put your money into protein or creatine first.",
+   "sources": [
+    {
+     "pmid": "32320006",
+     "doi": "10.1093/ajcn/nqaa072",
+     "title": "Nicotinamide riboside supplementation alters body composition and skeletal muscle acetylcarnitine concentrations in healthy obese humans.",
+     "first_author": "Remie CME",
+     "year": 2020,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "We reported an improvement in body composition by an increase in percentage FFM mirrored by a decrease in percentage FM, whereas body weight remained unchanged",
+     "funding_or_coi": "Authors report no conflicts of interest."
+    },
+    {
+     "pmid": "29992272",
+     "doi": "10.1093/ajcn/nqy132",
+     "title": "A randomized placebo-controlled clinical trial of nicotinamide riboside in obese men: safety, insulin-sensitivity, and lipid-mobilizing effects.",
+     "first_author": "Dollerup OL",
+     "year": 2018,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NR supplementation had no effect on resting energy expenditure, lipolysis, oxidation of lipids, or body composition",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One of the 3 trials did find slightly more lean mass.",
+   "counter_sources": [
+    {
+     "pmid": "32320006",
+     "doi": "10.1093/ajcn/nqaa072",
+     "title": "Nicotinamide riboside supplementation alters body composition and skeletal muscle acetylcarnitine concentrations in healthy obese humans.",
+     "first_author": "Remie CME",
+     "year": 2020,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Percentage fat-free mass (FFM) was significantly higher after NR than after placebo",
+     "funding_or_coi": "Authors report no conflicts of interest."
+    }
+   ]
+  },
+  {
+   "id": "insulin-sensitivity",
+   "claim": "Insulin Sensitivity",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured insulin sensitivity, two of them with the most careful method there is (a clamp test). All 4 found no difference. Dollerup's three papers report one trial, counted once.",
+   "counted_trials": [
+    {
+     "pmid": "29599478",
+     "who": "Martens 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "29992272",
+     "who": "Dollerup 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "32320006",
+     "who": "Remie 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "31412242",
+     "who": "Elhassan 2019",
+     "result": "none"
+    }
+   ],
+   "participants": 89,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "None of the 4 trials found a benefit. Two of them used the most careful test there is, in the overweight people most likely to gain.",
+   "safety_label": null,
+   "effect_number": "Clamp tests: no improvement at 2,000 mg a day for 12 weeks in 40 men with obesity (Dollerup 2018) or at 1,000 mg a day for 6 weeks in 13 overweight adults (Remie 2020).",
+   "real_life": "Forty men with obesity took 2,000 mg a day for 12 weeks. Their bodies handled insulin no better than before.",
+   "groups": [
+    {
+     "group": "Twins, no real placebo comparison",
+     "finding": "In a 5-month study where most of the twins took NR, insulin sensitivity got a bit worse as they gained weight. The few on placebo gained weight too, so NR may not be to blame."
+    }
+   ],
+   "dose": "1,000 to 2,000 mg a day",
+   "duration": "3 to 12 weeks",
+   "plain_english": "In mice, NR helped the body use insulin. In people, it hasn't. Four trials checked, including two careful ones in overweight adults, and none found a benefit.",
+   "sources": [
+    {
+     "pmid": "29992272",
+     "doi": "10.1093/ajcn/nqy132",
+     "title": "A randomized placebo-controlled clinical trial of nicotinamide riboside in obese men: safety, insulin-sensitivity, and lipid-mobilizing effects.",
+     "first_author": "Dollerup OL",
+     "year": 2018,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "does not improve insulin sensitivity and whole-body glucose metabolism in obese, insulin-resistant men",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32320006",
+     "doi": "10.1093/ajcn/nqaa072",
+     "title": "Nicotinamide riboside supplementation alters body composition and skeletal muscle acetylcarnitine concentrations in healthy obese humans.",
+     "first_author": "Remie CME",
+     "year": 2020,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no effects of NR were found on insulin sensitivity, mitochondrial function, hepatic and intramyocellular lipid accumulation",
+     "funding_or_coi": "Authors report no conflicts of interest."
+    },
+    {
+     "pmid": "29599478",
+     "doi": "10.1038/s41467-018-03421-7",
+     "title": "Chronic nicotinamide riboside supplementation is well-tolerated and elevates NAD+ in healthy middle-aged and older adults.",
+     "first_author": "Martens CR",
+     "year": 2018,
+     "journal": "Nat Commun",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "We also did not observe any improvement in blood glucose control or insulin sensitivity",
+     "funding_or_coi": "ChromaDex, which sells NR, supplied the pills and part of the funding."
+    }
+   ],
+   "counter_evidence": "none found after searching: nicotinamide riboside AND insulin sensitivity; nicotinamide riboside randomized placebo trials",
+   "counter_sources": []
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured fasting blood sugar. All 7 found no difference.",
+   "counted_trials": [
+    {
+     "pmid": "29599478",
+     "who": "Martens 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "29992272",
+     "who": "Dollerup 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31278280",
+     "who": "Conze 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "31412242",
+     "who": "Elhassan 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32320006",
+     "who": "Remie 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "36644285",
+     "who": "Wang 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "40459998",
+     "who": "Shoji 2025",
+     "result": "none"
+    }
+   ],
+   "participants": 265,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "All 7 trials found no change in fasting blood sugar compared with placebo.",
+   "safety_label": null,
+   "effect_number": "Fasting glucose after 6 weeks: 5.44 mmol/L on NR vs 5.48 on placebo (P = 0.70) (Remie 2020). Heart failure, 12 weeks: +2.1 vs +2.0 mg/dL (Wang 2022).",
+   "real_life": "In one careful trial, fasting blood sugar differed by less than 1 mg/dL. That's nothing.",
+   "groups": [],
+   "dose": "100 to 2,000 mg a day",
+   "duration": "3 to 26 weeks",
+   "plain_english": "NR doesn't lower blood sugar. Seven trials checked, in people from healthy to heart failure, and none saw a change. We didn't find a finished trial aimed at people with type 2 diabetes.",
+   "sources": [
+    {
+     "pmid": "31390002",
+     "doi": "10.1210/jc.2019-01081",
+     "title": "Effects of Nicotinamide Riboside on Endocrine Pancreatic Function and Incretin Hormones in Nondiabetic Men With Obesity.",
+     "first_author": "Dollerup OL",
+     "year": 2019,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NR supplementation during 12 weeks did not affect fasting or postglucose challenge concentrations of glucose, insulin, C-peptide, glucagon, GLP-1, or GIP",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32320006",
+     "doi": "10.1093/ajcn/nqaa072",
+     "title": "Nicotinamide riboside supplementation alters body composition and skeletal muscle acetylcarnitine concentrations in healthy obese humans.",
+     "first_author": "Remie CME",
+     "year": 2020,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NR supplementation did not affect fasting plasma glucose, triglycerides, total cholesterol, HDL cholesterol, LDL cholesterol, or inflammatory markers",
+     "funding_or_coi": "Authors report no conflicts of interest."
+    },
+    {
+     "pmid": "31278280",
+     "doi": "10.1038/s41598-019-46120-z",
+     "title": "Safety and Metabolism of Long-term Administration of NIAGEN (Nicotinamide Riboside Chloride) in a Randomized, Double-Blind, Placebo-controlled Clinical Trial of Healthy Overweight Adults.",
+     "first_author": "Conze D",
+     "year": 2019,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no statistically significant differences in the NIAGEN and placebo-groups with respect to any clinical chemistry parameter",
+     "funding_or_coi": "Funded by ChromaDex, which sells NR."
+    }
+   ],
+   "counter_evidence": "none found after searching: nicotinamide riboside AND (glucose OR diabetes); nicotinamide riboside randomized placebo trials",
+   "counter_sources": []
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 9,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured blood pressure. None of the 9 found a clear drop. In Lin 2025 the fair comparison is NR plus exercise against placebo plus exercise.",
+   "counted_trials": [
+    {
+     "pmid": "29599478",
+     "who": "Martens 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31278280",
+     "who": "Conze 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "31412242",
+     "who": "Elhassan 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32320006",
+     "who": "Remie 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "36644285",
+     "who": "Wang 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "38016950",
+     "who": "Berven 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "40459998",
+     "who": "Shoji 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "40770531",
+     "who": "Lin 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "42478598",
+     "who": "Martens 2026",
+     "result": "none"
+    }
+   ],
+   "participants": 341,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "None of the 9 trials found a clear drop. The early hint came from a small trial in healthy older adults, and two later trials that went looking for it didn't find it.",
+   "safety_label": null,
+   "effect_number": "Top number vs placebo: -3.9 mmHg, not significant after correction (Martens 2018); 24-hour average 126.6 vs 124.6 mmHg (P = 0.56) (Remie 2020). High blood pressure, 6 weeks: +5.2 on NR plus exercise, -2.7 on placebo plus exercise, not significant (Lin 2025). Mild cognitive impairment: 132 to 127 on NR, 124 to 123 on placebo (p = 0.19) (Martens 2026).",
+   "real_life": "In people with high blood pressure who exercised for 6 weeks, the top number rose about 5 points with NR and fell about 3 with placebo. Chance could explain that gap, but it's no sign of help.",
+   "groups": [
+    {
+     "group": "People with high blood pressure",
+     "finding": "The one trial aimed at them (54 adults, 55 and older) found no benefit from NR, with or without exercise."
+    },
+    {
+     "group": "Slightly high blood pressure",
+     "finding": "In the first trial, people who started between 120 and 139 dropped about 9 points. That was an after-the-fact look at a small group, and later trials haven't backed it up."
+    }
+   ],
+   "dose": "100 to 3,000 mg a day",
+   "duration": "3 to 26 weeks",
+   "plain_english": "Don't count on NR for blood pressure. An early trial hinted at a drop, but it didn't hold up. Eight other trials found no clear change, including one in people who actually had high blood pressure.",
+   "sources": [
+    {
+     "pmid": "40770531",
+     "doi": "10.1007/s11357-025-01815-2",
+     "title": "Nicotinamide riboside combined with exercise to treat hypertension in middle-aged and older adults: a pilot randomized clinical trial.",
+     "first_author": "Lin Y",
+     "year": 2025,
+     "journal": "Geroscience",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "indicating no significant effect for 6-week NR supplementation, with or without exercise on BP or overall vascular health",
+     "funding_or_coi": "NR came from Niagen Bioscience. Authors declare no competing interests."
+    },
+    {
+     "pmid": "42478598",
+     "doi": "10.1002/alz.71605",
+     "title": "A phase-II randomized controlled pilot study of nicotinamide riboside supplementation in older adults with amnestic mild cognitive impairment.",
+     "first_author": "Martens CR",
+     "year": 2026,
+     "journal": "Alzheimers Dement",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no improvements in cognitive function (primary outcome), total CBF, or blood pressure (secondary outcomes)",
+     "funding_or_coi": "NR and placebo supplied by ChromaDex, now Niagen Bioscience, which sells NR."
+    },
+    {
+     "pmid": "32320006",
+     "doi": "10.1093/ajcn/nqaa072",
+     "title": "Nicotinamide riboside supplementation alters body composition and skeletal muscle acetylcarnitine concentrations in healthy obese humans.",
+     "first_author": "Remie CME",
+     "year": 2020,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "hepatic and intramyocellular lipid accumulation, cardiac energy status, cardiac ejection fraction, ambulatory blood pressure, plasma markers of inflammation, or energy metabolism",
+     "funding_or_coi": "Authors report no conflicts of interest."
+    },
+    {
+     "pmid": "31278280",
+     "doi": "10.1038/s41598-019-46120-z",
+     "title": "Safety and Metabolism of Long-term Administration of NIAGEN (Nicotinamide Riboside Chloride) in a Randomized, Double-Blind, Placebo-controlled Clinical Trial of Healthy Overweight Adults.",
+     "first_author": "Conze D",
+     "year": 2019,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no between-group differences in mean systolic blood pressure, mean diastolic blood pressure, mean heart rate or weight",
+     "funding_or_coi": "Funded by ChromaDex, which sells NR."
+    }
+   ],
+   "counter_evidence": "In the first trial, people who started slightly high dropped about 9 points on the top number.",
+   "counter_sources": [
+    {
+     "pmid": "29599478",
+     "doi": "10.1038/s41467-018-03421-7",
+     "title": "Chronic nicotinamide riboside supplementation is well-tolerated and elevates NAD+ in healthy middle-aged and older adults.",
+     "first_author": "Martens CR",
+     "year": 2018,
+     "journal": "Nat Commun",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "mean SBP was 9 mmHg lower after NR vs. placebo in individuals with elevated/stage I hypertension",
+     "funding_or_coi": "ChromaDex, which sells NR, supplied the pills and part of the funding."
+    }
+   ]
+  },
+  {
+   "id": "artery-stiffness",
+   "claim": "Artery Stiffness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured artery stiffness. 3 found no clear change. The benefit is from Shoji 2025, where 6 people with a rare early-aging disease finished the trial.",
+   "counted_trials": [
+    {
+     "pmid": "29599478",
+     "who": "Martens 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "40770531",
+     "who": "Lin 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "42478598",
+     "who": "Martens 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "40459998",
+     "who": "Shoji 2025",
+     "result": "benefit"
+    }
+   ],
+   "participants": 126,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "3 of 4 trials found no clear change. The one win came from 6 people with a rare disease that ages them early.",
+   "safety_label": null,
+   "effect_number": "Pulse wave velocity: 9.8 to 9.1 on NR vs 8.9 to 8.5 on placebo (p = 0.55) (Martens 2026). No significant differences among groups (Lin 2025). Werner syndrome, 26 weeks: CAVI -0.4 on NR vs +0.9 on placebo (p = 0.042, n = 6) (Shoji 2025).",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Werner syndrome",
+     "finding": "In 6 people with this rare early-aging disease, arteries got less stiff on NR and stiffer on placebo over 26 weeks. Promising, but far too small to apply to everyone else."
+    }
+   ],
+   "dose": "1,000 mg a day",
+   "duration": "6 to 26 weeks",
+   "plain_english": "NR hasn't clearly softened anyone's arteries outside one rare disease. Early hints in healthy older adults didn't hold up in two later trials.",
+   "sources": [
+    {
+     "pmid": "42478598",
+     "doi": "10.1002/alz.71605",
+     "title": "A phase-II randomized controlled pilot study of nicotinamide riboside supplementation in older adults with amnestic mild cognitive impairment.",
+     "first_author": "Martens CR",
+     "year": 2026,
+     "journal": "Alzheimers Dement",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Carotid-femoral PWV and carotid artery compliance did not change with NR supplementation",
+     "funding_or_coi": "NR and placebo supplied by ChromaDex, now Niagen Bioscience, which sells NR."
+    },
+    {
+     "pmid": "40770531",
+     "doi": "10.1007/s11357-025-01815-2",
+     "title": "Nicotinamide riboside combined with exercise to treat hypertension in middle-aged and older adults: a pilot randomized clinical trial.",
+     "first_author": "Lin Y",
+     "year": 2025,
+     "journal": "Geroscience",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "arterial stiffness (measured by PWV) did not show statistically significant changes among groups",
+     "funding_or_coi": "NR came from Niagen Bioscience. Authors declare no competing interests."
+    },
+    {
+     "pmid": "29599478",
+     "doi": "10.1038/s41467-018-03421-7",
+     "title": "Chronic nicotinamide riboside supplementation is well-tolerated and elevates NAD+ in healthy middle-aged and older adults.",
+     "first_author": "Martens CR",
+     "year": 2018,
+     "journal": "Nat Commun",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "We also observed a trend towards a reduction in carotid-femoral PWV after NR supplementation",
+     "funding_or_coi": "ChromaDex, which sells NR, supplied the pills and part of the funding."
+    }
+   ],
+   "counter_evidence": "A 6-person trial in Werner syndrome found less stiff arteries on NR.",
+   "counter_sources": [
+    {
+     "pmid": "40459998",
+     "doi": "10.1111/acel.70093",
+     "title": "Nicotinamide Riboside Supplementation Benefits in Patients With Werner Syndrome: A Double-Blind Randomized Crossover Placebo-Controlled Trial.",
+     "first_author": "Shoji M",
+     "year": 2025,
+     "journal": "Aging Cell",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NR treatment significantly improved arterial stiffness, as indicated by CAVI",
+     "funding_or_coi": "ChromaDex supplied the pills and had a study contract with the university."
+    }
+   ]
+  },
+  {
+   "id": "inflammation",
+   "claim": "Inflammation",
+   "type": "benefit",
+   "applies_to": "Lab markers, not symptoms",
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured inflammation markers in blood or phlegm. 1 found a benefit, 2 are split (some markers fell, others didn't) and 3 found none. Studies that only tested immune cells in a dish are left out.",
+   "counted_trials": [
+    {
+     "pmid": "35235774",
+     "who": "Brakedal 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31412242",
+     "who": "Elhassan 2019",
+     "result": "split"
+    },
+    {
+     "pmid": "39548320",
+     "who": "Norheim 2024",
+     "result": "split"
+    },
+    {
+     "pmid": "31278280",
+     "who": "Conze 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32320006",
+     "who": "Remie 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "39847432",
+     "who": "Ahmadi 2025",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Trials disagree: 1 found lower markers, 2 found some lower and others flat, and 3 found nothing. CRP, the marker doctors usually check, didn't fall in any of the 3 trials that reported it.",
+   "safety_label": null,
+   "effect_number": "Lung disease (COPD), 6 weeks: IL-8 in phlegm -52.6% vs placebo (95% CI -75.7% to -7.6%), IL-6 in blood unchanged (Norheim 2024). Older men, 3 weeks: IL-6, IL-5, IL-2 and TNF-alpha fell, hsCRP didn't (Elhassan 2019). Kidney disease: no drop in CRP or IL-6, IL-2 rose 0.32 pg/mL (Ahmadi 2025).",
+   "real_life": "In people with COPD, one inflammation marker in their phlegm fell by about half. Their lungs worked no better and their symptoms didn't change.",
+   "groups": [
+    {
+     "group": "People with COPD",
+     "finding": "One marker in their phlegm dropped by about half in 6 weeks at 2,000 mg a day. Markers in the blood didn't change."
+    },
+    {
+     "group": "Overweight or healthy adults",
+     "finding": "Two trials found no change."
+    },
+    {
+     "group": "Kidney disease",
+     "finding": "No drop, and one immune signal went up."
+    }
+   ],
+   "dose": "100 to 2,000 mg a day",
+   "duration": "3 to 12 weeks",
+   "plain_english": "This is NR's most interesting lead, but it's far from settled. Some markers dropped in some trials, and others didn't budge. Nobody has shown that it makes people with inflammation feel better.",
+   "sources": [
+    {
+     "pmid": "39548320",
+     "doi": "10.1038/s43587-024-00758-1",
+     "title": "Effect of nicotinamide riboside on airway inflammation in COPD: a randomized, placebo-controlled trial.",
+     "first_author": "Norheim KL",
+     "year": 2024,
+     "journal": "Nat Aging",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NR treatment increased NAD+ levels by more than twofold in whole blood, whereas IL-6 levels in plasma remained unchanged",
+     "funding_or_coi": "Elysium Health, which sells an NR product, supplied the capsules."
+    },
+    {
+     "pmid": "31412242",
+     "doi": "10.1016/j.celrep.2019.07.043",
+     "title": "Nicotinamide Riboside Augments the Aged Human Skeletal Muscle NAD+ Metabolome and Induces Transcriptomic and Anti-inflammatory Signatures.",
+     "first_author": "Elhassan YS",
+     "year": 2019,
+     "journal": "Cell Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NR supplementation reduces levels of circulating inflammatory cytokines",
+     "funding_or_coi": "ChromaDex supplied the capsules. One author owns ChromaDex stock and advises it."
+    },
+    {
+     "pmid": "35235774",
+     "doi": "10.1016/j.cmet.2022.02.001",
+     "title": "The NADPARK study: A randomized phase I trial of nicotinamide riboside supplementation in Parkinson's disease.",
+     "first_author": "Brakedal B",
+     "year": 2022,
+     "journal": "Cell Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NR decreased the levels of inflammatory cytokines in serum and cerebrospinal fluid",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31278280",
+     "doi": "10.1038/s41598-019-46120-z",
+     "title": "Safety and Metabolism of Long-term Administration of NIAGEN (Nicotinamide Riboside Chloride) in a Randomized, Double-Blind, Placebo-controlled Clinical Trial of Healthy Overweight Adults.",
+     "first_author": "Conze D",
+     "year": 2019,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant differences between the any of the NR- and placebo-treated groups were seen in either the REE, blood levels of branched-chain amino acids, or hsCRP",
+     "funding_or_coi": "Funded by ChromaDex, which sells NR."
+    }
+   ],
+   "counter_evidence": "Three trials found no drop at all, and in kidney disease one immune signal rose.",
+   "counter_sources": [
+    {
+     "pmid": "39847432",
+     "doi": "10.2215/CJN.0000000624",
+     "title": "A Pilot Trial of Nicotinamide Riboside and Coenzyme Q10 on Inflammation and Oxidative Stress in CKD.",
+     "first_author": "Ahmadi A",
+     "year": 2025,
+     "journal": "Clin J Am Soc Nephrol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "our findings indicate a relatively modest effect of NR on inflammatory biomarkers in moderate-to-severe CKD",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32320006",
+     "doi": "10.1093/ajcn/nqaa072",
+     "title": "Nicotinamide riboside supplementation alters body composition and skeletal muscle acetylcarnitine concentrations in healthy obese humans.",
+     "first_author": "Remie CME",
+     "year": 2020,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NR supplementation did not affect fasting plasma glucose, triglycerides, total cholesterol, HDL cholesterol, LDL cholesterol, or inflammatory markers",
+     "funding_or_coi": "Authors report no conflicts of interest."
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo-controlled trials that tested memory or thinking. None of the 4 found a benefit. Orr 2024 was read as an abstract. The people counted are those who started, except Martens 2026, where they're the 42 who finished.",
+   "counted_trials": [
+    {
+     "pmid": "37994989",
+     "who": "Orr 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "39817194",
+     "who": "Wu 2025 (memory problems)",
+     "result": "none"
+    },
+    {
+     "pmid": "41357333",
+     "who": "Wu 2025 (long COVID)",
+     "result": "none"
+    },
+    {
+     "pmid": "42478598",
+     "who": "Martens 2026",
+     "result": "none"
+    }
+   ],
+   "participants": 166,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "None of the 4 trials found a benefit. Three were in older adults with memory complaints and one was in people with long COVID.",
+   "safety_label": null,
+   "effect_number": "Fluid cognition score: 84 to 84 on NR vs 87 to 89 on placebo (p = 0.40) (Martens 2026). RBANS total: no difference (p = 0.55), attention 5.07 points higher on placebo (p = 0.04) (Wu 2025, memory problems). RBANS p = 0.47 (Wu 2025, long COVID).",
+   "real_life": "In one trial, people averaged 84 on a thinking test before 12 weeks of NR and 84 after.",
+   "groups": [
+    {
+     "group": "Mild memory problems",
+     "finding": "Three trials of 8 to 12 weeks found no better memory or thinking."
+    },
+    {
+     "group": "Long COVID",
+     "finding": "58 people got no more relief from brain fog on 2,000 mg a day than on placebo."
+    },
+    {
+     "group": "An Alzheimer's blood marker",
+     "finding": "In one trial it fell on NR and rose on placebo. Thinking scores didn't follow, so it needs a longer study."
+    }
+   ],
+   "dose": "1,000 to 2,000 mg a day",
+   "duration": "8 to 12 weeks",
+   "plain_english": "NR hasn't sharpened anyone's mind in a trial yet. Four trials tested it in people with memory problems or long COVID, and all came up empty. Healthy younger people haven't been tested that we could find.",
+   "sources": [
+    {
+     "pmid": "42478598",
+     "doi": "10.1002/alz.71605",
+     "title": "A phase-II randomized controlled pilot study of nicotinamide riboside supplementation in older adults with amnestic mild cognitive impairment.",
+     "first_author": "Martens CR",
+     "year": 2026,
+     "journal": "Alzheimers Dement",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NR effectively raises NAD+ in people with MCI but does not improve cognitive function, total CBF, or blood pressure over 12 weeks",
+     "funding_or_coi": "NR and placebo supplied by ChromaDex, now Niagen Bioscience, which sells NR."
+    },
+    {
+     "pmid": "37994989",
+     "doi": "10.1007/s11357-023-00999-9",
+     "title": "A randomized placebo-controlled trial of nicotinamide riboside in older adults with mild cognitive impairment.",
+     "first_author": "Orr ME",
+     "year": 2024,
+     "journal": "Geroscience",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NR was well tolerated and did not alter cognition",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39817194",
+     "doi": "10.1002/trc2.70023",
+     "title": "Cognitive and Alzheimer's disease biomarker effects of oral nicotinamide riboside (NR) supplementation in older adults with subjective cognitive decline and mild cognitive impairment.",
+     "first_author": "Wu CY",
+     "year": 2025,
+     "journal": "Alzheimers Dement (N Y)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "8 weeks treatment with NR did not provide additional cognitive benefits compared with PBO",
+     "funding_or_coi": "ChromaDex supplied the pills. One author holds ChromaDex equity."
+    },
+    {
+     "pmid": "41357333",
+     "doi": "10.1016/j.eclinm.2025.103633",
+     "title": "Effects of nicotinamide riboside on NAD+ levels, cognition, and symptom recovery in long-COVID: a randomized controlled trial.",
+     "first_author": "Wu CY",
+     "year": 2025,
+     "journal": "EClinicalMedicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant between-group differences were observed for cognitive outcomes (ECog, RBANS, TMT-B; p-values = 0.47–0.74)",
+     "funding_or_coi": "Partly funded by Niagen Bioscience, which sells NR. Its staff reviewed the paper."
+    }
+   ],
+   "counter_evidence": "One trial saw an Alzheimer's blood marker fall on NR, but thinking didn't improve.",
+   "counter_sources": [
+    {
+     "pmid": "39817194",
+     "doi": "10.1002/trc2.70023",
+     "title": "Cognitive and Alzheimer's disease biomarker effects of oral nicotinamide riboside (NR) supplementation in older adults with subjective cognitive decline and mild cognitive impairment.",
+     "first_author": "Wu CY",
+     "year": 2025,
+     "journal": "Alzheimers Dement (N Y)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "pTau217 concentrations significantly decreased during the NR phase compared to the PBO (p = 0.02)",
+     "funding_or_coi": "ChromaDex supplied the pills. One author holds ChromaDex equity."
+    }
+   ]
+  },
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: placebo-controlled trials of NR that scored how tired people felt day to day. We found one. Tests of how fast a muscle tires aren't counted here.",
+   "counted_trials": [
+    {
+     "pmid": "41357333",
+     "who": "Wu 2025 (long COVID)",
+     "result": "none"
+    }
+   ],
+   "participants": 58,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one trial asked people how tired they felt. They were no less tired than on placebo, and about a third of the NR group had dropped out by week 10.",
+   "safety_label": null,
+   "effect_number": "Fatigue severity score vs placebo after 10 weeks: -1.45 points (95% CI -6.76 to 3.86, p = 0.59) (Wu 2025).",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "People with long COVID",
+     "finding": "Tiredness eased a little after they started NR, but not clearly more than on placebo."
+    }
+   ],
+   "dose": "2,000 mg a day",
+   "duration": "10 weeks on placebo or NR, then everyone took NR",
+   "plain_english": "\"More energy\" is the big selling point, and it has barely been tested. In 58 people with long COVID, NR didn't beat placebo for tiredness. A 2026 review of all NAD boosters found no clear drop in tiredness either.",
+   "sources": [
+    {
+     "pmid": "41357333",
+     "doi": "10.1016/j.eclinm.2025.103633",
+     "title": "Effects of nicotinamide riboside on NAD+ levels, cognition, and symptom recovery in long-COVID: a randomized controlled trial.",
+     "first_author": "Wu CY",
+     "year": 2025,
+     "journal": "EClinicalMedicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no significant differences in fatigue severity (p = 0.59), sleep quality p = 0.69), and symptoms of anxiety (p = 0.84) or depression (p = 0.20) between PBO and NR groups",
+     "funding_or_coi": "Partly funded by Niagen Bioscience, which sells NR. Its staff reviewed the paper."
+    },
+    {
+     "pmid": "42774067",
+     "doi": "10.3389/fnut.2026.1890335",
+     "title": "Domain-specific effects of NAD+ precursors on fatigue and functional performance: a systematic review and network meta-analysis.",
+     "first_author": "Gao Y",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No precursor can significantly improve perceived fatigue or sleep quality",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In the same trial, tiredness fell while people were on NR, but there was no clear gap from placebo.",
+   "counter_sources": [
+    {
+     "pmid": "41357333",
+     "doi": "10.1016/j.eclinm.2025.103633",
+     "title": "Effects of nicotinamide riboside on NAD+ levels, cognition, and symptom recovery in long-COVID: a randomized controlled trial.",
+     "first_author": "Wu CY",
+     "year": 2025,
+     "journal": "EClinicalMedicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "showed potential within-group improvements in executive functioning and sleep quality, as well as reductions in fatigue severity and depression symptoms after 10 weeks of NR supplementation",
+     "funding_or_coi": "Partly funded by Niagen Bioscience, which sells NR. Its staff reviewed the paper."
+    }
+   ]
+  },
+  {
+   "id": "sleep-quality",
+   "claim": "Sleep Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: placebo-controlled trials of NR that scored sleep. We found one.",
+   "counted_trials": [
+    {
+     "pmid": "41357333",
+     "who": "Wu 2025 (long COVID)",
+     "result": "none"
+    }
+   ],
+   "participants": 58,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one trial measured it, in people with long COVID, and sleep was no better than on placebo.",
+   "safety_label": null,
+   "effect_number": "Sleep score (PSQI) vs placebo after 10 weeks: -0.27 points (95% CI -1.60 to 1.07, p = 0.69) (Wu 2025).",
+   "real_life": null,
+   "groups": [],
+   "dose": "2,000 mg a day",
+   "duration": "10 weeks on placebo or NR, then everyone took NR",
+   "plain_english": "We can't say much. The one trial that scored sleep was in people with long COVID, and NR did no better than placebo. Nobody has tested it for ordinary bad sleep that we could find.",
+   "sources": [
+    {
+     "pmid": "41357333",
+     "doi": "10.1016/j.eclinm.2025.103633",
+     "title": "Effects of nicotinamide riboside on NAD+ levels, cognition, and symptom recovery in long-COVID: a randomized controlled trial.",
+     "first_author": "Wu CY",
+     "year": 2025,
+     "journal": "EClinicalMedicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "In long-COVID, NR increased NAD+ within 5 weeks but did not significantly improve cognition, fatigue, sleep, or mood",
+     "funding_or_coi": "Partly funded by Niagen Bioscience, which sells NR. Its staff reviewed the paper."
+    },
+    {
+     "pmid": "42774067",
+     "doi": "10.3389/fnut.2026.1890335",
+     "title": "Domain-specific effects of NAD+ precursors on fatigue and functional performance: a systematic review and network meta-analysis.",
+     "first_author": "Gao Y",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No precursor can significantly improve perceived fatigue or sleep quality",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: nicotinamide riboside AND (sleep OR fatigue); nicotinamide riboside randomized placebo trials",
+   "counter_sources": []
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Counted by hand: placebo-controlled trials that reported body weight. All 8 found no difference. Dollerup 2018 reports it as no change in body composition.",
+   "counted_trials": [
+    {
+     "pmid": "29599478",
+     "who": "Martens 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "29992272",
+     "who": "Dollerup 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31278280",
+     "who": "Conze 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "31412242",
+     "who": "Elhassan 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32320006",
+     "who": "Remie 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "36644285",
+     "who": "Wang 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "37159264",
+     "who": "Ahmadi 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "38016950",
+     "who": "Berven 2023",
+     "result": "none"
+    }
+   ],
+   "participants": 304,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "None of the 8 trials found weight loss, including one at 2,000 mg a day for 12 weeks in men with obesity.",
+   "safety_label": null,
+   "effect_number": "85.2 kg on NR vs 85.5 kg on placebo after 6 weeks (P = 0.55) (Remie 2020).",
+   "real_life": "Less than 1 lb of difference after 6 weeks, and that could be chance.",
+   "groups": [],
+   "dose": "100 to 3,000 mg a day",
+   "duration": "3 to 12 weeks",
+   "plain_english": "NR won't move the scale. Mice on it gained less weight, but eight trials in people found no change.",
+   "sources": [
+    {
+     "pmid": "32320006",
+     "doi": "10.1093/ajcn/nqaa072",
+     "title": "Nicotinamide riboside supplementation alters body composition and skeletal muscle acetylcarnitine concentrations in healthy obese humans.",
+     "first_author": "Remie CME",
+     "year": 2020,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "total body weight remained unchanged (P = 0.55)",
+     "funding_or_coi": "Authors report no conflicts of interest."
+    },
+    {
+     "pmid": "29992272",
+     "doi": "10.1093/ajcn/nqy132",
+     "title": "A randomized placebo-controlled clinical trial of nicotinamide riboside in obese men: safety, insulin-sensitivity, and lipid-mobilizing effects.",
+     "first_author": "Dollerup OL",
+     "year": 2018,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NR supplementation had no effect on resting energy expenditure, lipolysis, oxidation of lipids, or body composition",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31278280",
+     "doi": "10.1038/s41598-019-46120-z",
+     "title": "Safety and Metabolism of Long-term Administration of NIAGEN (Nicotinamide Riboside Chloride) in a Randomized, Double-Blind, Placebo-controlled Clinical Trial of Healthy Overweight Adults.",
+     "first_author": "Conze D",
+     "year": 2019,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no between-group differences in mean systolic blood pressure, mean diastolic blood pressure, mean heart rate or weight",
+     "funding_or_coi": "Funded by ChromaDex, which sells NR."
+    }
+   ],
+   "counter_evidence": "none found after searching: nicotinamide riboside AND (weight OR obesity); nicotinamide riboside randomized placebo trials",
+   "counter_sources": []
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured body fat. 1 found a benefit and 2 found none.",
+   "counted_trials": [
+    {
+     "pmid": "29599478",
+     "who": "Martens 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "29992272",
+     "who": "Dollerup 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "32320006",
+     "who": "Remie 2020",
+     "result": "benefit"
+    }
+   ],
+   "participants": 77,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only 3 small trials, and 2 found nothing. The win was in 13 people for 6 weeks.",
+   "safety_label": null,
+   "effect_number": "Body fat 37.35% on NR vs 38.68% on placebo after 6 weeks (P = 0.02) (Remie 2020). No change at 2,000 mg a day for 12 weeks (Dollerup 2018).",
+   "real_life": "In the one trial that found a drop, body fat went from about 39% to 37%, with no change on the scale.",
+   "groups": [],
+   "dose": "1,000 to 2,000 mg a day",
+   "duration": "6 to 12 weeks",
+   "plain_english": "One tiny trial found slightly less body fat on NR. A bigger one gave men with obesity twice the dose for twice as long and found nothing. Not a fat burner.",
+   "sources": [
+    {
+     "pmid": "32320006",
+     "doi": "10.1093/ajcn/nqaa072",
+     "title": "Nicotinamide riboside supplementation alters body composition and skeletal muscle acetylcarnitine concentrations in healthy obese humans.",
+     "first_author": "Remie CME",
+     "year": 2020,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "percentage fat mass (FM) was significantly lower after NR than after placebo",
+     "funding_or_coi": "Authors report no conflicts of interest."
+    },
+    {
+     "pmid": "29992272",
+     "doi": "10.1093/ajcn/nqy132",
+     "title": "A randomized placebo-controlled clinical trial of nicotinamide riboside in obese men: safety, insulin-sensitivity, and lipid-mobilizing effects.",
+     "first_author": "Dollerup OL",
+     "year": 2018,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NR supplementation had no effect on resting energy expenditure, lipolysis, oxidation of lipids, or body composition",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29599478",
+     "doi": "10.1038/s41467-018-03421-7",
+     "title": "Chronic nicotinamide riboside supplementation is well-tolerated and elevates NAD+ in healthy middle-aged and older adults.",
+     "first_author": "Martens CR",
+     "year": 2018,
+     "journal": "Nat Commun",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "we observed no difference in body mass, body mass index (BMI) or percent body fat compared with the placebo arm",
+     "funding_or_coi": "ChromaDex, which sells NR, supplied the pills and part of the funding."
+    }
+   ],
+   "counter_evidence": "One of the 3 trials did find slightly less body fat.",
+   "counter_sources": [
+    {
+     "pmid": "32320006",
+     "doi": "10.1093/ajcn/nqaa072",
+     "title": "Nicotinamide riboside supplementation alters body composition and skeletal muscle acetylcarnitine concentrations in healthy obese humans.",
+     "first_author": "Remie CME",
+     "year": 2020,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "percentage fat mass (FM) was significantly lower after NR than after placebo",
+     "funding_or_coi": "Authors report no conflicts of interest."
+    }
+   ]
+  },
+  {
+   "id": "metabolic-rate",
+   "claim": "Metabolic Rate",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured calories burned. 3 found no change. Remie 2020 found a small rise during sleep.",
+   "counted_trials": [
+    {
+     "pmid": "29599478",
+     "who": "Martens 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "29992272",
+     "who": "Dollerup 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31278280",
+     "who": "Conze 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32320006",
+     "who": "Remie 2020",
+     "result": "benefit"
+    }
+   ],
+   "participants": 217,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "3 of 4 trials found no change. The fourth found people burned slightly more while asleep.",
+   "safety_label": null,
+   "effect_number": "Resting energy use unchanged at up to 2,000 mg a day (Conze 2019, Dollerup 2018). Sleeping metabolic rate 6.68 vs 6.49 MJ a day (P = 0.05) (Remie 2020).",
+   "real_life": "Even in the one trial that found a rise, it came to about 45 calories a day. That's half a banana.",
+   "groups": [],
+   "dose": "100 to 2,000 mg a day",
+   "duration": "6 to 12 weeks",
+   "plain_english": "NR doesn't rev up your metabolism in any way you'd notice. Three trials found no change in calories burned, and one found a tiny bump during sleep. It didn't switch on calorie-burning brown fat in people either.",
+   "sources": [
+    {
+     "pmid": "31278280",
+     "doi": "10.1038/s41598-019-46120-z",
+     "title": "Safety and Metabolism of Long-term Administration of NIAGEN (Nicotinamide Riboside Chloride) in a Randomized, Double-Blind, Placebo-controlled Clinical Trial of Healthy Overweight Adults.",
+     "first_author": "Conze D",
+     "year": 2019,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant differences between the any of the NR- and placebo-treated groups were seen in either the REE",
+     "funding_or_coi": "Funded by ChromaDex, which sells NR."
+    },
+    {
+     "pmid": "29992272",
+     "doi": "10.1093/ajcn/nqy132",
+     "title": "A randomized placebo-controlled clinical trial of nicotinamide riboside in obese men: safety, insulin-sensitivity, and lipid-mobilizing effects.",
+     "first_author": "Dollerup OL",
+     "year": 2018,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NR supplementation had no effect on resting energy expenditure, lipolysis, oxidation of lipids, or body composition",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33524145",
+     "doi": "10.1210/clinem/dgaa960",
+     "title": "Nicotinamide Riboside Enhances In Vitro Beta-adrenergic Brown Adipose Tissue Activity in Humans.",
+     "first_author": "Nascimento EBM",
+     "year": 2021,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NR supplementation in human volunteers did not alter BAT activity or cold-induced thermogenesis",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial of 13 people found a small rise in calories burned during sleep.",
+   "counter_sources": [
+    {
+     "pmid": "32320006",
+     "doi": "10.1093/ajcn/nqaa072",
+     "title": "Nicotinamide riboside supplementation alters body composition and skeletal muscle acetylcarnitine concentrations in healthy obese humans.",
+     "first_author": "Remie CME",
+     "year": 2020,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Sleeping metabolic rate, measured during an overnight stay in a respiration chamber, was higher upon 6 wk of NR than of placebo",
+     "funding_or_coi": "Authors report no conflicts of interest."
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo-controlled trials of NR on its own that measured LDL or a full cholesterol panel. All 5 found no difference.",
+   "counted_trials": [
+    {
+     "pmid": "29599478",
+     "who": "Martens 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31278280",
+     "who": "Conze 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "31412242",
+     "who": "Elhassan 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32320006",
+     "who": "Remie 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "40459998",
+     "who": "Shoji 2025",
+     "result": "none"
+    }
+   ],
+   "participants": 195,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "All 5 trials found no change, up or down.",
+   "safety_label": null,
+   "effect_number": "LDL 3.37 mmol/L on NR vs 3.42 on placebo (P = 0.52) (Remie 2020).",
+   "real_life": "In one trial LDL differed by about 2 mg/dL, which is nothing.",
+   "groups": [
+    {
+     "group": "Mixed with pterostilbene",
+     "finding": "A different story. Another trial found that LDL went up with this combo (sold as Basis). NR alone hasn't done that."
+    }
+   ],
+   "dose": "100 to 1,000 mg a day",
+   "duration": "3 to 26 weeks",
+   "plain_english": "NR doesn't lower LDL, the \"bad\" cholesterol. That's a real difference from niacin, the older form of vitamin B3 it's related to. The good news is that NR alone doesn't raise it either.",
+   "sources": [
+    {
+     "pmid": "31278280",
+     "doi": "10.1038/s41598-019-46120-z",
+     "title": "Safety and Metabolism of Long-term Administration of NIAGEN (Nicotinamide Riboside Chloride) in a Randomized, Double-Blind, Placebo-controlled Clinical Trial of Healthy Overweight Adults.",
+     "first_author": "Conze D",
+     "year": 2019,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "establish that daily high dose ingestion of NR does not elevate LDL-C or plasma HCY",
+     "funding_or_coi": "Funded by ChromaDex, which sells NR."
+    },
+    {
+     "pmid": "32320006",
+     "doi": "10.1093/ajcn/nqaa072",
+     "title": "Nicotinamide riboside supplementation alters body composition and skeletal muscle acetylcarnitine concentrations in healthy obese humans.",
+     "first_author": "Remie CME",
+     "year": 2020,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NR supplementation did not affect fasting plasma glucose, triglycerides, total cholesterol, HDL cholesterol, LDL cholesterol, or inflammatory markers",
+     "funding_or_coi": "Authors report no conflicts of interest."
+    }
+   ],
+   "counter_evidence": "none found after searching: nicotinamide riboside AND (cholesterol OR lipids); nicotinamide riboside randomized placebo trials",
+   "counter_sources": []
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Counted by hand: placebo-controlled trials of NR on its own that measured triglycerides or a full blood fat panel. All 6 found no difference on the standard test.",
+   "counted_trials": [
+    {
+     "pmid": "29599478",
+     "who": "Martens 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31278280",
+     "who": "Conze 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "31412242",
+     "who": "Elhassan 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32320006",
+     "who": "Remie 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "37159264",
+     "who": "Ahmadi 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "40459998",
+     "who": "Shoji 2025",
+     "result": "none"
+    }
+   ],
+   "participants": 220,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "All 6 trials found no change on the standard blood test.",
+   "safety_label": null,
+   "effect_number": "1.63 mmol/L on NR vs 1.57 on placebo (P = 0.24) (Remie 2020). Kidney disease: no change in serum triglycerides (P = 0.71) (Ahmadi 2023).",
+   "real_life": null,
+   "groups": [],
+   "dose": "100 to 1,000 mg a day",
+   "duration": "3 to 26 weeks",
+   "plain_english": "NR doesn't lower triglycerides, a type of fat in your blood. If yours are high, this isn't the supplement for it.",
+   "sources": [
+    {
+     "pmid": "32320006",
+     "doi": "10.1093/ajcn/nqaa072",
+     "title": "Nicotinamide riboside supplementation alters body composition and skeletal muscle acetylcarnitine concentrations in healthy obese humans.",
+     "first_author": "Remie CME",
+     "year": 2020,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NR supplementation did not affect fasting plasma glucose, triglycerides, total cholesterol, HDL cholesterol, LDL cholesterol, or inflammatory markers",
+     "funding_or_coi": "Authors report no conflicts of interest."
+    },
+    {
+     "pmid": "37159264",
+     "doi": "10.1172/jci.insight.167274",
+     "title": "Randomized crossover clinical trial of coenzyme Q10 and nicotinamide riboside in chronic kidney disease.",
+     "first_author": "Ahmadi A",
+     "year": 2023,
+     "journal": "JCI Insight",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "we found no meaningful or significant change in BW (Supplemental Table 1) or serum triglyceride associated with NR and CoQ10 supplementation",
+     "funding_or_coi": "NIH funded. ChromaDex supplied the NR."
+    }
+   ],
+   "counter_evidence": "In people with kidney disease, a detailed lab scan did find less of 10 specific triglycerides, though the standard test didn't change.",
+   "counter_sources": [
+    {
+     "pmid": "37159264",
+     "doi": "10.1172/jci.insight.167274",
+     "title": "Randomized crossover clinical trial of coenzyme Q10 and nicotinamide riboside in chronic kidney disease.",
+     "first_author": "Ahmadi A",
+     "year": 2023,
+     "journal": "JCI Insight",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NR decreased a broad range of lipid groups including triglycerides and ceramides",
+     "funding_or_coi": "NIH funded. ChromaDex supplied the NR."
+    }
+   ]
+  },
+  {
+   "id": "all-cause-mortality",
+   "claim": "All-Cause Mortality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We found no human trial of NR built to see whether people live longer. The longest trial we found ran 52 weeks.",
+   "counted_trials": [],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "D here means not tested. No human trial has checked, and mouse studies mostly found no extra lifespan.",
+   "safety_label": null,
+   "effect_number": "No human data on lifespan. Mice: no significant gain in either sex (Harrison 2021), no difference from placebo (Weiss 2026), longer life in one study (Zhang 2016).",
+   "real_life": "Nobody can tell you NR will add a day to your life.",
+   "groups": [
+    {
+     "group": "The most careful mouse study",
+     "finding": "NR didn't lengthen life in males or females. It used genetically mixed mice, which makes it a tougher test than most."
+    },
+    {
+     "group": "An earlier mouse study",
+     "finding": "Old mice given NR did live longer."
+    }
+   ],
+   "dose": "No tested dose in people",
+   "duration": "No tested length in people",
+   "plain_english": "Living longer is the big promise, and it's unproven. We found no human study that looked at how long people live on NR. One mouse study found longer lives, but two later ones didn't.",
+   "sources": [
+    {
+     "pmid": "33788371",
+     "doi": "10.1111/acel.13328",
+     "title": "17-a-estradiol late in life extends lifespan in aging UM-HET3 male mice; nicotinamide riboside and three other drugs do not affect lifespan in either sex.",
+     "first_author": "Harrison DE",
+     "year": 2021,
+     "journal": "Aging Cell",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "neither it nor the other three increased lifespans significantly at the doses tested",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42011226",
+     "doi": "10.2147/DDDT.S594895",
+     "title": "SRN-901, a Novel Longevity Drug, Extends Lifespan and Healthspan by Targeting Multiple Aging Pathways.",
+     "first_author": "Weiss B",
+     "year": 2026,
+     "journal": "Drug Des Devel Ther",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "nicotinamide mononucleotide (NMN), and nicotinamide riboside (NR) did not show significant differences in median lifespan compared to placebo",
+     "funding_or_coi": "Authors work for Seragon, which makes the rival product tested."
+    }
+   ],
+   "counter_evidence": "One 2016 mouse study found that NR did lengthen life.",
+   "counter_sources": [
+    {
+     "pmid": "27127236",
+     "doi": "10.1126/science.aaf2693",
+     "title": "NAD+ repletion improves mitochondrial and stem cell function and enhances life span in mice.",
+     "first_author": "Zhang H",
+     "year": 2016,
+     "journal": "Science",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "NR delays senescence of neural SCs and melanocyte SCs and increases mouse life span",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cancer-risk",
+   "claim": "Cancer Risk",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "No human trial of NR that we found tracked cancer. The longest ran 52 weeks, too short to see it.",
+   "counted_trials": [],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Unclear",
+   "grade_override": null,
+   "grade_reason": "No human study has measured it. The warning signs come from mice and from cancer cells in a dish.",
+   "safety_label": "Not studied in people",
+   "effect_number": "No human data. Mice with triple-negative breast cancer: more tumors and more spread to the brain on NR (Maric 2023). Pancreatic cancer cells: NAD boosters helped them survive chemo (Nakazzi 2026).",
+   "real_life": "If you don't have cancer, there's no sign in people that NR causes it. There's just no long-term study to rule it out.",
+   "groups": [
+    {
+     "group": "Breast cancer in mice",
+     "finding": "Mice given NR got more tumors, and more of them spread to the brain."
+    },
+    {
+     "group": "During chemo",
+     "finding": "NAD boosters helped pancreatic cancer cells survive chemo drugs. In mice, two close cousins of NR did the same."
+    }
+   ],
+   "dose": "No tested dose in people",
+   "duration": "No tested length in people",
+   "plain_english": "Every cell uses NAD+, including cancer cells, so scientists worry that boosting it could feed a tumor that's already there. That's what happened in mice with an aggressive breast cancer. If you have or have had cancer, talk to your cancer doctor first.",
+   "sources": [
+    {
+     "pmid": "36371959",
+     "doi": "10.1016/j.bios.2022.114826",
+     "title": "A bioluminescent-based probe for in vivo non-invasive monitoring of nicotinamide riboside uptake reveals a link between metastasis and NAD+ metabolism.",
+     "first_author": "Maric T",
+     "year": 2023,
+     "journal": "Biosens Bioelectron",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Our results demonstrate that NR supplementation results in a significant increase in cancer prevalence and metastases of TNBC to the brain",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41724424",
+     "doi": "10.1016/j.canlet.2026.218334",
+     "title": "Vitamin B3 derivatives support pancreatic cancer cell survival and chemotherapy resistance.",
+     "first_author": "Nakazzi F",
+     "year": 2026,
+     "journal": "Cancer Lett",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "vitamin B3 derivatives may inadvertently promote tumor cell survival and compromise treatment efficacy",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: nicotinamide riboside AND (cancer OR tumor); nicotinamide riboside randomized placebo trials",
+   "counter_sources": []
+  }
+ ],
+ "dosing": {
+  "typical": "No dose has been shown to do something you'd notice. Trials used 100 to 3,000 mg a day, most often 1,000 mg. If you still want to try it, 300 mg a day already raises NAD+ in the blood by about half, and it's the most that Europe's food safety agency has judged safe for adults.",
+  "timing": "We found no trial that compared times of day. Many trials split 1,000 mg into two doses, morning and evening. The rise in NAD+ shows up within about two weeks.",
+  "with_food": "We found no trial that compared taking NR with food and on an empty stomach. Some trials had people take it with meals.",
+  "sources": [
+   {
+    "pmid": "32626405",
+    "doi": "10.2903/j.efsa.2019.5775",
+    "title": "Safety of nicotinamide riboside chloride as a novel food pursuant to Regulation (EU) 2015/2283 and bioavailability of nicotinamide from this source, in the context of Directive 2002/46/EC.",
+    "first_author": "EFSA Panel on Nutrition, Novel foods and Food allergens (NDA)",
+    "year": 2019,
+    "journal": "EFSA J",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The Panel concludes that the NF is safe under the proposed conditions of use for the healthy adult population, excluding pregnant and lactating women",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31278280",
+    "doi": "10.1038/s41598-019-46120-z",
+    "title": "Safety and Metabolism of Long-term Administration of NIAGEN (Nicotinamide Riboside Chloride) in a Randomized, Double-Blind, Placebo-controlled Clinical Trial of Healthy Overweight Adults.",
+    "first_author": "Conze D",
+    "year": 2019,
+    "journal": "Sci Rep",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Blood NAD+ was increased in study subjects in a dose-dependent manner with NAD+ levels achieving 14% to 114% increased levels within 2 weeks that were sustained",
+    "funding_or_coi": "Funded by ChromaDex, which sells NR."
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "NR chloride capsules (Niagen, Tru Niagen)",
+   "what_we_know": "The plain form nearly every trial used, usually supplied by the company that sells it. Quality is the catch with other brands. That company tested 39 NR products in 2025 and said only 5 had the full amount on the label. It sells a rival product, so take that with some salt, but do look for a batch tested by an outside lab.",
+   "sources": [
+    {
+     "pmid": "31278280",
+     "doi": "10.1038/s41598-019-46120-z",
+     "title": "Safety and Metabolism of Long-term Administration of NIAGEN (Nicotinamide Riboside Chloride) in a Randomized, Double-Blind, Placebo-controlled Clinical Trial of Healthy Overweight Adults.",
+     "first_author": "Conze D",
+     "year": 2019,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "A crystal form of NR chloride termed NIAGEN is generally recognized as safe (GRAS) for use in foods and the subject of two New Dietary Ingredient Notifications",
+     "funding_or_coi": "Funded by ChromaDex, which sells NR."
+    }
+   ]
+  },
+  {
+   "form": "NR with pterostilbene (Basis)",
+   "what_we_know": "Raises NAD+ in the blood too, but we'd pick plain NR over it. In an 8-week trial the combo raised LDL cholesterol, which NR alone hasn't done. In 111 people with fatty liver, 6 months of it didn't reduce liver fat.",
+   "sources": [
+    {
+     "pmid": "29184669",
+     "doi": "10.1038/s41514-017-0016-9",
+     "title": "Repeat dose NRPT (nicotinamide riboside and pterostilbene) increases NAD+ levels in humans safely and sustainably: a randomized, double-blind, placebo-controlled study.",
+     "first_author": "Dellinger RW",
+     "year": 2017,
+     "journal": "NPJ Aging Mech Dis",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NAD+ levels increased by approximately 40% in the NRPT 1X group and approximately 90% in the NRPT 2X group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31278280",
+     "doi": "10.1038/s41598-019-46120-z",
+     "title": "Safety and Metabolism of Long-term Administration of NIAGEN (Nicotinamide Riboside Chloride) in a Randomized, Double-Blind, Placebo-controlled Clinical Trial of Healthy Overweight Adults.",
+     "first_author": "Conze D",
+     "year": 2019,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "statistically significant increases in total cholesterol and LDL-C were observed in a clinical study in which participants received a combination of 250 mg NR plus 50 mg pterostilbene",
+     "funding_or_coi": "Funded by ChromaDex, which sells NR."
+    },
+    {
+     "pmid": "36082508",
+     "doi": "10.1002/hep.32778",
+     "title": "Nicotinamide riboside and pterostilbene reduces markers of hepatic inflammation in NAFLD: A double-blind, placebo-controlled clinical trial.",
+     "first_author": "Dellinger RW",
+     "year": 2023,
+     "journal": "Hepatology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant change was seen in the primary endpoint of hepatic fat fraction with respect to placebo",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "NMN",
+   "what_we_know": "A close cousin sold for the same reasons. In the one head-to-head trial, 65 people took NR, NMN, nicotinamide or placebo for 14 days. At 1,000 mg a day, NR and NMN both roughly doubled NAD+ in the blood. Neither has shown clear everyday benefits, so there's no strong reason to pick one over the other.",
+   "sources": [
+    {
+     "pmid": "41540253",
+     "doi": "10.1038/s42255-025-01421-8",
+     "title": "The differential impact of three different NAD+ boosters on circulatory NAD and microbial metabolism in humans.",
+     "first_author": "Christen S",
+     "year": 2026,
+     "journal": "Nat Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NR and NMN significantly increased baseline whole-blood NAD+ concentrations by ~2-fold",
+     "funding_or_coi": "Run by Nestlé Research."
+    }
+   ]
+  },
+  {
+   "form": "Nicotinamide (niacinamide)",
+   "what_we_know": "A common, cheaper form of vitamin B3. It didn't raise blood NAD+ over 14 days at 500 mg a day in the same trial that tested NR and NMN.",
+   "sources": [
+    {
+     "pmid": "41540253",
+     "doi": "10.1038/s42255-025-01421-8",
+     "title": "The differential impact of three different NAD+ boosters on circulatory NAD and microbial metabolism in humans.",
+     "first_author": "Christen S",
+     "year": 2026,
+     "journal": "Nat Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "supplementation with NR and NMN, but not Nam, comparably increases circulatory NAD+ concentrations in healthy adults",
+     "funding_or_coi": "Run by Nestlé Research."
+    }
+   ]
+  },
+  {
+   "form": "NR drips (IV)",
+   "what_we_know": "We'd skip these. In clinic records, NR drips were easier to sit through than NAD+ drips, with mild tingling and cramping instead of chest pressure and stomach trouble. But there was no placebo group, and we found no trial showing a drip helps you.",
+   "sources": [
+    {
+     "pmid": "41704678",
+     "doi": "10.3389/fragi.2026.1652582",
+     "title": "Intravenous infusion of nicotinamide adenine dinucleotide (NAD+) versus nicotinamide riboside (NR): a retrospective tolerability pilot study in a real-world setting.",
+     "first_author": "Reyna K",
+     "year": 2026,
+     "journal": "Front Aging",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Participants receiving NR IV experienced minor tongue, jaw, and arm tingling and mild cramping during infusion",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We didn't find an official US limit for NR itself. Europe's food safety agency judged up to 300 mg a day safe for healthy adults, and up to 230 mg if you're pregnant or breastfeeding. Trials have gone up to 3,000 mg a day, but only for 4 weeks. The longest trial gave 1,000 mg a day for a year.",
+  "side_effects": "Trials look reassuring for healthy adults. In 140 people over 8 weeks, side effects were about as common on NR as on placebo, and nobody got the skin flushing that niacin causes. Some people get mild nausea, stomach upset or headaches. At 3,000 mg a day, homocysteine (a blood marker tied to heart risk) rose a little. One open question: in a 2024 study, people with more of two niacin leftovers in their blood had more serious heart problems over 3 years. NR breaks down into those same leftovers, but nobody has shown NR itself harms the heart in people. In mice prone to clogged arteries, a high dose made the arteries worse.",
+  "interactions": "We found no human study built to test NR with common medicines. Be most careful with cancer treatment: in the lab, NAD boosters helped pancreatic cancer cells survive chemo. It hasn't clearly changed blood pressure or blood sugar in trials, but still tell your doctor if you take medicine for either.",
+  "talk_to_clinician_first": "Parkinson's: don't take NR hoping to slow it. In a year-long trial of 410 people, symptoms ended up slightly worse on NR than on placebo. Ask your cancer doctor first if you have cancer or have had it. Check with a doctor if you have clogged arteries, heart, kidney or liver disease, or take daily medicine. Pregnant or breastfeeding: we found no trials of supplements in pregnancy, so leave it out unless your doctor says otherwise.",
+  "sources": [
+   {
+    "pmid": "42848371",
+    "doi": "10.1001/jama.2026.18828",
+    "title": "Nicotinamide Riboside for Patients With Early-Stage Parkinson Disease: The NOPARK Randomized Clinical Trial.",
+    "first_author": "Brakedal B",
+    "year": 2026,
+    "journal": "JAMA",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "nicotinamide riboside treatment for 52 weeks did not improve clinical outcomes and was associated with worse clinical outcomes than placebo",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32626405",
+    "doi": "10.2903/j.efsa.2019.5775",
+    "title": "Safety of nicotinamide riboside chloride as a novel food pursuant to Regulation (EU) 2015/2283 and bioavailability of nicotinamide from this source, in the context of Directive 2002/46/EC.",
+    "first_author": "EFSA Panel on Nutrition, Novel foods and Food allergens (NDA)",
+    "year": 2019,
+    "journal": "EFSA J",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "an intake of the NF up to 230 mg/day is safe for pregnant and lactating women",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31278280",
+    "doi": "10.1038/s41598-019-46120-z",
+    "title": "Safety and Metabolism of Long-term Administration of NIAGEN (Nicotinamide Riboside Chloride) in a Randomized, Double-Blind, Placebo-controlled Clinical Trial of Healthy Overweight Adults.",
+    "first_author": "Conze D",
+    "year": 2019,
+    "journal": "Sci Rep",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "There were no reports of flushing and no significant differences in adverse events between the NR and placebo-treated groups",
+    "funding_or_coi": "Funded by ChromaDex, which sells NR."
+   },
+   {
+    "pmid": "38016950",
+    "doi": "10.1038/s41467-023-43514-6",
+    "title": "NR-SAFE: a randomized, double-blind safety trial of high dose nicotinamide riboside in Parkinson's disease.",
+    "first_author": "Berven H",
+    "year": 2023,
+    "journal": "Nat Commun",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "While NR-recipients exhibited a slight initial rise in serum homocysteine levels, the integrity of the methyl donor pool remained intact",
+    "funding_or_coi": "The hospital has filed patents on NR for Parkinson's, with two authors as inventors."
+   },
+   {
+    "pmid": "38374343",
+    "doi": "10.1038/s41591-023-02793-8",
+    "title": "A terminal metabolite of niacin promotes vascular inflammation and contributes to cardiovascular disease risk.",
+    "first_author": "Ferrell M",
+    "year": 2024,
+    "journal": "Nat Med",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "the terminal breakdown products of excess niacin, 2PY and 4PY, are both associated with residual CVD risk",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40215896",
+    "doi": "10.1016/j.atherosclerosis.2025.119188",
+    "title": "NAD+ boosting increases atherosclerotic plaques and inflammation in Apoe knockout mice.",
+    "first_author": "Wang YJ",
+    "year": 2025,
+    "journal": "Atherosclerosis",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Caution should be applied with presumed NAD+ boosters in patients with atherosclerosis",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41724424",
+    "doi": "10.1016/j.canlet.2026.218334",
+    "title": "Vitamin B3 derivatives support pancreatic cancer cell survival and chemotherapy resistance.",
+    "first_author": "Nakazzi F",
+    "year": 2026,
+    "journal": "Cancer Lett",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "NAD+ precursors promoted mitochondrial function, reduced oxidative stress, and suppressed DNA damage and apoptosis in treated cancer cells, all contributing to chemotherapy resistance",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "36371959",
+    "doi": "10.1016/j.bios.2022.114826",
+    "title": "A bioluminescent-based probe for in vivo non-invasive monitoring of nicotinamide riboside uptake reveals a link between metastasis and NAD+ metabolism.",
+    "first_author": "Maric T",
+    "year": 2023,
+    "journal": "Biosens Bioelectron",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "NR supplementation results in a significant increase in cancer prevalence and metastases of TNBC to the brain",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "NR slows Parkinson's",
+   "reality": "It didn't. Two small trials looked hopeful, so researchers in Norway ran a proper one: 410 people with early Parkinson's, for a year. Symptoms ended up slightly worse on NR than on placebo. The gap was smaller than most people would notice, but it pointed the wrong way. It's a good lesson in why small early trials can fool you.",
+   "sources": [
+    {
+     "pmid": "42848371",
+     "doi": "10.1001/jama.2026.18828",
+     "title": "Nicotinamide Riboside for Patients With Early-Stage Parkinson Disease: The NOPARK Randomized Clinical Trial.",
+     "first_author": "Brakedal B",
+     "year": 2026,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These findings do not support nicotinamide riboside as a disease-modifying treatment for Parkinson disease",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35235774",
+     "doi": "10.1016/j.cmet.2022.02.001",
+     "title": "The NADPARK study: A randomized phase I trial of nicotinamide riboside supplementation in Parkinson's disease.",
+     "first_author": "Brakedal B",
+     "year": 2022,
+     "journal": "Cell Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "this was associated with mild clinical improvement",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38016950",
+     "doi": "10.1038/s41467-023-43514-6",
+     "title": "NR-SAFE: a randomized, double-blind safety trial of high dose nicotinamide riboside in Parkinson's disease.",
+     "first_author": "Berven H",
+     "year": 2023,
+     "journal": "Nat Commun",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NR therapy was associated with clinical improvement of total MDS-UPDRS scores",
+     "funding_or_coi": "The hospital has filed patents on NR for Parkinson's, with two authors as inventors."
+    }
+   ]
+  },
+  {
+   "claim": "Your NAD+ crashes with age, so you need to top it up",
+   "reality": "That's the whole sales pitch, and it's shakier than it sounds. In 2026, researchers measured NAD+ in blood across seven groups of people and found it stayed remarkably stable with age. Levels may still fall in other tissues, but a blood test can't tell you that you're running low because you're older.",
+   "sources": [
+    {
+     "pmid": "42135539",
+     "doi": "10.1038/s42255-026-01537-5",
+     "title": "Human whole-blood NAD+ levels do not vary with age or lifestyle interventions.",
+     "first_author": "Trętowicz MM",
+     "year": 2026,
+     "journal": "Nat Metab",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "whole-blood NAD+ levels remain remarkably stable with age and across lifestyle interventions",
+     "funding_or_coi": "Funders include Nestlé Health Science."
+    }
+   ]
+  },
+  {
+   "claim": "It makes mice live longer, so it will work for you",
+   "reality": "Even in mice it's shaky. A 2016 study found longer lives. A more careful one in 2021 found no gain in males or females, and a 2026 study found none either. Nobody has tested lifespan in people.",
+   "sources": [
+    {
+     "pmid": "27127236",
+     "doi": "10.1126/science.aaf2693",
+     "title": "NAD+ repletion improves mitochondrial and stem cell function and enhances life span in mice.",
+     "first_author": "Zhang H",
+     "year": 2016,
+     "journal": "Science",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "increases mouse life span",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33788371",
+     "doi": "10.1111/acel.13328",
+     "title": "17-a-estradiol late in life extends lifespan in aging UM-HET3 male mice; nicotinamide riboside and three other drugs do not affect lifespan in either sex.",
+     "first_author": "Harrison DE",
+     "year": 2021,
+     "journal": "Aging Cell",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "nicotinamide riboside and three other drugs do not affect lifespan in either sex",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42011226",
+     "doi": "10.2147/DDDT.S594895",
+     "title": "SRN-901, a Novel Longevity Drug, Extends Lifespan and Healthspan by Targeting Multiple Aging Pathways.",
+     "first_author": "Weiss B",
+     "year": 2026,
+     "journal": "Drug Des Devel Ther",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "did not show significant differences in median lifespan compared to placebo",
+     "funding_or_coi": "Authors work for Seragon, which makes the rival product tested."
+    }
+   ]
+  },
+  {
+   "claim": "NR is better than NMN",
+   "reality": "Not for raising NAD+. In the head-to-head trial, both roughly doubled it in 14 days at 1,000 mg a day. NR has been tested in more kinds of patients, but mostly that means we know more about where it doesn't work.",
+   "sources": [
+    {
+     "pmid": "41540253",
+     "doi": "10.1038/s42255-025-01421-8",
+     "title": "The differential impact of three different NAD+ boosters on circulatory NAD and microbial metabolism in humans.",
+     "first_author": "Christen S",
+     "year": 2026,
+     "journal": "Nat Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "supplementation with NR and NMN, but not Nam, comparably increases circulatory NAD+ concentrations in healthy adults",
+     "funding_or_coi": "Run by Nestlé Research."
+    }
+   ]
+  },
+  {
+   "claim": "It's backed by dozens of human trials",
+   "reality": "There are plenty of trials, and that's the problem for the sales pitch. When Danish researchers went through 25 papers in 2023, they found few effects that matter for health, and a habit in the field of overselling small results.",
+   "sources": [
+    {
+     "pmid": "37478182",
+     "doi": "10.1126/sciadv.adi4862",
+     "title": "What is really known about the effects of nicotinamide riboside supplementation in humans.",
+     "first_author": "Damgaard MV",
+     "year": 2023,
+     "journal": "Sci Adv",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "oral nicotinamide riboside supplementation has displayed few clinically relevant effects, and there is an unfortunate tendency in the literature to exaggerate the importance and robustness of reported effects",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "NR is FDA approved",
+   "reality": "No. It's legal to sell as a supplement in the US, but supplements don't get approved. In 2016 the FDA said it had no questions about one company's conclusion that NR is safe to add to certain foods, and noted that it hadn't made its own ruling. That isn't proof that it works.",
+   "sources": []
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Parkinson's Symptoms",
+   "why": "NR has the biggest and longest NAD-booster trial of all: 410 people for 52 weeks, slightly worse than placebo (PMID 42848371), after two small hopeful trials (35235774, 38016950). There's no claim for it, so it only appears in the one-liner, safety and myths."
+  }
+ ],
+ "unsure": [
+  "SAFETY: Parkinson's. NOPARK (PMID 42848371) was read as an abstract only; PMC gives no full text. MDS-UPDRS 2.72 points worse vs placebo (95% CI 0.47 to 4.98), below the 5.2-point threshold for a clinically important worsening. Serious adverse events were fewer on NR (17 vs 29). A reviewer should decide whether it deserves its own Caution row.",
+  "SAFETY: niacin breakdown products 2PY and 4PY. Ferrell 2024 (PMID 38374343, has a published correction, 38448791, that we didn't read) links them to more major heart events over 3 years; NR raises both. High-dose NR also worsened plaques in Apoe knockout mice (PMID 40215896). No human trial shows harm. It's in side effects, as on the NMN page.",
+  "SAFETY: cancer. The NR-specific evidence is one mouse study (Maric, PMID 36371959), read as an abstract. In Nakazzi 2026 (41724424) the mouse work used nicotinamide and NMN; NR was tested in cells. Graded Unclear.",
+  "SAFETY: pregnancy. EFSA 2019 says up to 230 mg a day is safe, with no human pregnancy trial behind it. The page gives EFSA's number and still advises leaving it out.",
+  "SAFETY: the NIH niacin upper limit (35 mg a day, for flushing) was seen only in a search summary because ods.od.nih.gov refused the page. It isn't on the page. NR didn't cause flushing in Conze 2019.",
+  "The 39-product label test (5 met label claim) is ChromaDex's own 2025 survey, seen only in a search summary of nutraingredients.com, which is blocked here. No DOI, so no source is attached. Re-check before going public.",
+  "FDA: the GRAS letter (GRN 635, 3 August 2016) was opened on fda.gov. It has no DOI, so the myth has no source attached. The FDA's NMN reversal of September 2025 is on the NMN page and isn't repeated here.",
+  "Physical Function: a D by the two-thirds rule (4 of 5 trials without a gain). An expert could argue for a C, mixed, because the one win (McDermott 2024) is the largest and longest trial. Its bar was one-sided P < 0.10. It has a publisher correction (PMID 39134546) that we didn't read.",
+  "NAD Levels: Thomas 2026 found no rise in plasma, where NAD+ is hard to measure. Its dose isn't in the abstract.",
+  "Read as abstracts only: Orr 2024, Dollerup 2018, 2019 and 2020, Dolopikou 2020, Brakedal 2022 and 2026, Lin 2026 (Friedreich's), Thomas 2026, Gallagher 2026, Trętowicz 2026, Maric 2023, Nakazzi 2026, Nascimento 2021. Orr's grip, chair and balance results come from Prokopidis 2025.",
+  "Dolopikou 2020: its abstract doesn't give the dose.",
+  "Remie 2020 lean mass and body fat are shares of body weight, and they're the same measurement seen from two sides.",
+  "Pooled reviews of 'NAD precursors' (Zhong 2022, Lei 2023, Sohouli 2024) report better blood fats, blood pressure and CRP. Those pools are mostly niacin, so they aren't used for NR.",
+  "Not counted: mixes (Basis, combined metabolic activators, NR with ketones), studies with no control group (Airhart 2017, Trammell 2016, Zhou 2020), and Lapatto 2023, where only 4 twin pairs had a placebo.",
+  "NCT03821623, a 94-person blood pressure trial (protocol PMID 35620522), has no published results that we found.",
+  "OpenAlex and PubMed showed no retraction notice on the trials we cite. Scite not used."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "\"nicotinamide riboside\" AND randomized AND (trial OR placebo), newest first",
+   "results": "58 hits, all titles read."
+  },
+  {
+   "tool": "PubMed",
+   "query": "nicotinamide riboside AND (meta-analysis OR systematic review)",
+   "results": "Prokopidis 2025, Gallagher 2026, Hamzah 2026, a 2026 network review, Damgaard 2023 and mostly-niacin pools. No NR-only pool for most claims."
+  },
+  {
+   "tool": "PubMed",
+   "query": "\"nicotinamide riboside\"[Title/Abstract] AND (lifespan[Title] OR longevity[Title] OR mortality[Title/Abstract])",
+   "results": "36 hits. No human lifespan trial. Mouse studies: Harrison 2021, Weiss 2026."
+  },
+  {
+   "tool": "PubMed",
+   "query": "\"nicotinamide riboside\"[Title/Abstract] AND (\"case report\" OR interaction[Title] OR hepatotoxicity OR pregnancy)",
+   "results": "13 hits. No case report of harm in people, no pregnancy trial."
+  },
+  {
+   "tool": "PubMed",
+   "query": "nicotinamide riboside AND \"blood pressure\" AND (Seals OR Martens OR Craighead as author)",
+   "results": "4 hits. No results paper for NCT03821623."
+  },
+  {
+   "tool": "PubMed",
+   "query": "\"nicotinamide riboside\" AND (supplements OR products) AND (label OR \"quality control\" OR \"commercially available\")",
+   "results": "6 hits. No independent label test of NR products."
+  },
+  {
+   "tool": "PubMed",
+   "query": "nicotinamide riboside AND Parkinson disease AND trial, 2026",
+   "results": "4 hits: NOPARK is the only new NR trial."
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "Full texts of the deciding trials",
+   "results": "Read: Martens 2018 and 2026, Conze, Remie, Elhassan, Lin 2025, Wu 2025 (two), McDermott, Ahmadi (two), Norheim, Shoji, Wang 2022, Berven, Christen, Han, Lapatto, Prokopidis, Damgaard."
+  },
+  {
+   "tool": "Web",
+   "query": "FDA GRAS notice 635; EFSA NR chloride opinion; NIH ODS niacin; NR label tests",
+   "results": "FDA letter opened. EFSA abstract read on PubMed. NIH ODS refused the page."
+  }
+ ]
+}

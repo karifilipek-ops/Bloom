@@ -3,7 +3,7 @@
  "name": "Sea Moss",
  "updated": "2026-12-31",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "A red seaweed, usually eaten as a gel, sold for almost everything. Nothing it's sold for has solid human proof, and the iodine in it can be tiny or far too much. If you just like it as food, buy one that lists iodine per serving.",
  "rows": [
   {
@@ -23,7 +23,7 @@
    "grade_reason": "One company-linked trial found a small fitness gain. That's a single 30-day study of a capsule, so it can't settle it, and nobody has repeated it that we could find.",
    "safety_label": null,
    "effect_number": "VO2 max +1.54 mL/kg/min in the 500 mg group (p<0.01). The placebo group's change isn't in the summary.",
-   "real_life": "The gain was 1.54 points of VO2 max, the score for how much oxygen you can use. The group started near 34, so that's about 5%. Regular cardio is still the thing to spend your effort on.",
+   "real_life": "The gain was 1.54 points of VO2 max, the score for how much oxygen you can use. Regular cardio is still the thing to spend your effort on.",
    "groups": [
     {
      "group": "500 mg a day",
@@ -92,7 +92,7 @@
    "grade_reason": "One 30-day trial linked to a company reports less tiredness than placebo, but its summary gives no number. That's too thin to trust.",
    "safety_label": null,
    "effect_number": null,
-   "real_life": "If you're tired all the time, get checked for things like low iron or a thyroid problem first. Extra iodine can make some thyroid problems worse.",
+   "real_life": "If you're tired all the time, see a doctor before you buy a jar. Extra iodine can make some thyroid problems worse.",
    "groups": [
     {
      "group": "Healthy adults, 500 mg a day",
@@ -150,30 +150,30 @@
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "neutral",
-   "studies": 3,
-   "studies_basis": "Hand count of three small studies that ate Eucheuma cottonii, a tropical seaweed sold as sea moss, and compared it with not eating it: a 2006 student thesis in 30 people with type 2 diabetes, a 2014 study in 10 students, and a 1997 meal test in healthy people. The 1997 summary doesn't give its number of people, so 40 covers the other two. We could only read summaries.",
-   "participants": 40,
+   "studies": 1,
+   "studies_basis": "Hand count. One study assigned people at random: a 2006 student thesis in 30 people with type 2 diabetes. We don't count two others. In a 2014 study, the same 10 students ate two test meals a week apart, not in random order. A 1997 meal test doesn't say how people were assigned or how many there were. We could only read summaries.",
+   "participants": 30,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Two studies in healthy people found no change after a meal. One in type 2 diabetes found a big drop, but it's an unpublished student thesis with no placebo. They're too small and too different to settle it.",
+   "grade_reason": "One small study in type 2 diabetes found a big drop, but it's a student thesis that was never published in a journal, as far as we can find, and it had no placebo. One study like that can't settle it.",
    "safety_label": null,
-   "effect_number": "Type 2 diabetes, 14 days: fasting -18 vs -5 mg/dL, 2 hours after eating -42 vs -2 mg/dL. Healthy students, one meal: 1 hour after eating 112.9 vs 118.5 mg/dL, no clear difference.",
+   "effect_number": "Type 2 diabetes, 14 days: fasting -18 vs -5 mg/dL, 2 hours after eating -42 vs -2 mg/dL.",
    "real_life": "Don't swap sea moss for your diabetes medicine or your doctor's plan.",
    "groups": [
     {
-     "group": "Healthy people",
-     "finding": "No clear change after a meal in 10 students who ate 100 g of seaweed pudding, and none in a second study that added the seaweed's fiber to a meal."
-    },
-    {
      "group": "Type 2 diabetes",
      "finding": "In 30 people on diabetes pills, those who also ate 100 g of seaweed pudding a day for 14 days saw fasting sugar fall 18 mg/dL, against 5 without it. Two hours after eating it fell 42, against 2. Nobody has repeated it that we could find."
+    },
+    {
+     "group": "Healthy people",
+     "finding": "No clear change after a meal in 10 students who ate 100 g of seaweed pudding, and none in a second study that added the seaweed's fiber to a meal. Neither says people were assigned at random, so we don't count them."
     }
    ],
-   "dose": "100 g of seaweed pudding",
-   "duration": "One meal to 14 days",
-   "plain_english": "If you're healthy, sea moss pudding with a meal didn't change blood sugar in two small studies. One student project in people with type 2 diabetes found a big drop. It needs a proper trial before anyone relies on it.",
+   "dose": "100 g of seaweed pudding a day",
+   "duration": "14 days",
+   "plain_english": "One student project in people with type 2 diabetes found a big drop in blood sugar on a pudding made from Eucheuma, a warm-water seaweed sold as sea moss. It needs a proper trial before anyone relies on it. In healthy people, two other studies saw no change after a meal.",
    "sources": [
     {
      "pmid": null,
@@ -200,25 +200,26 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The 2006 thesis in type 2 diabetes is the one positive result. It has no DOI, so we describe it but can't list it as a source.",
-   "counter_sources": [],
+   "counter_evidence": "The one positive result is a student thesis from 2006 that was never published in a journal, as far as we can find. Two studies in healthy people found no change after a meal.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.31983/jrg.v2i1.141",
+     "title": "Puding Rumput Laut (Eucheuma cottonii) dan Kadar Glukosa Darah Postprandial",
+     "first_author": "Nafisah A",
+     "year": 2014,
+     "journal": "Jurnal Riset Gizi",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Eucheuma cottonii seaweed pudding does not affect postprandial blood glucose levels on healthy subjects.",
+     "funding_or_coi": null
+    }
+   ],
    "counted_trials": [
     {
      "pmid": null,
      "who": "30 adults with type 2 diabetes, 14 days (Nurparida 2006, student thesis, OpenAlex W80049263)",
      "result": "benefit"
-    },
-    {
-     "pmid": null,
-     "doi": "10.31983/jrg.v2i1.141",
-     "who": "10 healthy students, one meal (Nafisah 2014)",
-     "result": "none"
-    },
-    {
-     "pmid": null,
-     "doi": "10.1163/9789004684102_014",
-     "who": "Healthy people, one meal, number not given (Bentouimou 1997)",
-     "result": "none"
     }
    ]
   },
@@ -239,7 +240,7 @@
    "grade_reason": "D here means not tested, not proven useless. We looked for a trial of sea moss for fat or weight loss and didn't find one.",
    "safety_label": null,
    "effect_number": null,
-   "real_life": "People do lose weight on \"sea moss diets\" of fruit, juice and gel, because they've stopped eating. Two of those ended in the hospital: see Thyroid Problems and High Potassium.",
+   "real_life": "Be wary of \"sea moss diets\" of little but fruit, juice and sea moss. Two people on diets like that ended up in the hospital: see Thyroid Problems and High Potassium.",
    "groups": [
     {
      "group": "Pregnant women",
@@ -252,7 +253,7 @@
    ],
    "dose": "No tested dose that we found",
    "duration": "No tested length that we found",
-   "plain_english": "Nobody has tested sea moss for weight loss, as far as we can find. The gel is a thickener, so it might fill you up, but that's a guess. A calorie deficit does the work.",
+   "plain_english": "Nobody has tested sea moss for weight loss, as far as we can find. Whether it fills you up isn't known yet either. A trial in 30 young men who ate an omelette with sea moss has finished, but we found no results. A calorie deficit does the work.",
    "sources": [
     {
      "pmid": null,
@@ -284,255 +285,6 @@
    ]
   },
   {
-   "id": "thyroid-function",
-   "claim": "Thyroid Function",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 0,
-   "studies_basis": "We found no trial that gave people sea moss and measured thyroid hormones. Two small studies only checked how much of its iodine the body takes in.",
-   "participants": 0,
-   "consistency": "low",
-   "quality": "serious_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "D here means not tested, not proven useless. Your body does absorb the iodine, but nobody has shown that sea moss makes a thyroid work better.",
-   "safety_label": null,
-   "effect_number": null,
-   "real_life": "Iodine only helps a thyroid that's short of it. If you use iodized salt or eat dairy and seafood, you likely get some already. A blood test tells you more than a jar.",
-   "groups": [
-    {
-     "group": "How much iodine gets in",
-     "finding": "In 18 healthy adults, about 85 to 100% of the iodine from Gracilaria was absorbed."
-    },
-    {
-     "group": "A different seaweed",
-     "finding": "5 g a day of a brown seaweed for 7 weeks raised TSH, the signal that tells your thyroid to work harder, from 1.69 to 2.19. That usually means the thyroid is slowing a little, not speeding up."
-    }
-   ],
-   "dose": "No tested dose that we found",
-   "duration": "No tested length that we found",
-   "plain_english": "Sea moss is sold as thyroid support, but nobody has tested that, as far as we can find. It has iodine, which your thyroid needs in tiny amounts. Too much can throw your thyroid off in either direction.",
-   "sources": [
-    {
-     "pmid": "12146713",
-     "doi": null,
-     "title": "Bioavailability of seaweed iodine in human beings.",
-     "first_author": "Aquaron R",
-     "year": 2002,
-     "journal": "Cellular and Molecular Biology",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "The iodine bioavailability of Gracilaria verrucosa is better than for Laminaria hyperborea (101% versus 90% in Marseille, t=0.812, NS; 85% versus 61.5% in Brussels, t = 2.486, p = 0.024, S*).",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "30990756",
-     "doi": "10.1089/jmf.2018.0187",
-     "title": "Iodine in Edible Seaweed, Its Absorption, Dietary Use, and Relation to Iodine Nutrition in Arctic People.",
-     "first_author": "Andersen S",
-     "year": 2019,
-     "journal": "Journal of Medicinal Food",
-     "type": "observational",
-     "read": "abstract",
-     "finding_quote": "An estimated 1.1 and 1.9 mg of the ingested 2.1 and 4.6 of iodine in seaweed were excreted in the urine within 2 days.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "17472472",
-     "doi": "10.1089/jmf.2005.056",
-     "title": "Seaweed and soy: companion foods in Asian cuisine and their effects on thyroid function in American women.",
-     "first_author": "Teas J",
-     "year": 2007,
-     "journal": "Journal of Medicinal Food",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Seven weeks of 5 g/day seaweed supplementation was associated with a small but statistically significant increase in TSH.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "30891786",
-     "doi": "10.1111/nyas.14041",
-     "title": "Excess iodine intake: sources, assessment, and effects on thyroid function.",
-     "first_author": "Farebrother J",
-     "year": 2019,
-     "journal": "Annals of the New York Academy of Sciences",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "in some people, excess iodine intakes may precipitate hyperthyroidism, hypothyroidism, goiter, and/or thyroid autoimmunity",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "none found after searching: sea moss, Irish moss, Chondrus, Gracilaria, Eucheuma with thyroid, TSH, trial (PubMed, OpenAlex, ClinicalTrials.gov)",
-   "counter_sources": []
-  },
-  {
-   "id": "gut-bacteria",
-   "claim": "Gut Bacteria",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 0,
-   "studies_basis": "We found no finished trial of sea moss and gut bacteria in people. A trial paid for by a sea moss brand is registered but had not started enrolling when we checked.",
-   "participants": 0,
-   "consistency": "low",
-   "quality": "serious_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "D here means not tested, not proven useless. The good news about gut bacteria comes from lab dishes, not people.",
-   "safety_label": null,
-   "effect_number": null,
-   "real_life": "Want a fiber with human trials behind it? Psyllium and prebiotic fiber have them.",
-   "groups": [
-    {
-     "group": "In a lab dish",
-     "finding": "Sea moss fed some bacteria thought to be helpful, about as well as inulin, a common prebiotic fiber."
-    },
-    {
-     "group": "A trial to watch",
-     "finding": "142 people will take True Sea Moss gel or placebo for gut comfort and tiredness. The brand is paying, and it's due to finish in 2027."
-    }
-   ],
-   "dose": "No tested dose that we found",
-   "duration": "No tested length that we found",
-   "plain_english": "Sea moss might feed good gut bacteria, but that's only been shown in a lab. No finished human trial has checked, as far as we can find. One paid for by a sea moss brand is planned.",
-   "sources": [
-    {
-     "pmid": "39987804",
-     "doi": "10.1016/j.foodchem.2025.143437",
-     "title": "Modulatory effects of red seaweeds (Palmaria palmata, Porphyra umbilicalis and Chondrus crispus) on the human gut microbiota via an in vitro model",
-     "first_author": "López-Santamarina A",
-     "year": 2025,
-     "journal": "Food Chemistry",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "Metabolic pathways did only found little significant differences with respect to inulin fermentation.",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "In healthy people, carrageenan, the purified thickener made from red seaweed, made the gut lining a bit leakier than before, with no rise in inflammation. That's an additive, not sea moss itself.",
-   "counter_sources": [
-    {
-     "pmid": "40816342",
-     "doi": "10.1016/j.cgh.2025.08.005",
-     "title": "Effect of Five Dietary Emulsifiers on Inflammation, Permeability, and the Gut Microbiome: A Placebo-controlled Randomized Trial.",
-     "first_author": "Wellens J",
-     "year": 2026,
-     "journal": "Clinical Gastroenterology and Hepatology",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "In individuals consuming carrageenan, transcellular intestinal permeability increased (P = .04) compared with baseline.",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
-   "id": "skin-hydration",
-   "claim": "Skin Hydration",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 0,
-   "studies_basis": "We found no trial of eating sea moss, or putting the gel on, that measured skin moisture.",
-   "participants": 0,
-   "consistency": "low",
-   "quality": "serious_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "D here means not tested, not proven useless. We searched for sea moss and skin moisture in people and found nothing.",
-   "safety_label": null,
-   "effect_number": null,
-   "real_life": "A plain moisturizer is the surer buy for dry skin.",
-   "groups": [
-    {
-     "group": "Eating it",
-     "finding": "No trial that we could find."
-    },
-    {
-     "group": "Face masks",
-     "finding": "No trial that we could find. Homemade gel can grow germs, so keep it off broken skin."
-    }
-   ],
-   "dose": "No tested dose that we found",
-   "duration": "No tested length that we found",
-   "plain_english": "The glowing-skin claim has no human trial behind it that we can find, whether you eat the gel or wear it. If your skin feels softer after a mask, that may just be the water in the gel.",
-   "sources": [
-    {
-     "pmid": "41730053",
-     "doi": null,
-     "title": "Sea Moss",
-     "first_author": "LactMed",
-     "year": 2026,
-     "journal": "Drugs and Lactation Database (LactMed), US National Library of Medicine",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "Sea moss or Irish moss ( Chondrus crispus ) is a type of red seaweed that is used as food and medicine, although no medicinal value has been proven.",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "none found after searching: sea moss, Irish moss, Chondrus, Gracilaria, Eucheuma with skin, hydration, moisture, wrinkles (PubMed, OpenAlex)",
-   "counter_sources": []
-  },
-  {
-   "id": "respiratory-infections",
-   "claim": "Respiratory Infections",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 0,
-   "studies_basis": "We found no trial of eating sea moss for colds, flu or mucus. Trials exist for nose sprays made with carrageenan, a purified thickener from red seaweed. Those are a different product, so they aren't counted.",
-   "participants": 0,
-   "consistency": "low",
-   "quality": "serious_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "D here means not tested, not proven useless. The studies sellers point to used a nose spray, not something you eat.",
-   "safety_label": null,
-   "effect_number": null,
-   "real_life": "Eating a spoonful of gel doesn't coat the inside of your nose the way a spray does.",
-   "groups": [
-    {
-     "group": "Carrageenan nose spray, not sea moss",
-     "finding": "In 153 children with a cold, it didn't ease symptoms over the week any better than salt water. They did carry less virus."
-    }
-   ],
-   "dose": "No tested dose that we found",
-   "duration": "No tested length that we found",
-   "plain_english": "Sea moss is an old home remedy for coughs and mucus, but we can't find a trial of eating it for that. The virus studies you'll see quoted used a nose spray with one purified ingredient. That tells you nothing about the gel.",
-   "sources": [
-    {
-     "pmid": "22950667",
-     "doi": "10.1186/1472-6882-12-147",
-     "title": "Lessons learned from a double-blind randomised placebo-controlled study with a iota-carrageenan nasal spray as medical device in children with acute symptoms of common cold.",
-     "first_author": "Fazekas T",
-     "year": 2012,
-     "journal": "BMC Complementary and Alternative Medicine",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "In this study iota-carrageenan did not alleviate symptoms in children with acute symptoms of common cold, but significantly reduced viral load in nasal secretions",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "41730053",
-     "doi": null,
-     "title": "Sea Moss",
-     "first_author": "LactMed",
-     "year": 2026,
-     "journal": "Drugs and Lactation Database (LactMed), US National Library of Medicine",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "Sea moss or Irish moss ( Chondrus crispus ) is a type of red seaweed that is used as food and medicine, although no medicinal value has been proven.",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "none found after searching: sea moss, Irish moss, Chondrus with cold, flu, cough, mucus, respiratory (PubMed, OpenAlex)",
-   "counter_sources": []
-  },
-  {
    "id": "thyroid-problems",
    "claim": "Thyroid Problems",
    "type": "safety",
@@ -549,7 +301,7 @@
    "grade_reason": "Three people are on record with an overactive thyroid after using sea moss. The two we could read about both had earlier thyroid trouble, and one needed intensive care after 6 days. The iodine in a serving can be tiny or far too much, depending on the seaweed.",
    "safety_label": "Can cause overactive thyroid",
    "effect_number": "Adult limit for iodine: 1,100 mcg a day. A 45 g portion of Irish moss in Greenland: about 2,100 mcg. Dried Irish moss from shops, 4 g: about 15 mcg. Rough safe amount in a 2023 Dutch report: 26 g a day of Chondrus crispus, but only 0.1 g a day of Gracilaria verrucosa.",
-   "real_life": "If your heart races, you feel shaky or you lose weight without trying, stop taking it and see a doctor. With vomiting, fever or confusion, go to the ER.",
+   "real_life": "If your heart races, you feel shaky or you lose weight without trying, stop taking it and see a doctor. If you also have a fever, vomiting or confusion, go to the ER.",
    "groups": [
     {
      "group": "Thyroid disease, now or in the past",
@@ -565,7 +317,7 @@
     },
     {
      "group": "Healthy thyroid",
-     "finding": "Most healthy people handle extra iodine well, but some don't. Pick a product that lists iodine per serving, and count your multivitamin too."
+     "finding": "Most healthy people handle extra iodine well, but some don't. Pick a product that lists iodine per serving, and count any other supplement that has iodine."
     }
    ],
    "dose": "No safe serving is set. It depends on the iodine in the product",
@@ -645,6 +397,30 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "40834371",
+     "doi": null,
+     "title": "Hyperthyroidism: Diagnosis and Treatment.",
+     "first_author": "Mounsey A",
+     "year": 2025,
+     "journal": "American Family Physician",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The most common symptoms of hyperthyroidism are weakness, palpitations, weight loss, and heat intolerance, and the most common signs are a palpable goiter, tachycardia, muscle weakness, and tremor.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33425557",
+     "doi": "10.7759/cureus.12483",
+     "title": "Thyroid Storm: Unusual Presentation and Complication.",
+     "first_author": "Albehair MA",
+     "year": 2021,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The typical clinical manifestations of hyperthyroidism are exaggerated in thyroid storm, particularly marked pyrexia and tachycardia, and altered mental status as agitation, delirium, or coma.",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "41730053",
      "doi": null,
      "title": "Sea Moss",
@@ -690,7 +466,7 @@
    "grade_reason": "A 2026 Cornell test of 66 US products found arsenic and mercury in dried sea moss. The gels did better: arsenic was too low to detect and mercury showed up only in traces. The part we could read doesn't give amounts.",
    "safety_label": "Arsenic in dried products",
    "effect_number": "66 US products (53 dried, 13 gels): arsenic, cobalt and mercury detected in dried; in gels, arsenic and cobalt below detection and mercury at trace levels. Separate test: the toxic form of arsenic at 8.9 mcg per gram in one seaweed supplement, type of seaweed not given.",
-   "real_life": "A one-off serving isn't the worry. A spoonful every day for years is, because some metals build up.",
+   "real_life": "A one-off serving isn't the worry. A spoonful every day for years is a bigger one. The FDA says cadmium, one of the metals seaweed can carry, leaves the body slowly and builds up over years.",
    "groups": [
     {
      "group": "Dried sea moss and powders",
@@ -698,7 +474,7 @@
     },
     {
      "group": "Gel",
-     "finding": "Lower, likely because it's mostly water. We found no lead or cadmium results for US gels."
+     "finding": "Lower in the same test. We found no lead or cadmium results for US gels."
     },
     {
      "group": "Pregnant, breastfeeding or a child",
@@ -782,37 +558,37 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 0,
-   "studies_basis": "No trial would test this, so the count is 0. This rests on a lab test of 66 US products, a 2026 recall, and two reports of poisoning from wild-picked Gracilaria. The recall is an FDA web page, not a research paper, so we name it but don't list it as a source.",
+   "studies_basis": "No trial would test this, so the count is 0. This rests on a lab test of 66 US products, a 2026 recall, and two reports of poisoning from wild-picked Gracilaria. The recall comes from the FDA's website, the warning signs from the CDC's, and the storage advice from both. Those are web pages, not research papers, so we name them but don't list them as sources.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "A test of 66 US products found germs that included Salmonella. In January 2026 every flavor of one big brand's gel was recalled over a possible botulism risk, though nobody was reported sick. Gel is wet and often not acidic enough to stop germs.",
+   "grade_reason": "A test of 66 US products found germs that included Salmonella. In January 2026 every flavor of one big brand's gel was recalled over a possible botulism risk, though nobody was reported sick. The gels ran from very acidic to not acidic at all, and the CDC says low-acid foods are commonly linked to botulism.",
    "safety_label": "Germs found, one big recall",
    "effect_number": "66 US products: gel acidity ran from pH 2.7 to 7.1, and germs identified in the set included Salmonella, Cronobacter, Staphylococcus and Escherichia. The summary doesn't say how many products had each. Wild seaweed poisoning in the Philippines, 2002 to 2003: 36 sick, 8 deaths.",
-   "real_life": "Blurry vision, droopy eyelids, trouble swallowing or weak muscles after eating a jarred gel can be botulism. Go to the ER right away.",
+   "real_life": "Botulism is a medical emergency. The CDC's warning signs are trouble breathing or swallowing, slurred speech, blurry or double vision, droopy eyelids, trouble moving your eyes and weak muscles. Vomiting, nausea, stomach pain or diarrhea can come too. If you get these after eating a gel, go to the ER right away. Don't wait.",
    "groups": [
     {
      "group": "Recalled gel",
-     "finding": "True Sea Moss gel, all flavors, 16 oz glass jars made before January 9, 2026. The company lacked the temperature records and approval needed for this kind of food. If you still have a jar, throw it out."
+     "finding": "True Sea Moss gel, all flavors, 16 oz glass jars made before January 9, 2026. The company lacked the temperature records and approval needed for this kind of food. The FDA now lists the recall as finished, but if you still have one of those jars, don't eat it."
     },
     {
-     "group": "Homemade or fresh gel",
-     "finding": "Keep it in the fridge, use a clean spoon, and throw it out if it smells off, changes color or grows mold. We found no study showing exactly how long it lasts."
+     "group": "Homemade gel or an open jar",
+     "finding": "Keep it in a fridge at 40°F or below. The FDA warns that food can make you very sick even when it looks, smells and tastes fine, so a sniff test isn't enough. We found no study showing how long sea moss gel lasts."
     },
     {
      "group": "Picking your own",
-     "finding": "Don't. Wild Gracilaria has killed people in the Philippines and Japan. In the Philippines, the cause was a natural toxin you can't see."
+     "finding": "Don't. Wild Gracilaria has killed people in the Philippines and Japan. In the Philippines, the cause was a natural toxin in the seaweed."
     },
     {
      "group": "Be extra careful",
-     "finding": "Skip raw or homemade gel if you're pregnant, older or have a weak immune system."
+     "finding": "Skip raw or homemade gel if you're pregnant, older or have a weak immune system, and don't give it to a child under 5. The FDA says these groups are at higher risk from food germs."
     }
    ],
    "dose": "Any amount from a bad batch",
    "duration": "Not studied in trials",
-   "plain_english": "Sea moss gel is a wet food that can grow germs, so treat it like one. Keep it cold, and don't buy a jar that's been sitting warm unless the label says it's shelf stable. One big brand recalled all its gel in January 2026 over a botulism risk.",
+   "plain_english": "Germs have turned up in sea moss sold in the US. Keep gel cold, follow the storage directions on the label, and put an open jar back in the fridge. One big brand recalled all its gel in January 2026 over a botulism risk.",
    "sources": [
     {
      "pmid": "42710593",
@@ -862,7 +638,7 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 0,
-   "studies_basis": "The count is 0 because no controlled trial has checked. This rests on one case report, from a conference.",
+   "studies_basis": "The count is 0 because no controlled trial has checked. This rests on one case report, from a conference. The medicine warnings come from US drug labels and a 2025 expert panel.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
@@ -871,7 +647,7 @@
    "grade_reason": "One man on a fruit and sea moss diet ended up in the hospital with dangerously high potassium. He had kidney disease, was dehydrated and took losartan, which can raise potassium by itself. So sea moss may be only part of the cause.",
    "safety_label": "One case, with kidney disease",
    "effect_number": "One case: potassium 7.1 on arrival, 4.4 after treatment, 4 days in the hospital.",
-   "real_life": "Very high potassium can stop your heart. New weakness, a slow heartbeat or feeling faint is a reason to go to the ER.",
+   "real_life": "Very high potassium can cause heart rhythm problems that kill. Weak muscles, vomiting, trouble breathing, dizziness or a slow heartbeat is a reason to go to the ER.",
    "groups": [
     {
      "group": "Kidney disease",
@@ -883,7 +659,7 @@
     },
     {
      "group": "Healthy kidneys",
-     "finding": "We found no case of this. The one report was an extreme diet, not a spoonful a day."
+     "finding": "We found no sea moss case. The one report was an extreme diet, not a spoonful a day. But large amounts of fruit or salt substitutes have raised potassium this way even in people without kidney disease."
     }
    ],
    "dose": "Not given in the report",
@@ -901,6 +677,30 @@
      "read": "abstract",
      "finding_quote": "Our patient experienced hyperkalemia after two weeks on a restrictive sea moss diet, indicating possible additional risks of this supplement.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "39809248",
+     "doi": "10.1159/000543385",
+     "title": "EMCREG-International Multidisciplinary Consensus Panel on Management of Hyperkalemia in Chronic Kidney Disease and Heart Failure.",
+     "first_author": "Kreitzer N",
+     "year": 2025,
+     "journal": "Cardiorenal Medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Its prevalence and severity increase in patients with chronic kidney disease (CKD), diabetes mellitus, and heart failure (HF), particularly when compounded by medications like angiotensin converting inhibitors, angiotensin receptor blockers, and potassium sparing diuretics.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29588531",
+     "doi": "10.1038/s41430-018-0154-6",
+     "title": "Review of case reports on hyperkalemia induced by dietary intake: not restricted to chronic kidney disease patients.",
+     "first_author": "Te Dorsthorst RPM",
+     "year": 2019,
+     "journal": "European Journal of Clinical Nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Main symptoms encompassed muscle weakness (29.5%), vomiting (20.4%), and dyspnea (15.9%).",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "none found after searching: sea moss, Irish moss, seaweed with potassium, hyperkalemia (PubMed, OpenAlex)",
@@ -914,7 +714,7 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 0,
-   "studies_basis": "The count is 0 because no controlled trial has checked. This rests on two case reports, both from conferences.",
+   "studies_basis": "The count is 0 because no controlled trial has checked. This rests on two case reports, both from conferences. The warning signs are ones the CDC lists for hepatitis B.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
@@ -964,6 +764,18 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "Upon discontinuation of supplements, liver enzymes declined.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9129552",
+     "doi": "10.1001/archinte.1997.00440290099011",
+     "title": "Chaparral-associated hepatotoxicity.",
+     "first_author": "Sheikh NM",
+     "year": 1997,
+     "journal": "Archives of Internal Medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Of 18 reports of illnesses associated with the ingestion of chaparral, there was evidence of hepatotoxicity in 13 cases.",
      "funding_or_coi": null
     }
    ],
@@ -1029,7 +841,7 @@
  "forms": [
   {
    "form": "Gel, in a jar",
-   "what_we_know": "What most people mean by sea moss, and mostly water. In a US test, gels had less arsenic and mercury than dried sea moss. The catch is germs: gels ranged from very acidic to not acidic at all, and acid is part of what keeps a jar safe. Buy one that gives iodine per serving and clear storage directions, and keep it cold once it's open.",
+   "what_we_know": "The kind most brands sell. In a US test, gels had less arsenic and mercury than dried sea moss. The catch is germs. Gels ranged from very acidic to not acidic at all, and the CDC says low-acid foods are commonly linked to botulism. Buy one that gives iodine per serving and clear storage directions, and keep it in the fridge once it's open.",
    "sources": [
     {
      "pmid": "42710593",
@@ -1047,7 +859,7 @@
   },
   {
    "form": "Dried, to make your own",
-   "what_we_know": "Cheap, but this is where a US test found arsenic and mercury. Rinse it, soak it and throw the soaking water away, since soaking and boiling pull out some iodine and arsenic. They don't pull out all of it. Then treat the gel like leftovers: fridge, clean spoon, small batches.",
+   "what_we_know": "This is where a US test found arsenic and mercury. Soak it and throw the soaking water away, since soaking and boiling pull out some of the iodine and arsenic, though not all. Keep the gel you make in a fridge at 40°F or below. We found no study showing how long it lasts.",
    "sources": [
     {
      "pmid": "42710593",
@@ -1077,7 +889,7 @@
   },
   {
    "form": "Capsules, powder and gummies",
-   "what_we_know": "Easier to dose. The only fitness trial used capsules, at 500 mg a day of Chondrus crispus. Many gummies are blends, so check how much sea moss you get and whether iodine is listed.",
+   "what_we_know": "Easier to dose. The only fitness trial used capsules, at 500 mg a day of Chondrus crispus. Check how much sea moss you get and whether iodine is listed.",
    "sources": [
     {
      "pmid": null,
@@ -1125,8 +937,20 @@
   },
   {
    "form": "Blends with bladderwrack or burdock",
-   "what_we_know": "Skip the bladderwrack ones. It's another seaweed that brings its own iodine, and it was in the mix in one of the thyroid cases and one of the liver cases. We found no trial of the popular three-herb blend.",
+   "what_we_know": "Skip the bladderwrack ones. It's another seaweed that brings its own iodine: two bladderwrack capsules tested in Norway had 78 and 144 mcg each. It was also in the mix in one of the thyroid cases and one of the liver cases. We found no trial of the popular three-herb blend.",
    "sources": [
+    {
+     "pmid": "33889064",
+     "doi": "10.29219/fnr.v65.7584",
+     "title": "Commercially available kelp and seaweed products - valuable iodine source or risk of excess intake?",
+     "first_author": "Aakre I",
+     "year": 2021,
+     "journal": "Food & Nutrition Research",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "As macroalgae-containing products are unreliable iodine sources, inclusion of such products in the diet may pose a risk of consuming excessive amounts of iodine.",
+     "funding_or_coi": null
+    },
     {
      "pmid": null,
      "doi": "10.1210/jendso/bvab048.1849",
@@ -1155,8 +979,20 @@
   },
   {
    "form": "Carrageenan",
-   "what_we_know": "Not the same thing. It's a thickener purified from red seaweed and used in foods like plant milks and deli meat. Studies of carrageenan, good or bad, don't tell you what a spoonful of sea moss does.",
+   "what_we_know": "Not the same thing. It's a food additive made from red seaweed. In healthy people, it made the gut lining a bit leakier than before. Studies of carrageenan, good or bad, don't tell you what a spoonful of sea moss does.",
    "sources": [
+    {
+     "pmid": "40816342",
+     "doi": "10.1016/j.cgh.2025.08.005",
+     "title": "Effect of Five Dietary Emulsifiers on Inflammation, Permeability, and the Gut Microbiome: A Placebo-controlled Randomized Trial.",
+     "first_author": "Wellens J",
+     "year": 2026,
+     "journal": "Clinical Gastroenterology and Hepatology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In individuals consuming carrageenan, transcellular intestinal permeability increased (P = .04) compared with baseline.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "41730053",
      "doi": null,
@@ -1175,8 +1011,8 @@
  "safety": {
   "upper_limit": "No limit is set for sea moss itself. The limit that matters is iodine: 1,100 mcg a day for adults from all food and pills together. Europe uses a stricter 600 mcg. One 45 g portion of Irish moss in Greenland held about 2,100 mcg, while 4 g of dried Irish moss from shops held about 15.",
   "side_effects": "No trial we could read reports side effects clearly. Case reports include an overactive thyroid, one case of very high potassium and two liver injuries that may have had other causes. Stop and see a doctor for a racing heart, shaking, weight loss you can't explain, or yellow skin or eyes.",
-  "interactions": "Thyroid medicine: extra iodine can work against it, so ask first. Losartan, lisinopril, spironolactone and similar pills can raise potassium, and one man on losartan got into trouble on a sea moss diet. Blood thinners: an extract slowed clotting in a lab test. We found no report of bleeding in people, but ask your doctor first. Also count the iodine in kelp, bladderwrack and your multivitamin.",
-  "talk_to_clinician_first": "Skip it if you're pregnant or breastfeeding, unless a lab report shows low iodine and metals and your doctor agrees. Ask first if you have, or ever had, a thyroid problem, kidney disease or liver disease, or take any of the medicines above. Don't give it to babies or young children. Never use it as a juice-style crash diet, especially with diabetes.",
+  "interactions": "Thyroid medicine: ask first. In one report, a high-iodine pill made an overactive thyroid worse in a woman already taking methimazole for it. Losartan, lisinopril, spironolactone and similar pills can raise potassium, and one man on losartan got into trouble on a sea moss diet. Blood thinners: an extract slowed clotting in a lab test. We found no report of bleeding in people, but ask your doctor first. Also count the iodine in kelp, bladderwrack and any other supplement that lists it.",
+  "talk_to_clinician_first": "Skip it if you're pregnant or breastfeeding, unless a lab report shows low iodine and metals and your doctor agrees. Ask first if you have, or ever had, a thyroid problem, kidney disease or liver disease, or take any of the medicines above. Don't give it to babies or young children. They're at higher risk from food germs, and sea moss can carry metals. Never use it as a juice-style crash diet, especially with diabetes.",
   "sources": [
    {
     "pmid": "32803579",
@@ -1275,6 +1111,42 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "23529350",
+    "doi": "10.4158/EP12298.OR",
+    "title": "Over-the-counter-drug-induced thyroid disorders.",
+    "first_author": "Hoang TD",
+    "year": 2013,
+    "journal": "Endocrine Practice",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Case 1 involved acute exacerbation of thyrotoxicosis induced by taking OTC Tri-iodine™ in a 35-year-old woman while still on methimazole therapy.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40834371",
+    "doi": null,
+    "title": "Hyperthyroidism: Diagnosis and Treatment.",
+    "first_author": "Mounsey A",
+    "year": 2025,
+    "journal": "American Family Physician",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The most common symptoms of hyperthyroidism are weakness, palpitations, weight loss, and heat intolerance, and the most common signs are a palpable goiter, tachycardia, muscle weakness, and tremor.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39809248",
+    "doi": "10.1159/000543385",
+    "title": "EMCREG-International Multidisciplinary Consensus Panel on Management of Hyperkalemia in Chronic Kidney Disease and Heart Failure.",
+    "first_author": "Kreitzer N",
+    "year": 2025,
+    "journal": "Cardiorenal Medicine",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Its prevalence and severity increase in patients with chronic kidney disease (CKD), diabetes mellitus, and heart failure (HF), particularly when compounded by medications like angiotensin converting inhibitors, angiotensin receptor blockers, and potassium sparing diuretics.",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "41730053",
     "doi": null,
     "title": "Sea Moss",
@@ -1290,8 +1162,146 @@
  },
  "myths": [
   {
+   "claim": "\"It gives you glowing skin.\"",
+   "reality": "We found no trial of eating sea moss for your skin, or of wearing the gel as a mask. The closest is a 2026 trial of a serum made with a related seaweed. Hands were moister an hour later, but the comparison was another moisturizer, and that worked too. So it doesn't show the seaweed did it, and it says nothing about the gel.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.3390/cosmetics13030123",
+     "title": "Skin Hydration Potential of a Fluid Gel-Based Formulation of Kappaphycus alvarezii (Rhodophyta, Gigartinales)",
+     "first_author": "Torres L",
+     "year": 2026,
+     "journal": "Cosmetics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In vivo results demonstrated a moisturizing effect for both formulations, with a significant increase in palmar hydration 60 min after application of the K. alvarezii serum.",
+     "funding_or_coi": "Public research funders in Brazil (FAPESP and CAPES)."
+    },
+    {
+     "pmid": "41730053",
+     "doi": null,
+     "title": "Sea Moss",
+     "first_author": "LactMed",
+     "year": 2026,
+     "journal": "Drugs and Lactation Database (LactMed), US National Library of Medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Sea moss or Irish moss ( Chondrus crispus ) is a type of red seaweed that is used as food and medicine, although no medicinal value has been proven.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "\"It boosts immunity, clears mucus and fights viruses.\"",
+   "reality": "We found no trial of eating sea moss for colds, flu or mucus. The studies sellers point to used a nose spray with one purified seaweed ingredient. In 153 children with colds, even the spray didn't ease symptoms better than salt water, though they carried less virus.",
+   "sources": [
+    {
+     "pmid": "22950667",
+     "doi": "10.1186/1472-6882-12-147",
+     "title": "Lessons learned from a double-blind randomised placebo-controlled study with a iota-carrageenan nasal spray as medical device in children with acute symptoms of common cold.",
+     "first_author": "Fazekas T",
+     "year": 2012,
+     "journal": "BMC Complementary and Alternative Medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In this study iota-carrageenan did not alleviate symptoms in children with acute symptoms of common cold, but significantly reduced viral load in nasal secretions",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "\"It's great for your gut.\"",
+   "reality": "That comes from lab dishes. Sea moss fed some helpful gut bacteria there, about as well as a common prebiotic fiber. No finished human trial has checked, as far as we can find. One in 142 people, paid for by a sea moss brand, is due to finish in 2027.",
+   "sources": [
+    {
+     "pmid": "39987804",
+     "doi": "10.1016/j.foodchem.2025.143437",
+     "title": "Modulatory effects of red seaweeds (Palmaria palmata, Porphyra umbilicalis and Chondrus crispus) on the human gut microbiota via an in vitro model",
+     "first_author": "López-Santamarina A",
+     "year": 2025,
+     "journal": "Food Chemistry",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Metabolic pathways did only found little significant differences with respect to inulin fermentation.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "\"It supports your thyroid.\"",
+   "reality": "We found no trial showing sea moss makes a thyroid work better. It has iodine, which your thyroid needs in small amounts, but you rarely know how much you're getting. In two people who'd had thyroid trouble before, sea moss set off an overactive thyroid or made one worse.",
+   "sources": [
+    {
+     "pmid": "30891786",
+     "doi": "10.1111/nyas.14041",
+     "title": "Excess iodine intake: sources, assessment, and effects on thyroid function.",
+     "first_author": "Farebrother J",
+     "year": 2019,
+     "journal": "Annals of the New York Academy of Sciences",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "in some people, excess iodine intakes may precipitate hyperthyroidism, hypothyroidism, goiter, and/or thyroid autoimmunity",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1210/jendso/bvab048.1849",
+     "title": "“Fueling the Fire” - Irish Sea-Moss Resulting in Jod-Basedow Phenomenon in a Patient With Grave’s Disease",
+     "first_author": "Khalifa M",
+     "year": 2021,
+     "journal": "Journal of the Endocrine Society (conference report)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "In our case, the patient unknowingly worsened her underlying Grave’s disease due to the Jod-Basedow effect.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1155/crie/4422523",
+     "title": "Thyroid Storm at Sea: A Case Report of Algae‐Induced Thyrotoxicosis",
+     "first_author": "Knaub A",
+     "year": 2026,
+     "journal": "Case Reports in Endocrinology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "this case demonstrates that even brief exposure can trigger life‐threatening thyroid storm",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "\"It fixes low iron.\"",
+   "reality": "Not shown. In small studies in Indonesia, pregnant women who ate a related seaweed along with iron pills saw their blood count rise more than women on iron pills alone. But the women weren't assigned at random, so other things could explain it. If your iron is low, talk to your doctor. And if you're pregnant, skip sea moss unless your doctor agrees.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.55606/ijhs.v6i2.7670",
+     "title": "The Effect of Seaweed Pudding as a Complementary Therapy on Increasing Hemoglobin (HB) Levels in Anemic Pregnant Women",
+     "first_author": "Hanifa D",
+     "year": 2026,
+     "journal": "International Journal Of Health Science",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A sample of 36 anaemic pregnant women was split into an intervention cohort (n=18) that was administered seaweed pudding along with iron supplements, and a control cohort (n=18) that got solely iron supplements for a duration of 14 days.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.3889/oamjms.2021.7426",
+     "title": "The Effect of Red Seaweed (Kappaphycus alvarezii) Biscuits on Hemoglobin Levels and Body Weight among the First Trimester Pregnant Women",
+     "first_author": "Salma S",
+     "year": 2021,
+     "journal": "Open Access Macedonian Journal of Medical Sciences",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The study used a quasi-experiment pretest-posttest study design.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
    "claim": "\"It has 92 of the 102 minerals your body needs.\"",
-   "reality": "Your body doesn't need anywhere near that many. Sea moss does hold useful minerals like iodine and iron. It can also hold arsenic, lead, cadmium and mercury, which nobody needs. A long mineral list isn't a selling point.",
+   "reality": "A long mineral list isn't proof of a benefit. Sea moss does hold useful minerals like calcium, iron and iodine. It can also hold arsenic, lead, cadmium and mercury, which are toxic.",
    "sources": [
     {
      "pmid": "41730053",
@@ -1320,56 +1330,8 @@
    ]
   },
   {
-   "claim": "\"It's good for your thyroid.\"",
-   "reality": "Only if you're short on iodine, and even then you'd want a known dose. In people with a thyroid problem, it has done the opposite: two case reports describe an overactive thyroid that sea moss set off or made worse.",
-   "sources": [
-    {
-     "pmid": null,
-     "doi": "10.1210/jendso/bvab048.1849",
-     "title": "“Fueling the Fire” - Irish Sea-Moss Resulting in Jod-Basedow Phenomenon in a Patient With Grave’s Disease",
-     "first_author": "Khalifa M",
-     "year": 2021,
-     "journal": "Journal of the Endocrine Society (conference report)",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "In our case, the patient unknowingly worsened her underlying Grave’s disease due to the Jod-Basedow effect.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": null,
-     "doi": "10.1155/crie/4422523",
-     "title": "Thyroid Storm at Sea: A Case Report of Algae‐Induced Thyrotoxicosis",
-     "first_author": "Knaub A",
-     "year": 2026,
-     "journal": "Case Reports in Endocrinology",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "this case demonstrates that even brief exposure can trigger life‐threatening thyroid storm",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
-   "claim": "\"It clears mucus and fights viruses.\"",
-   "reality": "Those virus studies used a nose spray with one purified seaweed ingredient. In 153 children with colds, even the spray didn't ease symptoms better than salt water. We found no trial of eating sea moss for a cold.",
-   "sources": [
-    {
-     "pmid": "22950667",
-     "doi": "10.1186/1472-6882-12-147",
-     "title": "Lessons learned from a double-blind randomised placebo-controlled study with a iota-carrageenan nasal spray as medical device in children with acute symptoms of common cold.",
-     "first_author": "Fazekas T",
-     "year": 2012,
-     "journal": "BMC Complementary and Alternative Medicine",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "The results of the present study showed no significant difference between the iota carrageenan and the placebo group on the mean of TSS between study days 2-7.",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
    "claim": "\"Wildcrafted means it's cleaner.\"",
-   "reality": "Wild just means it grew in the open sea and soaked up whatever was there. Wild-picked Gracilaria has even caused deadly poisonings in Asia. A batch lab report tells you something. The word \"wildcrafted\" doesn't.",
+   "reality": "The metals in sea moss come from the water it grew in, and \"wildcrafted\" doesn't tell you what was in that water. Wild-picked Gracilaria has even caused deadly poisonings in Asia. A batch lab report tells you more than the word does.",
    "sources": [
     {
      "pmid": "41730053",
@@ -1399,7 +1361,7 @@
   },
   {
    "claim": "\"A sea moss cleanse melts fat.\"",
-   "reality": "Living on juice and gel cuts calories, so the scale drops. It also put two people in the hospital, one after 6 days and one after 2 weeks. We found no trial showing sea moss burns fat.",
+   "reality": "We found no trial showing sea moss burns fat. Living on fruit, juice and sea moss put two people in the hospital, one after 6 days and one after 2 weeks.",
    "sources": [
     {
      "pmid": null,
@@ -1428,38 +1390,21 @@
    ]
   }
  ],
- "proposed_claims": [
-  {
-   "name": "Skin Hydration",
-   "why": "Propose dropping: no human trial of eating or applying sea moss found. The myth and one-liner cover it."
-  },
-  {
-   "name": "Respiratory Infections",
-   "why": "Propose dropping: no human trial of eating sea moss found; the nose spray point is already in Myths."
-  },
-  {
-   "name": "Thyroid Function",
-   "why": "Propose dropping or folding into Thyroid Problems: no trial measured thyroid hormones on sea moss."
-  },
-  {
-   "name": "Gut Bacteria",
-   "why": "Propose dropping for now: lab work only. Revisit when NCT07985679 (142 people, brand-funded) reports in 2027."
-  }
- ],
+ "proposed_claims": [],
  "unsure": [
   "SAFETY: no peer-reviewed survey of iodine per serving in US-sold sea moss gels was found. Published values for the seaweed run from about 4 to over 4,000 mg/kg depending on species and lab.",
   "SAFETY: the Cornell summary (42710593) does not mention lead or cadmium and gives no concentrations. The full paper could not be opened, so whether they were tested is unknown.",
   "SAFETY: blood thinner interaction rests on a lab extract only (28147712); no human report found either way.",
   "SAFETY: whether either liver case was caused by sea moss is unproven (alcohol in both, chaparral in one, acetaminophen and a statin in the other).",
   "SAFETY: how long homemade gel stays safe in the fridge has no study we found, so no day count is given.",
-  "Every source here was read as an abstract or summary. The trial (10.29011/2574-7754.102637), Cornell paper, Knaub 2026 and the Indonesian studies sit on sites this session could not reach.",
-  "The fitness trial: the starting VO2 max near 34 (33.68 to 35.22), group sizes 20/20/17 and the Aqia/Biotec affiliation came from web search extracts of the paper, not the abstract. A seller's page, seen second hand, says the paper's own between-group comparisons were not clear. Check the full text; if true, change direction to neutral on Endurance and Fatigue.",
+  "SAFETY: the NIH iodine sheet refused to open. Search extracts say high-dose iodine can add to methimazole; the case we could read (23529350) went the other way, with an overactive thyroid getting worse. The page gives only the case and says ask first.",
+  "Almost every source here was read as an abstract or summary. The fitness trial (10.29011/2574-7754.102637), the Cornell paper, Knaub 2026 and the Indonesian studies sit on sites this session could not reach.",
+  "The fitness trial: a seller's page, seen second hand, says the paper's own between-group comparisons were not clear. If the full text shows that, Endurance and Fatigue become direction neutral. The D stands either way.",
   "Andersen 2019 prints Chondrus iodine as 47 mg/g, which must be mcg/g by its own arithmetic (45 g gave 2.1 mg). We used the 2.1 mg. The summary does not say whether the 45 g was fresh or dried.",
   "The 0.1 g a day figure for Gracilaria verrucosa is a rough estimate in the Dutch report, built on a small study that picked that seaweed for its high iodine. Shop Gracilaria may hold much less.",
   "The third thyroid case (Uwaifo 2024, 10.1016/j.eprac.2024.03.034) is known by title only, so it is not listed as a source. The Knaub case also appeared as a 2024 abstract and is counted once.",
-  "The recall facts come from the FDA page for Diva Fam / True Sea Moss (January 2026), which has no DOI. The NIH iodine fact sheet could not be opened directly; the 1,100 mcg limit is cited from two papers that state it.",
-  "Not counted as trials: seaweed snacks for low iron in pregnancy (Salma 2021, Septiasari 2024, Arianti 2021), a seaweed and centella pudding in diabetes (Muhlishoh 2024) and a blood pressure study with no comparison group (Kustanti 2019). None was randomized, or the product was a mix.",
-  "Losartan is named in the case report. Lisinopril and spironolactone, chaparral's liver risk and the botulism warning signs are general medical knowledge without a source on this page. A reviewer should confirm them."
+  "No Iron Levels row. About a dozen Indonesian studies of Eucheuma and blood count were checked by summary; most had no comparison group, and none with one says it was randomized (Hanifa 2026, Salma 2021, Noflidaputri 2018, Uluwiyatun 2014, Mutiara 2021). The one randomized seaweed and iron trial found used Sargassum, a brown seaweed. Uluwiyatun 2014 also measured iron stores and found no effect.",
+  "Also not counted: a seaweed and centella pudding in diabetes (Muhlishoh 2024) and a blood pressure study with no comparison group (Kustanti 2019)."
  ],
  "search_log": [
   {
@@ -1485,22 +1430,37 @@
   {
    "tool": "OpenAlex",
    "query": "sea moss, Irish moss, Chondrus, Gracilaria, Eucheuma, Kappaphycus with trial and outcome terms, in English and Indonesian",
-   "results": "Simas 2026, Palmieri 2018, Salma 2021, Nurparida 2006, Nafisah 2014, Bentouimou 1997, conference case reports"
+   "results": "Simas 2026, Palmieri 2018, Salma 2021, Nurparida 2006, Nafisah 2014, Bentouimou 1997, Torres 2026 (serum on skin), conference case reports"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "seaweed, Eucheuma, Kappaphycus, Gracilaria, Chondrus, rumput laut with hemoglobin, anemia, ferritin and randomized, acak, true experimental",
+   "results": "34 hits, 25 read; no randomized iron trial of a sea moss species"
   },
   {
    "tool": "ClinicalTrials.gov",
    "query": "sea moss; Chondrus crispus; seaweed gel",
-   "results": "NCT07985679 (not yet recruiting), NCT07127393 (completed, no result found), NCT07766408 (multi-ingredient)"
+   "results": "NCT07985679 (not yet recruiting), NCT07127393 (30 men, completed March 2026, no results posted), NCT07766408 (multi-ingredient)"
   },
   {
    "tool": "FDA website",
-   "query": "True Sea Moss gel recall",
-   "results": "Company announcement January 9, 2026; no illnesses reported"
+   "query": "True Sea Moss gel recall; cadmium in food; safe food storage; people at higher risk of foodborne illness",
+   "results": "fda.gov pages opened: Diva Fam recall (January 9, 2026, no illnesses, now marked completed); cadmium-food-and-foodwares; are-you-storing-food-safely (40°F, food can make you sick without looking or smelling spoiled); national-food-safety-education-month-2023-people-higher-risk"
+  },
+  {
+   "tool": "CDC website",
+   "query": "botulism signs, botulism prevention, hepatitis signs",
+   "results": "cdc.gov pages opened: botulism/signs-symptoms, botulism/prevention (low-acid foods, refrigerate after opening), hepatitis-b/signs-symptoms (yellow skin or eyes, dark urine, nausea)"
+  },
+  {
+   "tool": "DailyMed",
+   "query": "losartan, lisinopril, spironolactone labels",
+   "results": "All three opened; each warns of high potassium. Lisinopril: \"Hyperkalemia can cause serious, sometimes fatal, arrhythmias.\""
   },
   {
    "tool": "OpenAlex resolve_references",
    "query": "All DOIs and PMIDs cited",
-   "results": "All matched, none flagged as retracted. Scite check pending"
+   "results": "All matched, none flagged as retracted"
   }
  ]
 }

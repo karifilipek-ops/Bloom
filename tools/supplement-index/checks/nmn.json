@@ -1,0 +1,618 @@
+{
+ "slug": "nmn",
+ "checked": "2026-12-31",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "42514320",
+   "doi": "10.3390/nu18142251",
+   "how": "full_text",
+   "for": "Blood Glucose, LDL, Triglycerides, Body Weight, Insulin Sensitivity, Blood Pressure, side effects",
+   "confirms": true,
+   "note": "Pooled numbers and 25% vs 25% match."
+  },
+  {
+   "pmid": "41901064",
+   "doi": "10.3390/nu18060890",
+   "how": "full_text",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "Top number unclear, bottom number about 2 lower."
+  },
+  {
+   "pmid": "40275690",
+   "doi": "10.1002/jcsm.13799",
+   "how": "full_text",
+   "for": "Physical Function, Muscle Strength, Muscle Mass",
+   "confirms": true,
+   "note": "Pooled numbers match."
+  },
+  {
+   "pmid": "42774067",
+   "doi": "10.3389/fnut.2026.1890335",
+   "how": "full_text",
+   "for": "Endurance, Sleep Quality, Fatigue, Quality of Life",
+   "confirms": true,
+   "note": "Endurance pool includes walking tests."
+  },
+  {
+   "pmid": "36482258",
+   "doi": "10.1007/s11357-022-00705-1",
+   "how": "full_text",
+   "for": "NAD Levels, Physical Function, Quality of Life, Insulin Sensitivity",
+   "confirms": false,
+   "note": "Those hold. Its LDL and triglyceride results were left off the page."
+  },
+  {
+   "pmid": "41540253",
+   "doi": "10.1038/s42255-025-01421-8",
+   "how": "full_text",
+   "for": "NAD Levels, NMN against NR",
+   "confirms": true,
+   "note": "NMN +43.1 and NR +49.4 micromolar over placebo, about double."
+  },
+  {
+   "pmid": "33888596",
+   "doi": "10.1126/science.abe9985",
+   "how": "full_text",
+   "for": "Insulin Sensitivity, NAD inside muscle",
+   "confirms": true,
+   "note": "NAD+ rose in blood cells, not muscle."
+  },
+  {
+   "pmid": "35479740",
+   "doi": "10.3389/fnut.2022.868640",
+   "how": "full_text",
+   "for": "NAD Levels after stopping",
+   "confirms": true,
+   "note": "Back to basal levels at week 16."
+  },
+  {
+   "pmid": "34238308",
+   "doi": "10.1186/s12970-021-00442-4",
+   "how": "full_text",
+   "for": "Endurance, Muscle Strength",
+   "confirms": true,
+   "note": "Threshold better, peak power and VO2max not."
+  },
+  {
+   "pmid": "41651893",
+   "doi": "10.1038/s41598-025-34191-0",
+   "how": "full_text",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "939.6 vs 957.3 seconds. The p value is for all four study arms."
+  },
+  {
+   "pmid": "35215405",
+   "doi": "10.3390/nu14040755",
+   "how": "full_text",
+   "for": "Sleep Quality, Fatigue",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "35821806",
+   "doi": "10.3389/fragi.2022.851698",
+   "how": "full_text",
+   "for": "Quality of Life, Physical Function",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "35927255",
+   "doi": "10.1038/s41514-022-00084-z",
+   "how": "full_text",
+   "for": "Muscle Strength, Cognition",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "36797393",
+   "doi": "10.1038/s41598-023-29787-3",
+   "how": "full_text",
+   "for": "Artery Stiffness",
+   "confirms": true,
+   "note": "p = 0.097."
+  },
+  {
+   "pmid": "42125559",
+   "doi": "10.2903/j.efsa.2026.10007",
+   "how": "full_text",
+   "for": "Dose limit, US legal status",
+   "confirms": true,
+   "note": "Reports the FDA's 2022 and 2025 positions."
+  },
+  {
+   "pmid": "38374343",
+   "doi": "10.1038/s41591-023-02793-8",
+   "how": "full_text",
+   "for": "2PY and 4PY",
+   "confirms": true,
+   "note": "4PY held after adjusting for kidney function in both groups; 2PY only in the European one."
+  },
+  {
+   "pmid": "42304075",
+   "doi": "10.1038/s41598-026-57552-9",
+   "how": "full_text",
+   "for": "Sublingual",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "38789831",
+   "doi": "10.1007/s11357-024-01204-1",
+   "how": "abstract",
+   "for": "Sleep Quality, Physical Function",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "36740954",
+   "doi": "10.1210/clinem/dgad027",
+   "how": "abstract",
+   "for": "LDL, Body Weight, Endurance",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "42787547",
+   "doi": "10.3389/fragi.2026.1887175",
+   "how": "abstract",
+   "for": "Drips",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "42135539",
+   "doi": "10.1038/s42255-026-01537-5",
+   "how": "abstract",
+   "for": "NAD+ and age myth",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": null,
+   "doi": "10.1038/s41514-026-00482-7",
+   "how": "abstract",
+   "for": "Physical Function, NAD Levels, safety",
+   "confirms": true,
+   "note": "Read through OpenAlex; the journal's site is blocked."
+  },
+  {
+   "pmid": "40009360",
+   "doi": "10.1001/jamadermatol.2025.0001",
+   "how": "abstract",
+   "for": "Heart Disease (new row)",
+   "confirms": true,
+   "note": "Not on the page. No extra major heart events with nicotinamide, 13,108 patients."
+  },
+  {
+   "pmid": "41177359",
+   "doi": "10.1016/j.jaad.2025.10.115",
+   "how": "abstract",
+   "for": "Heart Disease (new row)",
+   "confirms": true,
+   "note": "Not on the page. 3,231 matched pairs: fewer of some heart events with niacinamide."
+  },
+  {
+   "pmid": "40362700",
+   "doi": "10.3390/ijms26094463",
+   "how": "abstract",
+   "for": "2PY and 4PY, kidney disease",
+   "confirms": true,
+   "note": "Several-fold higher levels in advanced kidney disease, which supports the kidney advice."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "myths/4/reality",
+   "now": "Not now. The FDA said in 2022 that it couldn't be sold as a supplement, because it was being studied as a drug. In September 2025 the agency reversed that. Niagen, which sells the rival NR, is suing to undo the change, and in November 2026 a judge let the case go ahead. So NMN is allowed as of December 2026, but that could change. Allowed doesn't mean the FDA has approved it or checked what's in the bottle.",
+   "should_be": "Not any more, as far as we can tell. In 2022 the FDA treated NMN as shut out of the supplement rules, because it had already been studied as a drug. In 2025 the agency changed its mind and said NMN can count as a supplement. Rules like this can change again. And allowed doesn't mean the FDA has approved it or checked what's in the bottle.",
+   "why": "The page states a lawsuit and a court ruling nobody here has opened, with no source at all. This wording says only what an opened source says.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "42125559",
+     "doi": "10.2903/j.efsa.2026.10007",
+     "quote": "the agency considered it excluded from the dietary supplement definition on the basis that β‐NMN had been previously investigated as a drug product"
+    },
+    {
+     "pmid": "42125559",
+     "doi": "10.2903/j.efsa.2026.10007",
+     "quote": "In 2025, the FDA reconsidered its position and concluded that β‐NMN can be considered as a dietary supplement."
+    }
+   ]
+  },
+  {
+   "id": "c1b",
+   "where": "myths/4/sources",
+   "now": [],
+   "should_be": [
+    {
+     "pmid": "42125559",
+     "doi": "10.2903/j.efsa.2026.10007",
+     "title": "Safety of beta-nicotinamide mononucleotide (β-NMN) pursuant the regulation (EU) 2015/2283 and the bioavailability of nicotinamide from this source in the context of Directive 2002/46/EC.",
+     "first_author": "EFSA NDA Panel",
+     "year": 2026,
+     "journal": "EFSA J",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "In 2025, the FDA reconsidered its position and concluded that β‐NMN can be considered as a dietary supplement.",
+     "funding_or_coi": null
+    }
+   ],
+   "why": "Gives the myth a source a visitor can open.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "42125559",
+     "doi": "10.2903/j.efsa.2026.10007",
+     "quote": "In 2025, the FDA reconsidered its position and concluded that β‐NMN can be considered as a dietary supplement."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows (add heart-disease, next to cancer-risk)",
+   "now": null,
+   "should_be": {
+    "id": "heart-disease",
+    "claim": "Heart Disease",
+    "type": "safety",
+    "applies_to": null,
+    "effect": "too_little_research",
+    "direction": "neutral",
+    "studies": 0,
+    "studies_basis": "No human trial of NMN that we found tracked heart attacks or strokes. The worry comes from blood tests in people having their hearts checked.",
+    "counted_trials": [],
+    "participants": null,
+    "consistency": "low",
+    "quality": "serious_concerns",
+    "grade": "Unclear",
+    "grade_override": null,
+    "grade_reason": "NMN raises two niacin leftovers that were linked to heart problems in one 2024 study. A later study of people taking nicotinamide, which also becomes those leftovers, found no extra heart problems. Nobody has checked NMN itself.",
+    "safety_label": "Open question, not tested",
+    "effect_number": "No NMN data. Highest vs lowest quarter of blood levels, major heart events over 3 years, adjusted (Ferrell 2024): 4PY HR 1.89 (95% CI 1.26 to 2.84) in US patients and 1.99 (1.26 to 3.14) in Europeans; 2PY HR 1.64 (1.10 to 2.42) and 2.02 (1.29 to 3.18). Nicotinamide users vs non-users, 13,108 people: no increase (Wheless 2025).",
+    "real_life": "There's no sign that NMN has caused heart problems in people. No trial was long or large enough to rule it out either.",
+    "groups": [
+     {
+      "group": "People having their hearts checked",
+      "finding": "In a 2024 study, those with the most of these leftovers in their blood had more heart attacks, strokes and deaths over 3 years. It didn't test NMN, so it can't show that NMN is to blame."
+     },
+     {
+      "group": "People taking nicotinamide",
+      "finding": "In records of 13,108 patients, those who took this form of vitamin B3 had no more major heart problems than those who didn't."
+     }
+    ],
+    "dose": "No tested dose in people",
+    "duration": "No tested length in people",
+    "plain_english": "Your body turns spare NMN into two leftovers called 2PY and 4PY. In one study of people having their hearts checked, more of them went with more heart trouble. A later study of people taking nicotinamide, a similar vitamin, found no extra risk. So it's a question, not a verdict. If you have heart or kidney disease, ask your doctor before taking NMN.",
+    "sources": [
+     {
+      "pmid": "38374343",
+      "doi": "10.1038/s41591-023-02793-8",
+      "title": "A terminal metabolite of niacin promotes vascular inflammation and contributes to cardiovascular disease risk.",
+      "first_author": "Ferrell M",
+      "year": 2024,
+      "journal": "Nat Med",
+      "type": "observational",
+      "read": "full_text",
+      "finding_quote": "2PY and 4PY are also raised by the NAD-raising molecules nicotinamide riboside and nicotinamide mononucleotide",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 2025 study of 13,108 patients found no extra major heart problems in people who took nicotinamide.",
+    "counter_sources": [
+     {
+      "pmid": "40009360",
+      "doi": "10.1001/jamadermatol.2025.0001",
+      "title": "Risk of Major Adverse Cardiovascular Events Following Nicotinamide Exposure.",
+      "first_author": "Wheless L",
+      "year": 2025,
+      "journal": "JAMA Dermatol",
+      "type": "observational",
+      "read": "abstract",
+      "finding_quote": "there was no increased risk of MACE in patients with nicotinamide exposure",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "NMN raises 2PY and 4PY, which were tied to heart events in two patient groups. People taking nicotinamide had no extra events. Never measured for NMN, results conflict: Unclear, not Caution.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "38374343",
+     "doi": "10.1038/s41591-023-02793-8",
+     "quote": "2PY and 4PY are also raised by the NAD-raising molecules nicotinamide riboside and nicotinamide mononucleotide"
+    },
+    {
+     "pmid": "40009360",
+     "doi": "10.1001/jamadermatol.2025.0001",
+     "quote": "there was no increased risk of MACE in patients with nicotinamide exposure"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "safety/side_effects",
+   "now": "Short trials look reassuring. Pooling 10 of them, about 25% of people on NMN and 25% on placebo or no NMN reported any problem. Stomach trouble wasn't more common on NMN, and liver tests didn't change. Nobody knows about years of use. Very high doses changed the reproductive organs of rats, at far more than people take. One more open question: in a 2024 study, people with more of two niacin leftovers in their blood had more serious heart problems over 3 years. NMN raises those same leftovers, but nobody has shown NMN itself harms the heart.",
+   "should_be": "Short trials look reassuring. Pooling 10 of them, about 25% of people on NMN and 25% on placebo or no NMN reported any problem. Stomach trouble wasn't more common on NMN, and liver tests didn't change. The authors of a new 24-week trial at 1,250 mg a day say it was well tolerated, but still call for careful safety checks. Nobody knows about years of use. Very high doses changed the reproductive organs of rats, at far more than people take.",
+   "why": "The heart line moves to its own row. Adds the caution from the longest high-dose trial. If c2 is refused, keep the heart line and add the nicotinamide result to it.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.1038/s41514-026-00482-7",
+     "quote": "generally well tolerated, although careful safety monitoring is warranted, and did not induce significant adverse effects"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/ldl-cholesterol/counted_trials (append); studies; participants",
+   "now": {
+    "studies": 7,
+    "participants": 260
+   },
+   "should_be": {
+    "append": {
+     "pmid": "36482258",
+     "who": "Yi 2023",
+     "result": "none"
+    },
+    "studies": 8,
+    "participants": 340
+   },
+   "why": "The largest trial measured LDL and was left out.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "36482258",
+     "doi": "10.1007/s11357-022-00705-1",
+     "quote": "all parameters of the three treated groups were not statistically different (all p > 0.05) except the results of MCHC and LDL at 900 mg NMN"
+    }
+   ]
+  },
+  {
+   "id": "c4b",
+   "where": "rows/ldl-cholesterol/studies_basis",
+   "now": "Counted by hand: placebo-controlled trials we could confirm on LDL. 1 found a drop and 6 found none.",
+   "should_be": "Counted by hand: placebo-controlled trials we could confirm on LDL. 1 found a drop and 7 didn't. In Yi 2023, LDL was higher on 900 mg than on placebo, but that group also started higher.",
+   "why": "Follows the count.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "36482258",
+     "doi": "10.1007/s11357-022-00705-1",
+     "quote": "all parameters of the three treated groups were not statistically different (all p > 0.05) except the results of MCHC and LDL at 900 mg NMN"
+    }
+   ]
+  },
+  {
+   "id": "c4c",
+   "where": "rows/ldl-cholesterol/grade_reason",
+   "now": "6 of 7 trials found no change, and a 2026 review found no effect overall. The exception used the highest dose, 2,000 mg a day.",
+   "should_be": "7 of 8 trials found no drop, and a 2026 review found no effect overall. The exception used the highest dose, 2,000 mg a day.",
+   "why": "Follows the count.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "36482258",
+     "doi": "10.1007/s11357-022-00705-1",
+     "quote": "all parameters of the three treated groups were not statistically different (all p > 0.05) except the results of MCHC and LDL at 900 mg NMN"
+    }
+   ]
+  },
+  {
+   "id": "c4d",
+   "where": "rows/ldl-cholesterol/plain_english",
+   "now": "At normal doses NMN doesn't lower LDL, the \"bad\" cholesterol. One small trial at 2,000 mg a day did see a real drop, but six others saw nothing. It's worth a bigger trial, not a purchase.",
+   "should_be": "At normal doses NMN doesn't lower LDL, the \"bad\" cholesterol. One small trial at 2,000 mg a day did see a real drop, but seven others didn't. It's worth a bigger trial, not a purchase.",
+   "why": "Follows the count.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "36482258",
+     "doi": "10.1007/s11357-022-00705-1",
+     "quote": "all parameters of the three treated groups were not statistically different (all p > 0.05) except the results of MCHC and LDL at 900 mg NMN"
+    }
+   ]
+  },
+  {
+   "id": "c4e",
+   "where": "rows/ldl-cholesterol/groups (append)",
+   "now": null,
+   "should_be": {
+    "group": "The largest trial",
+    "finding": "In 80 adults, LDL after 60 days was 146 mg/dL on 900 mg a day and 119 on placebo. The NMN group started higher too (133 against 114), so this isn't proof that NMN raises LDL."
+   },
+   "why": "A result pointing the wrong way was left off.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "36482258",
+     "doi": "10.1007/s11357-022-00705-1",
+     "quote": "all parameters of the three treated groups were not statistically different (all p > 0.05) except the results of MCHC and LDL at 900 mg NMN"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/triglycerides/counted_trials (append); studies; participants",
+   "now": {
+    "studies": 6,
+    "participants": 230
+   },
+   "should_be": {
+    "append": {
+     "pmid": "36482258",
+     "who": "Yi 2023",
+     "result": "none"
+    },
+    "studies": 7,
+    "participants": 310
+   },
+   "why": "Same trial, no difference at any dose (p = 0.29, 0.19 and 0.57).",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "36482258",
+     "doi": "10.1007/s11357-022-00705-1",
+     "quote": "all parameters of the three treated groups were not statistically different (all p > 0.05) except the results of MCHC and LDL at 900 mg NMN"
+    }
+   ]
+  },
+  {
+   "id": "c5b",
+   "where": "rows/triglycerides/studies_basis",
+   "now": "Counted by hand: placebo-controlled trials we could confirm on triglycerides. All 6 found no difference.",
+   "should_be": "Counted by hand: placebo-controlled trials we could confirm on triglycerides. All 7 found no difference.",
+   "why": "Follows the count.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "36482258",
+     "doi": "10.1007/s11357-022-00705-1",
+     "quote": "all parameters of the three treated groups were not statistically different (all p > 0.05) except the results of MCHC and LDL at 900 mg NMN"
+    }
+   ]
+  },
+  {
+   "id": "c5c",
+   "where": "rows/triglycerides/grade_reason",
+   "now": "All 6 trials we could confirm found no change, and a 2026 review agrees.",
+   "should_be": "All 7 trials we could confirm found no change, and a 2026 review agrees.",
+   "why": "Follows the count.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "36482258",
+     "doi": "10.1007/s11357-022-00705-1",
+     "quote": "all parameters of the three treated groups were not statistically different (all p > 0.05) except the results of MCHC and LDL at 900 mg NMN"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "safety/upper_limit",
+   "now": "There's no official US limit for NMN itself. In 2026, Europe's food safety agency judged up to 300 mg a day safe for adults who aren't pregnant or breastfeeding. Trials have gone up to 2,000 mg a day, but only for about 4 weeks. The longest trials we found ran 24 weeks, at up to 1,250 mg a day.",
+   "should_be": "There's no official US limit for NMN itself. In 2026, Europe's food safety agency judged up to 300 mg a day safe for adults who aren't pregnant or breastfeeding. Placebo-controlled trials we count have gone up to 2,000 mg a day, but only for about 4 weeks. The longest trials we found ran 24 weeks, at up to 1,250 mg a day.",
+   "why": "An open-label trial the page itself mentions gave 3,000 mg a day for 42 days.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "43030118",
+     "doi": "10.3390/nu18213490",
+     "quote": "Participants consumed one 50 mL study drink once daily after breakfast for 42 days."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: niacin breakdown products 2PY and 4PY. Ferrell 2024 (PMID 38374343, has ",
+   "verdict": "matters",
+   "note": "Settled as far as the evidence goes: its own row, Unclear, not Caution (change c2). The correction is a publisher correction with no abstract; its content is unread, but the paper's current PubMed abstract and the full text agree on the numbers. Matters until c2 is decided."
+  },
+  {
+   "line": "SAFETY: cancer. Mouse evidence conflicts (Nakazzi 2026 against, Kane 2024 prepri",
+   "verdict": "accept",
+   "note": "Unclear is right: no human data and conflicting mouse results."
+  },
+  {
+   "line": "SAFETY: the exact NIH upper limit for niacin (35 mg a day, for flushing) was see",
+   "verdict": "accept",
+   "note": "Not on the page, and nothing on the page depends on it."
+  },
+  {
+   "line": "US legal status comes from search summaries of trade and legal press and a hoste",
+   "verdict": "matters",
+   "note": "Partly settled. The 2022 position and the 2025 change are in the European safety opinion (PMID 42125559), which cites FDA-2023-P-0872-2754. FDA's own list on fda.gov only shows it answered a new NMN notice on 2026-01-28, not what it said. Lawsuit and ruling still unopened: use c1."
+  },
+  {
+   "line": "Read as abstracts only: Igarashi 2026 (nature.com blocked), Nishimura 2025 and N",
+   "verdict": "accept",
+   "note": "No D or C here could plausibly move on them, except as noted for Gao 2026. Igarashi 2026 stays blocked; its lipid and body composition changes did not survive correction for multiple testing."
+  },
+  {
+   "line": "Pencina 2023 strength and thigh-muscle results come from Prokopidis 2025, not th",
+   "verdict": "accept",
+   "note": "Confirmed in Prokopidis 2025's full text."
+  },
+  {
+   "line": "Gao 2026 (PMID 43240593): 112 people with type 2 diabetes. If the full paper sho",
+   "verdict": "accept",
+   "note": "Still abstract only. The grade would stay D."
+  },
+  {
+   "line": "Endurance: the Gao 2026 network review finds a benefit at 600 mg and up. It pool",
+   "verdict": "accept",
+   "note": "D follows the rubric: 3 of 4 found nothing, and the pooled gain mixes in walking tests. The row says so."
+  },
+  {
+   "line": "Physical Function: Kim 2022 is marked split. The five-chair-stand test differed ",
+   "verdict": "accept",
+   "note": "Split is fair."
+  },
+  {
+   "line": "Zhao 2022 (Am J Transl Med 6(4):167-176), 58 adults, 12 weeks, reports better sl",
+   "verdict": "accept",
+   "note": "Rightly left out."
+  },
+  {
+   "line": "Qiu 2023 gives the length as 6 weeks in most places and 30 days in its methods.",
+   "verdict": "accept",
+   "note": "Doesn't change the row: no placebo pill, 19 people."
+  },
+  {
+   "line": "Sport rules: a search summary says NMN isn't named on the 2026 banned list and t",
+   "verdict": "accept",
+   "note": "The page says nothing about it."
+  },
+  {
+   "line": "Scite check pending. OpenAlex and PubMed showed no retraction notice on the tria",
+   "verdict": "settled",
+   "note": "Compared with the Retraction Watch database today, no hit; PubMed shows no retraction or concern on a human NMN trial."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://downloads.regulations.gov/FDA-2023-P-0872-2754/attachment_1.pdf",
+   "would_settle": "The FDA's own letter reversing its NMN position (search summary dates it 2025-09-29).",
+   "matters": true
+  },
+  {
+   "url": "https://www.govinfo.gov/app/details/USCOURTS-dcd-1_26-cv-00309/context",
+   "would_settle": "The court case and the November 2026 ruling.",
+   "matters": true
+  },
+  {
+   "url": "https://blog.priceplow.com/wp-content/uploads/niagen-vs-fda-nmn-lawsuit-20261119-ecf-27-opinion-denying-motion-to-dismiss.pdf",
+   "would_settle": "A copy of the same ruling.",
+   "matters": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1386570/000138657026000056/cdcx-20260930.htm",
+   "would_settle": "The suing company's own account of the case.",
+   "matters": false
+  },
+  {
+   "url": "https://www.nutraingredients.com/Article/2026/12/01/niagen-lawsuit-challenges-fdas-reversal-on-nmn-with-broader-dshea-implications/",
+   "would_settle": "Trade press on the ruling.",
+   "matters": false
+  },
+  {
+   "url": "https://www.nature.com/articles/s41514-026-00482-7",
+   "would_settle": "Igarashi 2026: number of people, lipids, body composition and safety details.",
+   "matters": true
+  },
+  {
+   "url": "https://doi.org/10.7600/jpfsm.2024.049",
+   "would_settle": "Nishimura 2025 in full (jstage.jst.go.jp): number of runners.",
+   "matters": false
+  }
+ ],
+ "grades": "all hold (2 of 18 blind grades differed, Endurance and Blood Pressure, both C against D; the rubric supports the D's). One row to add: Heart Disease, Unclear."
+}

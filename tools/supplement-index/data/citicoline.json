@@ -70,7 +70,7 @@
     },
     {
      "group": "Children with ADHD",
-     "finding": "A small trial in children aged 7 to 12 found no difference from placebo."
+     "finding": "A small trial in children aged 7 to 12 found no difference from placebo. Read the Safety section before giving it to a child."
     },
     {
      "group": "With caffeine",
@@ -134,7 +134,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The 12-week trial in 100 older adults found no gain in attention over placebo. Several company trials in healthy adults finished between 2018 and 2025, and we found no published paper from them. One of them has put its raw data online, without a paper. Results that stay unpublished are often less impressive.",
+   "counter_evidence": "The 12-week trial in 100 older adults found no gain in attention over placebo. A 2005 Cochrane review of 14 trials in older people with brain or memory problems found no sign that it helps attention. Several company trials in healthy adults finished between 2018 and 2025, and we found no published paper from them. One of them has put its raw data online, without a paper. Results that stay unpublished are often less impressive.",
    "counter_sources": [
     {
      "pmid": "33978188",
@@ -147,6 +147,18 @@
      "read": "full_text",
      "finding_quote": "No additional statistically significant cognitive effects were detected in Monkey Ladder, Digit Span, Interlocking Polygon Task, and Sustained Attention to Response Task",
      "funding_or_coi": "The first author worked for Kyowa Hakko Bio, which makes Cognizin, the citicoline tested."
+    },
+    {
+     "pmid": "15846601",
+     "doi": "10.1002/14651858.CD000269.pub3",
+     "title": "Cytidinediphosphocholine (CDP-choline) for cognitive and behavioural disturbances associated with chronic cerebral disorders in the elderly.",
+     "first_author": "Fioravanti M",
+     "year": 2005,
+     "journal": "The Cochrane Database of Systematic Reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was no evidence of a beneficial effect of CDP-choline on attention.",
+     "funding_or_coi": null
     },
     {
      "pmid": null,
@@ -222,7 +234,7 @@
     },
     {
      "pmid": "9203170",
-     "who": "24 older people with weak memory, 4 weeks (Alvarez 1997)",
+     "who": "24 older people with weak memory, 4 weeks, everyone knew what they took (Alvarez 1997)",
      "result": "split"
     },
     {
@@ -250,7 +262,7 @@
     },
     {
      "group": "Over 50 with a good memory",
-     "finding": "In a trial of 95 people, only those with weaker memories recalled more. The rest saw no gain."
+     "finding": "In a trial of 95 people, the authors said only those with weaker memories recalled more. European food safety experts read the full report and found no effect in either group."
     },
     {
      "group": "Young adults",
@@ -262,7 +274,7 @@
     },
     {
      "group": "People with brain or blood vessel disease",
-     "finding": "An older review of 14 trials did find better memory, but many of those trials used injections."
+     "finding": "A 2005 Cochrane review of 14 trials found signs of better memory. Those people were older and mostly ill, the trials were short and varied, and some used injections."
     }
    ],
    "dose": "500 to 1,000 mg a day, with 2,000 mg a day in one small follow-up",
@@ -328,9 +340,21 @@
      "read": "abstract",
      "finding_quote": "CDP-choline improved processing speed, working memory, verbal learning, verbal memory, and executive function in low baseline performers, while exerting no effects in medium baseline performers, and diminishing cognition in high baseline performers.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "15846601",
+     "doi": "10.1002/14651858.CD000269.pub3",
+     "title": "Cytidinediphosphocholine (CDP-choline) for cognitive and behavioural disturbances associated with chronic cerebral disorders in the elderly.",
+     "first_author": "Fioravanti M",
+     "year": 2005,
+     "journal": "The Cochrane Database of Systematic Reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was evidence of benefit of CDP-choline on memory function and behaviour.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "European food safety experts reviewed the trials in 2024 for a company that wanted to advertise a memory benefit. They said no: the evidence didn't show that citicoline helps memory in middle-aged or older adults.",
+   "counter_evidence": "European food safety experts reviewed the trials in 2024 for a company that wanted to advertise a memory benefit. They said no: the evidence didn't show that citicoline helps memory in middle-aged or older adults. They counted one trial with a gain, from 2021, and one without. They set aside the small 1997 trial because everyone knew what they were taking, and many were on other medicines that can affect memory.",
    "counter_sources": [
     {
      "pmid": "38966137",
@@ -514,7 +538,7 @@
     },
     {
      "pmid": "30457668",
-     "who": "62 people with alcohol addiction, 12 weeks (Brown 2019)",
+     "who": "62 people with alcohol addiction, 12 weeks, nobody in a current depression (Brown 2019)",
      "result": "none"
     }
    ],
@@ -604,7 +628,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Three of the five trials found no difference in depression scores. A 2026 review of supplements for depression also reported that more people dropped out on citicoline than on placebo.",
+   "counter_evidence": "Three of the five trials found no difference in depression scores. One of those three kept out anyone who was depressed at the time, so there was little to improve. A 2026 review of supplements for depression also reported that more people dropped out on citicoline than on placebo.",
    "counter_sources": [
     {
      "pmid": "25998279",
@@ -616,6 +640,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "No between-group differences in mood symptoms or side effects were observed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30457668",
+     "doi": "10.1111/acer.13928",
+     "title": "A Randomized, Double-Blind, Placebo-Controlled Trial of Citicoline in Patients with Alcohol Use Disorder.",
+     "first_author": "Brown ES",
+     "year": 2019,
+     "journal": "Alcoholism, Clinical and Experimental Research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "or in a current major depressive episode",
      "funding_or_coi": null
     },
     {
@@ -654,7 +690,7 @@
    "groups": [
     {
      "group": "People who already have dementia",
-     "finding": "A 2023 review of 7 studies leaned hopeful but called the studies poor, and only 2 were randomized. In a proper 12-month trial in 30 people with vascular dementia, it did nothing."
+     "finding": "A 2023 review of 7 studies leaned hopeful but called the studies poor, and only 2 were randomized. In a 12-month trial in 30 people with vascular dementia, it did nothing. In a 12-week trial in 30 people with Alzheimer's, there was no gain overall, only in those with a gene called APOE4."
     },
     {
      "group": "After a first stroke",
@@ -662,7 +698,7 @@
     },
     {
      "group": "Against alpha-GPC",
-     "finding": "In 358 people with dementia, alpha-GPC did better on one overall rating, and memory came out the same. Some of the citicoline was injected."
+     "finding": "In three trials of 358 people with dementia, alpha-GPC did better on one overall rating, and memory came out about the same. Both were given as shots into a muscle, and nobody was kept from knowing who got which, so this says little about pills."
     }
    ],
    "dose": "1,000 mg a day in the patient trials",
@@ -694,6 +730,30 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "10669911",
+     "doi": null,
+     "title": "Double-blind placebo-controlled study with citicoline in APOE genotyped Alzheimer's disease patients. Effects on cognitive performance, brain bioelectrical activity and cerebral perfusion.",
+     "first_author": "Alvarez XA",
+     "year": 1999,
+     "journal": "Methods and Findings in Experimental and Clinical Pharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "As compared to placebo, citicoline improved cognitive performance in Alzheimer's disease patients with APOE E4",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38966137",
+     "doi": "10.2903/j.efsa.2024.8861",
+     "title": "'Citicoline' and support of the memory function: Evaluation of a health claim pursuant to Article 13(5) of Regulation (EC) No 1924/2006",
+     "first_author": "EFSA NDA Panel",
+     "year": 2024,
+     "journal": "EFSA Journal",
+     "type": "position stand",
+     "read": "full_text",
+     "finding_quote": "No effect of citicoline on the ADAS total score or the ADAS memory subtests was observed.",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "23406981",
      "doi": "10.1159/000346602",
      "title": "Long-term treatment with citicoline may improve poststroke vascular cognitive impairment.",
@@ -713,12 +773,12 @@
      "year": 2025,
      "journal": "Frontiers in Neurology",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "there was no significant difference between the choline alphoscerate and citicoline treatment groups on memory or word fluency tests",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The best-run small trial, 12 months in people with vascular dementia, found no difference from placebo in thinking or brain shrinkage.",
+   "counter_evidence": "A small trial that ran 12 months in people with vascular dementia, found no difference from placebo in thinking or brain shrinkage.",
    "counter_sources": [
     {
      "pmid": "12865605",
@@ -895,7 +955,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The first trial, in 1997, did find better recovery. A 2002 analysis that combined four oral trials found full recovery in 25% on citicoline against 20% on placebo, in patients with moderate to severe strokes. The much larger trial that followed in 2012 didn't back it up.",
+   "counter_evidence": "The first trial, in 1997, did find better recovery. A 2002 analysis that combined four oral trials found full recovery in 25% on citicoline against 20% on placebo, in patients with moderate to severe strokes. The much larger trial that followed in 2012 didn't back it up. Two later reviews also lean in its favor: one from 2016 led by a citicoline maker's staff, and one from 2025 that mixed in studies that weren't randomized.",
    "counter_sources": [
     {
      "pmid": "12468781",
@@ -920,6 +980,30 @@
      "read": "abstract",
      "finding_quote": "A significant difference between the groups, favoring citicoline treatment, was seen in terms of functional outcome",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "27234918",
+     "doi": "10.1016/j.jstrokecerebrovasdis.2016.04.010",
+     "title": "Citicoline for Acute Ischemic Stroke: A Systematic Review and Formal Meta-analysis of Randomized, Double-Blind, and Placebo-Controlled Trials.",
+     "first_author": "Secades JJ",
+     "year": 2016,
+     "journal": "Journal of Stroke and Cerebrovascular Diseases",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "This systematic review supports some benefits of citicoline in the treatment of acute ischemic stroke.",
+     "funding_or_coi": "The first and last authors worked for Ferrer Group, which makes citicoline."
+    },
+    {
+     "pmid": "40255575",
+     "doi": "10.3389/fphar.2025.1529647",
+     "title": "The efficacy of different doses of citicoline in improving the prognosis of patients with acute ischemic stroke based on network meta-analysis.",
+     "first_author": "Zhao X",
+     "year": 2025,
+     "journal": "Frontiers in Pharmacology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "we included both randomized controlled clinical trials and non-randomized controlled trials",
+     "funding_or_coi": null
     }
    ]
   },
@@ -930,7 +1014,7 @@
    "safety_label": null,
    "id": "eye-pressure",
    "claim": "Eye Pressure",
-   "effect": "none",
+   "effect": "too_little_research",
    "direction": "neutral",
    "studies": 3,
    "studies_basis": "Counted by hand: 3 randomized trials that gave citicoline by mouth and compared eye pressure with another group. One used a placebo, one a vitamin C group and one no extra pill. Eye drops and injections aren't counted.",
@@ -952,7 +1036,7 @@
     }
    ],
    "participants": 162,
-   "consistency": "high",
+   "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_reason": "All three trials found no change in eye pressure. They were small, and everyone had glaucoma and was already being treated for it.",
@@ -961,7 +1045,7 @@
    "groups": [
     {
      "group": "People with glaucoma",
-     "finding": "It's sold in Europe to protect the eye's nerve cells, not to lower pressure. In one trial, vision loss was slower after 18 months. A 2023 review of 10 studies found no clear benefit for sight."
+     "finding": "It's sold in Europe to protect the eye's nerve cells, not to lower pressure. In one trial, vision loss was slower after 18 months. A 2026 review of 15 studies said there isn't enough proof to recommend it routinely."
     },
     {
      "group": "Daily life with glaucoma",
@@ -974,7 +1058,7 @@
    ],
    "dose": "500 to 1,600 mg a day",
    "duration": "3 months to 2 years",
-   "plain_english": "It won't bring your eye pressure down. If you have glaucoma, the drops your eye doctor gives you do that job, so don't stop them. Whether citicoline also helps protect sight is still an open question.",
+   "plain_english": "It hasn't lowered eye pressure in the three small trials we found. If you have glaucoma, the drops your eye doctor gives you do that job, so don't stop them. Whether citicoline also helps protect sight is still an open question.",
    "sources": [
     {
      "pmid": "41517474",
@@ -1035,6 +1119,18 @@
      "read": "full_text",
      "finding_quote": "The primary pre-specified outcome of the analysis reached statistical significance (p = 0.0413), showing greater improvement after citicoline oral solution.",
      "funding_or_coi": "Funded by Omikron Italia, which makes the citicoline solution tested."
+    },
+    {
+     "pmid": "43081280",
+     "doi": "10.3390/medicines13040031",
+     "title": "Citicoline as an Adjunct Therapy in Glaucoma: A Systematic Review of Clinical Outcomes and Safety.",
+     "first_author": "Mendes P",
+     "year": 2026,
+     "journal": "Medicines",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Available data are insufficient to support routine clinical recommendation.",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "none found after searching: citicoline AND (intraocular pressure OR glaucoma) AND (oral OR trial)",
@@ -1176,7 +1272,7 @@
      "year": 2025,
      "journal": "Frontiers in Neurology",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "there was no significant difference between the choline alphoscerate and citicoline treatment groups on memory or word fluency tests",
      "funding_or_coi": null
     }
@@ -1202,10 +1298,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "We found no official maximum in the US. In Europe, supplements are cleared for up to 500 mg a day, and medical foods up to 1,000 mg a day. Trials have used 2,000 mg a day for 12 weeks in patients, but there's very little on healthy people taking any dose for years.",
+  "upper_limit": "We found no official maximum in the US. In Europe, supplements are cleared for up to 500 mg a day for middle-aged and older adults, and medical foods up to 1,000 mg a day. Trials have used 2,000 mg a day for 12 weeks in patients, but there's very little on healthy people taking any dose for years.",
   "side_effects": "Usually mild: headache, gas or burping. In the 12-week trial there were 6 mild complaints that might have come from the pills among 49 people on citicoline, against 2 among 51 on placebo. Headaches stood out in one small study: 4 or 5 of 12 healthy people got one, against 1 on placebo.",
-  "interactions": "If you take levodopa for Parkinson's disease, ask your doctor first. In studies, people taking citicoline managed on less levodopa, so your dose may need watching. We found no trials testing it with other common medicines. Tested athletes: check the current banned list, and pick a batch certified for sport.",
-  "talk_to_clinician_first": "Pregnant or breastfeeding: skip it, because we found no human safety studies. Check with a doctor first if you've had a stroke, have heart disease, have bipolar disorder or take medicine for depression, or want to give it to anyone under 18. If you want more choline while pregnant, ask about it at your prenatal visit.",
+  "interactions": "If you take levodopa for Parkinson's disease, ask your doctor first. In studies, people taking citicoline managed on less levodopa, so your dose may need watching. We found no trial set up to check how it mixes with other common medicines. In one trial, 50 people took it with the antidepressant citalopram for 6 weeks. Tested athletes: check the current banned list, and pick a batch certified for sport.",
+  "talk_to_clinician_first": "Pregnant or breastfeeding: skip it, because we found no human safety studies. Check with a doctor first if you've had a stroke, have heart disease, have bipolar disorder or take medicine for depression, or take a stimulant medicine for ADHD. Don't give it to anyone under 18 without their doctor's OK. In one report, a 7-year-old on ADHD medicine became agitated and suicidal after starting citicoline with another supplement, phosphatidylserine, and again when both were restarted. One case can't show which one was to blame. If you want more choline while pregnant, ask about it at your prenatal visit.",
   "sources": [
    {
     "pmid": null,
@@ -1289,6 +1385,30 @@
     "type": "meta-analysis",
     "read": "abstract",
     "finding_quote": "there may be little or no difference in all-cause mortality comparing citicoline with placebo (17.3% versus 18.5%; RR 0.94, 95% CI 0.83 to 1.07",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28085707",
+    "doi": "10.1097/WNF.0000000000000185",
+    "title": "Citicoline Combination Therapy for Major Depressive Disorder: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+    "first_author": "Roohi-Azizi M",
+    "year": 2017,
+    "journal": "Clinical Neuropharmacology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Remission rate was significantly higher in the citicoline group compared with the placebo group (P = 0.045).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41562580",
+    "doi": "10.5152/pcp.2025.251257",
+    "title": "Recurrent Suicidality Following Rechallenge with Phosphatidylserine and Citicoline in a Pediatric ADHD Patient Treated with Methylphenidate: A Cautionary Case Report.",
+    "first_author": "Subasi Turgut F",
+    "year": 2025,
+    "journal": "Psychiatry and Clinical Psychopharmacology",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "when the family restarted the phosphatidylserine and citicoline combination against medical advice, the patient experienced similar side effects and suicidal thoughts",
     "funding_or_coi": null
    }
   ]
@@ -1396,13 +1516,14 @@
   "SAFETY: no long-term record study of citicoline and stroke or heart disease was found (alpha-GPC has one, Lee 2021). The page says so; keep watching for a Korean cohort.",
   "SAFETY: no human TMAO measurement after citicoline was found. The claim that it makes less TMAO is a hypothesis (Synoradzki 2019).",
   "SAFETY: no human safety data in pregnancy or breastfeeding was found; the page says to skip it.",
-  "SAFETY: Fornaro 2026 reports more dropouts on citicoline than placebo in depression trials; the underlying trials and reasons were not seen (abstract only). Brown 2012 reports the opposite (longer retention).",
-  "Memory could be graded none (D) if EFSA's 2024 re-reading of Spiers 1996 and Alvarez 1997 is taken as final. EFSA says Spiers showed no effect in the full sample or the weak-memory subgroup, and that Alvarez was open-label.",
+  "SAFETY: one case report (Subasi Turgut 2025, 41562580): a 7-year-old on methylphenidate had agitation and suicidal behavior after starting phosphatidylserine 100 mg plus citicoline 250 mg, again on the day both were restarted. The authors can't say which was to blame. The phosphatidylserine page may need the same line.",
+  "SAFETY: Fornaro 2026 reports more dropouts on citicoline than placebo in depression trials; the reviewer opened its full text and found no reason given for citicoline; we read the abstract. Brown 2012 reports the opposite (longer retention).",
+  "Memory stays mixed (C). Spiers 1996 is counted as split on its own abstract; if EFSA's 2024 reading is taken as final it is a none, which leaves 1 benefit, 3 split and 1 none: still mixed. EFSA says Spiers showed no effect in the full sample or the weak-memory subgroup, and that Alvarez was open-label.",
   "Al-Kuraishy 2020 describes its blinding in contradictory ways and has table inconsistencies. Its benefit counts, but no size on the page leans on it. A 2022 preprint from the same author (80 people, 10.22541/au.164865112.22114589/v1) is not peer reviewed and reports before-after gains only: not counted.",
   "Knott 2014 (25315828) looks like the same 24 volunteers as Knott 2015: counted once.",
   "Unpublished finished trials: NCT04967157 (Kirin, 148 adults, attention, 2022), NCT05000190 (PepsiCo and University of Georgia, 104 adults, one dose and 28 days, 2022; raw data 10.7910/dvn/zzujhx), NCT06906848 (Kirin, 90, 2025), NCT02705066 (Kyowa Hakko, 61, 2018, reaction time), NCT07089238 (Kirin, 90, mood, 2026). Any of these could move Cognition, Reaction Time or Mood.",
-  "McGlade 2012 and 2019, Knott 2015, Spiers 1996, Alvarez 1997 and the Clark trials were read as abstracts only (paywalled or blocked).",
-  "Eye Pressure is described as a safety row in claims.json. Here it is a benefit row, because people buy citicoline for glaucoma and the finding is no change.",
+  "McGlade 2012 and 2019, Knott 2015, Spiers 1996, Alvarez 1997 and 1999, Cochrane 2005, Secades 2016, Mendes 2026 and the Clark trials were read as abstracts only (paywalled or blocked).",
+  "Eye Pressure is described as a safety row in claims.json. Here it is a benefit row, because people buy citicoline for glaucoma. All three trials found no change, but RUBRIC.md keeps 'none' for 4 or more trials or one very large one, so the effect is too_little_research, as on other pages with three small null trials.",
   "Stroke is graded on recovery after a stroke, because no prevention study exists. If the claim must mean new strokes only, it is D, too_little_research, 0 trials.",
   "Choline content (about 21% against about 40%) comes from molecular weights and matches the alpha-GPC page.",
   "McGlade 2012 lists four middle authors without an affiliation; whether they worked for the maker was not confirmed."
@@ -1442,6 +1563,11 @@
    "tool": "OpenAlex",
    "query": "citicoline AND (stroke risk OR cardiovascular risk OR incident stroke) AND (cohort OR nationwide OR real-world)",
    "results": "0"
+  },
+  {
+   "tool": "PubMed",
+   "query": "opened to answer the review: 41562580, 40255575, 41426989, 38966137, 30457668 (full text); 27234918, 15846601, 9203170, 10669911, 43081280 (abstract)",
+   "results": "Case report, two later stroke reviews, a newer glaucoma review and an Alzheimer trial added"
   },
   {
    "tool": "OpenAlex",

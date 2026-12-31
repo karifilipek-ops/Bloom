@@ -4,7 +4,7 @@
  "blind_grades": [
   {
    "claim": "NAD Levels",
-   "ours": null,
+   "ours": "A",
    "mine": "A",
    "my_effect": "large, improves; high consistency, some concerns",
    "my_studies": "11 or more",
@@ -12,15 +12,15 @@
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed, low consistency: threshold power up in one runner trial, no gain in peak power, VO2max or lactate-test speed in the others",
    "my_studies": 4,
-   "why_if_different": null
+   "why_if_different": "Change of mind: D holds. 3 of 4 trials found nothing and the fourth moved only a threshold, not top fitness or peak power. The one pooled gain (Gao 2026) mixes in walking tests, which this page counts under Physical Function, and the row says so."
   },
   {
    "claim": "Physical Function",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed, low consistency: one trial with a big walking gain, pooled walking speed flat, longest high-dose trial flat",
    "my_studies": 8,
@@ -28,7 +28,7 @@
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
@@ -36,7 +36,7 @@
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
@@ -44,7 +44,7 @@
   },
   {
    "claim": "Insulin Sensitivity",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none on HOMA-IR pool; one clamp trial positive in prediabetic women",
    "my_studies": 5,
@@ -52,7 +52,7 @@
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 10,
@@ -60,7 +60,7 @@
   },
   {
    "claim": "Sleep Quality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too little research: one trial better, one flat",
    "my_studies": 2,
@@ -68,7 +68,7 @@
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too little research",
    "my_studies": 1,
@@ -76,7 +76,7 @@
   },
   {
    "claim": "Quality of Life",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too little research: one trial better, one not significant",
    "my_studies": 2,
@@ -84,15 +84,15 @@
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed: top number not clear in two pools, bottom number about 2 mmHg lower in both",
    "my_studies": 10,
-   "why_if_different": null
+   "why_if_different": "Change of mind: D holds. The rubric sizes this claim on the top number, which is not clear in either 2026 pool. The clear drop of about 2 in the bottom number is stated in the row."
   },
   {
    "claim": "Artery Stiffness",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too little research",
    "my_studies": 2,
@@ -100,7 +100,7 @@
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 9,
@@ -108,7 +108,7 @@
   },
   {
    "claim": "Triglycerides",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 9,
@@ -116,7 +116,7 @@
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 9,
@@ -124,7 +124,7 @@
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too little research, no gain in the one trial",
    "my_studies": 1,
@@ -132,7 +132,7 @@
   },
   {
    "claim": "All-Cause Mortality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too little research, mice only",
    "my_studies": 0,
@@ -140,12 +140,72 @@
   },
   {
    "claim": "Cancer Risk",
-   "ours": null,
+   "ours": "Unclear",
    "mine": "Unclear",
    "my_effect": "no human trial measured it; animal results conflict",
    "my_studies": 0,
    "why_if_different": null
   }
  ],
- "examine": []
+ "examine": [],
+ "visitor_conclusion": "Skip it: NMN raises a blood number but hasn't been shown to do anything you'd feel, and it looks fine for a few months at modest doses.",
+ "right_conclusion": "The same. A visitor should also know that whether it is good or bad for the heart hasn't been checked.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "myths/4 (NMN is illegal in the US)",
+   "problem": "No source is attached, and the lawsuit and the November 2026 ruling rest only on search summaries. The FDA letter (docket FDA-2023-P-0872-2754), the court opinion and the company filings are on hosts this session can't open. The main point does have an openable source: the European safety opinion this page already cites reports both the FDA's 2022 position and its 2025 change, with the FDA letter as its footnote.",
+   "fix": "Use the careful wording in checks/nmn.json c1, cite the European opinion, and drop the lawsuit and ruling until someone opens the opinion.",
+   "evidence_pmids": [
+    "42125559"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "safety/side_effects (2PY and 4PY)",
+   "problem": "The heart question is the best-supported safety worry on this page, yet it is one line at the end of a paragraph, while Cancer Risk, which rests on mice, has its own row. The line also leaves out the evidence on the other side: 13,108 patients, no extra major heart problems in those who took nicotinamide, which becomes the same leftovers. It is not a Caution: nobody has measured NMN itself and the human evidence conflicts.",
+   "fix": "Add a Heart Disease safety row graded Unclear, 0 trials (full row in checks/nmn.json c2, passes validate.py in a scratch copy), and take the line out of side_effects. Use the same row on nicotinamide-riboside when that page is written.",
+   "evidence_pmids": [
+    "38374343",
+    "40009360",
+    "41177359"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "rows/ldl-cholesterol and rows/triglycerides (studies, counted_trials)",
+   "problem": "The largest NMN trial on the page (Yi 2023, 80 people) reports LDL and triglycerides against placebo in its Table 3 and is missing from both counts. Its LDL result points the wrong way: at day 60 it was 146 mg/dL on 900 mg against 119 on placebo (p = 0.02). That group also started higher (133 against 114), so it is not proof of harm, but a visitor should see it.",
+   "fix": "Count Yi 2023 in both rows (LDL 8 trials, 340 people; triglycerides 7 trials, 310 people) and mention the 900 mg result. Both stay D.",
+   "evidence_pmids": [
+    "36482258"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "safety/side_effects",
+   "problem": "The longest high-dose trial (Igarashi 2026, 1,250 mg a day, 24 weeks) says careful safety monitoring is warranted. The page cites it under safety but doesn't pass that on.",
+   "fix": "Add one sentence (checks/nmn.json c3).",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "severity": "low",
+   "where": "safety/upper_limit",
+   "problem": "It says trials have gone up to 2,000 mg a day, but the page's own Cognition row mentions Abe 2026, which gave 3,000 mg a day, for 42 days.",
+   "fix": "Say the placebo-controlled trials we count went up to 2,000 mg.",
+   "evidence_pmids": [
+    "43030118"
+   ]
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }
