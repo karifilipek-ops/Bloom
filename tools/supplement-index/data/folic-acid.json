@@ -35,7 +35,7 @@
     },
     {
      "group": "4 mg against 0.4 mg",
-     "finding": "In 1,060 Italian women, ten times the dose didn't clearly mean fewer birth defects: 3.5% against 4.4%."
+     "finding": "In a trial of 1,060 Italian women, 431 conceived. Ten times the dose didn't clearly mean fewer birth defects: 3.5% against 4.4%. Other pregnancy problems, counted together, were less common."
     },
     {
      "group": "Cleft lip, heart and other defects",
@@ -50,7 +50,7 @@
      "pmid": "1677062",
      "doi": null,
      "title": "Prevention of neural tube defects: results of the Medical Research Council Vitamin Study. MRC Vitamin Study Research Group",
-     "first_author": "",
+     "first_author": "MRC Vitamin Study Research Group",
      "year": 1991,
      "journal": "Lancet",
      "type": "RCT",
@@ -116,6 +116,18 @@
      "type": "guideline",
      "read": "abstract",
      "finding_quote": "The USPSTF recommends that all persons planning to or who could become pregnant take a daily supplement containing 0.4 to 0.8 mg (400 to 800 μg) of folic acid.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11096742",
+     "doi": "10.1007/s11940-000-0013-2",
+     "title": "Birth Defects and Supplemental Vitamins",
+     "first_author": "Fishman",
+     "year": 2000,
+     "journal": "Curr Treat Options Neurol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "neural tube defects occur between 23 and 28 days of gestation, often before women know they are pregnant.",
      "funding_or_coi": null
     },
     {
@@ -426,7 +438,7 @@
    ],
    "dose": "0.5 to 15 mg a day, and 0.8 mg in the trial that worked",
    "duration": "1 to 7 years",
-   "plain_english": "If you live in the US, don't take folic acid to prevent a stroke: flour there already has it added, and trials in countries like that found no benefit. Where flour isn't fortified it may help, mostly if you have high blood pressure. Treating the blood pressure itself matters far more.",
+   "plain_english": "If you live in the US, don't take folic acid to prevent a stroke: flour there already has it added, and trials in countries like that found no benefit. Where flour isn't fortified it may help, mostly if you have high blood pressure.",
    "sources": [
     {
      "pmid": "25771069",
@@ -530,7 +542,7 @@
     },
     {
      "group": "Kidney failure",
-     "finding": "Two placebo trials, in 315 and 186 people, found no fewer heart problems at 10 mg three times a week or 15 mg a day."
+     "finding": "Two placebo trials found no fewer heart problems: 315 people on 15 mg a day, and 186 people on 10 mg three times a week."
     },
     {
      "group": "After a stent",
@@ -668,7 +680,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "A good 3-year Dutch trial and several Chinese trials found gains. But most short trials and two pooled reviews found nothing clear, and some of the Chinese trials had no dummy pill.",
+   "grade_reason": "A good 3-year Dutch trial and several Chinese trials found gains. But most of the short trials in healthy people and two pooled reviews found nothing clear, and some of the Chinese trials had no dummy pill.",
    "safety_label": null,
    "effect_number": "FACIT, 818 adults, 3 years: memory +0.132 (95% CI 0.032 to 0.233) and speed +0.087 (0.016 to 0.158) in standard units. Small vessel disease, 220 people, 6 months: +1.27 points on a 30-point test (0.52 to 2.03). Pooled memory, 9 trials: SMD 0.12 (-0.17 to 0.40), which includes one retracted trial. Pooled thinking, 9 trials with or without other B vitamins: 0.01 (-0.08 to 0.10).",
    "real_life": "In people whose thinking was already affected by small vessel disease in the brain, 6 months of folic acid was worth about 1 extra point on a 30-point test.",
@@ -965,7 +977,7 @@
    "direction": "improves",
    "studies": 11,
    "studies_basis": "Hand count of trials that compared folic acid or methylfolate with placebo or no folate on depression, nearly all added to a prescription medicine. Five found a benefit and six didn't.",
-   "participants": 1335,
+   "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
@@ -973,7 +985,7 @@
    "grade_reason": "The trials disagree. Small ones look good, but the biggest and best-run one, in 475 people taking antidepressants, found nothing. High-dose methylfolate won one trial after a lower dose lost the one before it.",
    "safety_label": null,
    "effect_number": "Added to an antidepressant, 5 trials: 2.16 points lower on the Hamilton scale (95% CI 0.69 to 3.62). Methylfolate, 4 studies: SMD -0.38 (-0.59 to -0.17). FolATED, 475 people, 5 mg for 12 weeks: no gain on any measure.",
-   "real_life": "Where it helped, the gain was about 2 points on a common depression scale, less than most people would notice. In the largest trial there was none.",
+   "real_life": "Pooled together, five add-on trials gained about 2 points on a common depression scale, less than most people would notice. In the largest trial there was none.",
    "groups": [
     {
      "group": "Folic acid with an antidepressant",
@@ -1224,7 +1236,7 @@
    "direction": "worsens",
    "studies": 6,
    "studies_basis": "Hand count of trials that gave folic acid by itself and tracked cancer or bowel growths that can turn into cancer. One found more, three found no difference and two found fewer. Trials that added B12 are on the Vitamin B Complex page.",
-   "participants": 24268,
+   "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
@@ -1336,7 +1348,7 @@
      "journal": "Gastroenterology",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Aspirin and folic acid for the prevention of recurrent colorectal adenomas",
+     "finding_quote": "Folate supplementation was found to have no effect on adenoma recurrence",
      "funding_or_coi": null
     },
     {
@@ -1522,7 +1534,7 @@
    "direction": "neutral",
    "studies": 6,
    "studies_basis": "Five trials pooled in a 2016 review, plus the large FACT trial from 2018.",
-   "participants": 7646,
+   "participants": 7633,
    "consistency": "high",
    "quality": "good",
    "grade": "D",
@@ -1534,7 +1546,7 @@
    "groups": [
     {
      "group": "High-risk pregnancies",
-     "finding": "4 mg a day from the second trimester made no difference in 2,314 women: 26% came early in both groups."
+     "finding": "4 mg a day from the second trimester made no difference in 2,301 women: 26% came early in both groups."
     },
     {
      "group": "Very low folate diets",
@@ -1623,7 +1635,7 @@
     },
     {
      "group": "Preeclampsia last time",
-     "finding": "In 1,576 Chinese women, 4 mg cut repeat cases compared with 0.4 mg. No blinding was reported, and nobody has repeated it."
+     "finding": "In 1,576 Chinese women, 4 mg cut repeat cases compared with 0.4 mg. Its summary doesn't mention a dummy pill, and we found no second trial like it."
     }
    ],
    "dose": "4 to 5 mg a day against 0 to 1 mg",
@@ -1760,14 +1772,14 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two reviews disagree. An older one found babies about 5 ounces heavier, while a newer one found a smaller gain that could be chance. The biggest single trial they draw on saw no difference.",
+   "grade_reason": "Two reviews disagree. An older one found babies about 5 ounces heavier, while a newer one found a smaller gain that could be chance. A trial of 2,928 women saw no difference.",
    "safety_label": null,
    "effect_number": "Newer review: +86 g (95% CI -55 to 226), 5 trials, 5,332 women. Cochrane 2013: +136 g (48 to 224). Low birth weight: RR 0.79 (0.49 to 1.28).",
    "real_life": "Somewhere between nothing and about 5 ounces heavier.",
    "groups": [
     {
      "group": "Large 1960s trial",
-     "finding": "2,928 women in Scotland or nearby, at 200 mcg or 5 mg a day. No difference in birth weight."
+     "finding": "2,928 women, at 200 mcg or 5 mg a day against a dummy pill. No difference in birth weight."
     },
     {
      "group": "5 mg against 0.5 mg",
@@ -2004,8 +2016,8 @@
      "finding": "Adding 0.4 or 0.8 mg made no difference to blood pressure in 540 people."
     }
    ],
-   "dose": "0.4 to 15 mg a day",
-   "duration": "4 weeks to several years",
+   "dose": "Below 5 mg to 5 mg or more a day",
+   "duration": "Under 6 weeks to several years",
    "plain_english": "Don't take folic acid for your blood pressure. The average change is about 1 point. If your blood pressure is high, see a doctor.",
    "sources": [
     {
@@ -2046,7 +2058,7 @@
    "direction": "improves",
    "studies": 24,
    "studies_basis": "A review of 24 trials of folic acid that measured fasting blood sugar or related markers. Trials that mixed in other vitamins were left out.",
-   "participants": 34614,
+   "participants": 34646,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
@@ -2226,7 +2238,7 @@
    ],
    "dose": "0.4 to 10 mg a day",
    "duration": "4 weeks to 1 year",
-   "plain_english": "It may lower one blood marker of inflammation slightly. Nobody has shown that this makes you healthier or eases pain or swelling, so it isn't a reason to buy it.",
+   "plain_english": "It may lower one blood marker of inflammation slightly. That isn't the same as feeling better or being healthier, so it isn't a reason to buy it.",
    "sources": [
     {
      "pmid": "34371837",
@@ -2532,7 +2544,7 @@
   },
   {
    "form": "High-dose folic acid (4 or 5 mg)",
-   "what_we_know": "For people a doctor has picked out, such as those with an earlier affected pregnancy. In 1,060 women without that special risk, 4 mg prevented no more birth defects than 0.4 mg.",
+   "what_we_know": "For people a doctor has picked out, such as those with an earlier affected pregnancy. In a trial of 1,060 women planning a pregnancy, 4 mg didn't clearly prevent more birth defects than 0.4 mg.",
    "sources": [
     {
      "pmid": "35691683",
@@ -2653,7 +2665,7 @@
  ],
  "safety": {
   "upper_limit": "1,000 mcg (1 mg) a day for adults in the US. Europe has the same limit, pregnancy included, and counts methylfolate too. For children, Europe's limit runs from 200 mcg a day at age 1 to 800 mcg at 15 to 17. Above that, take it only on a doctor's word. Add up your multivitamin, B-complex and fortified foods.",
-  "side_effects": "Most people notice nothing. In a trial of 20,702 people taking 0.8 mg for 4.5 years, side effects were as common without it. Allergic reactions are rare but real, and people allergic to folic acid can react to methotrexate too. Hives, swelling or trouble breathing after a pill is an emergency.",
+  "side_effects": "Most people notice nothing. In a trial of 20,702 people taking 0.8 mg for 4.5 years, side effects were as common without it. Allergic reactions are rare but real, and people allergic to folic acid can react to methotrexate too. A few people have had hives, trouble breathing or shock after a pill, so get emergency help if that happens.",
   "interactions": "Seizure medicine: folic acid can lower phenytoin in your blood, and seizures can break through. Lamotrigine: in 202 people with bipolar depression, folic acid seemed to cancel out its benefit. Don't start or stop folic acid with either without your doctor. Methotrexate: doctors often prescribe folic acid with it to cut side effects, so follow their plan and don't add your own. Capecitabine, a cancer drug: folic acid may make its side effects worse. Two patients had severe diarrhea and hand-foot syndrome, so tell your cancer team. Malaria: folic acid, mostly above 1 mg a day, made treatments like sulfadoxine-pyrimethamine fail more often.",
   "talk_to_clinician_first": "Vegan, over 60 or on metformin? Get your B12 tested before taking more than 1,000 mcg. Folic acid can fix the anemia that gives a B12 shortage away while your nerves keep getting damaged. Planning a pregnancy with epilepsy, diabetes or an earlier affected baby? See your doctor before you try, because your dose may be different. That goes double with epilepsy: high doses are often advised, but a study in three Nordic countries linked them to more childhood cancer in that group. A link isn't proof, so don't stop on your own. Also ask first if you've had bowel polyps or prostate cancer and want 1 mg or more.",
   "sources": [
@@ -2860,18 +2872,18 @@
   },
   {
    "claim": "You can start when the test is positive",
-   "reality": "Better late than never, but the best time has passed. The baby's brain and spine close over in the first trimester, often before you know you're pregnant. That's why the advice is to start at least a month before trying, and to take it if you could become pregnant at all.",
+   "reality": "Better late than never, but the best time has passed. The baby's brain and spine close over about 4 weeks in, often before you know you're pregnant. That's why the advice is to start at least a month before trying, and to take it if you could become pregnant at all.",
    "sources": [
     {
-     "pmid": "30209050",
-     "doi": "10.1136/bmj.k3478",
-     "title": "Effect of high dose folic acid supplementation in pregnancy on pre-eclampsia (FACT): double blind, phase III, randomised controlled, international, multicentre trial",
-     "first_author": "Wen",
-     "year": 2018,
-     "journal": "BMJ",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "Although the neural tube closes in the first trimester",
+     "pmid": "11096742",
+     "doi": "10.1007/s11940-000-0013-2",
+     "title": "Birth Defects and Supplemental Vitamins",
+     "first_author": "Fishman",
+     "year": 2000,
+     "journal": "Curr Treat Options Neurol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "neural tube defects occur between 23 and 28 days of gestation, often before women know they are pregnant.",
      "funding_or_coi": null
     },
     {
@@ -2902,7 +2914,7 @@
   },
   {
    "claim": "More folic acid means more protection",
-   "reality": "Not for most people. In 1,060 women, 4 mg prevented no more birth defects than 0.4 mg. For homocysteine, the effect levels off a little above 1 mg.",
+   "reality": "Not for most people. In a trial of 1,060 women planning a pregnancy, 4 mg didn't clearly prevent more birth defects than 0.4 mg. For homocysteine, the effect levels off a little above 1 mg.",
    "sources": [
     {
      "pmid": "34959975",
@@ -3076,6 +3088,11 @@
    "tool": "Retraction Watch database",
    "query": "asbaghi; folic; folate; PMIDs of counted trials",
    "results": "Retracted: 33749643, 12220694, 15741530, 23937678, 39243316. None is counted"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "all 113 DOIs",
+   "results": "113 exact matches, 0 retracted"
   },
   {
    "tool": "WebFetch",

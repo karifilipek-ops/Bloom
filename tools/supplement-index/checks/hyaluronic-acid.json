@@ -1,0 +1,652 @@
+{
+ "slug": "hyaluronic-acid",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": null,
+   "who": "Retraction Watch list and PubMed notices for hyaluronic acid (17 PubMed records)",
+   "in": "none of ours",
+   "effect_on_us": "None. All are injections, fillers, drug carriers, lab work or knee surgery reviews."
+  },
+  {
+   "pmid": "24985363",
+   "who": "Nelson 2015 (erratum, not a retraction)",
+   "in": "Joint Pain, one of four wins",
+   "effect_on_us": "Content couldn't be opened. C stays without it."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "41422283",
+   "doi": "10.1038/s41598-025-32758-5",
+   "how": "full_text",
+   "for": "Skin Hydration, Skin Aging, dosing, myths",
+   "confirms": true,
+   "note": "+9.1% and +11.5% cheek moisture; people didn't perceive it; 6 authors at Contipro. Table 2 is our source for Nobile, Gao and the older Japanese trials."
+  },
+  {
+   "pmid": "35719159",
+   "doi": "10.3389/fnut.2022.895192",
+   "how": "full_text",
+   "for": "Skin Hydration",
+   "confirms": true,
+   "note": "4 trials, 196 people, SMD 0.40 (0.11 to 0.68)."
+  },
+  {
+   "pmid": "40911749",
+   "doi": "10.36849/jdd.8542",
+   "how": "abstract",
+   "for": "Skin Hydration, Skin Aging",
+   "confirms": true,
+   "note": "7 trials; no effect sizes in the abstract."
+  },
+  {
+   "pmid": "40761858",
+   "doi": "10.3389/fmed.2025.1582946",
+   "how": "full_text",
+   "for": "Skin Aging",
+   "confirms": true,
+   "note": "2 trials, 100 people, elasticity SMD 1.88 (-1.06 to 4.83)."
+  },
+  {
+   "pmid": "34203487",
+   "doi": "10.3390/nu13072220",
+   "how": "full_text",
+   "for": "Skin Hydration, Skin Aging",
+   "confirms": true,
+   "note": "Face moisture better at 12 weeks; wrinkle photos differ by percent change only, but skin-surface volume and variance beat placebo."
+  },
+  {
+   "pmid": "34933842",
+   "doi": "10.1684/ejd.2021.4176",
+   "how": "abstract",
+   "for": "Skin Hydration, Skin Aging",
+   "confirms": true,
+   "note": "Sizes are changes in the active group."
+  },
+  {
+   "pmid": "38009035",
+   "doi": "10.1111/srt.13531",
+   "how": "full_text",
+   "for": "Skin Hydration, Skin Aging",
+   "confirms": true,
+   "note": "No comparison with placebo in the paper itself."
+  },
+  {
+   "pmid": "25834304",
+   "doi": "10.3164/jcbn.14-81",
+   "how": "full_text",
+   "for": "Skin Hydration, Skin Aging, molecular weight",
+   "confirms": true,
+   "note": "300k beat placebo only 2 weeks after stopping. Its 300k arm (20) and placebo (22 by subtraction) fit Yoshida 2009, so counting them once is right."
+  },
+  {
+   "pmid": "28761365",
+   "doi": "10.2147/CCID.S141845",
+   "how": "full_text",
+   "for": "Skin Aging",
+   "confirms": true,
+   "note": "Week 8 only. Reports Kim (52) and Watanabe (28) as better than placebo."
+  },
+  {
+   "pmid": "40498387",
+   "doi": "10.1007/s13555-025-01447-6",
+   "how": "full_text",
+   "for": "Skin Hydration, Skin Aging",
+   "confirms": true,
+   "note": "No moisture gap. Product also holds over 5% collagen; see c8."
+  },
+  {
+   "pmid": "25014997",
+   "doi": "10.1186/1475-2891-13-70",
+   "how": "full_text",
+   "for": "Skin Hydration, dosing",
+   "confirms": false,
+   "note": "Kewpie staff review. Kajimoto's moisture gain is before to after only."
+  },
+  {
+   "pmid": null,
+   "doi": "10.3390/cosmetics12020052",
+   "how": "abstract",
+   "for": "Skin Hydration, Skin Aging",
+   "confirms": true,
+   "note": "The pill-only result isn't in the abstract."
+  },
+  {
+   "pmid": "38931263",
+   "doi": "10.3390/nu16121908",
+   "how": "full_text",
+   "for": "collagen form and myth",
+   "confirms": true,
+   "note": "87 women, 30 mg, 16 weeks, no added gain."
+  },
+  {
+   "pmid": "42016094",
+   "doi": "10.2903/j.efsa.2012.2806",
+   "how": "abstract",
+   "for": "Skin Hydration counter evidence",
+   "confirms": true,
+   "note": "EFSA 2012 rejection."
+  },
+  {
+   "pmid": "32650511",
+   "doi": "10.3390/diseases8030026",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": "6.7 to 4.1 vs 6.4 to 6.0; function not better than placebo."
+  },
+  {
+   "pmid": "18208600",
+   "doi": "10.1186/1475-2891-7-3",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": "Text and table give 6.3; the abstract says 6.6."
+  },
+  {
+   "pmid": "23226979",
+   "doi": "10.1100/2012/167928",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function, side effects",
+   "confirms": true,
+   "note": "60 randomized, 38 analyzed."
+  },
+  {
+   "pmid": "38234616",
+   "doi": "10.3892/etm.2023.12352",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": "31 of 56 analyzed; small pain gap, movement tests the same."
+  },
+  {
+   "pmid": "41479667",
+   "doi": "10.3389/fnut.2025.1691328",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": "The paper does contradict itself."
+  },
+  {
+   "pmid": "24899570",
+   "doi": "10.1007/s00296-014-3047-6",
+   "how": "abstract",
+   "for": "Joint Pain",
+   "confirms": true,
+   "note": "The win over placebo for pain comes from Oe 2016."
+  },
+  {
+   "pmid": "25024048",
+   "doi": "10.1007/s12263-014-0417-3",
+   "how": "abstract",
+   "for": "Joint Pain, Muscle Strength",
+   "confirms": true,
+   "note": "Better than placebo on pain and strength."
+  },
+  {
+   "pmid": "25415767",
+   "doi": "10.1089/jmf.2013.0174",
+   "how": "abstract",
+   "for": "Joint Pain",
+   "confirms": true,
+   "note": "Pain drop significant within the group only."
+  },
+  {
+   "pmid": "26818459",
+   "doi": "10.1186/s12937-016-0128-2",
+   "how": "full_text",
+   "for": "Joint Pain, forms",
+   "confirms": true,
+   "note": "Iwaso and Sato subgroup wins as marked. Kewpie staff."
+  },
+  {
+   "pmid": "39886281",
+   "doi": "10.31138/mjr.240724.oha",
+   "how": "full_text",
+   "for": "Joint Pain, safety",
+   "confirms": true,
+   "note": "Only 2 of its 11 papers test hyaluronic acid alone; the page doesn't lean on its 9 of 11."
+  },
+  {
+   "pmid": null,
+   "doi": "10.3233/s12349-012-0108-9",
+   "how": "abstract",
+   "for": "Muscle Strength, Physical Function",
+   "confirms": true,
+   "note": "Numbers match. Two authors at Bioibérica."
+  },
+  {
+   "pmid": "26302034",
+   "doi": "10.1039/c5fo00321k",
+   "how": "abstract",
+   "for": "Muscle Strength",
+   "confirms": true,
+   "note": "Men only."
+  },
+  {
+   "pmid": "29888778",
+   "doi": "10.1039/c8fo00286j",
+   "how": "abstract",
+   "for": "Muscle Strength",
+   "confirms": true,
+   "note": "148 people; rightly not counted again."
+  },
+  {
+   "pmid": "31662894",
+   "doi": "10.1155/2019/5491626",
+   "how": "full_text",
+   "for": "Dry Eyes",
+   "confirms": true,
+   "note": "42.3 vs 49.0, P = 0.046; no blinding."
+  },
+  {
+   "pmid": "26410544",
+   "doi": "10.1007/s40261-015-0339-x",
+   "how": "abstract",
+   "for": "cancer warning",
+   "confirms": false,
+   "note": "Says less than the page does. See c1, c2."
+  },
+  {
+   "pmid": "24894153",
+   "doi": "10.1111/1750-3841.12500",
+   "how": "abstract",
+   "for": "cancer warning",
+   "confirms": false,
+   "note": "Not on the page. Oral dosing in tumor-bearing mice."
+  },
+  {
+   "pmid": "19636067",
+   "doi": "10.1177/1091581809337738",
+   "how": "abstract",
+   "for": "cancer myth",
+   "confirms": true,
+   "note": "'likely does not play a causal role in cancer metastasis'."
+  },
+  {
+   "pmid": "37182970",
+   "doi": "10.1016/j.carbpol.2023.120880",
+   "how": "abstract",
+   "for": "absorption myth",
+   "confirms": true,
+   "note": "About 0.2%, in mice."
+  },
+  {
+   "pmid": "32681965",
+   "doi": "10.1016/j.ejpb.2020.07.007",
+   "how": "abstract",
+   "for": "molecular weight",
+   "confirms": true,
+   "note": "Rats."
+  },
+  {
+   "pmid": "27681813",
+   "doi": "10.1007/s12306-016-0428-x",
+   "how": "abstract",
+   "for": "knee shot myth",
+   "confirms": true,
+   "note": "60 people, no placebo, first pill had boswellia."
+  },
+  {
+   "pmid": null,
+   "doi": "10.2903/j.efsa.2013.3260",
+   "how": "abstract",
+   "for": "upper limit, allergy, pregnancy",
+   "confirms": true,
+   "note": "80 mg a day in dairy; excludes pregnant women, children and bird protein allergy."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "safety.talk_to_clinician_first",
+   "now": "If you have or have had cancer, talk to your cancer doctor first. Hyaluronic acid can push cells to multiply, and a 2015 paper argued that people with a history of cancer shouldn't take it by mouth. That's a caution from theory, and we found no trial that tested it. Pregnant or breastfeeding: leave it out, because trials didn't include you, and European regulators kept pregnant women and children out of their approval for rooster comb extract. Allergic to chicken or other bird protein: avoid rooster comb products.",
+   "should_be": "If you have or have had cancer, talk to your cancer doctor first. A 2015 opinion paper argued that people with cancer shouldn't take hyaluronic acid by mouth, and that people who've had cancer should be careful with long-term use, because it may signal cells to grow. That's a caution from theory, and we found no trial in people that tested it. Pregnant or breastfeeding: leave it out, because we found no trials in pregnancy or breastfeeding, and European regulators kept pregnant women and children out of their approval for rooster comb extract. Allergic to chicken or other bird protein: avoid rooster comb products.",
+   "why": "The abstract contraindicates it for cancer patients; for a history of cancer, the title only asks for caution with long-term use. Also softens an unsourced statement about who the trials included.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "26410544",
+     "doi": "10.1007/s40261-015-0339-x",
+     "quote": "This interaction may be potentially hazardous in cancer patients for which these oral formulations should be contraindicated."
+    },
+    {
+     "pmid": "26410544",
+     "doi": "10.1007/s40261-015-0339-x",
+     "quote": "Caution should be used in long-term treatment with oral compounds of hyaluronic acid in patients with a history of cancer"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "myths[5].reality",
+   "now": "No study we found shows that. The worry comes from biology: hyaluronic acid can signal cells to grow, so one 2015 paper said people with a history of cancer shouldn't take it by mouth. A 2009 safety review of cosmetics judged that it probably doesn't make cancer spread. We found no trial in people with cancer, so check with your cancer doctor.",
+   "should_be": "No study we found shows that. The worry comes from biology: hyaluronic acid can signal cells to grow. So a 2015 opinion paper said people with cancer shouldn't take it by mouth and urged care with long-term use after cancer. In mice with tumors, 4 weeks of it by mouth made little difference to growth or spread, though a company that makes it helped run that study. We found no trial in people with cancer, so check with your cancer doctor.",
+   "why": "Matches the opinion paper and adds the only direct test by mouth we found.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "26410544",
+     "doi": "10.1007/s40261-015-0339-x",
+     "quote": "This interaction may be potentially hazardous in cancer patients for which these oral formulations should be contraindicated."
+    },
+    {
+     "pmid": "24894153",
+     "doi": "10.1111/1750-3841.12500",
+     "quote": "Analysis using an in vivo imaging system revealed that tumor proliferation and metastasis were not greatly altered by HA administration."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "myths[5].sources and safety.sources",
+   "now": "No entry for Seino 2014",
+   "should_be": "Add to myths[5].sources: Seino S 2014, J Food Sci, PMID 24894153, DOI 10.1111/1750-3841.12500, 'No influence of exogenous hyaluronan on the behavior of human cancer cells or endothelial cell capillary formation.', type other, read abstract, funding_or_coi 'Several authors work at Kewpie, which makes hyaluronic acid'",
+   "why": "Source for c2.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "24894153",
+     "doi": "10.1111/1750-3841.12500",
+     "quote": "Analysis using an in vivo imaging system revealed that tumor proliferation and metastasis were not greatly altered by HA administration."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows.skin-hydration.plain_english",
+   "now": "This is the best reason to take it, and it's still a modest one. In most trials, facial skin held a bit more water after 1 to 3 months. But that's a machine reading, and people in the biggest trial couldn't feel the difference. A plain moisturizer is the simpler first step.",
+   "should_be": "This is the best reason to take it, and it's still a modest one. In about half the trials, facial skin clearly held a bit more water after 1 to 3 months. But that's a machine reading, and people in the biggest trial couldn't feel the difference. A plain moisturizer is the simpler first step.",
+   "why": "The count is 5 of 11.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "41422283",
+     "doi": "10.1038/s41598-025-32758-5",
+     "quote": "A statistically significant increase was observed in both the SH60 and SH120 groups (+ 9.1% and + 11.5%, respectively) compared to placebo"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "copy.summary",
+   "now": "Makes facial skin a little moister in most trials, but people couldn't feel it. Wrinkles and sore knees are hit or miss.",
+   "should_be": "May make facial skin a little moister, though people in the biggest trial didn't notice. Wrinkles and sore knees are hit or miss.",
+   "why": "'Most trials' and 'people couldn't feel it' both go past the evidence. 129 characters.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "41422283",
+     "doi": "10.1038/s41598-025-32758-5",
+     "quote": "Although facial skin hydration significantly increased following oral SH supplementation, participants did not subjectively perceive this improvement"
+    },
+    {
+     "pmid": "34933842",
+     "doi": "10.1684/ejd.2021.4176",
+     "quote": "Instrumental results were further confirmed by self-assessment questionnaire outcomes."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows.skin-hydration.counted_trials, Kajimoto 2001",
+   "now": "split",
+   "should_be": "none",
+   "why": "The moisture gain was before to after within the group; Dolečková 2025's table gives '+ 9.2% (n.s.)'.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "25014997",
+     "doi": "10.1186/1475-2891-13-70",
+     "quote": "Increases in skin moisture and improvements in skin condition in the placebo group were not confirmed compared with prior to its ingestion"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows.skin-hydration.grade_reason",
+   "now": "Five of 11 trials found clearly better skin moisture than the dummy product, five got mixed results, and one found nothing. But companies that make or sell hyaluronic acid ran or supplied most of them, and most were small. That holds a fairly steady result at a C.",
+   "should_be": "Five of 11 trials found clearly better skin moisture than the dummy product, four got mixed results, and two found nothing. But companies that make or sell hyaluronic acid ran or supplied most of them, and most were small. That holds a fairly steady result at a C.",
+   "why": "Follows c6.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "25014997",
+     "doi": "10.1186/1475-2891-13-70",
+     "quote": "Increases in skin moisture and improvements in skin condition in the placebo group were not confirmed compared with prior to its ingestion"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows.skin-hydration.studies_basis",
+   "now": "Hand count: 11 placebo-controlled trials of swallowed hyaluronic acid that measured skin moisture. For four of them we read the result in a review, not in the paper itself. Mixes with collagen, herbs or other actives are left out.",
+   "should_be": "Hand count: 11 placebo-controlled trials of swallowed hyaluronic acid that measured skin moisture. For four of them we read the result in papers written mostly by staff of companies that make it, not in the trial itself. One trial used an extract that's mostly hyaluronic acid with a little collagen. Other mixes with collagen, herbs or other actives are left out.",
+   "why": "Says who wrote the second-hand sources, and makes the exclusion sentence true.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40498387",
+     "doi": "10.1007/s13555-025-01447-6",
+     "quote": "composed of HA (> 60%), sulfated GAGs (> 5%), including DS and CS, and collagen (> 5%)"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows.skin-aging.studies_basis",
+   "now": "Hand count: 13 placebo-controlled trials that measured wrinkles, elasticity or skin texture. For six of them we read the result in a review, not in the paper itself. Mixes with collagen, herbs or other actives are left out.",
+   "should_be": "Hand count: 13 placebo-controlled trials that measured wrinkles, elasticity or skin texture. For six of them we read the result in papers written mostly by staff of companies that make it, not in the trial itself. One trial used an extract that's mostly hyaluronic acid with a little collagen. Other mixes with collagen, herbs or other actives are left out.",
+   "why": "Same as c8.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "28761365",
+     "doi": "10.2147/CCID.S141845",
+     "quote": "Two clinical trials of oral HA have been performed. Kim et al treated 52 Korean female subjects aged over 30 years who had crow’s feet wrinkles"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows.joint-pain.studies_basis",
+   "now": "Hand count: 10 placebo-controlled trials that measured pain. For two of them we read the result in a review or a short summary. Rooster comb extracts that are mostly hyaluronic acid count here. Low-dose chicken comb blends and mixes with collagen or herbs don't.",
+   "should_be": "Hand count: 10 placebo-controlled trials that measured pain. For two of them we read the result in a review or a short summary. Three of the 10, including two of the four that beat the dummy pill, tested rooster comb extracts that are mostly hyaluronic acid. A 2018 paper on 148 people eating rooster comb yogurt also found less pain, but it overlaps a trial counted here, so it isn't counted again. Low-dose chicken comb blends and mixes with collagen or herbs don't.",
+   "why": "Visitors should see how much rests on the extract (Nelson 2015, Sánchez 2014, Kalman 2008).",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "25024048",
+     "doi": "10.1007/s12263-014-0417-3",
+     "quote": "yoghurt supplemented with a recently authorized novel food in Europe containing hyaluronic acid (65 %) from rooster comb"
+    },
+    {
+     "pmid": "29888778",
+     "doi": "10.1039/c8fo00286j",
+     "quote": "RCE reduced synovial effusion by 11.8% and pain perception by 24.6%."
+    },
+    {
+     "pmid": "26818459",
+     "doi": "10.1186/s12937-016-0128-2",
+     "quote": "a meta-analysis of two randomized, controlled, double-blind, placebo-controlled trials involving a total of 148 patients with mild knee pain"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "where": "rows.physical-function.studies_basis",
+   "now": "Hand count: 7 placebo-controlled trials that measured daily function or movement. For one we read the result in a review. Nelson 2015 is left out because its summary doesn't say whether function beat placebo. Rooster comb extracts that are mostly hyaluronic acid count here. Low-dose chicken comb blends and mixes with collagen or herbs don't.",
+   "should_be": "Hand count: 7 placebo-controlled trials that measured daily function or movement. For one we read the result in a review. Nelson 2015 is left out because its summary doesn't say whether function beat placebo. Two of the 7 tested rooster comb extracts that are mostly hyaluronic acid, and neither found a gain. Low-dose chicken comb blends and mixes with collagen or herbs don't.",
+   "why": "Kalman 2008 and Martinez-Puig 2012.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "18208600",
+     "doi": "10.1186/1475-2891-7-3",
+     "quote": "although these between-group differences were not statistically significant"
+    },
+    {
+     "pmid": null,
+     "doi": "10.3233/s12349-012-0108-9",
+     "quote": "No differences were detected in the Lequesne score and SF-36 survey except for the social functioning subscale at 1 month follow-up."
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "where": "rows.muscle-strength.grade_reason",
+   "now": "Two of three trials found stronger knees than on the dummy yogurt, and the third found it in men but not in women. All three tested the same kind of rooster comb extract in people with mild knee pain, so it needs repeating by someone else.",
+   "should_be": "Two of three trials found stronger knees than on the dummy yogurt, and the third found it in men but not in women. All three tested the same kind of rooster comb extract in people with mild knee pain, and staff of the company that makes it were authors on at least two, so it needs repeating by someone else.",
+   "why": "Maker involvement isn't disclosed. Martinez-Puig and Chetrit (Bioibérica in the 2012 paper) are authors of the 2012 and 2015 trials.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.3233/s12349-012-0108-9",
+     "quote": "Daniel Martinez-Puig (Bioibérica, Spain), Carlos Chetrit (Bioibérica, Spain): author affiliations"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "where": "rows.muscle-strength funding_or_coi: Martinez-Puig 2012, Solà 2015, Moriña 2018",
+   "now": "'Tested the branded extract Mobilee'; null; null",
+   "should_be": "Martinez-Puig 2012: 'Two of four authors work at Bioiberica, which makes the extract tested'. Solà 2015 and Moriña 2018: 'Two authors also wrote the 2012 trial as Bioiberica staff'",
+   "why": "Seen in the author lists.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "26302034",
+     "doi": "10.1039/c5fo00321k",
+     "quote": "Author list includes Chetrit C and Martinez-Puig D"
+    },
+    {
+     "pmid": "29888778",
+     "doi": "10.1039/c8fo00286j",
+     "quote": "Author list includes Chetrit C and Martinez-Puig D"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "where": "dosing.typical",
+   "now": "There's no official dose. Most trials used 120 to 200 mg a day. For skin, 60 mg did about as well as 120 mg in the biggest trial, and older trials got the same from 120 mg as from 240 mg, so there's no reason to pay for more. Rooster comb extract was tested at 80 mg a day.",
+   "should_be": "There's no official dose. Most trials used 120 to 200 mg a day. For skin, 60 mg did about as well as 120 mg in the biggest trial, so there's no reason to pay for more. Rooster comb extract was tested at 80 mg a day.",
+   "why": "A maker's review compared two separate small trials; Dolečková 2025 lists +9.2% (n.s.) and -2.2% for them.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "25014997",
+     "doi": "10.1186/1475-2891-13-70",
+     "quote": "240 and 120 mg/day of HA ingestion revealed that these 2 doses had equivalent effects on the skin."
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "where": "rows.physical-function.grade_reason",
+   "now": "Five of seven trials found no gain in daily function over the dummy pill, and the other two were mixed. Even the trials that found less pain didn't show people moving better.",
+   "should_be": "Five of seven trials found no gain in daily function over the dummy pill, and the other two were mixed. Two trials that found less pain didn't show people moving better.",
+   "why": "Nelson 2015 reports both, and we couldn't confirm it.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "24899570",
+     "doi": "10.1007/s00296-014-3047-6",
+     "quote": "There were statistically significant improvements in pain and function."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Nobile 2025 (10.3390/cosmetics12020052) was only readable as an abstract, which ",
+   "verdict": "accept",
+   "note": "The pill-only figure is from Dolečková 2025's table, labeled as the pill arms. Full text blocked. Grade doesn't move."
+  },
+  {
+   "line": "Six older or Asian trials (Kajimoto 2001, Sato 2002, Sato 2007, Kim, Watanabe, a",
+   "verdict": "settled",
+   "note": "Kawada 2014 and Dolečková 2025 opened. Yoshida is the same arm as Kawada 2015. Kajimoto should be none, not split (c6)."
+  },
+  {
+   "line": "Terashita 2011 (107 people) is left out: Kawada 2014 lists it as a mixture conta",
+   "verdict": "settled",
+   "note": "Leave it out: chicken comb digest, single-blind, 37.5 mg of hyaluronic acid."
+  },
+  {
+   "line": "Hsu 2021: wrinkle values did not differ between groups, but percent change did a",
+   "verdict": "settled",
+   "note": "Benefit is right: some skin-surface measures beat placebo outright."
+  },
+  {
+   "line": "Gao 2023 gives no comparison with placebo in the paper. The moisture result used",
+   "verdict": "accept",
+   "note": "Labeled correctly as split."
+  },
+  {
+   "line": "Nelson 2015: the abstract says pain and function improved, and Oe 2016 confirms ",
+   "verdict": "accept",
+   "note": "Erratum blocked. Joint Pain stays mixed with or without this trial."
+  },
+  {
+   "line": "Wang 2025 states both a benefit over placebo and no between-group difference. Co",
+   "verdict": "settled",
+   "note": "Confirmed in the full text; split is fair."
+  },
+  {
+   "line": "Sato and Iwaso 2008 (Hyabest, Japanese) has no abstract, so its design and resul",
+   "verdict": "accept",
+   "note": "Leave out."
+  },
+  {
+   "line": "Jensen 2015: the abstract describes chronic pain conditions; Oe 2016 calls the s",
+   "verdict": "accept",
+   "note": "The result is none either way."
+  },
+  {
+   "line": "SAFETY: we found nothing beyond 12 months of use, and that one trial had 60 peop",
+   "verdict": "settled",
+   "note": "The page says it found nothing past a year."
+  },
+  {
+   "line": "SAFETY: whether hyaluronic acid by mouth matters for people with cancer is untes",
+   "verdict": "matters",
+   "note": "Fix the wording and add the 2014 mouse study (c1 to c3)."
+  },
+  {
+   "line": "SAFETY: FDA GRAS notice GRN 976 (sodium hyaluronate from Bloomage) was withdrawn",
+   "verdict": "accept",
+   "note": "Couldn't be opened, and it isn't on the page. A withdrawn notice isn't a safety finding by itself."
+  },
+  {
+   "line": "SAFETY: EFSA in 2009 said it could not assess sodium hyaluronate as a sodium sou",
+   "verdict": "accept",
+   "note": "Not needed."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.mdpi.com/2079-9284/12/2/52",
+   "would_settle": "Nobile 2025: whether the pill alone beat placebo",
+   "matters": false
+  },
+  {
+   "url": "https://www.scirp.org (Oe 2024, 10.4236/fns.2024.1511071)",
+   "would_settle": "Size of the moisture gain and its funding line",
+   "matters": false
+  },
+  {
+   "url": "https://link.springer.com/article/10.1007/s00296-014-3078-z",
+   "would_settle": "What the Nelson 2015 erratum corrected",
+   "matters": false
+  },
+  {
+   "url": "https://www.hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=GRASNotices&id=976",
+   "would_settle": "Why the FDA notice for Bloomage's sodium hyaluronate was withdrawn",
+   "matters": false
+  }
+ ],
+ "grades": "all hold"
+}

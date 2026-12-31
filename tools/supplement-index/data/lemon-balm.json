@@ -13,8 +13,8 @@
    "applies_to": null,
    "effect": "moderate",
    "direction": "improves",
-   "studies": 13,
-   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone by mouth and compared an anxiety score with a control group (placebo, ordinary tea, usual care or advice). 8 beat the control group, 1 was split by dose and 4 found no difference. One of the eight is known through a published review. Trials that compared lemon balm only with another active treatment, blends and aromatherapy are left out.",
+   "studies": 14,
+   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone by mouth and compared an anxiety score with a control group (placebo, ordinary tea, usual care or advice). 9 beat the control group, 1 was split by dose and 4 found no difference. One of the nine is known through a published review. Trials that compared lemon balm only with another active treatment, blends and aromatherapy are left out.",
    "counted_trials": [
     {
      "pmid": "37927585",
@@ -52,6 +52,11 @@
      "result": "benefit"
     },
     {
+     "pmid": null,
+     "who": "Saidi 2023, 96 people after leg surgery in three groups (lemon balm tea, chamomile tea, black tea), compared against black tea (DOI 10.61186/cmja-130222)",
+     "result": "benefit"
+    },
+    {
      "pmid": "29369810",
      "who": "Heydari 2018, 100 teenage girls with monthly symptoms, 3 cycles",
      "result": "benefit"
@@ -82,19 +87,19 @@
      "result": "none"
     }
    ],
-   "participants": 834,
+   "participants": 930,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Eight of 13 trials favored lemon balm, but most of those were small and run in people who were ill, in pain or facing surgery. The trials in healthy young adults mostly found nothing, and the review of all the trials rates the evidence as low or very low certainty.",
+   "grade_reason": "Nine of 14 trials favored lemon balm, but most of those were small and run in people who were ill, in pain or facing surgery. The trials in healthy young adults mostly found nothing, and a 2026 review rated the evidence it checked as low or very low certainty.",
    "safety_label": null,
    "effect_number": "Pooled anxiety score 0.98 standard deviations below placebo (95% CI 0.33 to 1.63 lower), with very high variation between trials",
    "real_life": "Where it worked, people who were already distressed, unwell or waiting for surgery ended up calmer than the comparison group. In healthy young adults, most tests found no change.",
    "groups": [
     {
-     "group": "People facing surgery",
-     "finding": "Three small trials used 500 mg capsules, two to four a day for one to seven days, and all reported less anxiety than the control group."
+     "group": "People having surgery",
+     "finding": "Three small trials used 500 mg capsules, two to four a day for one to seven days, and all reported less anxiety than the control group. In a fourth, lemon balm tea three times a day after leg surgery beat black tea."
     },
     {
      "group": "Healthy young adults",
@@ -139,6 +144,18 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "the mean change of depression and anxiety scores were statistically significant between the two groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.61186/cmja-130222",
+     "title": "Evaluating the effect of Melissa Officinalis tea and Matricaria Chamomilla tea on anxiety of patients after lower limb orthopedic surgery",
+     "first_author": "Saidi R",
+     "year": 2023,
+     "journal": "Complement Med J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the mean change of anxiety score in Melissa Officinalis and Chamomile group was significantly greater than in the control group (P<0.05)",
      "funding_or_coi": null
     },
     {
@@ -723,7 +740,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "All five trials favored lemon balm, but they are small, were run in very different groups of people, and the review of them rates the certainty as low or very low.",
+   "grade_reason": "All five trials favored lemon balm, but they are small and were run in very different groups of people. A 2026 review rated the evidence it checked as low or very low certainty.",
    "safety_label": null,
    "effect_number": "Pooled depression score 0.47 standard deviations below placebo (95% CI 0.21 to 0.73 lower)",
    "real_life": "In the diabetes trial, the depression score fell about 4 points on lemon balm and hardly moved on placebo. That's a nudge, not a treatment.",
@@ -806,7 +823,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: (Melissa officinalis OR lemon balm) AND (depression OR depressive) AND (randomized OR placebo), in PubMed; four wordings covering depression and major depressive disorder, in OpenAlex.",
+   "counter_evidence": "none found after searching: (Melissa officinalis OR lemon balm) AND (depression OR depressive) AND (randomized OR placebo), in PubMed; (\"lemon balm\" OR \"Melissa officinalis\") AND (depression OR depressive OR \"major depressive disorder\") AND (randomized OR randomised OR placebo), in OpenAlex.",
    "counter_sources": []
   },
   {
@@ -978,11 +995,11 @@
    "effect": "mixed",
    "direction": "neutral",
    "studies": 6,
-   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone by mouth and compared how alert people felt with placebo. 2 found people less alert, at 600 and 900 mg, 1 was split by dose and 3 found no difference. One no-difference result is known through a published review. Trials that compared lemon balm only with another active treatment, blends and aromatherapy are left out.",
+   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone by mouth and compared how alert people felt with placebo. 2 found people less alert, 1 was split by dose and 3 found no difference. One no-difference result is known through a published review. Trials that compared lemon balm only with another active treatment, blends and aromatherapy are left out.",
    "counted_trials": [
     {
      "pmid": "12062586",
-     "who": "Kennedy 2002, 20 young adults, less alert at every time point after 900 mg",
+     "who": "Kennedy 2002, 20 young adults, less alert at every time point after 900 mg, and 6 hours after 300 mg",
      "result": "worse"
     },
     {
@@ -1016,9 +1033,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The trials point different ways. Two small ones found people less alert after 600 or 900 mg, one found them more alert after 300 mg in yogurt, and three found no difference, including the largest.",
+   "grade_reason": "The trials point different ways. Two small ones found people less alert, mainly after 600 or 900 mg, one found them more alert after 300 mg in yogurt, and three found no difference, including the largest.",
    "safety_label": null,
-   "effect_number": "No pooled number. Less alert in 2 trials, at 600 and 900 mg; no difference at 300 mg in the largest trial (106 people)",
+   "effect_number": "No pooled number. Less alert in 2 trials, mainly at 600 and 900 mg; no difference at 300 mg in the largest trial (106 people)",
    "real_life": "At around 300 mg you probably won't notice a change. At 600 mg or more, some people may feel less alert, so try it at home before you drive on it.",
    "groups": [
     {
@@ -1027,12 +1044,12 @@
     },
     {
      "group": "Single doses of about 300 mg",
-     "finding": "The largest trial found no change, and a test in yogurt found people slightly more alert."
+     "finding": "The largest trial found no change, and a test in yogurt found people slightly more alert. One small trial found them less alert, but only 6 hours later."
     }
    ],
    "dose": "300 to 1600 mg as a single dose",
    "duration": "one dose, measured over 1 to 6 hours",
-   "plain_english": "The studies disagree. Two small trials found people less alert after a single 600 or 900 mg dose, but the largest trial, using 300 mg, found no difference, and one small test found people more alert. If you take a bigger dose, see how it affects you before driving.",
+   "plain_english": "The studies disagree. Two small trials found people less alert, mainly after a single 600 or 900 mg dose. The largest trial, using 300 mg, found no difference, and one small test found people more alert. If you take a bigger dose, see how it affects you before driving.",
    "sources": [
     {
      "pmid": "12062586",
@@ -1045,6 +1062,18 @@
      "read": "abstract",
      "finding_quote": "\"alertness\" was significantly reduced at all time points following the highest dose",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "39458539",
+     "doi": "10.3390/nu16203545",
+     "title": "Clinical Efficacy and Tolerability of Lemon Balm (Melissa officinalis L.) in Psychological Well-Being: A Review.",
+     "first_author": "Mathews IM",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "↓ Alertness in E3 at all timepoints and E1 at 6 h",
+     "funding_or_coi": "Two authors work for Givaudan, which sells a lemon balm extract"
     },
     {
      "pmid": "15272110",
@@ -1095,7 +1124,7 @@
      "funding_or_coi": "Two authors work for Givaudan, which sells a lemon balm extract"
     }
    ],
-   "counter_evidence": "The largest single dose trial found no difference in alertness, and a small yogurt test found people more alert on 300 mg. The drops showed up at 600 and 900 mg.",
+   "counter_evidence": "The largest single dose trial found no difference in alertness, and a small yogurt test found people more alert on 300 mg. The drops showed up mainly at 600 and 900 mg.",
    "counter_sources": [
     {
      "pmid": "25360512",
@@ -1119,7 +1148,7 @@
    "effect": "moderate",
    "direction": "improves",
    "studies": 2,
-   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone and compared a premenstrual symptom score with placebo. Both beat placebo. A 2021 review pooled 7 reports on premenstrual symptoms and period pain, but those include a blend, comparisons with other treatments, and reports that seem to describe the same students. A 200 student trial from the same team as our first trial also favored lemon balm, and isn't counted again because the groups probably overlap.",
+   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone and compared a premenstrual symptom score with placebo. Both beat placebo. A 2021 review covers 7 reports on premenstrual symptoms and period pain together, so its count isn't used here. A 200 student trial by the same team as our first trial isn't counted again because it may include some of the same students.",
    "counted_trials": [
     {
      "pmid": "26339667",
@@ -1147,7 +1176,7 @@
      "finding": "Both counted trials were in students, so older women haven't been tested in them."
     }
    ],
-   "dose": "1000 to 1200 mg a day through the cycle",
+   "dose": "1000 to 1200 mg a day, through the whole cycle in one trial and only in the second half of it in the other",
    "duration": "2 to 3 cycles",
    "plain_english": "Lemon balm may ease premenstrual symptoms. Two small trials in Iranian students found lower symptom scores than on placebo, and a 2021 review of this research agrees. The numbers look almost too good, so keep your expectations modest.",
    "sources": [
@@ -1176,7 +1205,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: (Melissa officinalis OR lemon balm) AND (premenstrual OR PMS) AND (randomized OR placebo), in PubMed; five wordings covering PMS and period pain, in OpenAlex.",
+   "counter_evidence": "none found after searching: (Melissa officinalis OR lemon balm) AND (premenstrual OR PMS) AND (randomized OR placebo), in PubMed; (\"lemon balm\" OR \"Melissa officinalis\") AND (premenstrual OR PMS OR dysmenorrhea OR \"menstrual pain\"), in OpenAlex.",
    "counter_sources": []
   },
   {
@@ -1187,7 +1216,7 @@
    "effect": "small",
    "direction": "improves",
    "studies": 1,
-   "studies_basis": "Counted by hand: one randomized trial that gave lemon balm alone and compared period pain with placebo. A 2018 report describes what looks like the same students and measured bleeding, tiredness and other symptoms, not how bad the pain was. A 43 person trial that compared lemon balm tea only with mefenamic acid, a painkiller, isn't counted (Safdari 2016, OpenAlex W2785703431).",
+   "studies_basis": "Counted by hand: one randomized trial that gave lemon balm alone and compared period pain with placebo. A 2018 report describes what looks like the same students and measured bleeding, tiredness and other symptoms, not how bad the pain was. A 43 person trial that compared lemon balm tea only with mefenamic acid, a painkiller, isn't counted.",
    "counted_trials": [
     {
      "pmid": "29844788",
@@ -1375,8 +1404,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 5,
-   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone and compared blood pressure with a control group (placebo, ordinary tea, usual care or advice). 3 beat placebo, 1 was split and 1 found no difference. Two pooled analyses both found a lower top number, but by very different amounts. Trials that compared lemon balm only with another active treatment, blends and aromatherapy are left out.",
+   "studies": 7,
+   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone and compared blood pressure with a control group (placebo, ordinary tea, usual care or advice). 4 beat placebo, 1 was split and 2 found no difference. One of the four, in people with chest pain, is described by a later paper as finding no effect; we go by the trial's own summary. Two pooled analyses both found a lower top number, but by very different amounts. Trials that compared lemon balm only with another active treatment, blends and aromatherapy are left out.",
    "counted_trials": [
     {
      "pmid": "34766389",
@@ -1394,6 +1423,11 @@
      "result": "benefit"
     },
     {
+     "pmid": null,
+     "who": "Javid 2017, 80 people with stable angina, 3 g a day for 8 weeks (DOI 10.1016/j.hermed.2017.10.002)",
+     "result": "benefit"
+    },
+    {
      "pmid": "37131158",
      "who": "Safari 2023, 60 people with diabetes and low mood, 12 weeks",
      "result": "none"
@@ -1402,14 +1436,19 @@
      "pmid": "41782777",
      "who": "Mathews 2026, 106 healthy adults, single dose, top number unchanged, bottom number rose only on placebo",
      "result": "split"
+    },
+    {
+     "pmid": "30681971",
+     "who": "Nayebi 2019, 37 people with type 2 diabetes and unhealthy blood fats, 32 finished, 3 months, drop only in people who started high, and only against their own starting values",
+     "result": "none"
     }
    ],
-   "participants": 352,
+   "participants": 469,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Most trials lean toward a lower top number, but the two pooled analyses disagree on the size, one of them finding less than 1 point. The largest single drop comes from a trial with a high risk of bias.",
+   "grade_reason": "Four of seven trials found lower blood pressure than placebo, but the two pooled analyses disagree on the size, one of them finding less than 1 point. The largest single drop comes from a trial with a high risk of bias.",
    "safety_label": null,
    "effect_number": "Top number 0.89 mmHg lower in one pooled analysis (95% CI 0.09 to 1.69 lower), and 0.56 standard deviations lower in another, of 3 trials (95% CI 0.27 to 0.85 lower)",
    "real_life": "One pooled analysis puts the drop in the top number at about 1 point, too small to matter for most people. Another suggests more, but it can't be turned into points.",
@@ -1423,11 +1462,15 @@
      "finding": "A crossover trial ended its first half 15 points lower on lemon balm than on placebo. That's from a trial with a high risk of bias, so don't expect it."
     },
     {
+     "group": "People with type 2 diabetes",
+     "finding": "One of three trials, each about 12 weeks long, found a lower top number than placebo. The other two found no difference."
+    },
+    {
      "group": "Healthy adults",
      "finding": "A single dose didn't change the top number."
     }
    ],
-   "dose": "700 to 1200 mg a day of extract",
+   "dose": "700 to 1200 mg a day of extract, or 3000 mg a day of leaf",
    "duration": "a single dose up to 12 weeks",
    "plain_english": "Lemon balm may lower the top number a little, mostly in people whose pressure is already high. The trials are weak and don't agree on how much. Don't swap a prescription for it, and keep an eye on your readings if you take blood pressure medicine.",
    "sources": [
@@ -1492,7 +1535,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One pooled analysis found no change in the bottom number, and a 12 week trial in people with diabetes and low mood found no difference in blood pressure.",
+   "counter_evidence": "One pooled analysis found no change in the bottom number, and two 12 week trials in people with diabetes found no difference in blood pressure.",
    "counter_sources": [
     {
      "pmid": "32614129",
@@ -1517,6 +1560,18 @@
      "read": "full_text",
      "finding_quote": "no significant differences were observed in FBS, hs-CRP, anthropometric indices, sleep quality, and blood pressure",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "30681971",
+     "doi": "10.1515/jcim-2018-0088",
+     "title": "The effects of a Melissa officinalis L. based product on metabolic parameters in patients with type 2 diabetes mellitus: A randomized double-blinded controlled clinical trial.",
+     "first_author": "Nayebi N",
+     "year": 2019,
+     "journal": "J Complement Integr Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "However, no metabolic significant changes were seen compared to the control group.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -1525,10 +1580,10 @@
    "claim": "Triglycerides",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
-   "direction": "improves",
-   "studies": 5,
-   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone and compared triglycerides with a control group (placebo, ordinary tea, usual care or advice). 3 beat the control group and 2 found no difference. Three pooled analyses disagree: one found lower triglycerides, two found no clear change. Trials that compared lemon balm only with another active treatment, blends and aromatherapy are left out.",
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone and compared triglycerides with a control group (placebo, ordinary tea, usual care or advice). 3 beat the control group and 4 found no difference. Three pooled analyses disagree: one found lower triglycerides, two found no clear change. Trials that compared lemon balm only with another active treatment, blends and aromatherapy are left out.",
    "counted_trials": [
     {
      "pmid": "30548118",
@@ -1554,17 +1609,27 @@
      "pmid": "37111380",
      "who": "Kim 2023, 57 people with fatty liver, 24 weeks of a lemon balm extract",
      "result": "none"
+    },
+    {
+     "pmid": "30681971",
+     "who": "Nayebi 2019, 37 people with type 2 diabetes and unhealthy blood fats, 32 finished, 3 months, changes only against their own starting values",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Sadighi 2024, 57 people with type 2 diabetes in the lemon balm and placebo groups, 3 months, gains reported only against starting values (DOI 10.34172/ijdrc.2024.e21)",
+     "result": "none"
     }
    ],
-   "participants": 317,
+   "participants": 411,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Three of five trials found lower triglycerides, but the pooled analyses disagree, and everyone studied already had a health problem.",
+   "grade_reason": "Three of seven trials found lower triglycerides and four didn't. The pooled analyses disagree too, and everyone studied already had a health problem.",
    "safety_label": null,
    "effect_number": "Triglycerides 0.40 standard deviations below control in one pooled analysis of 5 trials (95% CI 0.17 to 0.62 lower). In the tea trial, 145 mg/dL with tea and 174 with advice alone",
-   "real_life": "The tea trial ended about 30 mg/dL lower than advice alone. Two of the five trials found nothing, so don't count on it.",
+   "real_life": "The tea trial ended about 30 mg/dL lower than advice alone. Four of the seven trials found nothing, so don't count on it.",
    "groups": [
     {
      "group": "People with an existing condition",
@@ -1573,7 +1638,7 @@
    ],
    "dose": "700 to 3000 mg a day, or 2 g of leaf as tea twice a day",
    "duration": "8 weeks to 24 weeks",
-   "plain_english": "Lemon balm may lower triglycerides a little, but the evidence is split. Three of five small trials found a drop, and only one of three pooled analyses did. All of the trials were in people who already had a health problem.",
+   "plain_english": "The evidence is split. Three of seven small trials found lower triglycerides, and only one of three pooled analyses did. All of the trials were in people who already had a health problem, so don't take lemon balm for this.",
    "sources": [
     {
      "pmid": "38575930",
@@ -1624,7 +1689,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Pooled analyses from 2020 and 2021 found no clear change in triglycerides, and neither did a 24 week trial in people with fatty liver.",
+   "counter_evidence": "Pooled analyses from 2020 and 2021 found no clear change in triglycerides, and neither did a 24 week trial in people with fatty liver. In two trials in people with type 2 diabetes, triglycerides fell only against people's own starting values.",
    "counter_sources": [
     {
      "pmid": "32614129",
@@ -1649,6 +1714,30 @@
      "read": "abstract",
      "finding_quote": "The use of Melissa officinalis did not appear to significantly alter any other study endpoints.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "30681971",
+     "doi": "10.1515/jcim-2018-0088",
+     "title": "The effects of a Melissa officinalis L. based product on metabolic parameters in patients with type 2 diabetes mellitus: A randomized double-blinded controlled clinical trial.",
+     "first_author": "Nayebi N",
+     "year": 2019,
+     "journal": "J Complement Integr Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "However, no metabolic significant changes were seen compared to the control group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.34172/ijdrc.2024.e21",
+     "title": "Effect of Saffron and Melissa officinalis L. Supplementation on Glycemic Parameters and Lipid Profile in Patients with Type 2 Diabetes Mellitus: A Double-Blind Clinical Trial",
+     "first_author": "Sadighi B",
+     "year": 2024,
+     "journal": "Int J Drug Res Clin",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significantly decreased fasting blood sugar (FBS) (P<0.001), hemoglobin A1C (HbA1c) (P<0.05), triglyceride (P<0.05), and total cholesterol (P<0.001) compared to pre-intervention stage",
+     "funding_or_coi": null
     }
    ]
   },
@@ -1659,8 +1748,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "neutral",
-   "studies": 5,
-   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone and compared LDL cholesterol with a control group (placebo, ordinary tea, usual care or advice). 2 beat placebo and 3 found no difference. Three pooled analyses disagree: two found lower LDL and one found no clear change. Trials that compared lemon balm only with another active treatment, blends and aromatherapy are left out.",
+   "studies": 7,
+   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone and compared LDL cholesterol with a control group (placebo, ordinary tea, usual care or advice). 2 beat placebo and 5 found no difference. Three pooled analyses disagree: two found lower LDL and one found no clear change. Trials that compared lemon balm only with another active treatment, blends and aromatherapy are left out.",
    "counted_trials": [
     {
      "pmid": "27261994",
@@ -1686,14 +1775,24 @@
      "pmid": "37111380",
      "who": "Kim 2023, 57 people with fatty liver, 24 weeks of a lemon balm extract",
      "result": "none"
+    },
+    {
+     "pmid": "30681971",
+     "who": "Nayebi 2019, 37 people with type 2 diabetes and unhealthy blood fats, 32 finished, 3 months, changes only against their own starting values",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Sadighi 2024, 57 people with type 2 diabetes in the lemon balm and placebo groups, 3 months, gains reported only against starting values (DOI 10.34172/ijdrc.2024.e21)",
+     "result": "none"
     }
    ],
-   "participants": 317,
+   "participants": 411,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Three of five trials found no change, and the three pooled analyses don't agree: one found a drop of about 11 points, one a barely measurable drop, and one nothing clear.",
+   "grade_reason": "Five of seven trials found no change, and the three pooled analyses don't agree: one found a drop of about 11 points, one a barely measurable drop, and one nothing clear.",
    "safety_label": null,
    "effect_number": "LDL 11.3 mg/dL lower in a 2021 pooled analysis of 4 trials (95% CI 3.2 to 19.5 lower), and 0.23 standard deviations lower in a 2024 one of 5 trials (95% CI 0.008 to 0.45 lower)",
    "real_life": "Anything from no change to about 11 points lower, depending on which pooled analysis you believe.",
@@ -1705,7 +1804,7 @@
    ],
    "dose": "700 to 3000 mg a day",
    "duration": "8 weeks to 24 weeks",
-   "plain_english": "The evidence cuts both ways. Two of five small trials found lower LDL, and three found no difference. One pooled analysis found a drop of about 11 points, but others found little or nothing, so don't rely on lemon balm to lower cholesterol.",
+   "plain_english": "The evidence cuts both ways. Two of seven small trials found lower LDL, and five found no difference. One pooled analysis found a drop of about 11 points, but others found little or nothing, so don't rely on lemon balm to lower cholesterol.",
    "sources": [
     {
      "pmid": "38575930",
@@ -1768,7 +1867,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Three trials found no difference in LDL, including a 24 week one in people with fatty liver, and the 2020 pooled analysis found no clear change.",
+   "counter_evidence": "Five trials found no difference in LDL, including a 24 week one in people with fatty liver, and the 2020 pooled analysis found no clear change.",
    "counter_sources": [
     {
      "pmid": "32614129",
@@ -1781,6 +1880,30 @@
      "read": "abstract",
      "finding_quote": "MO intake was not associated with statistically significant changes in triglycerides, low-density lipoprotein",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "30681971",
+     "doi": "10.1515/jcim-2018-0088",
+     "title": "The effects of a Melissa officinalis L. based product on metabolic parameters in patients with type 2 diabetes mellitus: A randomized double-blinded controlled clinical trial.",
+     "first_author": "Nayebi N",
+     "year": 2019,
+     "journal": "J Complement Integr Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "However, no metabolic significant changes were seen compared to the control group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.34172/ijdrc.2024.e21",
+     "title": "Effect of Saffron and Melissa officinalis L. Supplementation on Glycemic Parameters and Lipid Profile in Patients with Type 2 Diabetes Mellitus: A Double-Blind Clinical Trial",
+     "first_author": "Sadighi B",
+     "year": 2024,
+     "journal": "Int J Drug Res Clin",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant effects were observed for other parameters.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -1789,14 +1912,19 @@
    "claim": "Blood Glucose",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
+   "effect": "mixed",
    "direction": "neutral",
-   "studies": 4,
-   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone and compared fasting blood sugar with a control group (placebo, ordinary tea, usual care or advice). 2 beat the control group and 2 found no difference. Two pooled analyses both found no clear change in fasting sugar. Trials that compared lemon balm only with another active treatment, blends and aromatherapy are left out.",
+   "studies": 7,
+   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone and compared fasting blood sugar with a control group (placebo, ordinary tea, usual care or advice). 3 beat the control group and 4 found no difference. A 2026 report by the team behind one of the three, in 80 people with diabetes and nerve damage, also found lower fasting sugar. It isn't counted because the groups may overlap. Two pooled analyses, both older than those trials, found no clear change in fasting sugar. Trials that compared lemon balm only with another active treatment, blends and aromatherapy are left out.",
    "counted_trials": [
     {
      "pmid": "30548118",
      "who": "Asadi 2019, 62 people with type 2 diabetes, 700 mg a day for 12 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Dolatkhah 2024, 64 people with type 2 diabetes, 60 finished (DOI 10.34172/biomedrb.2024.22)",
      "result": "benefit"
     },
     {
@@ -1813,26 +1941,36 @@
      "pmid": "27261994",
      "who": "Jandaghi 2016, 58 people with borderline high blood fats, 2 months",
      "result": "none"
+    },
+    {
+     "pmid": "30681971",
+     "who": "Nayebi 2019, 37 people with type 2 diabetes and unhealthy blood fats, 32 finished, 3 months, changes only against their own starting values",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Sadighi 2024, 57 people with type 2 diabetes in the lemon balm and placebo groups, 3 months, gains reported only against starting values (DOI 10.34172/ijdrc.2024.e21)",
+     "result": "none"
     }
    ],
-   "participants": 240,
+   "participants": 398,
    "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "When the trials are pooled there's no clear change in fasting sugar, and half of the trials found nothing. For HbA1c, the longer term measure, one pooled analysis found a small drop and the other didn't.",
+   "grade_reason": "Three of seven trials found lower fasting sugar and four didn't. Two older pooled analyses found no clear change in it, and they disagree on HbA1c, the longer term measure.",
    "safety_label": null,
    "effect_number": "No clear change in fasting sugar in two pooled analyses. HbA1c 0.35 points lower in one (95% CI 0.07 to 0.64 lower), no clear change in the other",
-   "real_life": "Don't expect a clear change in your fasting sugar. If you have diabetes, keep taking what your doctor prescribed and check your readings if you add it.",
+   "real_life": "Don't count on a change in your fasting sugar. If you have diabetes, keep taking what your doctor prescribed and check your readings if you add it.",
    "groups": [
     {
      "group": "People with type 2 diabetes",
-     "finding": "One 12 week trial found lower fasting sugar and HbA1c than placebo. A second, in people who also had low mood, found no difference in fasting sugar."
+     "finding": "Two of five trials found lower fasting sugar than placebo or a control group. Three didn't. Only one of those two also found lower HbA1c."
     }
    ],
    "dose": "700 to 3000 mg a day, or 2 g of leaf as tea twice a day",
-   "duration": "8 weeks to 12 weeks",
-   "plain_english": "Lemon balm probably won't change your fasting blood sugar. Two trials found lower levels and two found no difference, and neither pooled analysis found a clear change. One of them did find a small drop in HbA1c, the longer term measure, but the other didn't.",
+   "duration": "8 weeks to 3 months",
+   "plain_english": "The evidence is split. Three of seven small trials found lower fasting sugar and four found no difference, and neither pooled analysis found a clear change. One of those did find a small drop in HbA1c, the longer term measure, but the other didn't. It doesn't replace diabetes medicine.",
    "sources": [
     {
      "pmid": "32614129",
@@ -1871,6 +2009,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": null,
+     "doi": "10.34172/biomedrb.2024.22",
+     "title": "Investigating the Therapeutic Effects of Melissa Officinalis on Clinical and Electro Diagnostic Findings of Patients with Type 2 Diabetes",
+     "first_author": "Dolatkhah N",
+     "year": 2024,
+     "journal": "Biomed Res Bull",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The experimental group demonstrated a significant reduction in FBS levels post-intervention compared to the control group (P=0.02). No significant difference was observed in HbA1c levels (P=0.08).",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "37131158",
      "doi": "10.1186/s12906-023-03978-x",
      "title": "The effects of melissa officinalis on depression and anxiety in type 2 diabetes patients with depression: a randomized double-blinded placebo-controlled clinical trial.",
@@ -1895,18 +2045,42 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two trials did find lower fasting sugar, one against placebo in people with type 2 diabetes and one against advice alone. The 2021 pooled analysis also found lower HbA1c.",
+   "counter_evidence": "A trial in people with diabetes and low mood found no difference in fasting sugar. In two more diabetes trials, levels didn't beat placebo or fell only against people's own starting values. On the other side, the 2021 pooled analysis found lower HbA1c.",
    "counter_sources": [
     {
-     "pmid": "30548118",
-     "doi": "10.1002/ptr.6254",
-     "title": "Efficacy of Melissa officinalis L. (lemon balm) extract on glycemic control and cardiovascular risk factors in individuals with type 2 diabetes: A randomized, double-blind, clinical trial.",
-     "first_author": "Asadi A",
+     "pmid": "37131158",
+     "doi": "10.1186/s12906-023-03978-x",
+     "title": "The effects of melissa officinalis on depression and anxiety in type 2 diabetes patients with depression: a randomized double-blinded placebo-controlled clinical trial.",
+     "first_author": "Safari M",
+     "year": 2023,
+     "journal": "BMC Complement Med Ther",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant differences were observed in FBS, hs-CRP, anthropometric indices, sleep quality, and blood pressure",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30681971",
+     "doi": "10.1515/jcim-2018-0088",
+     "title": "The effects of a Melissa officinalis L. based product on metabolic parameters in patients with type 2 diabetes mellitus: A randomized double-blinded controlled clinical trial.",
+     "first_author": "Nayebi N",
      "year": 2019,
-     "journal": "Phytother Res",
+     "journal": "J Complement Integr Med",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "There were significant differences in serum FBS (P = 0.007)",
+     "finding_quote": "However, no metabolic significant changes were seen compared to the control group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.34172/ijdrc.2024.e21",
+     "title": "Effect of Saffron and Melissa officinalis L. Supplementation on Glycemic Parameters and Lipid Profile in Patients with Type 2 Diabetes Mellitus: A Double-Blind Clinical Trial",
+     "first_author": "Sadighi B",
+     "year": 2024,
+     "journal": "Int J Drug Res Clin",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significantly decreased fasting blood sugar (FBS) (P<0.001), hemoglobin A1C (HbA1c) (P<0.05), triglyceride (P<0.05), and total cholesterol (P<0.001) compared to pre-intervention stage",
      "funding_or_coi": null
     },
     {
@@ -1983,7 +2157,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: (Melissa officinalis OR lemon balm) AND (sexual OR libido) AND (trial OR placebo), in PubMed; five wordings covering sexual function, in OpenAlex.",
+   "counter_evidence": "none found after searching: (Melissa officinalis OR lemon balm) AND (sexual OR libido) AND (trial OR placebo), in PubMed; (\"lemon balm\" OR \"Melissa officinalis\") AND (libido OR \"sexual desire\" OR \"sexual function\"), in OpenAlex.",
    "counter_sources": []
   },
   {
@@ -2172,16 +2346,28 @@
      "read": "full_text",
      "finding_quote": "Experimental observations suggest that some aqueous extracts may interfere with thyroid-stimulating hormone activity; the EMA assessment states that the clinical relevance is unknown",
      "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.26565/2313-6693-2026-61-08",
+     "title": "Effectiveness of the nutriceutic supplement with thyrostatic properties in subclinical thyrotoxicosis",
+     "first_author": "Barabash N",
+     "year": 2026,
+     "journal": "J V N Karazin Kharkiv Natl Univ Ser Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The thyroid-stimulating hormone level increased from 0.18 [0.01–0.68] mIU/l to 1.53 [0.01–5.95] mIU/l after 3 months",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: (Melissa officinalis OR lemon balm) AND (thyroid OR TSH OR hyperthyroidism), in PubMed; five wordings covering the thyroid, in OpenAlex.",
+   "counter_evidence": "none found after searching: (Melissa officinalis OR lemon balm) AND (thyroid OR TSH OR hyperthyroidism), in PubMed; (\"lemon balm\" OR \"Melissa officinalis\") AND (thyroid OR TSH OR hyperthyroidism OR Graves OR levothyroxine), in OpenAlex.",
    "counter_sources": []
   }
  ],
  "dosing": {
   "typical": "400 to 1000 mg a day of extract or leaf, split into two doses, covers many of the sleep, mood and premenstrual trials. Trials of plain leaf powder went up to 3000 mg a day.",
   "timing": "For sleep, trials gave it 30 to 60 minutes before bed. For calm, single doses were tested 1 to 6 hours after taking them, and some people felt less alert after 600 mg or more.",
-  "with_food": "One three week trial gave it twice a day after meals. We didn't find a trial that compared taking it with and without food.",
+  "with_food": "With or without should be fine. One three week trial gave it twice a day after meals. In a study of 11 people, a meal slowed how fast an extract's main compound reached the blood, and more of it seemed to get in, but that varied a lot between people. It didn't test how anyone felt.",
   "sources": [
    {
     "pmid": "37927585",
@@ -2254,6 +2440,18 @@
     "read": "abstract",
     "finding_quote": "first group received capsules containing 1000mg M. officinalis leaf powder (MO group), and the second group received placebo capsules (P group) 3 times per day for 2 months",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "25978046",
+    "doi": "10.1371/journal.pone.0126422",
+    "title": "Pharmacokinetics, Safety and Tolerability of Melissa officinalis Extract which Contained Rosmarinic Acid in Healthy Individuals: A Randomized Controlled Trial",
+    "first_author": "Noguchi-Shinohara M",
+    "year": 2015,
+    "journal": "PLoS One",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Food intake increased the exposure of rosmarinic acid and delayed absorption of rosmarinic acid in healthy individuals.",
+    "funding_or_coi": "Capsules were provided free by Maruzen Pharmaceuticals"
    }
   ]
  },
@@ -2480,7 +2678,7 @@
  "myths": [
   {
    "claim": "Lemon balm gives you calm focus, so it's a daytime pick-me-up.",
-   "reality": "Don't count on it. Six trials asked people how alert they felt: two found them less alert, at 600 and 900 mg, one had mixed results, and three found no difference. Thinking tests were just as scattered.",
+   "reality": "Don't count on it. Six trials asked people how alert they felt: two found them less alert, mainly at 600 and 900 mg, one had mixed results, and three found no difference. Thinking tests were just as scattered.",
    "sources": [
     {
      "pmid": "12062586",
@@ -2582,7 +2780,12 @@
   "SAFETY: Dependence. One 2015 case report describes withdrawal-like symptoms after stopping four cups of tea a day.",
   "SAFETY: Liver. A second case record (Reactions Weekly 2012, DOI 10.2165/00128415-201213980-00074) could only be seen as a title, so nothing from it is on the page.",
   "SAFETY: Surgery. Consumer pages advise stopping before surgery, but no official source was found, so it is left out.",
-  "Soltanpour 2019 and the alertness result of Kennedy 2003 are known through reviews. Bagheri 2022, Chehroudi 2017, Khademi 2020, Taavoni 2014, Rafieian-Kopaei 2018, Mirghafourvand 2016 and the Mathews dissertation were read as abstracts or summaries only.",
+  "Soltanpour 2019 and the alertness result of Kennedy 2003 are known through reviews. Chehroudi 2017, Khademi 2020, Taavoni 2014, Rafieian-Kopaei 2018, Saidi 2023, Dolatkhah 2024, Sadighi 2024 and the Mathews dissertation were read as abstracts only.",
+  "Bagheri 2022 (Anxiety), Mirghafourvand 2016 (PMS) and Javid 2017 (Blood Pressure): the abstract could not be opened. The result against placebo was only seen as a web search quoting it. Without them the letters stay the same (Anxiety 13 trials, PMS 1, Blood Pressure 6).",
+  "Javid 2017: the trial's abstract, as quoted by a web search, says blood pressure fell against placebo (p < 0.05); Safari 2023 cites it as finding no significant effect. Full text needed.",
+  "Dolatkhah 2024 (64 people) and Rahbar 2026 (80 people, OpenAlex W7240140343, no DOI) share authors and near-identical nerve results, so they are counted once in Blood Glucose.",
+  "Blood Glucose and Triglycerides were re-graded after four trials the first search missed (Nayebi 2019, Dolatkhah 2024, Rahbar 2026, Sadighi 2024). Safari 2023 also mentions no fasting sugar change in Yui 2017 (28 healthy adults, lemon balm tea against barley tea), without a comparison, so it isn't counted.",
+  "Alertness: 2 of 6 trials found people less alert. An expert could argue for F or a Caution at 600 mg and up.",
   "Mirabi 2017 and Mirabi 2018 give the same recruitment numbers (620 screened, 304 with pain, 110 enrolled, 100 analyzed), ages, dose and schedule, so they are treated as one group of students, although the 2018 abstract says 90.",
   "The Mirghafourvand 2021 abstract misprints its confidence interval (\"-.19 to -0.67\"), so the page gives only the pooled value.",
   "Several PMS, period pain and palpitation trials come from one country and report large differences. They are counted at face value."
@@ -2600,13 +2803,13 @@
   },
   {
    "tool": "PubMed",
-   "query": "lemon balm AND humans AND (anxiety OR stress OR sleep OR mood OR cognition OR depression) AND trial",
+   "query": "(\"Melissa officinalis\" OR \"lemon balm\") AND humans AND (anxiety OR stress OR sleep OR mood OR cognition OR depression) AND trial",
    "results": 70
   },
   {
    "tool": "PubMed",
-   "query": "lemon balm AND (toxicity OR case report OR hepatotoxicity OR liver injury OR withdrawal OR thyroid OR pregnancy OR interaction OR sedative)",
-   "results": 211
+   "query": "(\"Melissa officinalis\" OR \"lemon balm\") AND (toxicity OR case report OR hepatotoxicity OR liver injury OR withdrawal OR thyroid OR pregnancy OR interaction OR sedative)",
+   "results": 212
   },
   {
    "tool": "PubMed",
@@ -2615,27 +2818,27 @@
   },
   {
    "tool": "PubMed",
-   "query": "lemon balm AND (bloating OR dyspepsia OR digestion OR constipation) AND (trial OR patients)",
+   "query": "(\"Melissa officinalis\" OR \"lemon balm\") AND (bloating OR dyspepsia OR digestion OR constipation) AND (trial OR patients)",
    "results": 19
   },
   {
    "tool": "PubMed",
-   "query": "lemon balm AND (withdrawal OR dependence OR abuse) AND case",
+   "query": "(\"Melissa officinalis\" OR \"lemon balm\") AND (withdrawal OR dependence OR abuse) AND case",
    "results": 4
   },
   {
    "tool": "PubMed",
-   "query": "LactMed or LiverTox entries for lemon balm",
+   "query": "lemon balm AND (LactMed OR LiverTox)",
    "results": 3
   },
   {
    "tool": "PubMed",
    "query": "(\"Melissa officinalis\" OR \"lemon balm\") retracted publication",
-   "results": 3
+   "results": 4
   },
   {
    "tool": "PubMed",
-   "query": "(\"lemon balm\" OR \"Melissa officinalis\") from 2025/06",
+   "query": "(\"lemon balm\" OR \"Melissa officinalis\"), published from 2025/06 on",
    "results": 124
   },
   {
@@ -2680,28 +2883,28 @@
   },
   {
    "tool": "OpenAlex",
-   "query": "nine wordings of lemon balm controlled trials across anxiety, sleep, mood, cognition, blood pressure, lipids and period pain",
-   "results": 305
+   "query": "(\"lemon balm\" OR \"Melissa officinalis\") AND (randomized OR randomised) AND (placebo OR control) AND (anxiety OR stress OR sleep OR insomnia) ; (\"lemon balm\" OR \"Melissa officinalis\") AND (randomized OR randomised) AND (cognition OR memory OR alertness OR mood) ; (\"lemon balm\" OR \"Melissa officinalis\") AND (randomized OR randomised) AND (\"blood pressure\" OR hypertension OR triglycerides OR cholesterol OR glucose)",
+   "results": 165
   },
   {
    "tool": "OpenAlex",
-   "query": "four wordings of lemon balm safety, case reports, thyroid and interactions",
-   "results": 105
+   "query": "(\"lemon balm\" OR \"Melissa officinalis\") AND (premenstrual OR PMS OR dysmenorrhea OR \"menstrual pain\") ; (\"lemon balm\" OR \"Melissa officinalis\") AND (libido OR \"sexual desire\" OR \"sexual function\") ; (\"lemon balm\" OR \"Melissa officinalis\") AND (palpitation OR palpitations OR arrhythmia OR \"premature ventricular\")",
+   "results": 51
   },
   {
    "tool": "OpenAlex",
-   "query": "three wordings of lemon balm liver injury case reports",
-   "results": 7
+   "query": "(\"lemon balm\" OR \"Melissa officinalis\") AND (thyroid OR TSH OR hyperthyroidism OR Graves OR levothyroxine) ; (\"lemon balm\" OR \"Melissa officinalis\") AND (\"liver injury\" OR hepatotoxicity OR hepatitis OR \"liver failure\") AND (\"case report\" OR patient) ; (\"lemon balm\" OR \"Melissa officinalis\") AND (\"case report\" OR withdrawal OR \"adverse event\" OR interaction) AND (patient OR human)",
+   "results": 126
   },
   {
    "tool": "OpenAlex",
-   "query": "five wordings covering PMS, period pain, palpitations, sexual function and thyroid",
-   "results": 42
+   "query": "(\"lemon balm\" OR \"Melissa officinalis\") AND (depression OR depressive OR \"major depressive disorder\") AND (randomized OR randomised OR placebo) ; (\"lemon balm\" OR \"Melissa officinalis\") AND (depression OR depressive) AND (\"clinical trial\" OR \"double-blind\")",
+   "results": 55
   },
   {
    "tool": "OpenAlex",
-   "query": "four wordings covering depression, major depressive disorder, sleep and alertness",
-   "results": 121
+   "query": "(\"Melissa officinalis\" OR \"lemon balm\") AND (\"blood pressure\" OR anxiety OR \"premenstrual syndrome\") AND (\"systematic review\" OR \"meta-analysis\")",
+   "results": 27
   }
  ]
 }

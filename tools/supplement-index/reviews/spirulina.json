@@ -1,0 +1,243 @@
+{
+ "slug": "spirulina",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 13,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 13,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 9,
+   "why_if_different": ""
+  },
+  {
+   "claim": "HDL Cholesterol",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 13,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 9,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Weight",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 11,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Fat",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 7,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 9,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Damage",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Fatigue",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Inflammation",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 8,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Respiratory Infections",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Iron Levels",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 12,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Sleep Quality",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Anxiety",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Stress",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Memory",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Quality of Life",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "IBS Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Appetite",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Artery Stiffness",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Heavy Metals",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": null,
+   "my_studies": 0,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Allergic Reactions",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": null,
+   "my_studies": 0,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": null,
+   "my_studies": 0,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}

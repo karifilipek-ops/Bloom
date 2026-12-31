@@ -315,7 +315,7 @@
    "grade_override": null,
    "grade_reason": "The pregnancy and surgery results are clear. Chemo and travel trials disagree, and many trials are small with weak methods, so this stops at a B.",
    "safety_label": null,
-   "effect_number": "Pregnancy: nausea 1.20 points lower on a 0 to 10 scale than placebo (95% CI 0.56 to 1.84), no clear effect on vomiting. Surgery: nausea after 6 hours RR 0.68 (0.55 to 0.85). Chemo: same-day nausea RR 0.83 (0.60 to 1.15), later nausea RR 0.92 (0.66 to 1.28), neither clear.",
+   "effect_number": "Pregnancy: nausea SMD 0.82 better than placebo (95% CI 0.59 to 1.06) in a review of 13 studies, no clear effect on vomiting. On a 0 to 10 scale: 1.20 points lower (0.56 to 1.84), from just 2 trials. Surgery: nausea after 6 hours RR 0.68 (0.55 to 0.85). Chemo: same-day nausea RR 0.83 (0.60 to 1.15), later nausea RR 0.92 (0.66 to 1.28), neither clear.",
    "real_life": "In one small trial, about 30 out of 100 people felt sick after day surgery with ginger, against about 58 out of 100 on placebo. Other surgery trials found less or nothing.",
    "groups": [
     {
@@ -354,6 +354,18 @@
      "read": "full_text",
      "finding_quote": "Ginger significantly improved the symptoms of nausea when compared to placebo (MD 1.20, 95% CI 0.56-1.84",
      "funding_or_coi": "The authors say they have no competing interests."
+    },
+    {
+     "pmid": "31937153",
+     "doi": "10.1080/14767058.2020.1712714",
+     "title": "Effect of ginger in the treatment of nausea and vomiting compared with vitamin B6 and placebo during pregnancy: a meta-analysis.",
+     "first_author": "Hu Y",
+     "year": 2022,
+     "journal": "J Matern Fetal Neonatal Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "relieving severity of nausea [SMD = 0.821, 95% CI = (0.585, 1.056), I^2^ = 38.9%], but not significant in reducing vomiting",
+     "funding_or_coi": null
     },
     {
      "pmid": "34312974",
@@ -488,7 +500,7 @@
    "effect": "moderate",
    "direction": "improves",
    "studies": 6,
-   "studies_basis": "Counted by hand: 6 randomized trials of ginger alone against placebo that scored pain, and all 6 found less of it. A seventh (Abadi 2020, 70 women per group) is known to us only through a review, which gives days in pain: 1.61 with ginger, 2.12 with placebo, just short of clear. It is not counted. Trials against painkillers or exercise are not counted. The largest review (Moshfeghinia 2024) pooled 12 studies, including some against painkillers.",
+   "studies_basis": "Counted by hand: 6 randomized trials of ginger alone against placebo that scored pain, and all 6 found less of it. A seventh (Abadi 2020, 70 women per group) is known to us only through a review, which gives days in pain: 1.61 with ginger, 2.12 with placebo, just short of clear. It is not counted. One of the 6 (Kumar Babu 2026) was run by the company that makes the extract. Trials against painkillers or exercise are not counted. The largest review (Moshfeghinia 2024) pooled 12 studies, including some against painkillers.",
    "studies_min": true,
    "counted_trials": [
     {
@@ -527,9 +539,9 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "All 6 placebo trials that scored pain found less of it, and the drop is big enough to feel. The trials are small, many have weak methods, and the size varies a lot between them, so it stops at a B.",
+   "grade_reason": "All 6 placebo trials that scored pain found less of it, and the drop is big enough to feel. Most trials are small, many have weak methods, and the size varies a lot between them, so it stops at a B.",
    "safety_label": null,
-   "effect_number": "Pain on a 0 to 10 scale: 1.55 points lower than placebo (95% CI 0.68 to 2.43). Largest review, standardized: SMD -1.13 (-1.59 to -0.68), I² 81%. Against NSAID painkillers: no clear difference, SMD 0.01 (-0.24 to 0.25).",
+   "effect_number": "Pain on a 0 to 10 scale: 1.55 points lower than placebo (95% CI 0.68 to 2.43), from 3 trials. Largest review, standardized: SMD -1.13 (-1.59 to -0.68), I² 81%. Against NSAID painkillers: no clear difference, SMD 0.01 (-0.24 to 0.25).",
    "real_life": "If cramps are usually a 6 out of 10, ginger might bring them to about a 4 or 5.",
    "groups": [
     {
@@ -543,7 +555,7 @@
    ],
    "dose": "750 to 2,000 mg of ginger powder a day",
    "duration": "The first 3 to 4 days of your period, sometimes starting a day or two before",
-   "plain_english": "Ginger can take a real bite out of cramps. You don't need it all month. Most trials used it only for the first 3 to 4 days of a period. The studies are small, so treat this as promising rather than proven.",
+   "plain_english": "Ginger can take a real bite out of cramps. You don't need it all month. Most trials used it only for the first 3 to 4 days of a period. Most studies are small, so treat this as promising rather than proven.",
    "sources": [
     {
      "pmid": "38770631",
@@ -709,7 +721,7 @@
    ],
    "dose": "125 to 1,000 mg a day, depending on powder or extract",
    "duration": "3 weeks to 6 months",
-   "plain_english": "Ginger might ease a sore, arthritic knee a little, but don't expect much. Of the 6 trials we counted, 4 found no clear difference from a dummy pill, and the newest review calls the effect uncertain. In an older review, people on ginger were about twice as likely to quit.",
+   "plain_english": "Ginger might ease a sore, arthritic knee a little, but don't expect much. Of the 6 trials we counted, 4 found no clear difference from a dummy pill, and the newest review calls the effect uncertain. In an older review, people on ginger were about twice as likely to quit, though the newest one didn't find that.",
    "sources": [
     {
      "pmid": "25300574",
@@ -1386,14 +1398,14 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The largest and newest review of all kinds of people found no clear change in weight, and three of four pooled reviews agree. Just over half of the trials we counted found nothing. One older review did find about 3 pounds (1.5 kg).",
+   "grade_reason": "The largest review found no clear change in weight, and three of four pooled reviews agree. In type 2 diabetes, 10 trials pooled together showed no change at all. One older review did find about 3 pounds (1.5 kg).",
    "safety_label": null,
    "effect_number": "Largest review: no clear change in weight or BMI (number not in the summary). Waist: 0.65 cm smaller (95% CI 0.24 to 1.07). Type 2 diabetes: weight 0.02 kg lower (0.15 lower to 0.10 higher). A 2024 review: 1.52 kg lower (0.66 to 2.37), low certainty.",
    "real_life": "Your waist might shrink by about a quarter of an inch. That's less than you can measure reliably with a tape.",
    "groups": [
     {
      "group": "Type 2 diabetes",
-     "finding": "No change in weight across the 10 trials that measured it."
+     "finding": "No change in weight across the 10 trials that measured it. The reviewers rated that result as high certainty."
     },
     {
      "group": "Waist",
@@ -1406,7 +1418,7 @@
    ],
    "dose": "0.5 to 3 g a day in most ginger trials",
    "duration": "Up to 3 months",
-   "plain_english": "Don't buy ginger to lose weight. The biggest review of trials found no clear change on the scale. One older review did find about 3 pounds, but its authors rated that evidence as low certainty.",
+   "plain_english": "Don't buy ginger to lose weight. The biggest review of trials found no clear change on the scale. One older review did find about 3 pounds, but its authors rated that evidence as low certainty. Some reviews do find a little less body fat, but not enough to show up on the scale.",
    "sources": [
     {
      "pmid": "41101746",
@@ -1536,7 +1548,7 @@
    ],
    "dose": "200 to 600 mg of extract, or 2 to 3 g of powder a day",
    "duration": "6 to 12 weeks",
-   "plain_english": "Ginger isn't a fat burner. Pooled reviews do find a small drop in body fat, about 1 to 1.5 points. But when we checked single trials, 4 of 6 found no difference from a dummy pill. The scale mostly doesn't move either.",
+   "plain_english": "Ginger isn't a fat burner. Pooled reviews do find a small drop in body fat, about 1 to 1.5 points. But when we checked single trials, 4 of 6 found no difference from a dummy pill. And body weight doesn't clearly change, so don't buy it to get lean.",
    "sources": [
     {
      "pmid": "41101746",
@@ -2184,12 +2196,12 @@
    "grade_override": null,
    "grade_reason": "The average drop is clear but small. Reviews in people with diabetes disagree with each other, and about half of the trials we counted found nothing, so this is a C.",
    "safety_label": null,
-   "effect_number": "12.54 mg/dL lower (95% CI 5.08 to 20.01). Type 2 diabetes: 17.10 lower (3.07 to 31.13) in one 2026 review, no clear change in another.",
+   "effect_number": "12.54 mg/dL lower (95% CI 5.08 to 20.01). Type 2 diabetes: about 17 lower in two 2026 reviews (17.10, 3.07 to 31.13, and 17.04, 5.47 to 28.61), no clear change in a third.",
    "real_life": "A reading of 180 might come down to about 167.",
    "groups": [
     {
      "group": "People with obesity or diabetes",
-     "finding": "One review found a bigger drop here. Two reviews in diabetes found nothing clear."
+     "finding": "One review found a bigger drop here. Reviews of diabetes alone split: two found a drop of about 17 mg/dL and two found no clear change."
     }
    ],
    "dose": "Trials ran from under 1.5 g to over 1.5 g a day",
@@ -2218,6 +2230,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Ginger supplementation decreased TG in obese and diabetic subjects more efficiently.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42776175",
+     "doi": "10.2478/acph-2026-0020",
+     "title": "A meta-analysis of the effects of Zingiber officinale on metabolic indices among patients with type 2 diabetes.",
+     "first_author": "Li Q",
+     "year": 2026,
+     "journal": "Acta Pharm",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "triglyceride level (WMD -17.04 mg per 100 mL, 95 % CI (-28.61, -5.47)",
      "funding_or_coi": null
     }
    ],
@@ -2360,7 +2384,8 @@
      "finding_quote": "Ginger provides no greater benefit in the prophylactic treatment of migraine when compared to placebo.",
      "funding_or_coi": null
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "ibs-symptoms",
@@ -2471,7 +2496,7 @@
      "finding": "In the same 10-man study, people felt less hungry after a hot ginger drink. A bigger-meal study found no change in appetite."
     }
    ],
-   "dose": "600 mg of extract a day, or 2 to 20 g of ginger in one go",
+   "dose": "600 mg of extract a day, 2 g in a hot drink, or 20 g in a meal",
    "duration": "One dose to 3 months",
    "plain_english": "Ginger feels warming, but it doesn't speed up your metabolism in any way that counts. Three months of a daily extract didn't change how many calories women burned at rest.",
    "sources": [
@@ -2649,12 +2674,12 @@
    "grade_override": null,
    "grade_reason": "Normal doses didn't change clotting in most trials of healthy people. But at least 4 case reports describe trouble in people on blood thinners, and a 16-week diary study of warfarin users links ginger to more bleeding.",
    "safety_label": "Risky with blood thinners",
-   "effect_number": "A 16-week diary study of 171 people on warfarin: 3.2 times the odds of reporting a bleed while using ginger (95% CI 2.42 to 4.24). One woman on a warfarin-type drug: INR, a blood clotting test, rose to 10 with nosebleeds.",
+   "effect_number": "A 16-week diary study of 171 people on warfarin: 3.2 times the odds of reporting a bleed while using ginger (95% CI 2.42 to 4.24). One woman on a warfarin-type drug: INR, a blood clotting test, rose to 10 with nosebleeds. Another on warfarin: INR went from 2.7 to 8.0 within a month of adding a 48 mg ginger chew a day.",
    "real_life": "For most healthy people, ginger in food or 1 to 2 g a day isn't likely to cause bleeding. On a blood thinner, the stakes are much higher.",
    "groups": [
     {
      "group": "On warfarin or a similar drug",
-     "finding": "Don't start it without your doctor or clinic."
+     "finding": "Don't start it without your doctor or clinic. One 70-year-old woman's blood got far too thin within a month of adding a small daily ginger chew. She didn't bleed, and her test went back to normal after she stopped the ginger and skipped 3 warfarin doses."
     },
     {
      "group": "On newer blood thinners",
@@ -2669,9 +2694,9 @@
      "finding": "No extra bleeding in one trial."
     }
    ],
-   "dose": "Effects on clotting showed up at 5 to 10 g",
+   "dose": "In trials, clotting changed at 5 to 10 g. On warfarin, one woman had trouble on 48 mg a day",
    "duration": "One dose to 3 months",
-   "plain_english": "If you take a blood thinner, don't add ginger supplements or drink a lot of ginger tea unless your doctor agrees. A few people have had serious bleeding, and one died after a ginger and cinnamon drink. If you're healthy, normal doses didn't change clotting in most trials. Having surgery soon? Tell your surgical team you take it.",
+   "plain_english": "If you take a blood thinner, don't add ginger supplements or drink a lot of ginger tea unless your doctor agrees. Even a small daily dose may matter. A few people have had serious bleeding, and one died after a ginger and cinnamon drink. If you're healthy, normal doses didn't change clotting in most trials. Having surgery soon? Tell your surgical team you take it.",
    "sources": [
     {
      "pmid": "17723077",
@@ -2741,8 +2766,20 @@
      "year": 2019,
      "journal": "Case Rep Med",
      "type": "other",
-     "read": "abstract",
-     "finding_quote": "The literature has sparse recent information about the potential conflict between warfarin and ginger.",
+     "read": "full_text",
+     "finding_quote": "she was found to have an INR of 8.0",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31281366",
+     "doi": "10.1155/2019/8784029",
+     "title": "Effects of Oral Ginger Supplementation on the INR.",
+     "first_author": "Rubin D",
+     "year": 2019,
+     "journal": "Case Rep Med",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "a daily oral, chewable, 48 mg ginger supplement that had no other herbal or active ingredients",
      "funding_or_coi": null
     },
     {
@@ -2767,6 +2804,18 @@
      "type": "systematic review",
      "read": "full_text",
      "finding_quote": "the evidence is equivocal with multiple limitations, particularly within the clinical data, which prevents firm recommendations being made",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39288907",
+     "doi": "10.1055/s-0044-1790258",
+     "title": "Pharmacokinetic and Pharmacodynamic Interactions between Food or Herbal Products and Oral Anticoagulants: Evidence Review, Practical Recommendations, and Knowledge Gaps.",
+     "first_author": "Talasaz AH",
+     "year": 2025,
+     "journal": "Semin Thromb Hemost",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "ginger, even in small quantities (excluding commercial ginger-flavored beverages, which contain only negligible amounts of ginger)",
      "funding_or_coi": null
     }
    ],
@@ -3058,7 +3107,7 @@
   "upper_limit": "We found no official limit. Most trials stayed between 0.5 and 3 g a day for up to 3 months. A single 10 g dose slowed clotting in people with heart disease, so don't go above 3 g without a doctor.",
   "side_effects": "Mostly mild. Heartburn is the one to expect. A review of 109 trials also lists belly pain, bloating, gas and, now and then, nausea or diarrhea. In an 8-week study of people with indigestion, about 13 in 100 had heartburn and 11 in 100 had diarrhea.",
   "interactions": "Blood thinners (warfarin, phenprocoumon, rivaroxaban, dabigatran): bleeding has been reported, once fatal. Nifedipine, a blood pressure drug: ginger added to its effect on clotting. Crizotinib, a cancer drug: one serious interaction has been published. Diabetes and blood pressure medicine: ginger may lower both a little, so tell your doctor.",
-  "talk_to_clinician_first": "Ask first if you take a blood thinner, have surgery coming up, take diabetes or blood pressure medicine, or are being treated for cancer. Ask first if you've had gallstones too: an expert panel advises avoiding ginger, because it may make you release more bile. A small test in 19 healthy men saw no change in the gallbladder. Pregnant? Ask your doctor or midwife first. Official advice conflicts: a 2018 review says ginger in pregnancy is allowed in France and Belgium but barred in Finland and Russia, and Denmark's food agency doesn't recommend ginger supplements. A Norwegian study of 68,522 women, 1,020 of them ginger users, found no added risk of birth defects or stillbirth. A smaller Korean study of 159 users found about 8 times the odds of stillbirth. That could be chance, since the range ran from no added risk to 70 times, and the women also took other herbs. It isn't settled. Get emergency help if you throw up blood or your stool turns black.",
+  "talk_to_clinician_first": "Ask first if you take a blood thinner, have surgery coming up, take diabetes or blood pressure medicine, or are being treated for cancer. Ask first if you've had gallstones too. A 2017 panel of doctors and women who'd had morning sickness agreed that people with a history of gallstones should avoid ginger, because it may make you release more bile. That's a caution, not a proven harm: a test in 19 healthy men saw no change in the gallbladder. Pregnant? Ask your doctor or midwife first. Official advice conflicts: a 2018 review says ginger in pregnancy is allowed in France and Belgium but barred in Finland and Russia, and Denmark's food agency doesn't recommend ginger supplements. A Norwegian study of 68,522 women, 1,020 of them ginger users, found no added risk of birth defects or stillbirth. A smaller Korean study of 159 users found about 8 times the odds of stillbirth. Against the study's own comparison group that could be chance, but against Korea's national rate it was clear. The doses varied and the women also took other herbs, so ginger may not be the cause. It isn't settled. Get emergency help if you throw up blood or your stool turns black.",
   "sources": [
    {
     "pmid": "35147170",
@@ -3251,6 +3300,18 @@
     "read": "abstract",
     "finding_quote": "The incidence of stillbirths in the exposed group was marginally higher than in the controls (OR = 7.8; 95% CI 0.9-70.3; p = 0.05)",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "25093607",
+    "doi": "10.3109/01443615.2014.941342",
+    "title": "Assessment of fetal and neonatal outcomes in the offspring of women who had been treated with dried ginger (Zingiberis rhizoma siccus) for a variety of illnesses during pregnancy.",
+    "first_author": "Choi JS",
+    "year": 2015,
+    "journal": "J Obstet Gynaecol",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "The risk was more evident when the exposed group was compared with the general population in the Republic of Korea (OR = 7.9; 95% CI 2.9-21.4; p < 0.0001).",
+    "funding_or_coi": null
    }
   ]
  },
@@ -3420,16 +3481,18 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "SAFETY: the gallstone warning rests on an expert panel that wrote advice for pregnant women (Shawahna 2017), not on a trial or a case report.",
+  "SAFETY: the gallstone warning rests on a 2017 consensus panel (50 doctors and 50 women who'd had pregnancy sickness, Shawahna), not on a trial or a case report.",
   "SAFETY: pregnancy advice by country comes from two papers, from 2018 and 2019. The NCCIH, EMA and NHS pages could only be seen as search extracts, so they are not cited.",
-  "Body Weight: Rafieipour 2024 found -1.52 kg and 5 of the 11 trials we counted found a drop, so mixed (C) can be argued. By the lead's ruling it stays none, because the largest and newest review found no clear change and three of four reviews agree.",
+  "Body Weight: Rafieipour 2024 found -1.52 kg and 5 of the 11 trials we counted found a drop, so mixed (C) can be argued. The second reader kept none: three of four pools are not clear, and Keshavarz 2026 pools 10 diabetes trials at -0.02 kg (high certainty), most of them outside our 11.",
   "Body Weight and LDL: Rahimlou 2019 (metabolic syndrome) says weight and LDL \"changed\" between groups but credits only triglycerides and blood sugar in its conclusion. The text couldn't be opened, so it is counted for triglycerides only.",
   "Inflammation, Body Weight, Body Fat, LDL and Triglycerides are hand counts from abstracts and open papers. The review papers with per-marker counts have no free full text.",
   "Migraines: the 2 trials that added ginger to a preventive drug were seen only as a pooled result.",
   "Nausea: judged on pregnancy and surgery alone it would be moderate. Chemo and travel pull it to small.",
   "Nausea, travel: a 2026 paper titled \"Evidence that ginger (Zingiber officinale) does not prevent motion sickness in adults\" (Abukmail, PMID 42400873) has no abstract and couldn't be read. Its title fits our travel line.",
   "Negi 2026 (period pain) is described as a crossover but analyzed as three groups of 128, which the paper does not explain.",
-  "Joint Pain: Naderi 2016 and Mozaffari-Khosravi 2016 are the same 120 people with knee arthritis and report only blood markers, so they are not counted there."
+  "Joint Pain: Naderi 2016 and Mozaffari-Khosravi 2016 are the same 120 people with knee arthritis and report only blood markers, so they are not counted there.",
+  "Nausea, pregnancy: the 1.20-point figure (Viljoen 2014) pools only 2 trials. Hu 2022 pools more and agrees, but only as a standardized number.",
+  "Period Pain: some authors of Negi 2026 list a nutraceutical company among their affiliations."
  ],
  "search_log": [
   {

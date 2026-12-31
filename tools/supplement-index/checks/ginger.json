@@ -169,6 +169,54 @@
    "for": "Bleeding with rivaroxaban",
    "confirms": true,
    "note": "3 liters of tea a day."
+  },
+  {
+   "pmid": "31937153",
+   "doi": "10.1080/14767058.2020.1712714",
+   "how": "abstract",
+   "confirms": true,
+   "note": "SMD 0.821 (0.585 to 1.056) against placebo, vomiting not clear. 13 studies, 1,174 people.",
+   "for": "Nausea in pregnancy, second reader"
+  },
+  {
+   "pmid": "24642205",
+   "doi": "10.1186/1475-2891-13-20",
+   "how": "full_text",
+   "confirms": true,
+   "note": "The 1.20 figure pools only 2 trials.",
+   "for": "Nausea in pregnancy, second reader"
+  },
+  {
+   "pmid": "31281366",
+   "doi": "10.1155/2019/8784029",
+   "how": "full_text",
+   "confirms": true,
+   "note": "INR 2.7 to 8.0 within a month on 48 mg a day with warfarin, no bleeding, 2.6 after stopping ginger and holding 3 warfarin doses.",
+   "for": "Bleeding, second reader"
+  },
+  {
+   "pmid": "39288907",
+   "doi": "10.1055/s-0044-1790258",
+   "how": "abstract",
+   "confirms": true,
+   "note": "Says ginger, even in small quantities, can potentiate warfarin.",
+   "for": "Bleeding, second reader"
+  },
+  {
+   "pmid": "42968062",
+   "doi": "10.1186/s12906-026-05492-2",
+   "how": "full_text",
+   "confirms": true,
+   "note": "-0.02 kg (-0.15 to 0.10), I2 0%, high certainty, 10 trials.",
+   "for": "Body Weight, second reader"
+  },
+  {
+   "pmid": "42776175",
+   "doi": "10.2478/acph-2026-0020",
+   "how": "abstract",
+   "confirms": true,
+   "note": "-17.04 mg/dL (-28.61 to -5.47), missing from the page before.",
+   "for": "Triglycerides, second reader"
   }
  ],
  "changes": [
@@ -392,5 +440,313 @@
    "matters": true
   }
  ],
- "grades": "Nausea B and Period Pain B, moderate, both stand. Migraines should be C, mixed. Body Weight is D on the page but C by the rubric wording: lead to decide. All other letters stand."
+ "grades": "Nausea B and Period Pain B, moderate, both stand. Migraines should be C, mixed. Body Weight is D on the page but C by the rubric wording: lead to decide. All other letters stand.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "partly",
+   "why": "Gallstones belongs on the ask-first list. Shawahna 2017, read in full, is a consensus of 50 doctors and 50 women who had pregnancy sickness, not an expert panel, so the wording was corrected.",
+   "evidence_pmids": [
+    "28390419",
+    "22148111"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "partly",
+   "why": "The Korean signal belongs on the page, but our text was too soft. The abstract also gives OR 7.9 (2.9 to 21.4) against the national rate, which is clear. Added, with the authors own limits.",
+   "evidence_pmids": [
+    "25093607",
+    "22706624"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Atkins 2026 pools two add-on trials at -3.18 (-3.94 to -2.42), and the prevention trial of ginger alone found nothing. That is a split: mixed, C. The count is now marked as a floor.",
+   "evidence_pmids": [
+    "42601183",
+    "29768938",
+    "31398997"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Bowden 2026 full text: SMD -0.74 (-2.07 to 0.58), 5 trials, 436 people, very low certainty. In the row.",
+   "evidence_pmids": [
+    "43214720",
+    "25300574",
+    "32214292"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Zakeri 2011 is counted as nothing clear, seen in a review. Haghighi could not be opened and is named as not counted. The count is a floor.",
+   "evidence_pmids": [
+    "38474869",
+    "43214720"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "refused",
+   "why": "Kept none, D. Three of four pools are not clear, including the largest (Rjabi 2025). Keshavarz 2026, full text, pools 10 diabetes trials at -0.02 kg (-0.15 to 0.10), I2 0%, high certainty. Eight of those are not in our 11, so well over half of the known trials found nothing. Same treatment as cinnamon and resveratrol. The grade reason now says so.",
+   "evidence_pmids": [
+    "41101746",
+    "42968062",
+    "36165525",
+    "38261398"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Body Fat row stands at small, C. Three pools find 0.87 to 1.49 points, but 4 of 6 single trials found nothing. Body Weight and Body Fat now point to each other.",
+   "evidence_pmids": [
+    "41101746",
+    "42968062",
+    "38261398",
+    "32064135"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "Whole-review totals are gone, and the hand counts are marked as floors.",
+   "evidence_pmids": [
+    "41123858",
+    "41101746",
+    "36165525"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "The line says of the 5 trials we counted, and names the 1982 trial. It has no abstract and could not be read. Stewart, Wood and Weimer found nothing, Lien helped, Grontved was split.",
+   "evidence_pmids": [
+    "6121968",
+    "2062873",
+    "11538042",
+    "23152846",
+    "12576305",
+    "3277342"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "Konmun tested purified 6-gingerol and Nocerino measured vomiting. Both are out: 58 trials.",
+   "evidence_pmids": [
+    "28349496",
+    "34018223"
+   ]
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "why": "The dose note carries the pregnancy line.",
+   "evidence_pmids": [
+    "29614764",
+    "30611269"
+   ]
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "why": "Both papers read in full support the sentence that official advice conflicts.",
+   "evidence_pmids": [
+    "29614764",
+    "30611269"
+   ]
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "why": "Abadi 2020 is described from a review read in full (1.61 against 2.12, p = 0.052) and not counted.",
+   "evidence_pmids": [
+    "33842121"
+   ]
+  },
+  {
+   "id": "F14",
+   "verdict": "confirmed",
+   "why": "Eshaghian found no difference between groups in amount of bleeding; Kashefi did.",
+   "evidence_pmids": [
+    "30670277",
+    "25298352"
+   ]
+  },
+  {
+   "id": "F15",
+   "verdict": "confirmed",
+   "why": "Abstract: patients kept a 16-week diary.",
+   "evidence_pmids": [
+    "17723077"
+   ]
+  },
+  {
+   "id": "C1",
+   "verdict": "partly",
+   "why": "Applied, with the panel described correctly. See F1.",
+   "evidence_pmids": [
+    "28390419"
+   ]
+  },
+  {
+   "id": "C2",
+   "verdict": "partly",
+   "why": "Applied, with the comparison against the national rate added. See F2.",
+   "evidence_pmids": [
+    "25093607"
+   ]
+  },
+  {
+   "id": "C3",
+   "verdict": "confirmed",
+   "why": "See F3.",
+   "evidence_pmids": [
+    "42601183"
+   ]
+  },
+  {
+   "id": "C4",
+   "verdict": "confirmed",
+   "why": "See F4.",
+   "evidence_pmids": [
+    "43214720"
+   ]
+  },
+  {
+   "id": "C5",
+   "verdict": "confirmed",
+   "why": "See F5.",
+   "evidence_pmids": [
+    "38474869"
+   ]
+  },
+  {
+   "id": "C6",
+   "verdict": "confirmed",
+   "why": "See F10.",
+   "evidence_pmids": [
+    "28349496",
+    "34018223"
+   ]
+  },
+  {
+   "id": "C7",
+   "verdict": "confirmed",
+   "why": "See F14.",
+   "evidence_pmids": [
+    "30670277"
+   ]
+  },
+  {
+   "id": "C8",
+   "verdict": "confirmed",
+   "why": "See F15.",
+   "evidence_pmids": [
+    "17723077"
+   ]
+  },
+  {
+   "id": "grade Joint Pain",
+   "verdict": "confirmed",
+   "why": "C over the blind B: the newest pool is not clear and 4 of 6 trials found nothing.",
+   "evidence_pmids": [
+    "43214720",
+    "25300574"
+   ]
+  },
+  {
+   "id": "grade Blood Glucose",
+   "verdict": "confirmed",
+   "why": "C over the blind B: three 2026 pools agree at about 14 to 16 mg/dL, but I2 is 86 to 96% and the 2019 and 2024 reviews are not clear.",
+   "evidence_pmids": [
+    "43114039",
+    "42337792",
+    "42776175",
+    "39053695",
+    "30921234"
+   ]
+  },
+  {
+   "id": "grade Inflammation",
+   "verdict": "confirmed",
+   "why": "C over the blind B: high scatter, and the diabetes pool is small (-0.42) with all trials at high risk of bias.",
+   "evidence_pmids": [
+    "41123858",
+    "34857250"
+   ]
+  },
+  {
+   "id": "grade Blood Pressure",
+   "verdict": "confirmed",
+   "why": "C over the blind B: -5.03 overall at low certainty, only -1.62 in one diabetes pool and not clear in another.",
+   "evidence_pmids": [
+    "42566667",
+    "42337792",
+    "42776175"
+   ]
+  },
+  {
+   "id": "grade Body Weight",
+   "verdict": "refused",
+   "why": "D kept over the blind C. See F6.",
+   "evidence_pmids": [
+    "41101746",
+    "42968062"
+   ]
+  },
+  {
+   "id": "grade Triglycerides",
+   "verdict": "confirmed",
+   "why": "C over the blind B: two diabetes pools find about 17 mg/dL, two find nothing clear, and 8 of 15 trials found nothing. Li 2026 was missing and is added.",
+   "evidence_pmids": [
+    "36165525",
+    "42337792",
+    "42776175",
+    "43114039",
+    "35031435"
+   ]
+  },
+  {
+   "id": "grade Migraines",
+   "verdict": "confirmed",
+   "why": "C, matching the blind grade. See F3.",
+   "evidence_pmids": [
+    "42601183"
+   ]
+  },
+  {
+   "id": "grade Milk Supply",
+   "verdict": "confirmed",
+   "why": "D over the blind C: 2 small trials, and the day 3 gain was gone by day 7 (80.0 against 112.1 mL, p = 0.24).",
+   "evidence_pmids": [
+    "33789272",
+    "27505611"
+   ]
+  },
+  {
+   "id": "second-reader 1",
+   "verdict": "confirmed",
+   "why": "New: Rubin 2019, read in full. INR went from 2.7 to 8.0 on a 48 mg ginger chew a day with warfarin. The dose line, which could be read as small doses being safe, was reworded.",
+   "evidence_pmids": [
+    "31281366",
+    "39288907"
+   ]
+  },
+  {
+   "id": "second-reader 2",
+   "verdict": "confirmed",
+   "why": "New: the 1.20-point pregnancy figure pools 2 trials, and the 1.55-point cramps figure pools 3. Both now say so, and Hu 2022 is added. Grades unchanged.",
+   "evidence_pmids": [
+    "24642205",
+    "31937153",
+    "27274753"
+   ]
+  }
+ ]
 }

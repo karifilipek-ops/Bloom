@@ -203,10 +203,10 @@
     {
       "pmid": "40431450",
       "doi": "10.3390/nu17101710",
-      "how": "abstract",
+      "how": "full_text",
       "for": "Sperm Quality, missing row",
       "confirms": true,
-      "note": "Only sperm shape improved with alpha-lipoic acid. No convincing effect of any supplement."
+      "note": "Table 2: total motility +17.52 (-7.90 to 42.94) and normal morphology +0.95 (0.27 to 1.63), 2 trials each; concentration not clear."
     },
     {
       "pmid": "33032908",
@@ -223,6 +223,14 @@
       "for": "Sperm Quality",
       "confirms": true,
       "note": "80 men, 600 mg, 90 days: more motility."
+    },
+    {
+      "pmid": "42493219",
+      "doi": "10.1136/bcr-2026-273735",
+      "how": "abstract",
+      "for": "Low Blood Sugar: no diabetes, and taking it again",
+      "confirms": true,
+      "note": "Woman in her 70s, 2.4 mmol/L (about 43 mg/dL), one week after a multivitamin with it; symptoms came back six weeks later after accidental re-exposure."
     }
   ],
   "changes": [
@@ -536,5 +544,277 @@
       "matters": true
     }
   ],
-  "grades": "all hold"
+  "grades": "all hold",
+  "decisions": [
+    {
+      "id": "F1",
+      "verdict": "confirmed",
+      "why": "Opened El-Nahas 2020 (benefit at 6 months) and NATHAN 1 (none at 4 years). The page now says the longer trials disagree. I re-added the counted trials by hand: 8 pill trials, 1,286 people, and ALADIN III is rightly out because it began with 3 weeks of infusions.",
+      "evidence_pmids": [
+        "32370731",
+        "21775755",
+        "10480774",
+        "38205823"
+      ]
+    },
+    {
+      "id": "F2",
+      "verdict": "confirmed",
+      "why": "Shen 2026 read in full: oral against placebo -1.54 (95% CI -3.04 to -0.04). Hsieh 2023 is out of the numbers; its pooled trials include an infusion trial.",
+      "evidence_pmids": [
+        "42643396",
+        "37630823"
+      ]
+    },
+    {
+      "id": "F3",
+      "verdict": "partly",
+      "why": "The 38.1% against 28.0%, the deaths (3 against 6) and 'no firm explanation' are all in NATHAN 1's full text and on the page. Missing was what the same authors concluded, so I added that they still called it well tolerated (s4).",
+      "evidence_pmids": [
+        "21775755"
+      ]
+    },
+    {
+      "id": "F4",
+      "verdict": "confirmed",
+      "why": "Polat 2020 read in full: a healthy 16-year-old took three 600 mg pills at half-hour intervals for a headache, had seizures and went to intensive care, home on day 5.",
+      "evidence_pmids": [
+        "33061765"
+      ]
+    },
+    {
+      "id": "F5",
+      "verdict": "confirmed",
+      "why": "Gatti 2021: 116 reports, 45 serious, including 3 angioedema and 1 anaphylactic shock. The liver case is one published case, not the only one possible.",
+      "evidence_pmids": [
+        "32778460",
+        "21672886"
+      ]
+    },
+    {
+      "id": "F6",
+      "verdict": "confirmed",
+      "why": "EFSA 2021 full text: 42 mg comes from a rat NOAEL divided by an uncertainty factor of 100, and EFSA could not set a limit because IAS has followed 200 mg a day.",
+      "evidence_pmids": [
+        "34122657"
+      ]
+    },
+    {
+      "id": "F7",
+      "verdict": "confirmed",
+      "why": "Mohammadi 2026 is an abstract only here and the page says so for all seven numbers.",
+      "evidence_pmids": [
+        "41077538"
+      ]
+    },
+    {
+      "id": "F8",
+      "verdict": "confirmed",
+      "why": "Jibril 2022 gives -6.08 mg/dL per 500 mg a day (-9.74 to -2.42) in type 2 diabetes, which is the right number for a row about people with high blood sugar.",
+      "evidence_pmids": [
+        "36006850"
+      ]
+    },
+    {
+      "id": "F9",
+      "verdict": "confirmed",
+      "why": "Row checked against Pires 2025 (5 trials, 250 men, motility +13.49, 3.52 to 23.46), Michaelsen 2025 and the five trials themselves. 1 benefit, 2 split, 2 none, 272 men. Haghighian 2015 stays out over the expression of concern.",
+      "evidence_pmids": [
+        "40327515",
+        "40431450",
+        "33032908",
+        "35023797",
+        "36476425",
+        "26051095"
+      ]
+    },
+    {
+      "id": "F10",
+      "verdict": "confirmed",
+      "why": "Chen 2026 and the pregnancy case support the advice to stop, see a doctor the same day and ask about insulin antibodies.",
+      "evidence_pmids": [
+        "43200105",
+        "40787001"
+      ]
+    },
+    {
+      "id": "c1",
+      "verdict": "confirmed",
+      "why": "In the file. El-Nahas 2020 makes the old wording untrue.",
+      "evidence_pmids": [
+        "32370731"
+      ]
+    },
+    {
+      "id": "c2",
+      "verdict": "confirmed",
+      "why": "In the file, reworded to 'the two longest trials of pills' once ALADIN III moved to the infusions group. Both trials opened.",
+      "evidence_pmids": [
+        "32370731",
+        "21775755"
+      ]
+    },
+    {
+      "id": "c3",
+      "verdict": "confirmed",
+      "why": "Applied the other way round: ALADIN III was taken out of the pill count, so the heading 'pills' is now correct and the infusion group carries it.",
+      "evidence_pmids": [
+        "10480774"
+      ]
+    },
+    {
+      "id": "c4",
+      "verdict": "confirmed",
+      "why": "In the file as 'The trials disagree', with the 6-month benefit and the 4-year miss. ALADIN III sits in the infusions group instead.",
+      "evidence_pmids": [
+        "32370731",
+        "21775755",
+        "10480774"
+      ]
+    },
+    {
+      "id": "c5",
+      "verdict": "confirmed",
+      "why": "In the file as 'of the two longest trials of pills', which matches the count after ALADIN III moved. Letter unchanged.",
+      "evidence_pmids": [
+        "38205823",
+        "32370731"
+      ]
+    },
+    {
+      "id": "c6",
+      "verdict": "confirmed",
+      "why": "In the file. Hsieh 2023 is out of the numbers altogether, which is stricter than proposed and right: its printed range does not contain its own mean and it includes infusions.",
+      "evidence_pmids": [
+        "42643396",
+        "37630823"
+      ]
+    },
+    {
+      "id": "c7",
+      "verdict": "confirmed",
+      "why": "In the file.",
+      "evidence_pmids": [
+        "42643396"
+      ]
+    },
+    {
+      "id": "c8",
+      "verdict": "confirmed",
+      "why": "In the file. -6.08 mg/dL read in Jibril's full text.",
+      "evidence_pmids": [
+        "36006850"
+      ]
+    },
+    {
+      "id": "c9",
+      "verdict": "confirmed",
+      "why": "In the file.",
+      "evidence_pmids": [
+        "36006850"
+      ]
+    },
+    {
+      "id": "c10",
+      "verdict": "confirmed",
+      "why": "In the file. 140 minus 6 is 134.",
+      "evidence_pmids": [
+        "36006850"
+      ]
+    },
+    {
+      "id": "c11",
+      "verdict": "confirmed",
+      "why": "In the file, with the allergic reactions and the NATHAN 1 figures.",
+      "evidence_pmids": [
+        "21775755",
+        "32778460"
+      ]
+    },
+    {
+      "id": "c12",
+      "verdict": "confirmed",
+      "why": "In the file.",
+      "evidence_pmids": [
+        "21775755"
+      ]
+    },
+    {
+      "id": "c13",
+      "verdict": "confirmed",
+      "why": "In the file, with the rat origin of the 42 mg and the three-pill case.",
+      "evidence_pmids": [
+        "34122657",
+        "33061765"
+      ]
+    },
+    {
+      "id": "s1",
+      "verdict": "refused",
+      "why": "Low Blood Sugar dose said '200 to 800 mg a day in the reported cases'. The lowest is 200 mg (EFSA), but reported cases run higher than 800: our own pregnancy case was 600 mg twice a day. Changed to '200 to 1,200 mg a day in the reported cases'.",
+      "evidence_pmids": [
+        "34122657",
+        "40787001",
+        "43200105"
+      ]
+    },
+    {
+      "id": "s2",
+      "verdict": "refused",
+      "why": "Duration said 'Usually starts within 1 week to 4 months'. Chen 2026 says most cases begin between 1 week and 1 month, and EFSA's table has onsets within 3 months. Changed to 'Usually starts 1 week to 1 month after the first dose, sometimes after a few months'.",
+      "evidence_pmids": [
+        "43200105",
+        "34122657"
+      ]
+    },
+    {
+      "id": "s3",
+      "verdict": "refused",
+      "why": "The group 'Had it before' said 'One woman got it three times, each time after going back on 600 mg a day.' No opened source shows three episodes: it is not in Chen 2026, not in EFSA 2021 (no mention of relapse, rechallenge or re-exposure anywhere in the text) and not in any of the case reports we cite. Replaced with the recurrence that is documented: Salman 2026's patient relapsed six weeks later after taking it again by mistake. The warning itself stands.",
+      "evidence_pmids": [
+        "42493219",
+        "43200105",
+        "34122657"
+      ]
+    },
+    {
+      "id": "s4",
+      "verdict": "confirmed",
+      "why": "Added seven words to side effects: NATHAN 1's authors had no firm explanation for the gap 'though they still called it well tolerated'. The gap was on the page without the authors' own reading of it.",
+      "evidence_pmids": [
+        "21775755"
+      ]
+    },
+    {
+      "id": "grades",
+      "verdict": "confirmed",
+      "why": "All 12 letters worked out again from RUBRIC.md 1.4 against the row fields. Nerve Pain: effect mixed and consistency low, so C, not D (the effect is not none) and not B (mixed and low consistency cap it). Sperm Quality: mixed, 5 trials, low consistency, so C. Blood Pressure and LDL Cholesterol: none, so D. The other eight: small or trivial with low consistency, so C. No A or B row exists, and no blind grade differed.",
+      "evidence_pmids": []
+    },
+    {
+      "id": "spot-checks",
+      "verdict": "confirmed",
+      "why": "Five more numbers opened and matched: Michaelsen 2025 (+17.52, -7.90 to 42.94, and +0.95 for shape); EFSA's 200 mg as the lowest dose in a case; Kelishadi 2022 migraines (-2.55, -3.24 to -1.87 against -0.40, 79 finishers, about 6 attacks a month down to 3); Vajdi 2023 blood pressure (-5.46, -9.27 to -1.65, 11 trials); and the overdose cases (Polat 1,800 mg in a 16-year-old; Hadzik at least ten 600 mg pills in a 14-year-old, fatal; Halabi 6 g in a 42-year-old, fatal; Tolunay 14-month-old with nonstop seizures).",
+      "evidence_pmids": [
+        "40431450",
+        "34122657",
+        "34997178",
+        "37942070",
+        "33061765",
+        "24810749",
+        "36806430",
+        "26216607"
+      ]
+    },
+    {
+      "id": "sperm-abbasi",
+      "verdict": "partly",
+      "why": "Kept as split, and it is the row's weakest point. Abbasi's abstract gives total motility P = 0.01 and progressive P = 0.002 against placebo; Dong 2022's table gives P = 0.12 and 0.11 for the same trial with end values of 50.3 (5.2) against 39.7 (4.4) in 19 and 22 men. Those numbers only agree with Dong's P if the spreads are standard errors, so the two sources genuinely disagree and neither can be checked against the other. Either reading leaves the letter at C.",
+      "evidence_pmids": [
+        "33032908",
+        "36476425",
+        "40327515"
+      ]
+    }
+  ]
 }
