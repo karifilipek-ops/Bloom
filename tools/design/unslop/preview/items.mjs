@@ -24,7 +24,7 @@ export const items = [
     why: "\"Creatine, A, muscle strength\" is the answer people came for. It uses grades you already gave, in the colors a supplement's own page uses. It skips blood tests, so vitamin D leads with bone density, not \"vitamin D levels\".",
     verdict: "Do A. It's the biggest upgrade here. The cost: rows are 13px taller, so the full list is about 800px longer on a phone.", vs: "Missed it.",
     variants: { A: "Grade tile", B: "Short names stay" }, pick: "A",
-    views: [["The list", S, [], [".sx-list", 150]], ["From the top", S, [], null]], tip: "Scroll the list, then tap a supplement. Its page doesn't change." },
+    views: [["The list", S, [], [[".sx-lead-head", ".sx-dirlist"], 70]], ["From the top", S, [], null]], tip: "Scroll the list, then tap a supplement. Its page doesn't change." },
   { id: "03", title: "One answer, said once",
     now: "Protein gives your number three times: in the dark card, between the Min and Max boxes, and on the gauge. Fiber does the same.",
     new: "A: one card. Your number, and the wordmark's star showing where it falls between the least that works and the point of no extra benefit. B: the card and the gauge stay, the boxes between them go.",

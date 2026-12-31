@@ -16,7 +16,7 @@ node tools/design/unslop/apply.mjs 02A 04 --root .
 
 Any mix applies, in any order. Don't rewrite them: what was approved is what the preview showed. Then:
 
-1. Update the tests that describe the old design. With all eleven applied these fail for that reason only: `answers` (03A removes the gauge, 05 the old bar and its legend) and `fiber` (06 keeps "89 cal" together with a non-breaking space). See the audit's closing note for the member suites.
+1. Update the tests that describe the old design. With all eleven applied these fail for that reason only: `answers` (03A removes the gauge, 05 the old bar and its legend) and `fiber` (06 keeps "89 cal" together with a non-breaking space). `members-2` section 18 tabs forward from the name field, which 09 moves below the character choices.
 2. Update `DESIGN.md` where a rule changed (03 range bar, 04 digit lip, 05 sum rows, X2 rulers), then rebuild `.impeccable/design.json`.
 3. **02** changes the index list's template as well as its page: run `node tools/supplement-index/build-site.js --check`.
 4. **X1** stores the last answer in `localStorage` (`bloom.last`) and adds the line about it to the privacy policy. Both go live together or not at all.
