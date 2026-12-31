@@ -84,7 +84,12 @@
    "where": "Falling Asleep (studies, counted_trials, grade_reason)",
    "problem": "The hand count of 9 misses at least two placebo-controlled trials with confirmable between-group sleep-latency results. Koetter 2007 (PMID 17486686) randomized non-organic insomnia patients to placebo, 500 mg valerian extract alone, or valerian plus hops, with objectively recorded sleep latency as the primary endpoint; 'the single valerian extract failed to be superior to the placebo.' It is listed in the 2020 review this file leans on, so leaving it out is not covered by the stated exclusion of valerian-hops blends. Zare Elmi 2021 is counted for Sleep Duration and quoted for Sleep Quality on its PSQI dimensions, but its sleep-latency dimension (P<0.01 against placebo) is not counted here. The row then tells visitors 'the two that found a gain were a questionnaire study from 1982 and a 2024 trial', which stops being true once Zare Elmi is counted.",
    "fix": "Count both: studies 11 (studies_min can stay true), add {\"pmid\":\"17486686\",\"who\":\"Koetter 2007\",\"result\":\"none\"} and {\"pmid\":\"33420602\",\"who\":\"Zare Elmi 2021\",\"result\":\"benefit\"}, and reword grade_reason to 'Seven of the 11 trials we counted found nothing, including every one that recorded sleep with electrodes or a home sleep monitor. The three that found a gain were a questionnaire study from 1982, a 2024 trial of a branded extract supplied by its maker, and a trial in people recovering from heart surgery.' The grade stays D: 7 of 11 null, and the only pooled result is 0.70 minutes (95% CI -3.44 to 4.83).",
-   "evidence_pmids": ["17486686", "33420602", "33086877", "20347389"]
+   "evidence_pmids": [
+    "17486686",
+    "33420602",
+    "33086877",
+    "20347389"
+   ]
   },
   {
    "id": "F2",
@@ -92,7 +97,9 @@
    "where": "Anxiety (counted_trials, grade_reason)",
    "problem": "Velasquez 2024 is scored 'benefit', but the trial reports only that STAI-S scores fell between T0 and T2 inside the valerian and passionflower groups (p<.05) and not inside placebo (p=.129); no between-group difference is reported. RUBRIC.md: 'A before-to-after gain inside the supplement group alone is none.' The visitor sentence 'Five of the 8 trials we counted found less anxiety and 3 found none' rests on that mis-scoring.",
    "fix": "Set Velasquez 2024 result to 'none' and change the sentence to 'Four of the 8 trials we counted found less anxiety than a dummy pill and 4 did not'. Effect stays mixed and the grade stays C.",
-   "evidence_pmids": ["38743126"]
+   "evidence_pmids": [
+    "38743126"
+   ]
   },
   {
    "id": "F3",
@@ -100,7 +107,10 @@
    "where": "Anxiety (effect_number, groups)",
    "problem": "effect_number says '80% of patients rated calm by the researcher against 45% on placebo'. Pinheiro 2014's full text says 85%: 'In researcher's assessment, the patients medicated with Valerian were calmer and more relaxed (85%) in comparison to those medicated with the placebo (45%) (P = 0.022).' The 80% figure is the abstract's loose wording and does not pair with the 45%. The same row calls these 'two split-mouth trials ... on a single 100 mg dose'; Velasquez 2024 was a 54-patient parallel three-group trial, not split-mouth, and its dose is not reported in terms we can confirm.",
    "fix": "Write '85% of patients rated calm by the researcher against 45% on placebo (p = 0.022)', and reword the group to 'One split-mouth trial of a single 100 mg dose and one 54-person trial before wisdom tooth extraction found patients calmer than on placebo, though the second reported only the change within each group.'",
-   "evidence_pmids": ["24741279", "38743126"]
+   "evidence_pmids": [
+    "24741279",
+    "38743126"
+   ]
   },
   {
    "id": "F4",
@@ -108,7 +118,9 @@
    "where": "Sleep Quality (participants, effect_number)",
    "problem": "'10 trials, 1,065 people' cannot be found anywhere in the 2020 meta-analysis full text, which gives participant numbers only in its study table and reports no total for the pooled set. Adding up its own n for the 10 pooled trials (Cuellar 37, Roh 52, Ahmadi 51, Donath 16, Jacobs 391, Oxman 405, Taibi 16, Taibi 15, Barton 227, Taavoni 100) gives about 1,310, not 1,065.",
    "fix": "Drop the participant figure (participants: null) and say '10 trials' in effect_number, or state 'about 1,300 people, counted from the review's own study table'.",
-   "evidence_pmids": ["33086877"]
+   "evidence_pmids": [
+    "33086877"
+   ]
   },
   {
    "id": "F5",
@@ -116,7 +128,12 @@
    "where": "Liver Injury (effect_number, plain_english) and the 'Valerian wrecks your liver' myth",
    "problem": "Two things visitors read are not supported by the file's own sources. (a) '6 published case reports since 1993': the earliest case cited is Mennecier 1999, and the 2026 review used for the regulators' positions contains no 1993 date. (b) 'in most of those cases they were taking several herbs at once' (and 'in most of them the product held several herbs' in the myth) contradicts the row's own count of 3 of 6 from multi-herb products.",
    "fix": "Write 'since 1999' or drop the date, and change 'in most of those cases' to 'in half of those cases' in both places. The WHO's four multi-ingredient reports are quoted correctly and can stay.",
-   "evidence_pmids": ["42739461", "10366933", "22294306", "33579656"]
+   "evidence_pmids": [
+    "42739461",
+    "10366933",
+    "22294306",
+    "33579656"
+   ]
   },
   {
    "id": "F6",
@@ -124,7 +141,10 @@
    "where": "Period Pain (real_life, groups, grade_reason)",
    "problem": "The page tells visitors 'An ordinary painkiller did better' and 'in the one trial against an anti-inflammatory painkiller it came out behind'. Cochrane lists that result under 'There was no evidence of any difference between NSAIDs and ... valerian (MD points 0.62, 95% CI 0.03 to 1.21; one RCT, 99 women)', and the head-to-head trial's own authors reported no significant difference against mefenamic acid. Our wording is firmer than the source it rests on.",
    "fix": "Say 'In the one head-to-head trial Cochrane found no clear difference between valerian and an anti-inflammatory, with the numbers leaning slightly toward the painkiller (0.62 points on a 0 to 10 scale, 95% CI 0.03 to 1.21; 99 women).' Grade and effect unchanged.",
-   "evidence_pmids": ["27000311", "27419099"]
+   "evidence_pmids": [
+    "27000311",
+    "27419099"
+   ]
   },
   {
    "id": "F7",
@@ -132,7 +152,10 @@
    "where": "Sleep Duration (studies_basis, counter_evidence)",
    "problem": "'No meta-analysis has pooled sleep time' and 'No pooled analysis of sleep time exists either way' are absolute statements. Leach 2015 pooled 14 insomnia trials, valerian among them, across 'thirteen measures of clinical efficacy', which very likely includes total sleep time; its full text is not in PMC, so we cannot show that sleep time was not one of them. The file cites Leach elsewhere, so the claim is unsafe as written.",
    "fix": "Soften to 'We could not find a pooled figure for sleep time: the 2015 review pooled 13 efficacy measures across herbal sleep remedies but we could not open it to see which, and the 2026 review reports no consistent effect on total sleep time.'",
-   "evidence_pmids": ["25644982", "43077169"]
+   "evidence_pmids": [
+    "25644982",
+    "43077169"
+   ]
   },
   {
    "id": "F8",
@@ -140,7 +163,10 @@
    "where": "Menopause Symptoms (effect_number, dose, plain_english)",
    "problem": "Mirabi 2013 contradicts itself on dose: the abstract says 255 mg three times a day (765 mg) and the Methods say 'Capsules containing 225 mg of valerian root were prescribed 3 times a day' (675 mg); the 2020 review records it as 675 mg a day. We state 765 mg as fact. Separately, plain_english says both trials 'leaned on before-and-after comparisons inside each group', but Mirabi reports between-group Mann-Whitney results at 4 and 8 weeks (severity p<0.001; frequency p<0.002 and p<0.001), which is the stronger comparison and is what the grade rests on.",
    "fix": "Write '675 to 765 mg of root a day (the report gives both)' and change the sentence to 'Both ran only 8 weeks, and neither reports how far apart the two groups ended up with a range around it.'",
-   "evidence_pmids": ["24250592", "33086877"]
+   "evidence_pmids": [
+    "24250592",
+    "33086877"
+   ]
   },
   {
    "id": "F9",
@@ -148,7 +174,9 @@
    "where": "Sleep Duration (sources, finding_quote for Chandra Shekhar 2024)",
    "problem": "The quote attached is the polysomnography total-sleep-time result (75.21 vs -74.58 minutes in a 40-person subset), while effect_number uses the wrist actigraphy result (56 minutes against 2). Both are in the paper, but the quote does not back the number next to it.",
    "fix": "Use the actigraphy sentence instead: 'A significant (p < 0.05) increase in the actual sleep time was recorded in the VE group compared to placebo ... Day 56 (56.31 +/- 9.89 for VE vs. 2.33 +/- 9.84 placebo)'.",
-   "evidence_pmids": ["37899385"]
+   "evidence_pmids": [
+    "37899385"
+   ]
   }
  ],
  "examine": [],
@@ -157,5 +185,117 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Both trials counted. Koetter 2007's valerian-only arm (500 mg, home recorder, sleep latency the primary endpoint) is null, and Zare Elmi 2021 reports the PSQI sleep-latency dimension at P<0.01 against placebo. Falling Asleep is now 11 trials, studies_min still true: 3 benefit, 1 split, 7 none. Grade stays D on the 0.70-minute pooled result.",
+   "evidence_pmids": [
+    "17486686",
+    "33420602",
+    "20347389"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Velasquez 2024 is now 'none'. The trial reports only within-group change (herbs p<.05, placebo p=.129) and the rubric scores that as none. Anxiety reads 'Four of the 8 trials we counted found less anxiety than a dummy pill and 4 did not'. Effect stays mixed, grade stays C.",
+   "evidence_pmids": [
+    "38743126"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Read Pinheiro 2014 in full: 85% against 45% (P = 0.022) in the researcher's assessment, with the surgeon's assessment not significant (P = 0.102). The row now gives 85% with the p value, the source quote is the full-text sentence, and the dental group no longer calls Velasquez a split-mouth trial.",
+   "evidence_pmids": [
+    "24741279",
+    "38743126"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "disputed",
+   "what": "1,065 is the review's own figure, printed in its abstract and repeated in the full text we read: 'meta-analyses were performed to evaluate the effectiveness to improve subjective sleep quality (10 studies, n=1,065)'. The study table may sum differently, but the number a visitor reads is the one the authors publish. Kept, now carried by that exact quote and worded 'as the review counts them'.",
+   "evidence_pmids": [
+    "33086877"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "partly",
+   "what": "Date fixed to 1999 (Mennecier is the earliest case we cite). On the multi-herb share the reviewer's 'half' is not provable either: only 2 of the 6 (Elbl 2012, Koenig 2021) state several herbs, and the other 4 are case letters with no abstract. The page now says 'at least two' in the row, the myth and grade_reason, and studies_basis says the other four cannot be checked.",
+   "evidence_pmids": [
+    "42739461",
+    "10366933",
+    "22294306",
+    "33579656",
+    "26813905",
+    "18431248",
+    "19138557"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Period Pain now says Cochrane found no clear difference against an anti-inflammatory, with the numbers leaning slightly to the painkiller, in real_life, grade_reason, plain_english, effect_number and the group.",
+   "evidence_pmids": [
+    "27000311"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Both absolute statements are gone. studies_basis and counter_evidence now say we could not find a pooled figure for sleep time, that Leach 2015 pooled 13 efficacy measures across herbal remedies and we could not open it to see which, and that the 2026 review reports no consistent effect on total sleep time. Leach is attached as the counter-source.",
+   "evidence_pmids": [
+    "25644982",
+    "43077169"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Mirabi 2013's abstract says 255 mg three times a day and its methods 225 mg, so the row now gives 675 to 765 mg a day and the dose field 225 to 255 mg three times a day. The source quote is now the between-group one ('4 and 8 weeks after the treatment, this variable showed a meaningful difference between the two groups (p < 0.001)'), and plain_english no longer says the trials leaned on within-group comparisons. Added an unsure line: the 2020 review's dose table misreports Jenabi too.",
+   "evidence_pmids": [
+    "24250592",
+    "33086877",
+    "28278010"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Both Chandra Shekhar quotes in the sleep rows are now the actigraphy sentence that backs the 56.31-against-2.33-minute figure, and effect_number gives those exact numbers. Reading the full text also showed the PSG subset improved sleep latency, so 'every trial that recorded sleep with electrodes found nothing' was itself wrong and is now limited to the five older lab trials.",
+   "evidence_pmids": [
+    "37899385"
+   ]
+  },
+  {
+   "id": "Period Pain",
+   "action": "fixed",
+   "what": "Reviewer's blind B, settled at C by their own re-reading and ours: the placebo-controlled gap is 0.76 points on a 0 to 10 scale (small by the pain cut-off), I-squared is 90% and Cochrane rates everything low or very low quality, so consistency is low and the rubric gives C.",
+   "evidence_pmids": [
+    "40965071",
+    "27000311"
+   ]
+  },
+  {
+   "id": "Anxiety (Ahmadi 2017)",
+   "action": "partly",
+   "what": "Not in the review, found while re-checking every counted trial for within-group-only scoring: the 2020 review's study table records Ahmadi 2017 as 'no significant difference between the groups', while the trial's own abstract says anxiety improved 'compared with the placebo group' (P = 0.001). We kept it as a benefit on the trial's own words and added an unsure line; if the review is right the split is 3 to 5 and the row still reads C.",
+   "evidence_pmids": [
+    "28478716",
+    "33086877"
+   ]
+  },
+  {
+   "id": "Regulator statements",
+   "action": "fixed",
+   "what": "Every EMA, ESCOP and WHO statement a visitor reads now says it comes from the 2026 Plants review of the monographs, since ncbi.nlm.nih.gov, ods.od.nih.gov and ema.europa.eu are unreachable from this session: dosing.typical, safety.upper_limit, side_effects, interactions, talk_to_clinician_first, the sedatives myth, the tea form and both Daytime Grogginess fields.",
+   "evidence_pmids": [
+    "42739461"
+   ]
+  }
+ ]
 }
