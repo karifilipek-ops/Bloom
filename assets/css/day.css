@@ -435,12 +435,10 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
   box-shadow: 0 4px 0 var(--tile-lip); color: var(--text); text-decoration: none; font-family: var(--vt);
   line-height: 1.02; transition: transform .08s ease, box-shadow .08s ease, border-color .15s;
 }
-.tile .ar { position: absolute; top: 12px; left: 12px; color: var(--arrow); display: block; }
 .tile .ic { position: absolute; top: 10px; right: 10px; height: 32px; width: auto; max-width: 42px; display: block; }
 .tile:hover { border-color: var(--tile-hover); }
 .tile:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tile-lip); }
 .tile.hot { background: var(--accent); border-color: var(--accent-edge); box-shadow: 0 4px 0 var(--accent-lip); color: var(--accent-ink); }
-.tile.hot .ar { color: var(--accent-ink); }
 .tile.hot:active { box-shadow: 0 1px 0 var(--accent-lip); }
 .tile:focus-visible { outline: 2px solid var(--accent-lip); outline-offset: 2px; }
 .tile[hidden], .soon[hidden] { display: none; }
@@ -1315,7 +1313,6 @@ html body.clean:has(main.wrap > form.calc.split) .site-header .brand-mark {
 
 /* TDEE results: the target comes right after maintenance; what it's made of comes after both */
 html body.clean .results .bd-h { margin: 34px 0 12px; font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); line-height: 1; text-transform: uppercase; }
-html body.clean .results .bd-stats { margin-bottom: 16px; }
 
 /* the diet chart: a flat white panel (no lip: it isn't a button) */
 html body.clean main .results svg.chart#r-chart { box-shadow: none; border: 1px solid var(--tile-edge); border-radius: 14px; background: #fff; }

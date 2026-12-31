@@ -131,8 +131,6 @@
 .pf-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .pf-slot { display: grid; gap: 6px; padding: 10px 8px; text-align: center; border: 2px solid var(--text); border-radius: 12px; background: var(--paper, #fff); }
 .pf-slot b { font-family: var(--pixel); font-weight: 400; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
-.pf-slot-empty { border: 2px dashed var(--accent-lip); background: var(--lav-soft); }
-.pf-slot-empty span { font-family: var(--vt); font-size: 16px; color: var(--ink-soft); }
 .pf-slot .pf-chips { justify-content: center; }
 
 @media (max-width: 480px) {
