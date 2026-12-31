@@ -1,0 +1,370 @@
+{
+ "slug": "carbohydrate-powder",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "24695373",
+   "who": "Vijayakumar 2014, thyrotoxic periodic paralysis (retracted 2021)",
+   "in": "none of ours",
+   "effect_on_us": "None. The researcher already swapped it for Tai 2023."
+  },
+  {
+   "pmid": "26445532",
+   "who": "Shahar 2015, a plant extract with maltodextrin as the placebo (retracted 2017)",
+   "in": "none of ours",
+   "effect_on_us": "None. Not a carb trial. It was the only PubMed hit for our words."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "34959776",
+   "doi": "10.3390/nu13124223",
+   "how": "full_text",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "0.43 (0.35 to 0.51) and all time bands match. Some risk of bias in all studies."
+  },
+  {
+   "pmid": "21411610",
+   "doi": "10.3945/jn.110.137075",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "2.0% for plain time trials, 15.1% for time to exhaustion. The 7.5% for time trials after a long lead-in is left off the page."
+  },
+  {
+   "pmid": "37449467",
+   "doi": "10.1080/10408398.2023.2233633",
+   "how": "abstract",
+   "for": "Endurance, Fatigue",
+   "confirms": true,
+   "note": "136 studies. Full paper blocked, so what the 136 include (rinses, mixes) is unchecked."
+  },
+  {
+   "pmid": "41885724",
+   "doi": "10.23736/S0022-4707.25.17488-4",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "44% of trials significant; most reviews low quality. Supports holding at B."
+  },
+  {
+   "pmid": "42884651",
+   "doi": "10.3390/nu18193200",
+   "how": "full_text",
+   "for": "Endurance",
+   "confirms": false,
+   "note": "Heat review with 21 studies, not on the page."
+  },
+  {
+   "pmid": "29098657",
+   "doi": "10.1007/s40279-017-0800-5",
+   "how": "abstract",
+   "for": "Recovery",
+   "confirms": true,
+   "note": "45 trials, 4.0% (3.2 to 4.7). B holds."
+  },
+  {
+   "pmid": "35809162",
+   "doi": "10.1007/s40279-022-01716-w",
+   "how": "full_text",
+   "for": "Muscle Endurance",
+   "confirms": true,
+   "note": "0.61 (0.11 to 1.11) and subgroups match. Two of its trials missing from our count."
+  },
+  {
+   "pmid": "35215506",
+   "doi": "10.3390/nu14040856",
+   "how": "full_text",
+   "for": "Muscle Endurance, Muscle Strength",
+   "confirms": true,
+   "note": "13 of 19 acute trials null; only one matched for calories overall."
+  },
+  {
+   "pmid": "26184303",
+   "doi": "10.3390/nu7075249",
+   "how": "full_text",
+   "for": "Sprint Performance",
+   "confirms": false,
+   "note": "Page read only the abstract. The full text gives a tally that the row should use."
+  },
+  {
+   "pmid": "41712097",
+   "doi": "10.1007/s40279-025-02341-z",
+   "how": "full_text",
+   "for": "Muscle Mass",
+   "confirms": true,
+   "note": "0.15 (-0.10 to 0.40). 9 of the 11 trials compare whole diets, as the page says (\"mostly of whole diets\")."
+  },
+  {
+   "pmid": "42356347",
+   "doi": "10.3390/nu18121961",
+   "how": "full_text",
+   "for": "Muscle Mass, Muscle Strength",
+   "confirms": true,
+   "note": "1.53 kg squat (-3.52 to 6.57) and 0.76 kg lean mass (-0.19 to 1.69) match."
+  },
+  {
+   "pmid": "35029593",
+   "doi": "10.1249/MSS.0000000000002800",
+   "how": "full_text",
+   "for": "safety",
+   "confirms": false,
+   "note": "Names sulfonylureas and meglitinides, which the page does not."
+  },
+  {
+   "pmid": "41358894",
+   "doi": "10.2337/dc26-S006",
+   "how": "full_text",
+   "for": "safety",
+   "confirms": false,
+   "note": "Official page in PMC, opened by web fetch (first part). Acarbose: pure glucose only."
+  },
+  {
+   "pmid": "41358885",
+   "doi": "10.2337/dc26-S015",
+   "how": "full_text",
+   "for": "safety",
+   "confirms": false,
+   "note": "Official page in PMC, opened by web fetch (first part). Simple carbs and sweetened drinks in pregnancy with diabetes."
+  },
+  {
+   "pmid": "20176668",
+   "doi": "10.1542/peds.2009-2862",
+   "how": "abstract",
+   "for": "safety",
+   "confirms": false,
+   "note": "Choking, especially age 3 or younger. The CDC page (no DOI) names gummy candies and chewy fruit snacks."
+  },
+  {
+   "pmid": "27550974",
+   "doi": "10.1161/CIR.0000000000000439",
+   "how": "abstract",
+   "for": "safety",
+   "confirms": false,
+   "note": "Avoid added sugar under age 2."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "safety/interactions",
+   "now": "If you take insulin, exercise can push your blood sugar too low, and extra carbs or a dose change can lower that risk. Work out both with your diabetes team, because the carbs also raise your sugar when you don't need them. Tested athletes: supplements sold in the US still turn up with banned substances in them. Pick a product that's been third-party tested.",
+   "should_be": "If you take insulin or a diabetes pill that can cause lows (a sulfonylurea or a meglitinide), exercise can push your blood sugar too low. Carry fast carbs, and work out carbs and doses with your diabetes team, because carbs also raise your sugar when you don't need them. If you take acarbose, treat a low with pure glucose only, because the drug slows the breakdown of table sugar and starches. Tested athletes: supplements sold in the US still turn up with banned substances in them. Pick a product that's been third-party tested.",
+   "why": "People on other low-causing drugs and on acarbose are not warned. The acarbose page on DailyMed (Hikma label) says the same: use oral glucose, not sucrose.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "35029593",
+     "doi": "10.1249/MSS.0000000000002800",
+     "quote": "Particularly for anyone using insulin or taking sulfonylureas (and possibly meglitinides within 2-3 h of physical activity), it is important to carry rapid-acting carbohydrate sources during PA to treat hypoglycemia"
+    },
+    {
+     "pmid": "41358894",
+     "doi": "10.2337/dc26-S006",
+     "quote": "People taking acarbose should treat hypoglycemia with only pure glucose"
+    },
+    {
+     "pmid": "3286212",
+     "doi": "10.2165/00003495-198835030-00003",
+     "quote": "inhibiting the alpha-glucosidases associated with the brush-border membrane of the small intestine which are responsible for the digestion of complex polysaccharides and sucrose"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "safety/talk_to_clinician_first",
+   "now": "Check with your doctor first if you have any kind of diabetes or get low blood sugar. If you have hereditary fructose intolerance, don't use anything with fructose or table sugar (sucrose), which rules out a lot of gels and drinks. The only treatment is avoiding both, so read every label. If you have hypokalemic periodic paralysis, a rare condition that causes sudden weakness, big carb loads and rest after exercise are known triggers. For kids, keep sports drinks occasional. Pediatricians warn that having them often can raise the risk of obesity.",
+   "should_be": "Check with your doctor first if you have any kind of diabetes, including diabetes in pregnancy, or get low blood sugar. With diabetes in pregnancy, simple carbs raise blood sugar more after you eat, and the advice is to limit sweetened foods and drinks. If you have hereditary fructose intolerance, don't use anything with fructose or table sugar (sucrose), which rules out a lot of gels and drinks. The only treatment is avoiding both, so read every label. If you have hypokalemic periodic paralysis, a rare condition that causes sudden weakness, big carb loads and rest after exercise are known triggers. For kids, keep sports drinks occasional. Pediatricians warn that having them often can raise the risk of obesity. Keep gels and chews away from toddlers: choking is a real risk at age 3 and under, and the American Heart Association says to avoid added sugar before age 2.",
+   "why": "Pregnancy, gestational diabetes and toddlers are not covered at all. We found no trial of carb powders in pregnancy, so this says only what the guideline says about simple carbs.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "41358885",
+     "doi": "10.2337/dc26-S015",
+     "quote": "Simple carbohydrates will result in higher postmeal excursions."
+    },
+    {
+     "pmid": "41358885",
+     "doi": "10.2337/dc26-S015",
+     "quote": "Processed foods, fatty red meat, and sweetened foods and beverages should be limited."
+    },
+    {
+     "pmid": "20176668",
+     "doi": "10.1542/peds.2009-2862",
+     "quote": "Choking is a leading cause of morbidity and mortality among children, especially those aged 3 years or younger."
+    },
+    {
+     "pmid": "27550974",
+     "doi": "10.1161/CIR.0000000000000439",
+     "quote": "to avoid added sugars for children <2 years of age"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/fatigue/studies, studies_min, counted_trials, studies_basis, grade_reason, counter_evidence",
+   "now": "49 trials: 13 benefit, 1 split, 35 none",
+   "should_be": "studies 66, studies_min true: 18 benefit, 1 split, 47 none. Add as benefit: 11083133 MaClaren 2000, 1299501 Wilber 1992, 19924010 Martinez-Lagunas 2010, 40727690 Abdioglu 2025, 35045098 Dobbin 2022. Add as none: 2233201 Millard-Stafford 1990, 1406180 Millard-Stafford 1992, 20308695 Millard-Stafford 2010, 3431377 Murray 1987, 30739166 Guth 2019, 28483560 Harper 2017, 32722454 McMahon 2020, 34044858 Naderi 2021, 18059578 Rotstein 2007, 21913140 Sari-Sarraf 2011, 23860288 Gomes 2014 (trend only), 41749472 Fleitas-Paniagua 2026. Letter stays C.",
+   "why": "Trials that report the outcome in the abstract were missed.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "1299501",
+     "doi": "10.1123/ijsn.2.4.317",
+     "quote": "Average RPE was significantly less during CHO (14.5 +/- 2.3) relative to P (15.4 +/- 2.4)."
+    },
+    {
+     "pmid": "11083133",
+     "doi": "10.1080/001401300750003952",
+     "quote": "The mean RPE was 5.2% lower during Md than Pl ingestion"
+    },
+    {
+     "pmid": "40727690",
+     "doi": "10.3389/fnut.2025.1608893",
+     "quote": "The CHO_GEL_ + PLA_GUM_ session had significantly lower RPE scores than the CON (p = 0.005) and PLA_GUM_ (p = 0.005) sessions."
+    },
+    {
+     "pmid": "1406180",
+     "doi": null,
+     "quote": "Rectal temperature, heart rate, rating of perceived exertion, sweat rate, and respiratory exchange ratio were similar during the run for CE and P."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "safety/upper_limit",
+   "now": "There's no set limit for carbs. During exercise, going past 90 g an hour hasn't been shown to help and is harder on your stomach unless you've trained for it. Outside of long training, treat it like any sugary food. US guidelines have said to keep added sugar under 10% of your calories, which is about 50 g on a 2,000-calorie day.",
+   "should_be": "There's no set limit for carbs. During exercise, going past 90 g an hour hasn't been shown to help and is harder on your stomach unless you've trained for it. Outside of long training, treat it like any sugary food. The newest US guidelines, from 2026, tell people to limit added sugar at every meal.",
+   "why": "The number comes from the 2015 to 2020 edition. A newer one replaced it in January 2026.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "41887332",
+     "doi": "10.1016/j.ajcnut.2026.101295",
+     "quote": "The 2025-2030 Dietary Guidelines for Americans, released in January 2026, marks a significant departure from prior editions"
+    },
+    {
+     "pmid": "42885610",
+     "doi": "10.1002/lipd.70088",
+     "quote": "The recommendations to limit ultra-processed foods and added sugars both per meal and per product have been well-received."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/endurance/groups/Hot weather/finding",
+   "now": "5 of 9 trials improved and 4 didn't.",
+   "should_be": "Probably helps here too. A 2026 review of 21 studies in warm conditions found a clear endurance gain. Another 2026 review found 5 of 9 trials improved and 4 didn't.",
+   "why": "The larger pooled review was missed.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "42884651",
+     "doi": "10.3390/nu18193200",
+     "quote": "Primary outcome-domain analysis identified a positive average estimate for aerobic endurance (g = 0.45, 95% CI: 0.26 to 0.64), whereas evidence for anaerobic endurance, explosive power, and strength remained inconclusive."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/sprint_performance/studies, studies_min, counted_trials, studies_basis, grade_reason, counter_evidence",
+   "now": "43 trials: 13 benefit, 6 split, 24 none",
+   "should_be": "studies 45, studies_min true: 13 benefit, 6 split, 26 none. Add as none: 25884315 Andrade-Souza 2015, 15142030 Finn 2004. Letter stays C (58% null).",
+   "why": "Two null trials missed; the cited Baker 2015 review names more, so the count is a floor.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "26184303",
+     "doi": "10.3390/nu7075249",
+     "quote": "at present, 10 out of 12 studies have found no significant benefit of carbohydrate ingestion on sprint performance in soccer, rugby and field hockey"
+    },
+    {
+     "pmid": "25884315",
+     "doi": "10.1139/apnm-2014-0268",
+     "quote": "There were no main effects of supplementation for CMJ, LSPT total time, or best sprint and total sprint time from the repeated-sprint test (p>0.05)."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/muscle_endurance/studies, counted_trials, studies_basis, grade_reason, counter_evidence",
+   "now": "25 trials: 7 benefit, 3 split, 15 none; 7 known only through reviews",
+   "should_be": "studies 27: 8 benefit, 3 split, 16 none; 9 known only through reviews. Add Bird 2013 (from a review) as benefit and Aoki (from a review) as none. Letter stays C.",
+   "why": "Both are in King 2022, which the row cites and which was read in full.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "35809162",
+     "doi": "10.1007/s40279-022-01716-w",
+     "quote": "Aoki et al. [33], Kulik et al. [42], and Wilburn et al. [43] all reported no improvement in total repetitions to failure during two to four sets of lower body RT."
+    },
+    {
+     "pmid": "35809162",
+     "doi": "10.1007/s40279-022-01716-w",
+     "quote": "Several of the studies finding increased post-exercise blood glucose with CHO ingestion also reported improved training volume performance [35, 38, 39, 73]."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: acarbose (a diabetes drug) slows the breakdown of table sugar and starch",
+   "verdict": "settled",
+   "note": "Sourced with a DOI: ADA Standards 2026 (PMID 41358894) says pure glucose only. See c1."
+  },
+  {
+   "line": "SAFETY: pregnancy and gestational diabetes. No source on carb powders in pregnan",
+   "verdict": "settled",
+   "note": "Sourced with a DOI: ADA Standards 2026, pregnancy section (PMID 41358885). See c2. No trial of carb powders in pregnancy was found."
+  },
+  {
+   "line": "SAFETY: gels and chews for toddlers. The CDC choking page lists gummy candies an",
+   "verdict": "settled",
+   "note": "Pediatrics 2010 choking policy (PMID 20176668) and the American Heart Association on sugar under age 2 (PMID 27550974). See c2."
+  },
+  {
+   "line": "Endurance could be argued up to an A for efforts of 1 to 4 hours. It is held at ",
+   "verdict": "settled",
+   "note": "B is right. 2 to 4 hours only touches the moderate line (0.51), under an hour and over 4 hours could be zero, and all studies carry some risk of bias."
+  },
+  {
+   "line": "Muscle Endurance: the pooled volume result favors carbs (0.61), but most single ",
+   "verdict": "accept",
+   "note": "Mixed is right: a clear pooled benefit rules out none, and most single trials are null. Two trials to add, c7."
+  },
+  {
+   "line": "Sprint and Fatigue counts come mostly from abstracts. A trial was called a benef",
+   "verdict": "matters",
+   "note": "Letters hold but both counts miss trials. See c3 and c6."
+  },
+  {
+   "line": "Vijayakumar 2014 on thyrotoxic periodic paralysis (PMID 24695373) was retracted ",
+   "verdict": "settled",
+   "note": "The swap is sound."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://oa.upm.es (Ramos-Campo 2024 full text)",
+   "would_settle": "Whether the 136 studies include mouth rinses or carbs with protein or caffeine, and the size of the drop in felt effort",
+   "matters": true
+  },
+  {
+   "url": "https://www.dietaryguidelines.gov",
+   "would_settle": "The exact added-sugar wording and any gram figure in the 2025 to 2030 US guidelines",
+   "matters": true
+  },
+  {
+   "url": "https://medlineplus.gov/druginfo/meds/a696015.html",
+   "would_settle": "Acarbose and low blood sugar; settled another way",
+   "matters": false
+  },
+  {
+   "url": "https://diabetesjournals.org",
+   "would_settle": "Diabetes guideline; settled through PMC",
+   "matters": false
+  }
+ ],
+ "grades": "All ten letters hold. Endurance stays B for longer efforts too, but its effect word should be small, not moderate. Sprint C is the closest call: about 58% of trials null, against a line of about two thirds for D."
+}
