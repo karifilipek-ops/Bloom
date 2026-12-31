@@ -22,7 +22,7 @@
    "grade_override": null,
    "grade_reason": "30 of 45 trials found no difference and 8 found people did worse. Only 4 were clearly better, and the newest review that combined them found no clear gain.",
    "safety_label": null,
-   "effect_number": "In a December 2026 review of 16 studies, time trials averaged 0.88% worse with ketones (range 2.04% worse to 0.29% better). Time to exhaustion averaged 1.22% better (range 4.28% worse to 7.04% better). Neither is a clear difference.",
+   "effect_number": "In a December 2026 review of 16 studies of esters, salts and butanediol combined, time trials averaged 0.88% worse with ketones (range 2.04% worse to 0.29% better). Time to exhaustion averaged 1.22% better (range 4.28% worse to 7.04% better). Neither is a clear difference.",
    "real_life": "On a 30-minute effort, the average works out to about 16 seconds slower, which is too small and uncertain to count as a real change.",
    "groups": [
     {
@@ -474,7 +474,7 @@
    "grade_override": null,
    "grade_reason": "7 of 10 trials found no difference, 2 were split and 1 found ketones held people back. None was a clear win.",
    "safety_label": null,
-   "effect_number": "Repeated 15-second bike sprints: 715 watts with salts, 714 with placebo (15 men). All-out sprint after a race: 59 against 58 seconds (12 cyclists).",
+   "effect_number": "Repeated 15-second bike sprints: 715 watts with salts, 714 with placebo (15 men). All-out sprint after a race: 59 seconds with an ester, 58 with placebo (12 cyclists).",
    "real_life": "Your jump, your sprint and your top bike power stay where they were.",
    "groups": [
     {
@@ -640,7 +640,7 @@
    "groups": [
     {
      "group": "Low oxygen",
-     "finding": "Split. In severe low oxygen, 16 men got about 7 more answers a minute on an ester than on placebo. Three other low-oxygen trials found nothing."
+     "finding": "Split, all with an ester. Two trials found a gain: in severe low oxygen, 16 men got about 7 more answers a minute than on placebo. A third helped average reaction time only, and three others found nothing."
     },
     {
      "group": "After hard exercise",
@@ -1053,7 +1053,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Okada 2020, Liu 2023, Oliveira 2024 and Hägele 2023 found no change in hunger.",
+   "counter_evidence": "Three ester trials (Okada 2020, Liu 2023, Oliveira 2024) and one salt trial (Hägele 2023) found no change in hunger.",
    "counter_sources": [
     {
      "pmid": "33553236",
@@ -1163,7 +1163,7 @@
    "grade_override": null,
    "grade_reason": "One drink usually lowers blood sugar for a few hours, but not in every group. Taken daily for weeks, it hasn't reliably improved long-term blood sugar.",
    "safety_label": null,
-   "effect_number": "About 8.5 mg/dL lower than placebo after a drink (range 6.5 to 10.3), in a 2022 review.",
+   "effect_number": "About 8.5 mg/dL lower than placebo after a drink of an ester or salts (range 6.5 to 10.3), in a 2022 review.",
    "real_life": "That's a dip for a few hours, not a lower number at your next checkup.",
    "groups": [
     {
@@ -1268,7 +1268,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Blood parameters and body condition showed no significant differences between the two groups",
-     "funding_or_coi": null
+     "funding_or_coi": "Three of the four authors worked at Osaka Gas."
     },
     {
      "pmid": "41305632",
@@ -1300,7 +1300,7 @@
    "grade_override": null,
    "grade_reason": "6 of 7 trials found no faster recovery. A 2026 review of 16 studies also found little benefit.",
    "safety_label": null,
-   "effect_number": "Muscle soreness in a 2026 review: standardized effect 0.39 (range -0.29 to 1.07), no clear difference.",
+   "effect_number": "Muscle soreness in a 2026 review, all ketone forms combined: standardized effect 0.39 (range -0.29 to 1.07), no clear difference.",
    "real_life": "Two days after a brutal leg workout, strength was down just as much with an ester as without.",
    "groups": [
     {
@@ -1532,7 +1532,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "visceral fat at 12 wk significantly decreased by 9.0 cm^2^ (p=0.037)",
-     "funding_or_coi": null
+     "funding_or_coi": "Three of the four authors worked at Osaka Gas."
     }
    ],
    "counter_evidence": "none found after searching: exogenous ketones or ketone ester or ketone salts or beta-hydroxybutyrate with body weight, weight loss or body composition, in randomized trials. One 8-week trial leaned toward salts without a clear difference.",
@@ -1581,7 +1581,7 @@
    "grade_override": null,
    "grade_reason": "3 of 5 trials found no difference. 1 found more fat, with a drink that also delivers lactate, and 1 found a little less deep belly fat with no change overall.",
    "safety_label": null,
-   "effect_number": "Adults on a diet lost 4.3 lb of fat with salts and 1.8 lb with placebo in 8 weeks, not a clear difference. Women on a diet lost about 5.7 lb in every group.",
+   "effect_number": "Adults on a diet lost 4.3 lb of fat with salts and 1.8 lb with placebo in 8 weeks, not a clear difference. Women on a diet lost about 5.7 lb of fat whether they took an ester or placebo.",
    "real_life": null,
    "groups": [
     {
@@ -1654,7 +1654,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "visceral fat at 12 wk significantly decreased by 9.0 cm^2^ (p=0.037)",
-     "funding_or_coi": null
+     "funding_or_coi": "Three of the four authors worked at Osaka Gas."
     }
    ],
    "counted_trials": [
@@ -1692,26 +1692,26 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 5,
-   "studies_basis": "Counted by hand: 5 placebo-controlled trials that tracked sleep.",
-   "participants": 89,
+   "studies": 6,
+   "studies_basis": "Counted by hand: 6 placebo-controlled trials that tracked sleep.",
+   "participants": 113,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "1 small trial found better sleep, 1 found more deep sleep only, and 3 found nothing.",
+   "grade_reason": "1 small trial found better sleep, 2 found a gain in one sleep stage only, and 3 found nothing.",
    "safety_label": null,
    "effect_number": "After two hard sessions in a day, sleep efficiency was 94.5% with an ester and 91.5% with placebo in 10 cyclists. That was about 17 minutes more sleep.",
    "real_life": "The 10 cyclists didn't notice: they rated their sleep the same either way.",
    "groups": [
     {
      "group": "Everyday sleepers",
-     "finding": "Nobody has tested ketones for ordinary poor sleep. These were athletes, people at altitude or people kept short on sleep."
+     "finding": "We found no trial in people with ordinary poor sleep. These were athletes, people at altitude or people kept short on sleep."
     }
    ],
    "dose": "25 g of an ester after exercise and again 30 minutes before bed",
-   "duration": "One night to 8 days",
-   "plain_english": "One small lab study found that cyclists slept a bit better on an ester after a punishing day. Two longer trials during 8-day races, one of an ester and one of butanediol, found nothing. There's no reason to buy it for sleep yet.",
+   "duration": "One night to 7 weeks",
+   "plain_english": "One small lab study found that cyclists slept a bit better on an ester after a punishing day. In 24 men training hard for 7 weeks, an ester kept REM (dream) sleep from slipping, but they slept no better overall. Two trials during 8-day races, one of an ester and one of butanediol, found nothing. There's no reason to buy it for sleep yet.",
    "sources": [
     {
      "pmid": "37259248",
@@ -1735,6 +1735,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "augmented the time spent in deep sleep 13% relative to the placebo (P = .042)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42841497",
+     "doi": "10.1249/MSS.0000000000004172",
+     "title": "An Intensified Training Period Reduces REM Sleep but this Decline Can Be Mitigated by Ketone Ester Supplementation.",
+     "first_author": "Poffé C",
+     "year": 2026,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "KE supplementation did not enhance the beneficial effect of an initial increase in training load on sleep but prevented the decline in REM sleep upon a further training load increment",
      "funding_or_coi": null
     }
    ],
@@ -1789,6 +1801,11 @@
      "result": "split"
     },
     {
+     "pmid": "42841497",
+     "who": "Poffé 2026, 24 athletes, 7 weeks of hard training, REM sleep only",
+     "result": "split"
+    },
+    {
      "pmid": "39809236",
      "who": "Stalmans 2025, 11 men, one night at altitude",
      "result": "none"
@@ -1821,7 +1838,7 @@
    "grade_override": null,
    "grade_reason": "A review of 10 studies found no change in either number.",
    "safety_label": null,
-   "effect_number": "Top number: standardized effect -0.14 (range -0.40 to 0.11). Bottom number: -0.12 (range -0.30 to 0.05). Neither is a clear change.",
+   "effect_number": "All ketone forms combined. Top number: standardized effect -0.14 (range -0.40 to 0.11). Bottom number: -0.12 (range -0.30 to 0.05). Neither is a clear change.",
    "real_life": null,
    "groups": [
     {
@@ -1914,7 +1931,7 @@
    "grade_override": null,
    "grade_reason": "There's only one trial, and it found no clear benefit.",
    "safety_label": null,
-   "effect_number": "1.1 fewer migraine days in a month than placebo (range 5.1 fewer to 2.9 more).",
+   "effect_number": "1.1 fewer migraine days in a month with ketone salts than with placebo (range 5.1 fewer to 2.9 more).",
    "real_life": null,
    "groups": [],
    "dose": "18 g a day of BHB salts",
@@ -1960,7 +1977,7 @@
    "grade_override": null,
    "grade_reason": "Across the review the rise wasn't clear, but it grew with the dose, and newer trials with 50 g or so of an ester saw a real jump. The trials were short and mostly in healthy people.",
    "safety_label": "Rises with bigger doses",
-   "effect_number": "Resting heart rate: standardized effect 0.17 (range -0.14 to 0.47), larger at higher doses. With 50 g of a butanediol ester it rose 13 beats a minute, against 4 on placebo.",
+   "effect_number": "Resting heart rate, all ketone forms combined: standardized effect 0.17 (range -0.14 to 0.47), larger at higher doses. With 50 g of a butanediol ester it rose 13 beats a minute, against 4 on placebo.",
    "real_life": "Your watch may show a higher number for a couple of hours.",
    "groups": [
     {
@@ -2237,9 +2254,9 @@
  ],
  "safety": {
   "upper_limit": "No official upper limit exists that we could find. Among the longest trials, one gave older adults 25 g a day of an ester for 12 weeks and one gave people with type 2 diabetes 30 g a day of BHB and butanediol for 90 days, each against placebo. We found no trial lasting years.",
-  "side_effects": "Nausea, reflux and diarrhea have all been reported. They're mostly mild, and worse with big doses of salts. One pro cyclist dropped out of an ester study after long vomiting and dizziness. In a 90-day trial of a BHB and butanediol drink, 40% of the ketone group quit, mostly over stomach trouble and taste. A big dose of an ester also makes your blood slightly more acidic, can raise your heart rate, and cuts blood flow to the brain by roughly 10% to 19% for a while. We don't know if that matters over time.",
-  "interactions": "SGLT2 drugs (such as Farxiga, Jardiance and Invokana) are taken for diabetes and heart failure. They can cause ketoacidosis, a dangerous acid buildup, even with normal blood sugar. Adding ketones on top has barely been tested. One early trial gave a single ester drink to 20 people with heart failure, 10 of them on these drugs, and saw no serious harm. That's far too small to prove it's safe, and it left out people with type 1 diabetes. Ketones also lower blood sugar for a few hours, which matters if you take insulin or other diabetes medicine. In 10 people, a drink of BHB and butanediol before alcohol lowered their breath alcohol reading. Never use it to feel or seem sober enough to drive.",
-  "talk_to_clinician_first": "Don't use ketones if you have type 1 diabetes or take an SGLT2 drug (such as Farxiga, Jardiance or Invokana), even for heart failure, unless your diabetes doctor or the doctor who prescribes the drug agrees. The same goes if you use insulin or have ever had ketoacidosis. Stop ketones right away if you get sick or badly dehydrated, and ask your doctor about pausing the SGLT2 drug too. Stop a few days before any procedure you have to fast for. If you have diabetes or take one of those drugs, get emergency help for belly pain, vomiting, trouble breathing or extreme tiredness, even if your blood sugar looks normal. Ketones from a drink would also muddy a home ketone test. Ask first if you have heart, kidney or liver disease, or have been told to limit salt. Pregnant or breastfeeding: leave it out, because trials shut these women out and we found no safety research. Tested athletes: a 2017 study said ketones were not on the World Anti-Doping Agency's banned list then. That's old and can't tell you today's rules, so check the current list yourself. Supplements can carry doping risks, so pick a batch tested for sport.",
+  "side_effects": "Nausea, reflux and diarrhea have all been reported. In trials they were mostly mild, and worse with big doses of salts. We found one serious published case. A 67-year-old woman with type 2 diabetes spent two days in intensive care with ketoacidosis after combining long fasts, a keto diet and three ester drinks a day. She wasn't on an SGLT2 drug. Her doctors thought the fasting plus the drinks was the most likely cause. One pro cyclist dropped out of an ester study after long vomiting and dizziness. In a 90-day trial of a BHB and butanediol drink, 40% of the ketone group quit, mostly over stomach trouble and taste. A big dose of an ester also makes your blood slightly more acidic, can raise your heart rate, and cuts blood flow to the brain by roughly 10% to 19% for a while. We don't know if that matters over time.",
+  "interactions": "SGLT2 drugs (such as Farxiga, Jardiance and Invokana) are taken for diabetes and heart failure. They can cause ketoacidosis, a dangerous acid buildup, even with normal blood sugar. Adding ketones on top has barely been tested, so our warning is a precaution: we found no published case of a ketone drink causing ketoacidosis in someone on one of these drugs. Doctors who reviewed this worry most about people with type 1 diabetes, or type 2 on insulin, who take an SGLT2 drug. One early trial gave a single ester drink to 20 people with heart failure, 10 of them on these drugs, and saw no serious harm. That's far too small to prove it's safe, and it left out people with type 1 diabetes. Ketones also lower blood sugar for a few hours, which matters if you take insulin or other diabetes medicine. In 10 people, a drink of BHB and butanediol before alcohol lowered their breath alcohol reading. Never use it to feel or seem sober enough to drive.",
+  "talk_to_clinician_first": "Don't use ketones if you have type 1 diabetes or take an SGLT2 drug (such as Farxiga, Jardiance or Invokana), even for heart failure, unless your diabetes doctor or the doctor who prescribes the drug agrees. The same goes if you use insulin or have ever had ketoacidosis. If you have any kind of diabetes, ask first, and don't mix ketone drinks with long fasts or a keto diet. Stop ketones right away if you get sick or badly dehydrated, and ask your doctor about pausing the SGLT2 drug too. Stop a few days before any procedure you have to fast for. If you have diabetes or take one of those drugs, get emergency help for belly pain, vomiting, trouble breathing or extreme tiredness, even if your blood sugar looks normal. Ketones from a drink would also muddy a home ketone test. Ask first if you have heart, kidney or liver disease, or have been told to limit salt. Pregnant or breastfeeding: leave it out, because trials shut these women out and we found no safety research. Tested athletes: a 2017 study said ketones were not on the World Anti-Doping Agency's banned list then. That's old and can't tell you today's rules, so check the current list yourself. Supplements can carry doping risks, so pick a batch tested for sport.",
   "sources": [
    {
     "pmid": "40043832",
@@ -2264,6 +2281,18 @@
     "read": "full_text",
     "finding_quote": "No gastrointestinal adverse effects were reported, nor were serious adverse events observed.",
     "funding_or_coi": "Paid for by the US National Institutes of Health and the American Heart Association. Several authors have ties to drug companies."
+   },
+   {
+    "pmid": "34295588",
+    "doi": "10.7759/cureus.15778",
+    "title": "Starvation Ketoacidosis Induced by Ketogenic Diet and Consumption of Ketone Supplement.",
+    "first_author": "Malhi MS",
+    "year": 2021,
+    "journal": "Cureus",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "her ketoacidosis was most likely due to prolonged fasting plus ingestion of exogenous ketone supplements",
+    "funding_or_coi": null
    },
    {
     "pmid": "42679839",
@@ -2486,7 +2515,7 @@
  "myths": [
   {
    "claim": "A ketone drink puts you in fat-burning mode",
-   "reality": "It puts ketones in your blood, which isn't the same as making them from your own fat. Your body burns the drink first. In 5 trials, nobody lost clearly more weight than on placebo.",
+   "reality": "It puts ketones in your blood, which isn't the same as making them from your own fat. Your body burns the drink first. In 5 trials, no form of ketones took off clearly more weight than placebo.",
    "sources": [
     {
      "pmid": "41305632",
@@ -2623,7 +2652,7 @@
   {
    "tool": "PubMed",
    "query": "ketone supplement or ketone ester or 1,3-butanediol AND (case report OR ketoacidosis OR poisoning OR overdose OR pregnancy)",
-   "results": "887, first 60 read; no case report of harm from a ketone supplement"
+   "results": "887, first 60 read; this search missed the 2021 ketoacidosis case (PMID 34295588), which the second reader found"
   },
   {
    "tool": "PubMed",
@@ -2654,6 +2683,16 @@
    "tool": "Retraction Watch file",
    "query": "keto",
    "results": "no trial used here"
+  },
+  {
+   "tool": "PubMed",
+   "query": "exogenous ketone, ketone ester, salt or supplement AND (ketoacidosis OR euglycemic) AND (case report OR adverse event); then title words ketoacidosis, acidosis or toxicity with ketone supplement",
+   "results": "54 and 38; one case tied to a ketone supplement (PMID 34295588), none in a person on an SGLT2 drug"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ketone OR ketosis OR butanediol AND sleep AND (supplementation OR ester) AND (placebo OR randomized)",
+   "results": "27; one missed trial added (PMID 42841497)"
   }
  ]
 }

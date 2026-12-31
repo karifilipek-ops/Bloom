@@ -1,0 +1,451 @@
+{
+ "slug": "peppermint-oil",
+ "checked": "2026-12-31",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "42572206",
+   "doi": "10.1002/ptr.70421",
+   "how": "full_text",
+   "for": "IBS Symptoms, side effects",
+   "confirms": true,
+   "note": "144 of 311 vs 97 of 357; RR 1.63. Also 460 side effects in 485 people vs 137 in 313."
+  },
+  {
+   "pmid": "35942669",
+   "doi": "10.1111/apt.17179",
+   "how": "abstract",
+   "for": "IBS Symptoms, Abdominal Pain",
+   "confirms": true,
+   "note": "10 trials, 1,030 people. Quality of evidence rated very low, which our rules turn into serious_concerns."
+  },
+  {
+   "pmid": "30654773",
+   "doi": "10.1186/s12906-018-2409-0",
+   "how": "full_text",
+   "for": "Abdominal Pain, side effects",
+   "confirms": true,
+   "note": "Pain RR 1.78; side effects 9.3% vs 6.1%, not a clear difference."
+  },
+  {
+   "pmid": "31470006",
+   "doi": "10.1053/j.gastro.2019.08.026",
+   "how": "abstract",
+   "for": "IBS Symptoms, Abdominal Pain",
+   "confirms": true,
+   "note": "Both main goals missed; some secondary scores better on one capsule."
+  },
+  {
+   "pmid": "34319275",
+   "doi": "10.14309/ajg.0000000000001395",
+   "how": "abstract",
+   "for": "IBS Symptoms, Abdominal Pain, Bloating",
+   "confirms": true,
+   "note": "133-person U.S. trial, no difference on any measure."
+  },
+  {
+   "pmid": "41610933",
+   "doi": "10.1016/j.cgh.2026.01.014",
+   "how": "abstract",
+   "for": "Children",
+   "confirms": true,
+   "note": "44.0% vs 37.3%, no clear difference. The placebo held 2 mg of oil."
+  },
+  {
+   "pmid": "42470701",
+   "doi": "10.15403/jgld-6815",
+   "how": "abstract",
+   "for": "Abdominal Pain",
+   "confirms": false,
+   "note": "Newer network review, not on our page. Peppermint isn't among the treatments that clearly eased pain."
+  },
+  {
+   "pmid": "9430014",
+   "doi": "10.1007/BF02936952",
+   "how": "abstract",
+   "for": "Abdominal Pain, Bloating, Liver Injury",
+   "confirms": true,
+   "note": "All percentages match."
+  },
+  {
+   "pmid": "26319955",
+   "doi": "10.1007/s10620-015-3858-7",
+   "how": "abstract",
+   "for": "IBS Symptoms",
+   "confirms": true,
+   "note": "Total score -1.16 vs -0.70. A company author."
+  },
+  {
+   "pmid": "23416804",
+   "doi": null,
+   "how": "abstract",
+   "for": "Abdominal Pain",
+   "confirms": true,
+   "note": "4.94 vs 6.15 at six weeks; other symptoms unchanged."
+  },
+  {
+   "pmid": "27815079",
+   "doi": "10.1016/j.jep.2016.10.083",
+   "how": "abstract",
+   "for": "IBS Symptoms",
+   "confirms": true,
+   "note": "52.5% vs 35%, no direct test given for that pair."
+  },
+  {
+   "pmid": "29372567",
+   "doi": "10.1111/apt.14519",
+   "how": "full_text",
+   "for": "Older IBS trials, reflux",
+   "confirms": true,
+   "note": "Rees, Dew, Nash, Wildgrube, Capanni and Kline results match our count."
+  },
+  {
+   "pmid": "26023339",
+   "doi": "10.5812/ircmj.17(4)2015.23844",
+   "how": "full_text",
+   "for": "Children",
+   "confirms": true,
+   "note": "120 enrolled, 88 finished, ages 4 to 13."
+  },
+  {
+   "pmid": "33118401",
+   "doi": "10.1177/1534735420967084",
+   "how": "full_text",
+   "for": "Nausea",
+   "confirms": true,
+   "note": "4.26 vs 6.10 at 24 hours."
+  },
+  {
+   "pmid": "23390455",
+   "doi": "10.3332/ecancer.2013.290",
+   "how": "full_text",
+   "for": "Nausea",
+   "confirms": true,
+   "note": "Capsules of the oil; benefit reported against placebo in the text."
+  },
+  {
+   "pmid": "40967081",
+   "doi": "10.1016/j.explore.2025.103261",
+   "how": "abstract",
+   "for": "Nausea",
+   "confirms": true,
+   "note": "Both ice groups better than placebo."
+  },
+  {
+   "pmid": "37665425",
+   "doi": "10.1007/s00394-023-03235-4",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "109.9 vs 98.5 minutes, 14 runners."
+  },
+  {
+   "pmid": "42024666",
+   "doi": "10.1371/journal.pone.0344538",
+   "how": "full_text",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "130.05 to 121.97 vs 130.93 to 131.05. Confirms the team's earlier trial in healthy adults."
+  },
+  {
+   "pmid": "25050303",
+   "doi": "10.22038/ajp.2014.1170",
+   "how": "full_text",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "129.9 to 128.2 on peppermint; comparisons mostly inside each group."
+  },
+  {
+   "pmid": "39587518",
+   "doi": "10.1186/s12906-024-04701-0",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "7 trials, no clear drop overall."
+  },
+  {
+   "pmid": "41311590",
+   "doi": "10.4103/ijnmr.ijnmr_283_23",
+   "how": "full_text",
+   "for": "Period Pain, PMS Symptoms",
+   "confirms": true,
+   "note": "Heshmati rated high and Sultan low quality; both report less pain."
+  },
+  {
+   "pmid": "27563318",
+   "doi": "10.4103/1735-9066.185574",
+   "how": "full_text",
+   "for": "Period Pain",
+   "confirms": true,
+   "note": "No placebo arm. Pain similar on both; 122 analyzed."
+  },
+  {
+   "pmid": null,
+   "doi": "10.5812/ircmj.84657",
+   "how": "abstract",
+   "for": "PMS Symptoms",
+   "confirms": true,
+   "note": "30.3 to 15.5 vs 23.2 to 20.7; difference -9.77."
+  },
+  {
+   "pmid": "30087294",
+   "doi": "10.3390/nu10081029",
+   "how": "full_text",
+   "for": "Cognition",
+   "confirms": true,
+   "note": "24 adults, one dose. Clear effects only at 100 µL."
+  },
+  {
+   "pmid": "40216027",
+   "doi": "10.1016/j.jhep.2025.04.004",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "AST 408, ALT 172, up to 9 capsules a day."
+  },
+  {
+   "pmid": "26784183",
+   "doi": "10.3390/ijms17010114",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "One possible peppermint case among 198."
+  },
+  {
+   "pmid": "43189258",
+   "doi": "10.3389/fgstr.2026.1949033",
+   "how": "full_text",
+   "for": "Gallstones, Liver Injury, heartburn",
+   "confirms": true,
+   "note": "211 people treated for bile duct stones. No sign of harm; heartburn 5 vs 0."
+  },
+  {
+   "pmid": "12562459",
+   "doi": "10.1046/j.1365-2036.2003.01421.x",
+   "how": "abstract",
+   "for": "Gallstones",
+   "confirms": true,
+   "note": "Gallbladder emptying fully blocked in 12 healthy people."
+  },
+  {
+   "pmid": "12235445",
+   "doi": "10.1067/mcp.2002.126409",
+   "how": "abstract",
+   "for": "Interactions",
+   "confirms": true,
+   "note": "Felodipine level 140% of that with water after 600 mg."
+  },
+  {
+   "pmid": "16767798",
+   "doi": "10.1002/ptr.1936",
+   "how": "abstract",
+   "for": "Reflux, hiatal hernia, kidney stones",
+   "confirms": true,
+   "note": "Caution stated in the summary."
+  },
+  {
+   "pmid": "23325948",
+   "doi": "10.4103/0019-5049.104585",
+   "how": "abstract",
+   "for": "Overdose",
+   "confirms": true,
+   "note": "Coma and shock, recovered."
+  },
+  {
+   "pmid": "36918212",
+   "doi": "10.1136/bcr-2022-252602",
+   "how": "abstract",
+   "for": "Allergic Reactions",
+   "confirms": true,
+   "note": "Rash; Colpermin holds peanut oil."
+  },
+  {
+   "pmid": "24472564",
+   "doi": "10.1186/1710-1492-10-6",
+   "how": "full_text",
+   "for": "Allergic Reactions",
+   "confirms": true,
+   "note": "Anaphylaxis from a peppermint candy."
+  },
+  {
+   "pmid": "39172635",
+   "doi": "10.1089/derm.2024.0118",
+   "how": "abstract",
+   "for": "Allergic Reactions",
+   "confirms": true,
+   "note": "161 of 28,128 (0.6%)."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "safety/side_effects",
+   "now": "Usually mild. The ones people notice are heartburn, minty burps, and a burning feeling when you poop. In one pooled review, about 93 of every 1,000 people had a side effect on the oil and 61 on placebo. A newer review found side effects clearly more common with the oil. Swallowing a large amount can be dangerous: one woman ended up in a coma and in shock, and recovered.",
+   "should_be": "Usually mild. The ones people notice are heartburn, minty burps, and a burning feeling when you poop. They're clearly more common on the oil than on placebo. In the newest pooled review, 485 people on the oil reported 460 side effects, and 313 people in the comparison groups reported 137. Swallowing a large amount can be dangerous: one woman ended up in a coma and in shock, and recovered.",
+   "why": "The old numbers come from a 2019 review that missed the newer trials and understate how common side effects are.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "42572206",
+     "doi": "10.1002/ptr.70421",
+     "quote": "with 460 adverse events reported by 485 patients in the intervention group and 137 in 313 patients in the control group"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/period-pain/real_life",
+   "now": "In a trial of 127 students, peppermint capsules and the painkiller mefenamic acid eased period pain about equally. The pain ended sooner with the drug.",
+   "should_be": "In a trial of students that had no placebo group, peppermint capsules and the painkiller mefenamic acid eased period pain about equally. The pain ended sooner with the drug.",
+   "why": "The visitor isn't told this trial had no placebo group, and it analyzed 122 people, not 127.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "27563318",
+     "doi": "10.4103/1735-9066.185574",
+     "quote": "Finally 122 girls were analyzed"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/abdominal-pain/counter_evidence",
+   "now": "Five trials found no difference in pain, including a U.S. trial of 133 adults and a 2026 trial of 228 children.",
+   "should_be": "Five trials found no difference in pain, including a U.S. trial of 133 adults and a 2026 trial of 228 children. A 2026 review that ranked many IBS treatments didn't list peppermint oil among those that clearly eased pain.",
+   "why": "A newer network review is missing. Cite it in counter_sources too.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "42470701",
+     "doi": "10.15403/jgld-6815",
+     "quote": "Imipramine and alverine/simethicone were superior for reducing abdominal pain"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "safety/talk_to_clinician_first",
+   "now": "Get new belly pain checked before you treat it yourself. Skip peppermint oil, or ask a doctor first, if you have acid reflux, a hiatal hernia or kidney stones. The same goes for gallstones or bile duct problems, because the oil stopped the gallbladder from emptying in a small study. Ask first if you have liver disease. Pregnant or breastfeeding: ask your doctor or midwife first. Children: don't give it to small children. In the largest trial, ages 8 to 18, it didn't beat placebo, so talk to the child's doctor first. Peanut or soy allergy: check the ingredients, because some capsules contain peanut oil.",
+   "should_be": "Get new belly pain checked before you treat it yourself. Skip peppermint oil, or ask a doctor first, if you have acid reflux, a hiatal hernia or kidney stones. The same goes for gallstones or bile duct problems, because the oil stopped the gallbladder from emptying in a small study. Ask first if you have liver disease. Pregnant or breastfeeding: ask your doctor or midwife first. Children: talk to the child's doctor before giving it. In the largest trial, ages 8 to 18, it didn't beat placebo. Peanut or soy allergy: check the ingredients, because some capsules contain peanut oil.",
+   "why": "The flat rule about small children has no source we could open.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "41610933",
+     "doi": "10.1016/j.cgh.2026.01.014",
+     "quote": "Neither peppermint oil nor peppermint sweets were superior to placebo in treating pediatric IBS and FAP-NOS."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/pms-symptoms/quality",
+   "now": "some_concerns",
+   "should_be": "serious_concerns",
+   "why": "One small trial whose groups started 7 points apart. The letter stays C.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.5812/ircmj.84657",
+     "quote": "from 30.3 ± 10.1 to 15.5 ± 6.0 in peppermint oil group and from 23.2 ± 7.0 to 20.7 ± 8.0 in the placebo group"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: the official European and UK pages (EMA herbal monograph, NHS) and the U",
+   "verdict": "matters",
+   "note": "Search previews confirm it. NHS: ages 12 and up (15 for some brands), ask first with liver disease or gallstones, no indigestion medicines within 2 hours. An older EMA page lists liver disease and gallstones as reasons not to use it. The antacid advice should go on the page in soft words (F1)."
+  },
+  {
+   "line": "SAFETY: the page says to ask a doctor first with gallstones. That rests on Goerg",
+   "verdict": "accept",
+   "note": "Goerg checked. Wording is fair. The 2026 trial after bile duct stone removal showed no sign of harm, but it didn't test people with gallstones left in place."
+  },
+  {
+   "line": "Ingrosso 2022 is the deciding IBS review and could be read only as an abstract. ",
+   "verdict": "settled",
+   "note": "C is right. Very low certainty means serious_concerns by our rules, and that caps the letter at C. Probiotics and psyllium are B because their rows are rated some_concerns, so the method is the same."
+  },
+  {
+   "line": "IBS Symptoms has no line in the cut-off table. The size was judged by the share ",
+   "verdict": "accept",
+   "note": "The size follows the 20% line in the rubric."
+  },
+  {
+   "line": "Mosaffa-Jahromi 2016: 52.5% symptom-free on peppermint oil and 35% on placebo, 4",
+   "verdict": "accept",
+   "note": "Abstract checked. Counting it as none is the careful choice, and the letter doesn't change either way."
+  },
+  {
+   "line": "Dehury 2022: only the abstract was read. It says both scores fell compared with ",
+   "verdict": "accept",
+   "note": "I couldn't find more on it. The letter doesn't depend on it."
+  },
+  {
+   "line": "Tayarani-Najaran 2013: the nausea table and the text contradict each other, and ",
+   "verdict": "accept",
+   "note": "The text reports less nausea than placebo. Counting it as split is careful; the letter stays C either way."
+  },
+  {
+   "line": "Sultan 2021 gives 150 girls in its abstract, while the 2024 and 2025 reviews lis",
+   "verdict": "accept",
+   "note": "The review lists 30 per group. No number on the page depends on it."
+  },
+  {
+   "line": "Endurance: a thesis by the same author as Miranda Neto 2023 extends that trial t",
+   "verdict": "accept",
+   "note": "D fits: 4 of 5 found nothing, the same way other rows with one win are graded. The thesis covers the same runners plus more, so it isn't a second trial."
+  },
+  {
+   "line": "Meamarbashi 2014 also reports better grip, jumps and reaction time in 30 student",
+   "verdict": "accept",
+   "note": "One small trial with mostly before-and-after comparisons. No rows needed."
+  },
+  {
+   "line": "The 2026 trial of peppermint oil alone for functional dyspepsia (10.1016/s0016-5",
+   "verdict": "accept",
+   "note": "I couldn't find its result either. Regrade when it's readable."
+  },
+  {
+   "line": "Scite check pending. DOIs were checked with OpenAlex instead, and none was flagg",
+   "verdict": "settled",
+   "note": "No retraction found for any cited paper in the Retraction Watch list or PubMed."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.nhs.uk/medicines/peppermint-oil/who-can-and-cannot-take-peppermint-oil/",
+   "would_settle": "Age limit, liver disease, gallstones",
+   "matters": true
+  },
+  {
+   "url": "https://www.nhs.uk/medicines/peppermint-oil/taking-peppermint-oil-with-other-medicines-and-herbal-supplements/",
+   "would_settle": "The 2-hour gap from antacids and heartburn medicines",
+   "matters": true
+  },
+  {
+   "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/european-union-herbal-monograph-mentha-x-piperita-l-aetheroleum-revision-1_en.pdf",
+   "would_settle": "Official European warnings and age limit",
+   "matters": true
+  },
+  {
+   "url": "https://www.nccih.nih.gov/health/peppermint-oil",
+   "would_settle": "U.S. official safety page",
+   "matters": false
+  },
+  {
+   "url": "https://www.aafp.org/pubs/afp/issues/2007/0401/p1027.html",
+   "would_settle": "Gallbladder and antacid cautions",
+   "matters": false
+  },
+  {
+   "url": "https://eprints.whiterose.ac.uk",
+   "would_settle": "Full text of Ingrosso 2022, for how its certainty was rated and its reflux number",
+   "matters": false
+  }
+ ],
+ "grades": "All 12 letters stand. IBS Symptoms and Abdominal Pain stay C because the deciding review rates the evidence very low. Heartburn is a mild nuisance under our rules, so it belongs in side effects and not in its own row."
+}

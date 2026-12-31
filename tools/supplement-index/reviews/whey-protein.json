@@ -341,5 +341,181 @@
   "clarity": 9,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Li Y 2026 added to Muscle Mass: +1.24 kg (0.61 to 1.87), with its limits (expected range in a new trial crosses zero, errors in its trial table). About a pound stays the main figure.",
+   "evidence_pmids": [
+    "42625626"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Muscle Mass is now B, small, moderate consistency, on the lead's decision, and the reason is rewritten. Not every kg pool clears 0.3 kg: Castro 2019 fat-free mass +0.26, Mohammadi 2025 muscle mass -0.02, women who lifted +0.23. This is noted in `unsure`.",
+   "evidence_pmids": [
+    "41635649",
+    "41470822",
+    "31480653"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "partly",
+   "what": "Martinez Galan 2021 added: 24 trials, 2 benefits. Whey beat casein on soreness only there. The abstract of Aussieker 2026 reports less soreness than the carb control and says nothing on whey against casein.",
+   "evidence_pmids": [
+    "34201617",
+    "42413910"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "disputed",
+   "what": "Endurance stays D, none. 17 of 23 whey trials found no difference and there is no clear pooled gain for whey (SMD 0.10, -0.11 to 0.31). The time-to-exhaustion gain (0.45) pools every protein, not whey. Shared rule 3 gives `none`. Both numbers are on the page and the reason now says so.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Only trials whose comparison group ate about 1.6 g/kg stay under that heading (McAdam 2018 soldiers for muscle). The others have their own \"Going from X to Y\" lines. Heavy lifts are marked as not tested at that intake.",
+   "evidence_pmids": [
+    "30200582",
+    "40012045",
+    "27258300"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Allergic Reactions added: Caution, \"Not safe with milk allergy\", 0 trials, two adult case reports, a study of 30 adults and a US survey.",
+   "evidence_pmids": [
+    "18384430",
+    "30646188",
+    "35147750",
+    "29350021"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "disputed",
+   "what": "Whey stays Caution on its own evidence. The Clean Label Project report (January 2025, opened in full, no DOI) lists whey apart: 28% of whey powders were over the California Proposition 65 lead level, 77% of plant powders. That meets shared rule 8. No opened test lists casein apart, so the casein letter is for that page.",
+   "evidence_pmids": [
+    "41655677"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Count is now 5 trials of plain whey. The leucine and vitamin D trials are out, and a 2026 trial of 92 adults is in. The row says all five were in older adults and that young lifters are covered by 28 pooled high-protein diet trials.",
+   "evidence_pmids": [
+    "25844619",
+    "23317926",
+    "37239618",
+    "39214521",
+    "42016236",
+    "30383278"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Insulin resistance in adults over 60 added with its size (HOMA-IR SMD 0.41, 0.09 to 0.74; 4 trials).",
+   "evidence_pmids": [
+    "41228181"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Claessens 2009 (12 weeks, better maintenance) now sits beside the 24-week trial that found nothing, in Body Fat and Body Weight.",
+   "evidence_pmids": [
+    "19153580",
+    "28679554"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Basis line now says some of the 18 trials may have used special whey products.",
+   "evidence_pmids": [
+    "37419751"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Pal 2010 added to LDL: lower with whey than with casein or a sugar drink.",
+   "evidence_pmids": [
+    "20377924"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Rosa 2026 counted as null in Muscle Mass and Muscle Strength. Three more missed null trials were found and added to both. Totals: 53 (13 benefit, 2 split, 38 none) and 49 (4, 6, 39).",
+   "evidence_pmids": [
+    "41931150",
+    "27466602",
+    "27258300",
+    "28028619"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "Body Fat is counted by hand like the other two pages: 43 trials of at least 4 weeks, 10 benefit, 4 split, 29 none. The pooled number and the C stay.",
+   "evidence_pmids": [
+    "41470822"
+   ]
+  },
+  {
+   "id": "F15",
+   "action": "disputed",
+   "what": "No change on whey: the finding is about casein. Whey Appetite is 11 of 28 null, well under two thirds, so `mixed` holds.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F16",
+   "action": "fixed",
+   "what": "Only the whey part applies: Safe now rests on 5 trials of plain whey powder.",
+   "evidence_pmids": [
+    "25844619"
+   ]
+  },
+  {
+   "id": "F17",
+   "action": "partly",
+   "what": "Lead in pregnancy is now in the doctor paragraph. The diabetes-medicine warning and \"Swapped or added\" stay. Wording on the other two pages belongs to those researchers.",
+   "evidence_pmids": [
+    "39340316"
+   ]
+  },
+  {
+   "id": "F18",
+   "action": "fixed",
+   "what": "The allergy gap is closed. The other extra rows stay, as the finding says.",
+   "evidence_pmids": [
+    "18384430"
+   ]
+  },
+  {
+   "id": "Muscle Mass",
+   "action": "fixed",
+   "what": "C to B. See F2.",
+   "evidence_pmids": [
+    "41635649",
+    "42625626"
+   ]
+  },
+  {
+   "id": "Heavy Metals",
+   "action": "disputed",
+   "what": "Stays Caution. The blind grade did not have the Clean Label Project report, which found 28% of whey powders over a stated lead limit. See F7.",
+   "evidence_pmids": [
+    "41655677"
+   ]
+  }
+ ]
 }

@@ -4,7 +4,7 @@
  "blind_grades": [
   {
    "claim": "IBS Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small-to-moderate benefit; very low certainty, big trials null",
    "my_studies": "about 10",
@@ -12,7 +12,7 @@
   },
   {
    "claim": "Abdominal Pain",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small benefit; very low certainty",
    "my_studies": "about 10",
@@ -20,7 +20,7 @@
   },
   {
    "claim": "Bloating",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed/small",
    "my_studies": "4",
@@ -28,7 +28,7 @@
   },
   {
    "claim": "Indigestion",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too little research on peppermint alone",
    "my_studies": "0-1",
@@ -36,7 +36,7 @@
   },
   {
    "claim": "Nausea",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, few usable oral trials, poor blinding",
    "my_studies": "3-4",
@@ -44,15 +44,15 @@
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed (one time-to-exhaustion win, others none)",
    "my_studies": "3-4",
-   "why_if_different": ""
+   "why_if_different": "I called it mixed because one trial of 14 runners lasted longer. Ours counts 4 of 5 placebo trials as finding nothing, which is how other rows on the site with one win are graded. Ours stands."
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "moderate benefit, few trials",
    "my_studies": "2-3",
@@ -60,7 +60,7 @@
   },
   {
    "claim": "Period Pain",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, few trials, mostly leaf or extract",
    "my_studies": "2",
@@ -68,7 +68,7 @@
   },
   {
    "claim": "PMS Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "moderate, one trial, unequal at the start",
    "my_studies": "1",
@@ -76,7 +76,7 @@
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too little research, one single-dose trial",
    "my_studies": "1",
@@ -84,7 +84,7 @@
   },
   {
    "claim": "Liver Injury",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "rare case reports",
    "my_studies": "0",
@@ -92,13 +92,89 @@
   },
   {
    "claim": "Allergic Reactions",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "rare case reports",
    "my_studies": "0",
    "why_if_different": ""
   }
  ],
- "findings": [],
- "examine": []
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "medium",
+   "where": "safety/interactions and dosing/with_food",
+   "problem": "Nothing is said about antacids and heartburn medicines, though people with stomach trouble often take both. A search preview of the NHS page says not to take indigestion medicines within 2 hours of peppermint oil capsules, and a preview of an older EMA page says acid reducers may dissolve the coating early. Neither page could be opened here.",
+   "fix": "Add softly to interactions: \"Antacids and other heartburn medicines may open the coating too early. Ask your pharmacist how far apart to take them.\" Put in the 2 hours only after someone opens the NHS page.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "safety/side_effects",
+   "problem": "The only numbers shown (93 vs 61 per 1,000) come from the 2019 review, whose gap wasn't clear. They make side effects look rarer than the newest review does: 460 events in 485 people on the oil against 137 in 313 controls.",
+   "fix": "Use the newer count, and say they are side effects reported, not people affected.",
+   "evidence_pmids": [
+    "42572206",
+    "30654773",
+    "35942669"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Period Pain, In real life",
+   "problem": "The line shown is from a trial with no placebo group that isn't counted in the grade, and the visitor isn't told. It reads as if peppermint matches a painkiller. The paper enrolled 144, reports 127 in its summary and analyzed 122.",
+   "fix": "Say it had no placebo group, and drop the 127.",
+   "evidence_pmids": [
+    "27563318"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Abdominal Pain, counter_evidence",
+   "problem": "A July 2026 network review of 29 IBS trials isn't mentioned. It names other drugs, not peppermint oil, as clearly easing pain, and only amitriptyline as improving the IBS severity score. The letter stays C.",
+   "fix": "Add one sentence to the counter evidence and cite it.",
+   "evidence_pmids": [
+    "42470701"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "low",
+   "where": "safety/talk_to_clinician_first, children",
+   "problem": "\"Don't give it to small children\" has no source on the page. One trial gave capsules to children from age 4.",
+   "fix": "Soften to \"talk to the child's doctor before giving it\". The NHS age limit (12, or 15 for some brands) can go in once the page is opened.",
+   "evidence_pmids": [
+    "26023339",
+    "41610933"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "low",
+   "where": "PMS Symptoms, quality",
+   "problem": "Quality is some_concerns, but the groups started 7 points apart on the main score (30.3 vs 23.2) and only a summary was read. The letter stays C either way.",
+   "fix": "Set quality to serious_concerns.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "severity": "low",
+   "where": "Endurance, studies_basis",
+   "problem": "A 2018 conference summary titled \"Peppermint Oil Fails to Improve Exercise Performance\" (10.1016/j.jand.2018.06.177) isn't mentioned. Only its title could be read, so it can't be counted, but it leans the same way as our D.",
+   "fix": "Name it in studies_basis as left out because its result couldn't be read.",
+   "evidence_pmids": []
+  }
+ ],
+ "examine": [],
+ "visitor_conclusion": "Worth a cheap 4-week try for IBS belly pain, in coated capsules, but the proof is shaky and good recent trials saw little gain over placebo. Skip it with heartburn. Everything else is unproven or not worth it.",
+ "right_conclusion": true,
+ "overall": {
+  "accuracy": 9,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }
