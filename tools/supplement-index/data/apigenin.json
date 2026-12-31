@@ -152,7 +152,7 @@
     },
     {
      "group": "Mice",
-     "finding": "Apigenin plus magnesium made mice fall asleep faster and sleep longer than either on its own. The authors say the combination has not been tried in people."
+     "finding": "Apigenin given with magnesium raised sleep time in mice by about a third to a half, more than either alone. The authors say the combination has not been tried in people."
     }
    ],
    "dose": "No tested dose for apigenin on its own. The one blend trial used 50 mg in the evening.",
@@ -672,7 +672,7 @@
  },
  "forms": [
   {
-   "form": "Apigenin capsules, usually sold at 50 mg",
+   "form": "Pure apigenin capsules",
    "what_we_know": "The only trial we found with apigenin in a capsule used 50 mg from grapefruit, alongside magnesium and L-theanine, for 2 weeks. On its own it has never been tested in people for sleep, calm or testosterone. Pure apigenin is also the worst absorbed form: markers equal to about 0.5% of the dose turned up in urine in healthy men.",
    "sources": [
     {
@@ -733,7 +733,7 @@
   },
   {
    "form": "Chamomile tea",
-   "what_we_know": "Far more of the apigenin in chamomile tea reaches your blood than from a pure apigenin capsule: markers equal to 34% of the dose came out in urine, against 0.5% for pure apigenin. A cup of tea still holds only a few milligrams.",
+   "what_we_know": "Far more of the apigenin in chamomile tea reaches your blood than from a pure apigenin capsule: markers equal to 34% of the dose came out in urine, against 0.5% for pure apigenin. The chamomile tea trials test the tea, not apigenin.",
    "sources": [
     {
      "pmid": "35452808",
@@ -751,7 +751,7 @@
   },
   {
    "form": "Parsley, celery and other food",
-   "what_we_know": "Apigenin turns up in parsley, celery, chamomile, thyme, oregano, basil, tea, beer, wine and citrus. Five grams of dried parsley a day gives about 84 mg of apigenin, more than a typical capsule, and a week of it changed nothing in clotting tests in 18 healthy adults. Nobody has tested whether eating it does anything for sleep.",
+   "what_we_know": "Apigenin turns up in parsley, celery, chamomile, thyme, oregano, basil, tea, beer, wine and citrus. Five grams of dried parsley a day gives about 84 mg of apigenin, more than the 50 mg used in the one supplement trial, and a week of it changed nothing in clotting tests in 18 healthy adults. Nobody has tested whether eating it does anything for sleep.",
    "sources": [
     {
      "pmid": "38476603",
@@ -1050,7 +1050,7 @@
   "Zick 2011's full text gives about 3.9 mg of apigenin per chamomile tablet, which works out at roughly 23 mg a day on the trial's schedule. The page states only the 540 mg daily extract dose, because the tablet count was not clear enough to publish the apigenin figure.",
   "Three searches did not run in this session (human apigenin trials for sleep, anxiety, mood or testosterone; apigenin with Leydig, StAR or aromatase and testosterone; apigenin pharmacokinetics in volunteers). Overlapping searches did run and found nothing in people, but a reviewer should repeat these three.",
   "No official page was opened. nccih.nih.gov could not be reached from this session and the LactMed page returned a captcha, so the pregnancy and breastfeeding line rests on the chamomile adverse-event review rather than on a government source.",
-  "Scite was not used. All 24 cited DOIs were checked with OpenAlex resolve_references: all matched exactly, none retracted. Two retracted apigenin papers exist in the retraction database (Calvo-Guirado, bone healing in dogs) and neither is used. Scite check pending.",
+  "Scite was not used. The 21 DOIs cited here were among 24 checked with OpenAlex resolve_references: all 24 matched exactly, none retracted. Two retracted apigenin papers exist in the retraction database (Calvo-Guirado, bone healing in dogs) and neither is used. Scite check pending.",
   "Chamomile aromatherapy, massage, nasal spray and tea-blend trials were left out of the chamomile comparisons on purpose: they test a smell or a mixture, not a swallowed extract, and they are even further from apigenin.",
   "The Bleeding row's grade rests on a judgment call: the parsley trial measured clotting in people at 84 mg of apigenin a day and found nothing, which would support Likely Safe, but parsley is food rather than the supplement, so the row stays Unclear with no counted trials. A reviewer may disagree.",
   "Daytime Grogginess was considered as a safety row and left out: no apigenin trial measured it, and the drowsiness reported in chamomile trials belongs to chamomile."
@@ -1128,7 +1128,7 @@
   },
   {
    "tool": "OpenAlex resolve_references",
-   "query": "24 cited DOIs",
+   "query": "24 DOIs, including all 21 cited on this page",
    "results": "24 exact matches, 0 retracted"
   },
   {

@@ -995,26 +995,26 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 8,
-   "studies_basis": "Counted by hand from PubMed: 8 trials that gave the same amount of fluid with and without glycerol and asked how hard exercise felt. None found a difference.",
-   "participants": 77,
+   "studies": 9,
+   "studies_basis": "Counted by hand from PubMed: 9 trials that gave the same amount of fluid with and without glycerol and asked how hard exercise felt. None found a difference.",
+   "participants": 89,
    "consistency": "high",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "All 8 trials found exercise felt just as hard, and a 2024 review of glycerol and salt drinks agrees.",
+   "grade_reason": "All 9 trials found exercise felt just as hard, and a 2024 review of glycerol and salt drinks agrees.",
    "safety_label": null,
-   "effect_number": "No difference in effort ratings in any of 8 trials (77 people).",
+   "effect_number": "No difference in effort ratings in any of 9 trials (89 people).",
    "real_life": "A hot ride or run felt just as hard with glycerol in the bottle.",
    "groups": [
     {
      "group": "When you also drink more water",
-     "finding": "30 trained runners rated an easy 15-minute run about 1 point easier on a 6 to 20 scale. They had also drunk far more water, and they knew which drink they'd had."
+     "finding": "30 trained runners rated an easy 15-minute run about 1 point easier on a 6 to 20 scale. They had also drunk far more water, and they knew which drink they'd had. In 10 active people running a hard 5K, extra water with glycerol made no difference to effort."
     }
    ],
    "dose": "About 0.45 to 0.7 g per lb of body weight in most trials",
    "duration": "One session",
-   "plain_english": "This is about how hard exercise feels. In 8 small studies, exercise felt just as hard with glycerol as with the same drink without it.",
+   "plain_english": "This is about how hard exercise feels. In 9 small studies, exercise felt just as hard with glycerol as with the same drink without it.",
    "sources": [
     {
      "pmid": "38198662",
@@ -1075,6 +1075,30 @@
      "read": "abstract",
      "finding_quote": "no differences among beverage treatments were observed for heart rate, esophageal temperature, sweat rate, ratings of perceived exertion",
      "funding_or_coi": "Some of the authors worked for Quaker Oats, a sports drink maker at the time."
+    },
+    {
+     "pmid": "15173869",
+     "doi": null,
+     "title": "Influence of a Pre-Exercise Glycerol Hydration Beverage on Performance and Physiologic Function During Mountain-Bike Races in the Heat.",
+     "first_author": "Wingo JE",
+     "year": 2004,
+     "journal": "J Athl Train",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "similar perceived-exertion ratings across treatments",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36771308",
+     "doi": "10.3390/nu15030599",
+     "title": "Effect of Glycerol-Induced Hyperhydration on a 5-kilometer Running Time-Trial Performance in the Heat in Recreationally Active Individuals.",
+     "first_author": "Jolicoeur Desroches A",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The mean rating of perceived exertion during the TT was not different between conditions (GIH: 15.0 ± 1.3; EUH: 15.5 ± 1.6; p = 0.17, effect size = −0.31).",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "One newer study of 30 runners did find an easy run felt a little easier. But the glycerol group also drank much more water than the comparison group, and nobody was blinded, so it doesn't show the glycerol did it.",
@@ -1106,6 +1130,11 @@
     {
      "pmid": "12695914",
      "who": "Marino 2003 (7) (from a later paper)",
+     "result": "none"
+    },
+    {
+     "pmid": "15173869",
+     "who": "Wingo 2004 (12)",
      "result": "none"
     },
     {
@@ -1801,11 +1830,10 @@
   "SAFETY: the sport dose (1 to 1.2 g/kg) is about 8 to 10 times the 125 mg/kg single-drink reference dose EFSA set in 2026. The lead decided: the page says so plainly in dosing and safety, advises against copying it for a gym pump, and sends endurance racers to a doctor or sports dietitian first. Baker 2026 found a small effect from about 12 g, which is just over the EFSA line for a 180 lb person.",
   "SAFETY: no study of glycerol with common medicines was found (30 PubMed hits read by title). The water-pill and diabetes-medicine lines rest on how glycerol works, a small blood sugar rise in Thornit 2009, one coma case (Oakley 1976) and the exclusion list in Patrick 2026. The heart failure line is caution about the large water load, not a study result.",
   "SAFETY: low blood sodium was not reported in the glycerol trials we read. The warning is about overdrinking in general (Hew-Butler 2019).",
-  "WADA: no edition of the list could be opened (WADA pages come back empty, mirrors are blocked). Removal rests on Jardine 2023 (says 2018) and Herrera-Amante 2025 (says 2017, the year the 2018 list was published). Search excerpts of the 2026 list name albumin, dextran, hydroxyethyl starch and mannitol as plasma expanders, not glycerol. The 2027 list starts January 1, 2027 and changed section S5: someone should open it before publishing.",
+  "WADA: no edition of the list could be opened (WADA pages come back empty, mirrors are blocked). Removal rests on Jardine 2023 (says 2018) and Herrera-Amante 2025 (says 2017, the year the 2018 list was published). Search excerpts of the 2026 list name albumin, dextran, hydroxyethyl starch and mannitol as plasma expanders, not glycerol. The 2027 list starts January 1, 2027 and changed section S5: a web search on December 31 found new examples in S5 (eplerenone, finerenone) and no mention of glycerol, but someone should open the list before publishing.",
   "Baker 2026 (37 people) counts for Hydration although its benefit from 1.5% glycerol comes from a fitted model, not a direct comparison, and only the abstract was read. Grams on the page are our arithmetic: 1.5% to 4.6% of 828 mL is about 12 to 38 g, and 0.14 to 0.29% of 180 lb is about 4 to 8 oz.",
   "A second PepsiCo trial (Baker 2026, PMID 42393112, 25 people) gave 0.75% glycerol only together with electrolytes, so it is not counted. Otsuka 2024 and 2025 (PMID 38377479, 40472198) also mixed glycerol with sodium.",
   "Drake 2003 (conference abstract, 10 people, 1 g/kg with the same 22 mL/kg of water) was missed in the first draft and is now the one Muscle Endurance trial. It measured torque over 25 maximal reps, not reps to failure. It shares authors with Evetovich 2004 (8 people), so some people may be in both. It is not also counted for Strength or Hydration.",
-  "Salt total: 1,948 mL at 7.5 g/L is 14.6 g of salt, about 5,700 mg of sodium (our arithmetic).",
   "The 65% glycerol figure for HydroMax and GlycerSize comes from maker and seller pages seen only as web search summaries. No journal source, so the form has none.",
   "La Monica 2023 was read as an abstract only (the PDF site was blocked). Funding was not seen, and the authors work at a contract research lab. Its finding that the blend matched citrulline cannot isolate glycerol.",
   "The false triglyceride reading is in the safety text, not a row, because the human evidence we found is one case report. Biotin and vitamin C have a Blood Test Errors row, so the lead may want one here too.",
@@ -1813,10 +1841,10 @@
   "Endurance could be argued down to a D with no effect: the largest pooled review (Barefoot 2021, 21 studies, conference abstract only) has a range that touches zero, and 14 of 23 trials (61%) found nothing. Kept mixed because Goulet 2007 and McCubbin 2024 both show a small pooled gain and 61% is under the two-thirds line.",
   "McCullagh 2013: the abstract claims 2.04% better overall performance, but gives no test. Jardine 2023 read the full paper and reports no difference in the 5 km time trial, so it is counted as no benefit for Endurance. Whether the order was randomized is not stated.",
   "Hydration size: the pooled standardized effect (1.64) would allow large. Kept moderate to match electrolytes, because salt holds more fluid than glycerol and the newer trials vary. The letter is a B either way.",
-  "Marino 2003 for Hydration: the lower urine volume before exercise (312 against 430 mL) comes from Martinez-Noguera 2024, not from the abstract. Its 24-hour urine was no different.",
   "Montner 1999 (6 people) and Dini 2007 for Hydration, and Knight 2010 for its sample size, could not be checked, so they are left out of those counts. Dini 2007 is counted for Endurance from Jardine 2023.",
-  "Most trials were read as abstracts. Full text read: Jardine 2023, Ross 2012, Jolicoeur Desroches 2023, Martinez-Noguera 2024, Herrera-Amante 2025, Patrick 2026, Patlar 2012 (excluded), and the relevant sections of EFSA 2026.",
-  "Cited DOIs were checked in OpenAlex, with no retractions flagged for the 60 papers checked. Scite check pending."
+  "Most trials were read as abstracts. Full text read: Jardine 2023, Ross 2012, Wingo 2004, Jolicoeur Desroches 2023, Martinez-Noguera 2024, Herrera-Amante 2025, Patrick 2026, Patlar 2012 (excluded), and the relevant sections of EFSA 2026.",
+  "Cited DOIs were checked in OpenAlex, with no retractions flagged for the 60 papers checked.",
+  "Fatigue: Wingo 2004 (12 people) was missed in the first count and is now in. Ross 2012 also asked about effort, but does not report glycerol against the same drink without it, so it is not counted."
  ],
  "search_log": [
   {

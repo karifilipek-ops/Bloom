@@ -926,7 +926,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 8,
-   "studies_basis": "Counted by hand: 8 placebo-controlled trials in people without a diagnosis that scored everyday mood or well-being. 1 beat placebo, 2 were split and 5 didn't. Trials that only scored depression are in the row above, not here.",
+   "studies_basis": "Counted by hand: 8 placebo-controlled trials, mostly in people without a diagnosis, that scored everyday mood or well-being. 1 beat placebo, 2 were split and 5 didn't. Trials that only scored depression are in the row above, not here.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -1350,7 +1350,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The average loss is tiny and only just clear of zero. The authors say it depends on a few trials and that failed trials may be missing. Two older reviews found no weight loss at all.",
+   "grade_reason": "The average loss is tiny and only just clear of zero. The authors say it depends on a few trials and that failed trials may be missing. Two older reviews found no clear weight loss.",
    "safety_label": null,
    "effect_number": "1.09 kg (2.4 lb) lower than placebo (95% CI 0.02 to 2.16 kg). Waist: 1.14 cm (about half an inch) smaller (0.23 to 2.05). An older review: 0.32 kg lower (3.15 lower to 2.51 higher), not clear.",
    "real_life": "About 2 pounds, on average. Many people wouldn't see it on their own scale.",
@@ -1564,7 +1564,7 @@
    "groups": [],
    "dose": "75 to 90 mg a day, split into three doses",
    "duration": "2 to 3 cycles",
-   "plain_english": "Saffron might ease cramps a bit, but the evidence is thin. Ordinary pain relievers are a safer bet. Those two trials used about three times the usual saffron dose.",
+   "plain_english": "Saffron might ease cramps a bit, but the evidence is thin. Ordinary pain relievers are a safer bet. The two cramp trials used about three times the usual saffron dose.",
    "sources": [
     {
      "pmid": "41151539",
@@ -2005,10 +2005,10 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Eye tests often improve, but sight barely changes. In the largest trial the gain was less than one letter on the eye chart.",
+   "grade_reason": "Eye tests often improve, but sight barely changes. In people with macular degeneration, the largest trial found almost no gain in reading an eye chart.",
    "safety_label": null,
    "effect_number": "Largest trial (100 people with macular degeneration): 0.69 letters better on the eye chart. After 12 months in the follow-up, with no placebo group, vision was 1.6 letters worse than at the start.",
-   "real_life": "A line on the eye chart is 5 letters. Saffron added less than 1.",
+   "real_life": "In the largest trial, people could read less than one extra letter on the eye chart.",
    "groups": [
     {
      "group": "Macular degeneration",
@@ -2275,7 +2275,7 @@
      "finding": "400 mg a day lowered standing blood pressure in healthy people within a week. That's over 10 times the usual dose."
     }
    ],
-   "dose": "15 to 400 mg a day",
+   "dose": "15 mg to 1 g a day",
    "duration": "1 to 12 weeks",
    "plain_english": "Saffron won't fix high blood pressure. At normal doses the change is under one point. If you already take blood pressure medicine, stay away from big doses, which can lower it further.",
    "sources": [
@@ -2340,7 +2340,7 @@
    "real_life": "An LDL of 140 might come down to about 133, if it moves at all.",
    "groups": [],
    "dose": "Mostly 15 to 400 mg a day",
-   "duration": "Most trials ran 4 to 12 weeks",
+   "duration": "Mostly 4 to 12 weeks",
    "plain_english": "Saffron might nudge \"bad\" cholesterol down a little, but the reviews disagree. If your doctor wants your LDL lower, this isn't the tool for it.",
    "sources": [
     {
@@ -2404,7 +2404,7 @@
    "real_life": "A reading of 200 might come down to about 191. That won't change what your doctor does.",
    "groups": [],
    "dose": "Mostly 15 to 400 mg a day",
-   "duration": "Most trials ran 4 to 12 weeks",
+   "duration": "Mostly 4 to 12 weeks",
    "plain_english": "Saffron may lower blood fats by a few points, which is too little to make a difference. Diet, exercise and less alcohol do far more.",
    "sources": [
     {
@@ -2609,7 +2609,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: saffron AND (muscle soreness OR DOMS OR exercise)",
+   "counter_evidence": "none found after searching: saffron AND (muscle soreness OR DOMS OR muscle strength OR resistance training OR exercise performance) AND (randomized OR placebo)",
    "counter_sources": [],
    "counted_trials": [
     {
@@ -2636,7 +2636,7 @@
    "grade_reason": "One 10-day trial in 28 inactive students can't show that saffron makes you stronger.",
    "safety_label": null,
    "effect_number": "Leg press: 6.1% more weight moved and 10.1% more force when pushing against something fixed, after 10 days.",
-   "real_life": "Students who don't lift can gain that much just from getting used to the test. We'd wait for a second trial.",
+   "real_life": "Too small a trial to lean on. We'd wait for a second one.",
    "groups": [
     {
      "group": "Sprints",
@@ -3035,10 +3035,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "There's no official limit that we found. Trials mostly stayed between 15 and 100 mg a day without a clear rise in side effects, and only a few went up to 400 mg. One safety review says more than 5 grams can be toxic and 20 grams may be fatal. Another lists vomiting, diarrhea and bleeding at just 1.2 to 2 grams, so stay in milligrams.",
-  "side_effects": "Mostly mild: upset stomach, nausea, headache or a change in appetite. A review of 102 trials counted side effects in about 17 or 18 out of 100 people who took it. A few people in depression trials became unusually high or wired (hypomania). In one breast cancer trial, people taking crocin during chemo had low white blood cells more often. Workers who pick saffron can become allergic to it.",
+  "upper_limit": "There's no official limit that we found. Trials mostly stayed between 15 and 100 mg a day without a clear rise in side effects. Few went higher. One safety review says more than 5 grams can be toxic and 20 grams may be fatal. Another lists vomiting, diarrhea and bleeding at just 1.2 to 2 grams, so stay in milligrams.",
+  "side_effects": "Mostly mild: upset stomach, nausea, headache or a change in appetite. A review of 102 trials counted side effects in about 17 or 18 out of 100 people who took it. A few people in trials became unusually high or wired (hypomania), but that happened on placebo too. In one breast cancer trial, people taking crocin during chemo had low white blood cells more often. Workers who pick saffron can become allergic to it.",
   "interactions": "Blood thinners: one man on rivaroxaban bled after adding saffron. Antidepressants: several trials gave the two together without serious trouble, but only for 4 to 8 weeks, and both may act on serotonin, so ask your doctor first. We found no published case of serotonin syndrome from saffron. Blood pressure and diabetes medicine: it may lower both a little. Lab work also hints it can slow a liver enzyme (CYP3A4) that clears many medicines.",
-  "talk_to_clinician_first": "Pregnant or trying: don't take saffron pills. Big doses have been used to end pregnancies, and women working in saffron fields had more miscarriages in one small study. Breastfeeding: one trial treated new mothers, but ask your doctor first. Bipolar disorder: skip it unless your doctor agrees, because it might set off a high. Having chemo, about to have surgery, or on a blood thinner or antidepressant: ask first. If you feel hopeless or think about hurting yourself, call or text 988 in the US right away. Don't wait for a supplement to work.",
+  "talk_to_clinician_first": "Pregnant or trying: don't take saffron pills. Big doses have been used to end pregnancies, and women working in saffron fields had more miscarriages in one small study. Breastfeeding: one trial treated new mothers, but ask your doctor first. Bipolar disorder: skip it unless your doctor agrees, because a few people in trials got unusually high. Having chemo, about to have surgery, or on a blood thinner or antidepressant: ask first. If you feel hopeless or think about hurting yourself, call or text 988 in the US right away. Don't wait for a supplement to work.",
   "sources": [
    {
     "pmid": "42057871",
@@ -3395,7 +3395,7 @@
  "unsure": [
   "SAFETY: the gram doses called toxic (over 5 g) and fatal (20 g) come from reviews that repeat older sources. Another review's table ties vomiting and bleeding to 1.2 to 2 g, and also has a line calling 4 g a day non-toxic. We didn't see an original human report for any of them.",
   "SAFETY: saffron with an antidepressant. PubMed has no saffron case of serotonin syndrome (the search 'saffron AND serotonin syndrome' gives 1 general review), but the add-on trials lasted only 4 to 8 weeks. Is 'ask your doctor first' strong enough?",
-  "SAFETY: hypomania is listed as a side effect in several trials in a 2026 review (PMID 42057871), with 1 or 2 people each. We couldn't check whether they had bipolar disorder or were on placebo. The page tells people with bipolar disorder to skip it unless their doctor agrees.",
+  "SAFETY: hypomania is listed as a side effect in several trials in a 2026 review (PMID 42057871), with 1 or 2 people each. In the PMS trial it was 2 on saffron and 2 on placebo. We couldn't check whether they had bipolar disorder. The page tells people with bipolar disorder to skip it unless their doctor agrees.",
   "SAFETY: the blood thinner warning rests on one case (rivaroxaban). A search for saffron with warfarin or other anticoagulants gave 39 records and no trial in people on these medicines.",
   "SAFETY: a 2026 review of herbal supplements (PMID 41901246) lists a 35-year-old woman with a dangerous fast heartbeat after taking too much saffron. The reference it gives is about kava, and we couldn't find the original report, so it isn't on the page.",
   "SAFETY: pregnancy. The miscarriage study is small (41 and 38 women) and about field work, not pills. A trial at term used 750 mg over 24 hours to ripen the cervix.",
@@ -3435,6 +3435,16 @@
    "tool": "PubMed",
    "query": "saffron AND (ADHD OR attention deficit) AND (trial OR methylphenidate)",
    "results": "14"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(saffron OR crocin) AND (cognition OR memory OR attention OR \"cognitive performance\") AND (placebo OR randomized) AND (healthy OR volunteers OR students)",
+   "results": "12"
+  },
+  {
+   "tool": "PubMed",
+   "query": "saffron AND (\"muscle soreness\" OR DOMS OR \"muscle strength\" OR \"resistance training\" OR exercise performance) AND (randomized OR placebo)",
+   "results": "12"
   }
  ]
 }

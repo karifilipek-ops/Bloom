@@ -364,5 +364,118 @@
    "matters": false
   }
  ],
- "grades": "All 7 letters match my blind grades and follow the rubric. Hydration stays a B with Baker 2026 added (21 of 29). Muscle Pump needs its own row (0 studies, D): see F2 in the review."
+ "grades": "All 7 letters match my blind grades and follow the rubric. Hydration stays a B with Baker 2026 added (21 of 29). Muscle Pump needs its own row (0 studies, D): see F2 in the review.",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Baker 2026 gave the same 28 oz with and without glycerol. The counted list is 29 long: 21 benefit, 2 split, 6 none.",
+   "evidence_pmids": [
+    "41138915"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "The people in the counted list add up to 306.",
+   "evidence_pmids": [
+    "41138915"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "37 people, benefit from 1.5% glycerol alone by the fitted model. Abstract only.",
+   "evidence_pmids": [
+    "41138915"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "The sentence matches the list.",
+   "evidence_pmids": [
+    "41138915"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Matches the count. B holds: consistency is moderate, not high, so it cannot be an A.",
+   "evidence_pmids": [
+    "41138915"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Arithmetic redone: 1.5% of 828 mL is about 12 g, and 0.14 to 0.29% of 180 lb is about 4 to 8 oz.",
+   "evidence_pmids": [
+    "41138915"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "1 to 1.2 g/kg is 8 to 10 times 125 mg/kg. Salt works out at about 15 g.",
+   "evidence_pmids": [
+    "42095189",
+    "26849790",
+    "25494972"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "1,948 mL at 7.5 g per liter is 14.6 g of salt, more than twice 2,300 mg of sodium.",
+   "evidence_pmids": [
+    "26849790",
+    "25494972"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "About 12 g, small gain, by the study's own estimate.",
+   "evidence_pmids": [
+    "41138915"
+   ]
+  },
+  {
+   "id": "F1-F5",
+   "verdict": "confirmed",
+   "why": "All five review fixes are in the data file and hold against the sources opened.",
+   "evidence_pmids": [
+    "41138915",
+    "26849790",
+    "42095189"
+   ]
+  },
+  {
+   "id": "grades",
+   "verdict": "confirmed",
+   "why": "Letters worked out again from the rubric: B, C, D, D, D, D, D, D. Same as the page and the blind grades. Hydration size stays moderate, Endurance stays mixed (9 benefit, 14 none).",
+   "evidence_pmids": [
+    "37490269",
+    "38198662"
+   ]
+  },
+  {
+   "id": "s1",
+   "verdict": "confirmed",
+   "why": "New from the second reader: Fatigue missed Wingo 2004 (12 people, same fluid, no difference in effort, P > .05). Count is now 9 trials, 89 people. Still a D.",
+   "evidence_pmids": [
+    "15173869"
+   ]
+  },
+  {
+   "id": "s2",
+   "verdict": "confirmed",
+   "why": "New from the second reader: the Fatigue group on drinking more water showed only the trial that found a gain. Added the 10-person 5K trial that found none (15.0 against 15.5, p = 0.17).",
+   "evidence_pmids": [
+    "36771308",
+    "40880737"
+   ]
+  }
+ ]
 }

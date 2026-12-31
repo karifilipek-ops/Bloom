@@ -3023,8 +3023,20 @@
   },
   {
    "claim": "A shake before bed makes you fat",
-   "reality": "Trials don't show that. Trained people who added 54 g of casein a day for 8 weeks didn't gain fat, whether they had it in the morning or at night. In obese men, casein at bedtime didn't slow overnight fat burning. The calories still count toward your day.",
+   "reality": "Trials don't show that. Trained people who added 54 g of casein a day for 8 weeks didn't gain fat, whether they had it in the morning or at night. In 13 trained women and in men with obesity, casein at bedtime didn't slow overnight fat burning. The calories still count toward your day.",
    "sources": [
+    {
+     "pmid": "31504693",
+     "doi": "10.1093/jn/nxz186",
+     "title": "Lipolysis and Fat Oxidation Are Not Altered with Presleep Compared with Daytime Casein Protein Intake in Resistance-Trained Women",
+     "first_author": "Allman BR",
+     "year": 2020,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences in overnight SCAAT lipolysis between conditions",
+     "funding_or_coi": null
+    },
     {
      "pmid": "28515842",
      "doi": "10.70252/qwha8703",
@@ -3128,6 +3140,8 @@
  ],
  "unsure": [
   "Muscle Mass is the grade most open to argument. Our own count (2 wins in 7) alone would read 'none' (D). It is 'mixed' (C) because the 2026 network review (Li, PMID 42625626) has casein clear of zero while Mohammadi 2025 does not. Li's casein group lists Tieland 2012 and Leenders 2013 as casein, but Hidayat 2018's table says milk protein concentrate, and its table gives Babault's trial a wrong author and year. The review rates casein vs placebo as low certainty. Read it beside the whey page: head to head the two were mostly even.",
+  "Muscle Strength: the same network review ranks casein second for one-rep max (24 trials) but prints no casein number in the paper, only in a supplement not opened, and warns about mixing different lifts. The row stays on our own count.",
+  "Bedtime vs daytime: Yildiz 2025 (PMID 40944141) also found no difference over 12 weeks, but it was 15 g of casein-enriched milk after stomach surgery, so it is left off the page. Klemp 2025 used a mostly whey blend and sits under Forms.",
   "The pooled casein numbers (lean mass +1.10 kg, fat -0.06 kg, weight -0.32 kg) come from the casein subgroup in Mohammadi 2025 (PMID 41470822). That subgroup includes trials where the comparison was whey or where training differed, so the page says 'some against whey'. No clean casein-only pool against a protein-free drink was found.",
   "Verdijk 2009 (PMID 19106243): the abstract doesn't name the protein. Hidayat 2018's trial table lists casein hydrolysate and Labata-Lezaun 2020 lists casein, so it is counted.",
   "Snijders 2015 (PMID 25926415): the protein was half casein, half casein hydrolysate (Snijders 2019). Daily protein of 1.9 vs 1.3 g/kg comes from Joy 2018's introduction.",
