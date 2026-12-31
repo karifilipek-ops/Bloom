@@ -1,12 +1,12 @@
 {
  "slug": "nicotinamide-riboside",
  "reviewed": "2026-12-31",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Skip it for now. NR reliably raises a blood number, but that hasn't led to anything you'd feel, and people with Parkinson's did slightly worse on it over a year.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "NAD Levels",
-   "ours": null,
+   "ours": "A",
    "mine": "A",
    "my_effect": "large",
    "my_studies": "10+",
@@ -14,7 +14,7 @@
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "4-5",
@@ -22,7 +22,7 @@
   },
   {
    "claim": "Physical Function",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "5",
@@ -30,23 +30,23 @@
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "6",
-   "why_if_different": ""
+   "why_if_different": "Same letter. I counted Lin 2026 (grip), which the page read as an abstract only."
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "4",
-   "why_if_different": ""
+   "why_if_different": "Same letter. I counted Lin 2026, so 3 of 4 are null and the effect is none."
   },
   {
    "claim": "Insulin Sensitivity",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "4",
@@ -54,23 +54,23 @@
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "5",
-   "why_if_different": ""
+   "why_if_different": "Same letter; the page confirmed more trials than I did."
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "6-7",
-   "why_if_different": ""
+   "why_if_different": "Same letter; the page confirmed more trials than I did."
   },
   {
    "claim": "Artery Stiffness",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "4 (3 null, 1 tiny positive in Werner syndrome)",
@@ -78,7 +78,7 @@
   },
   {
    "claim": "Inflammation",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": "5-6",
@@ -86,7 +86,7 @@
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "4",
@@ -94,15 +94,15 @@
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "2",
-   "why_if_different": ""
+   "why_if_different": "Same letter. Lin 2026 also measured fatigue."
   },
   {
    "claim": "Sleep Quality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "1",
@@ -110,23 +110,23 @@
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "5-6",
-   "why_if_different": ""
+   "why_if_different": "Same letter; the page confirmed more trials than I did."
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none (borderline mixed)",
    "my_studies": "4",
-   "why_if_different": ""
+   "why_if_different": "Same letter. I counted Lin 2026."
   },
   {
    "claim": "Metabolic Rate",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "4",
@@ -134,23 +134,23 @@
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "2-3",
-   "why_if_different": ""
+   "why_if_different": "Same letter. The page's 5 trials make it none, which is right; I had found fewer."
   },
   {
    "claim": "Triglycerides",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "3",
-   "why_if_different": ""
+   "why_if_different": "Same letter. The page's 6 trials make it none, which is right; I had found fewer."
   },
   {
    "claim": "All-Cause Mortality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "0",
@@ -158,7 +158,7 @@
   },
   {
    "claim": "Cancer Risk",
-   "ours": null,
+   "ours": "Unclear",
    "mine": "Unclear",
    "my_effect": "safety, animal data only",
    "my_studies": "0",
@@ -166,14 +166,66 @@
   },
   {
    "claim": "Parkinson's Symptoms",
-   "ours": null,
+   "ours": "not on the page",
    "mine": "D",
    "my_effect": "trivial worsening (2.72 points worse than placebo, under the 5.2-point threshold)",
    "my_studies": "3",
-   "why_if_different": ""
+   "why_if_different": "The page has no row. The claim is new in the vocabulary."
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows (missing Parkinson's Symptoms)",
+   "problem": "The largest and longest NR trial (NOPARK, 410 people, a year) tested exactly this and has no row. The page also never says that symptoms beyond movement got worse (4.22 points, P = .009).",
+   "fix": "Add the row in checks c3: D, trivial worsening, 3 trials, 460 people. The text must say 'slightly worse', because a D alone reads as 'does nothing'. Add a cut-off line to the rubric (c4).",
+   "evidence_pmids": [
+    "42848371",
+    "38016950",
+    "35235774"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "safety/side_effects (2PY and 4PY)",
+   "problem": "The heart question has its own row on nmn but is two sentences here, though NR has better evidence that it raises these leftovers (4PY 3.82 vs 0.48 µM on placebo) and a mouse study with more artery plaque. The page also leaves out the 13,108-patient study that found no extra heart problems with nicotinamide.",
+   "fix": "Add a Heart Disease safety row, Unclear, 0 trials (checks c1), and shorten side_effects (c2). Not Caution: no harm has been measured in people taking NR.",
+   "evidence_pmids": [
+    "38374343",
+    "31412242",
+    "40215896",
+    "40009360",
+    "41177359"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "rows/fatigue",
+   "problem": "'Only one trial asked people how tired they felt' is untrue. Lin 2026, already cited on the page, scored fatigue in 66 people and found no change.",
+   "fix": "Count 2 trials, 124 people, and fix the wording (checks c5). Stays D.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "low",
+   "where": "rows/muscle-strength, muscle-mass, body-fat, nad-levels",
+   "problem": "The same trial measured all four and is counted in none of them. In Body Fat it leans toward NR, so leaving it out isn't neutral.",
+   "fix": "Checks c6 to c9. No letter changes.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  }
+ ],
  "examine": [],
- "overall": {}
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }

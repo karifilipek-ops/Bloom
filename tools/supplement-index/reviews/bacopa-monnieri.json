@@ -1,12 +1,12 @@
 {
  "slug": "bacopa-monnieri",
  "reviewed": "2026-12-31",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Taken daily for about 12 weeks, bacopa may help memory a little, mostly in older adults. The trials disagree. It isn't a same-day focus pill, and it isn't shown to help ADHD.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Memory",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 16,
@@ -14,7 +14,7 @@
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 13,
@@ -22,7 +22,7 @@
   },
   {
    "claim": "Reaction Time",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
@@ -30,7 +30,7 @@
   },
   {
    "claim": "Anxiety",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 7,
@@ -38,7 +38,7 @@
   },
   {
    "claim": "Stress",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 5,
@@ -46,7 +46,7 @@
   },
   {
    "claim": "Sleep Quality",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 4,
@@ -54,7 +54,7 @@
   },
   {
    "claim": "Mood",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 6,
@@ -62,7 +62,7 @@
   },
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
@@ -70,7 +70,7 @@
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 3,
@@ -78,14 +78,103 @@
   },
   {
    "claim": "ADHD Symptoms",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
    "why_if_different": ""
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows/adhd-symptoms (studies_basis, grade_reason, plain_english) and the myth 'It's a natural ADHD treatment'",
+   "problem": "The page says the 2022 trial is 'the only proper trial' and 'the one trial that compared it with placebo', and that the other child studies had no placebo group or used blends. That is untrue. Negi 2000 was a randomized, double-blind, placebo-controlled trial of bacopa alone in 36 children with ADHD (19 bacopa, 17 placebo; 50 mg twice a day for 12 weeks). It reported better sentence repetition, logical memory and paired-associate learning than placebo. Known here from the 2017 Mitra-Ganguli paper; the original (Indian J Psychiatry supplement) was not opened. An older placebo study, Sharma 1987 (40 children, not double-blind), also exists.",
+   "fix": "Say one trial tested ADHD behavior against placebo and found no change, and an older placebo trial in 36 children with ADHD reported memory gains but isn't known to have measured behavior. Remove 'only proper trial' and 'had no placebo group' as a blanket statement. The count for ADHD symptoms can stay at 1 and the D holds either way (fewer than 4 trials).",
+   "evidence_pmids": [
+    "29204115",
+    "35041248"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "safety/upper_limit",
+   "problem": "'We found no placebo trial longer than about 14 weeks' is untrue, and so is the picture that 600 mg is the most trials have used. Mandal 2011 (OpenAlex W166354446, no DOI or PMID) gave 84 people one 750 mg Bacopa caplet or placebo daily for sixteen weeks and reported no serious adverse effects. Prabhakar 2020 gave 300 mg a day for 52 weeks against donepezil (34 recruited, many dropouts).",
+   "fix": "Say most trials ran 12 weeks, the longest placebo trial we found ran 16 weeks, and one small trial against a standard dementia medicine ran a year with many dropouts, so long-term safety is still largely unknown. Mention the 750 mg caplet, noting the summary doesn't say how much of it is extract.",
+   "evidence_pmids": [
+    "33688125"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "rows/memory/studies_basis and dosing/typical",
+   "problem": "The memory row says one small 2012 trial was left out. Mandal 2011 (84 people, a positive memory result) was left out too, and a visitor isn't told. The internal note gives 'no DOI or PMID' as the reason, which isn't a rubric reason. Dosing also says 'we found only one daily trial in healthy adults at that dose' (600 mg or more), without mentioning this 750 mg trial.",
+   "fix": "Disclose Mandal 2011 in studies_basis. The fair reason to leave it out is that its summary doesn't clearly give a between-group result. If counted as a benefit the row is 8 of 16 and stays C, mixed. Reword the dosing line.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "rows/cognition/groups 'One dose, same day' and the myth 'One capsule gives you focus for the day'",
+   "problem": "Eraiah 2024 is already used on the page for its 12-week results, but its same-day finding is left out. Its summary reports 'a significant acute effect on concentration was observed as early as 3 hours post single dose'. With 74 people finishing, that is nearly as many as the 79 in the three single-dose trials quoted. This is the exact question the row is answering.",
+   "fix": "Add it: a 2024 trial reported better concentration 3 hours after a first dose, but we could read only the summary. Keep the 'small and unreliable' conclusion.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "rows/memory/sources, rows/reaction-time/sources",
+   "problem": "Several quotes don't support the row they sit in. Memory: Peth-Nui (power of attention), Eraiah (dose given), McPhee (reaction time), Delfan (sleep). Reaction Time: Brimson (trials used different tests), Kumar (digit span and logical memory).",
+   "fix": "Swap each for a sentence about that claim from the same paper. For Reaction Time, use Brimson's reaction-time result. For McPhee memory, cite the word recall rows of Table 2 (immediate P = 0.619, delayed P = 0.818).",
+   "evidence_pmids": [
+    "33436817",
+    "27803728",
+    "33692683",
+    "23320031",
+    "38538390"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "forms/BacoMind",
+   "problem": "It says 450 mg a day 'found nothing' in adults 35 to 60, but not that Barbhaiya 2008, counted as a win in the memory row, used BacoMind in older adults at the same 450 mg. A reader would conclude that the dose fails, when age differs too.",
+   "fix": "Add that the same dose helped word-list recall in an earlier trial of older adults.",
+   "evidence_pmids": [
+    "23354535"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "low",
+   "where": "safety/side_effects",
+   "problem": "The stomach effects read as mild. In Morgan 2010, 13 people on BacoMind dropped out against 4 on placebo, and 9 of the 13 left because of side effects.",
+   "fix": "Add one sentence with those numbers.",
+   "evidence_pmids": [
+    "33436817",
+    "34315377",
+    "20590480"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "forms/CDRI 08 (KeenMind); rows/adhd-symptoms/dose",
+   "problem": "'150 or 160 mg' a capsule repeats an error the authors corrected. The 2015 corrigendum to Stough 2008 says each capsule held 160 mg, not 150. The ADHD row says no dose is stated, but the trial's published protocol gives it: 160 mg a day at 20 to 35 kg, 320 mg above 35 kg.",
+   "fix": "Use 160 mg and cite the corrigendum. Add the planned ADHD dose from the protocol.",
+   "evidence_pmids": [
+    "26633481"
+   ]
+  }
+ ],
  "examine": [],
- "overall": {}
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }

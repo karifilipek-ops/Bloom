@@ -396,7 +396,7 @@
      "year": 2020,
      "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Leucine supplementation reduced the loss of leg lean mass during bed rest (LEU vs. CON: -423 vs. -1035 ± 143 g; P = 0.008)",
      "funding_or_coi": null
     },
@@ -422,7 +422,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 27,
-   "studies_basis": "Counted by hand: trials of leucine alone against a placebo (or, in one, no supplement), lasting a week or more, that measured maximum strength. No benefit in 21. A benefit in 4: Ispoglou 2011 (new lifters), La Bounty 2011 (older men, conference summary only), English 2016 (bed rest) and Theis 2021 (cerebral palsy). Split in 2: Trabal 2015 (nursing home and day center residents) and Li 2026 (teen skiers).",
+   "studies_basis": "Counted by hand: trials of leucine alone against a placebo (or, in one, no supplement), lasting a week or more, that measured maximum strength. No benefit in 21, and in one of those (Arentson-Lantz 2020, bed rest) one of two leg strength tests fell more with leucine. A benefit in 4: Ispoglou 2011 (new lifters), La Bounty 2011 (older men, conference summary only), English 2016 (bed rest) and Theis 2021 (cerebral palsy). Split in 2: Trabal 2015 (nursing home and day center residents) and Li 2026 (teen skiers).",
    "counted_trials": [
     {
      "pmid": "21487148",
@@ -584,7 +584,7 @@
     },
     {
      "group": "People stuck in bed or a cast",
-     "finding": "In 19 middle-aged adults on 14 days of bed rest, leg strength fell 7% with leucine and 15% without. It didn't protect strength in older adults after 7 days in bed, or in young men after 7 days with a leg in a cast."
+     "finding": "In 19 middle-aged adults on 14 days of bed rest, leg strength fell 7% with leucine and 15% without. In 20 older adults after 7 days in bed, one leg strength test fell more with leucine than without, and another didn't change in either group. It didn't help young men after 7 days with a leg in a cast."
     },
     {
      "group": "People with cerebral palsy",
@@ -742,6 +742,18 @@
      "read": "abstract",
      "finding_quote": "No changes in skeletal muscle mass or strength were observed over time in either the leucine- or placebo-supplemented group.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "32191600",
+     "doi": "10.1152/japplphysiol.00847.2019",
+     "title": "Countering disuse atrophy in older adults with low-volume leucine supplementation.",
+     "first_author": "Arentson-Lantz EJ",
+     "year": 2020,
+     "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "had limited impact on strength or endurance-based functional outcomes",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "In 26 beginners, 4 g a day for 12 weeks led to clearly bigger strength gains, in total and on five of eight machines, without any extra muscle. In 23 older men, 12 weeks of 3 g a day ended with a stronger leg press, but only a short conference summary was ever published. In 30 frail adults around 84 years old, leg strength was better at 4 weeks, but only 11 of them finished the trial. A 2025 review found slightly better grip in older adults with muscle loss, but it counted leucine-rich protein drinks too.",
@@ -790,7 +802,7 @@
      "year": 2016,
      "journal": "The American journal of clinical nutrition",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Leucine protected knee extensor peak torque (CON compared with LEU group: -15% ± 2% and -7% ± 3%; group × time interaction, P < 0.05)",
      "funding_or_coi": null
     },
@@ -1348,15 +1360,15 @@
    "claim": "Endurance",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 4,
-   "studies_basis": "Counted by hand: placebo-controlled trials of leucine alone that measured time to exhaustion, a timed ride or peak fitness. A benefit in 1: Crowe 2006 (time to exhaustion, 13 paddlers). Split in 1: Li 2026 (20 teen skiers). No clear benefit in 2: Iwashita 2006 (timed ride, 11 adults, conference summary only) and Arentson-Lantz 2020 (20 older adults on bed rest).",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo-controlled trials of leucine alone that measured time to exhaustion, a timed ride or peak fitness. No clear benefit in 4: Iwashita 2006 (timed ride, 11 adults, conference summary only), Crowe 2006 (time to exhaustion, 13 paddlers; the summary only shows that the leucine group beat its own starting time), Arentson-Lantz 2020 and English 2016 (peak fitness on bed rest). Split in 1: Li 2026 (20 teen skiers).",
    "counted_trials": [
     {
      "pmid": "16265600",
      "who": "Crowe 2006",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "41745577",
@@ -1372,21 +1384,26 @@
      "pmid": null,
      "who": "Iwashita 2006 (conference summary; DOI 10.1096/fasebj.20.4.a170)",
      "result": "none"
+    },
+    {
+     "pmid": "26718415",
+     "who": "English 2016",
+     "result": "none"
     }
    ],
-   "participants": 64,
-   "consistency": "low",
+   "participants": 83,
+   "consistency": "moderate",
    "quality": "serious_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Four small trials in very different people disagree. One found people lasted longer, but the only one that timed how fast they finished found no difference.",
+   "grade_reason": "Four of five small trials showed no clear edge over a placebo, including the only one that timed how fast people finished. The fifth, in teen skiers, was split.",
    "safety_label": null,
-   "effect_number": "No pooled number exists. 1 of 4 trials found a benefit, 1 was split and 2 found no clear difference. In 13 paddlers, time to exhaustion went from 77.6 to 88.3 minutes with leucine and didn't change with placebo.",
+   "effect_number": "No pooled number exists. 4 of 5 trials showed no clear edge over a placebo and 1 was split. In 13 paddlers, time to exhaustion went from 77.6 to 88.3 minutes with leucine and didn't change with placebo, but the summary doesn't say the two groups differed.",
    "real_life": "In the only timed test we found, 11 adults finished a hard bike ride no faster after leucine than after flavored water.",
    "groups": [
     {
      "group": "Outrigger canoe paddlers",
-     "finding": "After 6 weeks on about 3.5 g a day (for a 170 lb person), they lasted about 11 minutes longer in a row to exhaustion. Only 6 people took leucine."
+     "finding": "After 6 weeks on about 3.5 g a day (for a 170 lb person), they lasted about 11 minutes longer than at the start. The placebo group didn't change, but the summary doesn't say leucine beat it. Only 6 people took leucine."
     },
     {
      "group": "Healthy adults on a bike",
@@ -1397,13 +1414,13 @@
      "finding": "Peak fitness ended higher with 17 g a day than with placebo, but the leucine group's own gain wasn't clear-cut."
     },
     {
-     "group": "Older adults on bed rest",
-     "finding": "Leucine didn't do much to protect fitness during a week in bed."
+     "group": "People on bed rest",
+     "finding": "Peak fitness dropped with or without leucine in two trials, after 7 days in bed for older adults and 14 days for middle-aged adults. The groups weren't clearly different."
     }
    ],
    "dose": "About 3.5 to 17 g a day, or one dose before exercise",
    "duration": "One dose to 6 weeks",
-   "plain_english": "There's a hint that leucine helps you last longer, but it comes from 13 canoe paddlers in a trial from 2006. The only trial that timed a finish, on a bike, found no gain. Don't buy it for endurance.",
+   "plain_english": "Leucine hasn't been shown to help you last longer or finish faster. In a 2006 trial, paddlers taking it lasted longer than they had at the start, but that was only 6 people. The one trial that timed a finish, on a bike, found no gain. Don't buy it for endurance.",
    "sources": [
     {
      "pmid": "16265600",
@@ -1437,7 +1454,7 @@
      "year": 2020,
      "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "had limited impact on strength or endurance-based functional outcomes",
      "funding_or_coi": null
     },
@@ -1452,10 +1469,34 @@
      "read": "abstract",
      "finding_quote": "During the second exercise period, time to completion was similar between groups.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "26718415",
+     "doi": "10.3945/ajcn.115.112359",
+     "title": "Leucine partially protects muscle mass and function during bed rest in middle-aged adults.",
+     "first_author": "English KL",
+     "year": 2016,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No differences between groups with respect to pre-post changes (group × time interaction effects) were detected",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The better results are shaky. Only 6 paddlers took leucine. The skier trial wasn't fully blinded and compared the groups only at the end.",
+   "counter_evidence": "Two small trials hint at a benefit. Paddlers lasted about 11 minutes longer after 6 weeks of leucine, while the placebo group didn't change, but only 6 people took leucine. Teen skiers ended with higher peak fitness than the placebo group, but that trial wasn't fully blinded and compared the groups only at the end.",
    "counter_sources": [
+    {
+     "pmid": "16265600",
+     "doi": "10.1007/s00421-005-0036-1",
+     "title": "Effects of dietary leucine supplementation on exercise performance.",
+     "first_author": "Crowe MJ",
+     "year": 2006,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Rowing time significantly increased [77.6 (6.3)-88.3 (7.3) min] and average RPE significantly decreased [14.5 (1.5)-12.9 (1.4)] with leucine supplementation while these variables were unchanged with the placebo.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "41745577",
      "doi": "10.3390/metabo16020094",
@@ -1592,7 +1633,7 @@
      "year": 2016,
      "journal": "The American journal of clinical nutrition",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "endurance (CON compared with LEU: -14% ± 3% and -2% ± 4%; group × time interaction, P < 0.05)",
      "funding_or_coi": null
     }
@@ -1958,7 +1999,7 @@
      "year": 2016,
      "journal": "The American journal of clinical nutrition",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "prevented an increase in body fat percentage (group × time interaction, P < 0.05)",
      "funding_or_coi": null
     }
@@ -2958,13 +2999,13 @@
   "SAFETY: the ALS warning comes from BCAA trials, not leucine alone. The BCAA page cites the same paper.",
   "SAFETY: nothing longer than 12 months. In LACE (PMID 35174663) the leucine arm scored worse on EQ-5D (-0.06, 95% CI -0.11 to -0.01), one of many secondary outcomes. Trabal 2015 is the only trial with clear intolerance.",
   "All counts are by hand. Muscle Mass is 21 of 29 none, over the two-thirds line. The pooled results in older adults and both trained-lifter trials point the same way, so it is graded none, not mixed.",
-  "Read in full: LACE, Hagele, Mobley, Trabal, Pathak, Martínez-Arnau, Pang (older men), Jacob (two papers), Li, Wang, Soares, Backx, Sawicka, Guo and Huang. Abstract only: Ispoglou, de Andrade, Aguiar, Obradović, Funderburk (both), Verhoeven, Leenders, Roschel, Andrade, Edwards, English, Arentson-Lantz, Churchward-Venne, Theis, Laboute, Kirby, Waldron, Stock, Jacinto, Crowe, Pitkänen, Mendell, Chaves Santos. Conference summary only: La Bounty 2009, La Bounty 2011, Iwashita 2006. Publisher and university sites were blocked.",
+  "Read in full: LACE, Hagele, Mobley, Trabal, Pathak, Martínez-Arnau, Pang (older men), Jacob (two papers), Li, Wang, Soares, Backx, Sawicka, Guo, Huang, English and Arentson-Lantz. Abstract only: Ispoglou, de Andrade, Aguiar, Obradović, Funderburk (both), Verhoeven, Leenders, Roschel, Andrade, Edwards, Churchward-Venne, Theis, Laboute, Kirby, Waldron, Stock, Jacinto, Crowe, Pitkänen, Mendell, Chaves Santos. Conference summary only: La Bounty 2009, La Bounty 2011, Iwashita 2006. Publisher and university sites were blocked.",
   "Waldron 2018: the abstract names interactions for strength, jump and CK but not soreness. Soreness is taken as no difference. The open copy at eprints.glos.ac.uk could not be reached. Same for Kirby 2012 and CK: the abstract says both groups rose and reports no group difference.",
   "Jacob is one trial in three papers (31149709, 33553232, 40926079). Funderburk 2020 and Chapman-Lopez 2024 (38088883) are one trial. Martínez-Arnau 2020 and Buigues 2023 are one trial. Each is counted once.",
   "Participants: Pang 2026 is entered as all 61 men, which includes its whey group. Roschel's 44 women on leucine or placebo come from the table in Guo 2022.",
   "Martínez-Arnau 2020 claims better walking and lean mass index in its abstract. The tables show no group difference in muscle mass change (p 0.168) or in raw walking time at the end (p 0.285); only change from baseline differed (p 0.011). Counted as split for Physical Function and none for Muscle Mass.",
   "Li 2026: abstract says ankle strength rose with leucine, but in the table the leucine group's value is the lower one. Called split for strength and for VO2max.",
-  "Endurance went from too little research (D) to mixed (C) when the fourth trial (Iwashita 2006) turned up. That is what the rules give for 1 benefit, 1 split and 2 nulls, the same pattern as Recovery, and what the time-to-exhaustion rule asks for. It isn't better news for the visitor: the new trial found nothing.",
+  "Endurance is D (none), not C (mixed). It was C while Crowe 2006 counted as a benefit, but its abstract only reports the leucine group's own change and an unchanged placebo group, which the rubric counts as none. English 2016 also measured VO2peak (no group difference; P=0.09 relative to lean mass) and had been missed. That gives 0 benefit, 1 split, 4 none. Crowe's full text is paywalled: if it shows leucine beat placebo on time to exhaustion, the count is 1, 1 and 3, and the row could go back to C.",
   "Trabal 2015 and Muscle Mass: arm muscle area by tape and skinfold favored leucine at 12 weeks (P=0.002), calf size didn't (P=0.071), and the authors call the arm result negligible. Counted as split. Chaves Santos 2027 is counted as none for muscle on its arm circumference and thumb muscle thickness.",
   "Sawicka 2022: 25 of the 40 women in the leucine and control groups finished, and the control group got no pill. It also reports average power on a knee machine (p 0.209). That isn't a jump or sprint, so it is not in Power Output. Its correction only fixes a lab kit number.",
   "Mendell 1984 (Duchenne) also scored function, but Physical Function counts older adults only.",
@@ -2972,7 +3013,10 @@
   "Obradović 2020 tested pull-ups but the abstract gives no result for them, so it is not in Muscle Endurance.",
   "Left out of the counts: Pang 2026 in young men (43229373, four leucine doses, no zero dose, protein also rose), Lee 2026 dialysis pilot (42299452, no placebo and no clear between-group test in the abstract), Osmond 2019 (31172828, no placebo). Also left out because the readable abstract doesn't say people were randomly assigned: Grala 2017 (10.17921/2447-8938.2017v19n2p63-67, 24 beginners, no difference in strength) and Pereira 2017 (10.33233/rbfe.v16i4.1341, 24 teen soccer players, no change in body fat). Pormozafari 2018 (10.15171/ijbsm.2018.15, 40 older men in four groups): the abstract doesn't make clear whether leucine alone beat the control group. Asjodi 2018 (10.23751/pn.v20i2.5825, soreness): no abstract, site blocked. Adding any of these would not change a letter.",
   "Komar 2015 and the Gielen 2021 umbrella review speak well of leucine in older adults with muscle loss, but they pool leucine-rich proteins with leucine alone.",
-  "Appetite was left out: three single-dose lab studies (Ullrich 2016, Meyer-Gerspach 2016, França 2026) with no clear answer."
+  "Appetite was left out: three single-dose lab studies (Ullrich 2016, Meyer-Gerspach 2016, França 2026) with no clear answer.",
+  "Theis 2021: the abstract gives the leucine group's own gains with no changes in the control group. It is kept as a benefit because the paper used a two-way test, but the readable text doesn't name an interaction. Counting it as none would leave Muscle Mass and Muscle Strength at D.",
+  "Arentson-Lantz 2020, read in full on the PMC site: 60 degrees a second knee torque fell 24.8 Nm with leucine and 16.3 Nm with control (P=0.05), and the gap was still there after rehab. Isometric strength didn't change. Kept as none for Muscle Strength because only one of the two tests was worse.",
+  "Hemodialysis trial 2026 (42233273, 158 people): compared leucine with arginine and carnitine, no placebo, open label, no difference between them. Not counted."
  ],
  "search_log": [
   {
@@ -3074,6 +3118,11 @@
    "tool": "WebFetch",
    "query": "NIH ODS exercise fact sheet; vuir.vu.edu.au; eprints.glos.ac.uk; sciencedirect.com",
    "results": "403 or blocked host"
+  },
+  {
+   "tool": "PubMed Central",
+   "query": "English 2016 and Arentson-Lantz 2020, full text",
+   "results": "both read; peak fitness and strength tables checked"
   }
  ]
 }

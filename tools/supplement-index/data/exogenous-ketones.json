@@ -1,0 +1,2420 @@
+{
+ "slug": "exogenous-ketones",
+ "name": "Exogenous Ketones",
+ "updated": "2026-12-31",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Ketone drinks really do raise your blood ketones. That hasn't made people faster, stronger or leaner. Esters may sharpen thinking a little for an hour or two, but the studies disagree.",
+ "rows": [
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 45,
+   "studies_basis": "Counted by hand from PubMed, OpenAlex and the reference lists of reviews: 45 placebo-controlled trials of ketone esters, salts or butanediol in healthy people that measured a time trial, time to exhaustion or peak workload. Left out: products mixed with MCT oil, caffeine on one side only, or amino acids; patients with muscle or brain disease; theses.",
+   "participants": 694,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "30 of 45 trials found no difference and 8 found people did worse. Only 4 were clearly better, and the newest review that combined them found no clear gain.",
+   "safety_label": null,
+   "effect_number": "In a December 2026 review of 16 studies, time trials averaged 0.88% worse with ketones (range 2.04% worse to 0.29% better). Time to exhaustion averaged 1.22% better (range 4.28% worse to 7.04% better). Neither is a clear difference.",
+   "real_life": "On a 30-minute effort, the average works out to about 16 seconds slower, which is too small and uncertain to count as a real change.",
+   "groups": [
+    {
+     "group": "Taken with carbs",
+     "finding": "This is how racers use them, and it mostly didn't help. 12 cyclists eating 60 g of carbs an hour made 273 watts with an ester and 272 without. In 12 men who took an ester with carbs, a run to exhaustion ended 104 seconds sooner than with carbs alone."
+    },
+    {
+     "group": "Taken without breakfast",
+     "finding": "The famous 2016 win, about 2% better in 8 athletes, was after an overnight fast. Later trials that fed people properly didn't repeat it."
+    },
+    {
+     "group": "Esters",
+     "finding": "They raise ketones the most, and still didn't help. 23 trained cyclists averaged 2.4% less power over 20 minutes."
+    },
+    {
+     "group": "Salts",
+     "finding": "No help in the trials of salts alone. 10 men made about 7% less power."
+    },
+    {
+     "group": "Butanediol drinks",
+     "finding": "No gain in cyclists or runners in 4 trials."
+    },
+    {
+     "group": "Weeks of use after training",
+     "finding": "Split. 28 trained men who took 25 g after rides and before bed for 8 weeks ended up with 4% more power. The same plan did nothing extra for 18 cyclists over 6 weeks of altitude training."
+    },
+    {
+     "group": "With baking soda",
+     "finding": "9 cyclists made 5% more power when they took both, but a second study by the same team found ketones still cost 1.5%."
+    }
+   ],
+   "dose": "Mostly 25 to 65 g of an ester, or 0.14 g per lb of salts (about 25 g for a 180 lb person)",
+   "duration": "One session in most trials, up to 8 weeks",
+   "plain_english": "Ketone drinks do raise your blood ketones. That hasn't made people faster. Most trials found no difference, and twice as many found people did worse as clearly did better. Taking them after training for weeks looked good in one study and did nothing in others.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.3390/nu18244216",
+     "title": "Effects of Acute Exogenous Ketone or Ketone Precursor Supplementation on Exercise Performance in Healthy Adults: A Systematic Review and Meta-Analysis",
+     "first_author": "Jiao Y",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Acute ketone supplementation showed no clear average TT or TTE benefit in mostly male cycling trials, but low-certainty evidence does not establish equivalence or definitive ineffectiveness.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32407242",
+     "doi": "10.1152/japplphysiol.00092.2020",
+     "title": "Exogenous ketosis impacts neither performance nor muscle glycogen breakdown in prolonged endurance exercise.",
+     "first_author": "Poffé C",
+     "year": 2020,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "KE intake during a simulated cycling race does not cause glycogen sparing, nor does it affect all-out performance in the final stage of a simulated race",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37185454",
+     "doi": "10.1123/ijsnem.2022-0255",
+     "title": "Acute Ketone Monoester Supplementation Impairs 20-min Time-Trial Performance in Trained Cyclists: A Randomized, Crossover Trial.",
+     "first_author": "McCarthy DG",
+     "year": 2023,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mean TT power output was 2.4% (0.6% to 4.1%;",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36893935",
+     "doi": "10.1016/j.tjnut.2023.03.002",
+     "title": "Ketone Monoester Plus Carbohydrate Supplementation Does Not Alter Exogenous and Plasma Glucose Oxidation or Metabolic Clearance Rate During Exercise in Men Compared with Carbohydrate Alone.",
+     "first_author": "Howard EE",
+     "year": 2023,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "KE+CHO supplementation also results in lower physical performance compared with CHO alone.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29109686",
+     "doi": "10.3389/fphys.2017.00806",
+     "title": "Ketone Diester Ingestion Impairs Time-Trial Performance in Professional Cyclists.",
+     "first_author": "Leckey JJ",
+     "year": 2017,
+     "journal": "Front Physiol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Pre-exercise ingestion of the diester resulted in a 2 ± 1% impairment in TT performance that was associated with gut discomfort and higher perception of effort.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28750585",
+     "doi": "10.1139/apnm-2016-0641",
+     "title": "Nutritional ketone salts increase fat oxidation but impair high-intensity exercise performance in healthy adult males.",
+     "first_author": "O'Malley T",
+     "year": 2017,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Average time-trial power output was ∼7% lower (-16 W, p = 0.029) in the ketone condition.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30632425",
+     "doi": "10.1123/ijsnem.2018-0284",
+     "title": "The Effect of 1,3-Butanediol on Cycling Time-Trial Performance.",
+     "first_author": "Shaw DM",
+     "year": 2019,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These results suggest that BD has no benefit for endurance performance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33196605",
+     "doi": "10.1249/MSS.0000000000002552",
+     "title": "Exogenous Ketosis Impairs 30-min Time-Trial Performance Independent of Bicarbonate Supplementation.",
+     "first_author": "Poffé C",
+     "year": 2021,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "was 1.5% lower in the KE conditions",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43074837",
+     "doi": "10.3389/fphys.2026.1957328",
+     "title": "Ketone monoester supplementation during a live high - train low training camp does not yield an additional adaptive response.",
+     "first_author": "Lauriks W",
+     "year": 2026,
+     "journal": "Front Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "KE ingestion did not further improve any of these responses.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Four trials were clearly better with ketones: 8 fasted athletes, 17 people in the heat (8.9 against 7.0 minutes to exhaustion), 28 men over 8 weeks of training, and women on a strict diet who held their level while the placebo group slipped 2.5%.",
+   "counter_sources": [
+    {
+     "pmid": "27475046",
+     "doi": "10.1016/j.cmet.2016.07.010",
+     "title": "Nutritional Ketosis Alters Fuel Preference and Thereby Endurance Performance in Athletes.",
+     "first_author": "Cox PJ",
+     "year": 2016,
+     "journal": "Cell Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "we show how this unique metabolic state improves physical endurance by altering fuel competition for oxidative respiration",
+     "funding_or_coi": "Lead scientists at Oxford held ketone patents or worked for TdeltaS, which sells this ester."
+    },
+    {
+     "pmid": "41757674",
+     "doi": "10.1113/JP290315",
+     "title": "Post-exercise ketone supplementation improves endurance performance and mitochondrial adaptations during an 8-week endurance training intervention.",
+     "first_author": "Robberechts R",
+     "year": 2026,
+     "journal": "J Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "was 4% higher in KE compared to CON at POST",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42460838",
+     "doi": "10.1080/15502783.2026.2695136",
+     "title": "Ketone monoester ingestion and cognitive and physical performance during exercise-heat stress.",
+     "first_author": "Lints BS",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "TTE duration was significantly longer following KET than CHO (8.9 ± 4.6 vs 7.0 ± 2.1 min; p = 0.04)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32735112",
+     "doi": "10.1249/MSS.0000000000002467",
+     "title": "Bicarbonate Unlocks the Ergogenic Action of Ketone Monoester Intake in Endurance Exercise.",
+     "first_author": "Poffé C",
+     "year": 2021,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "was similar between KE, BIC, and CON at ~255 W but was 5% higher in KE + BIC",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36714318",
+     "doi": "10.3389/fphys.2022.1063956",
+     "title": "Effect of increased protein intake and exogenous ketosis on body composition, energy expenditure and exercise capacity during a hypocaloric diet in recreational female athletes.",
+     "first_author": "Hiroux C",
+     "year": 2022,
+     "journal": "Front Physiol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The drop in fat mass was similar between treatments",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "29109686",
+     "who": "Leckey 2017, 10 pro cyclists, ester with carbs",
+     "result": "worse"
+    },
+    {
+     "pmid": "28750585",
+     "who": "O'Malley 2017, 10 men, salts, fasted",
+     "result": "worse"
+    },
+    {
+     "pmid": "33196605",
+     "who": "Poffé 2021, 14 cyclists, 30-minute test",
+     "result": "worse"
+    },
+    {
+     "pmid": "37185454",
+     "who": "McCarthy 2023, 23 cyclists, 20-minute test",
+     "result": "worse"
+    },
+    {
+     "pmid": "36893935",
+     "who": "Howard 2023, 12 men, ester with carbs",
+     "result": "worse"
+    },
+    {
+     "pmid": "40315254",
+     "who": "Stalmans 2025, 13 men at simulated altitude",
+     "result": "worse"
+    },
+    {
+     "pmid": "39186729",
+     "who": "Bone 2025, 28 trained people, higher dose only",
+     "result": "worse"
+    },
+    {
+     "pmid": "36849121",
+     "who": "McCarthy 2023, 15 people, peak workload",
+     "result": "worse"
+    },
+    {
+     "pmid": "31730565",
+     "who": "Evans 2019, 8 runners, 10 km with carbs",
+     "result": "none"
+    },
+    {
+     "pmid": "30632425",
+     "who": "Shaw 2019, 9 cyclists, butanediol",
+     "result": "none"
+    },
+    {
+     "pmid": "30553764",
+     "who": "Scott 2019, 11 runners, butanediol with carbs",
+     "result": "none"
+    },
+    {
+     "pmid": "32407242",
+     "who": "Poffé 2020, 12 cyclists, race with carbs",
+     "result": "none"
+    },
+    {
+     "pmid": "32735112",
+     "who": "Poffé 2021, 9 cyclists, ketones alone against control",
+     "result": "none"
+    },
+    {
+     "pmid": "34668436",
+     "who": "Poffé 2021, 14 cyclists, low oxygen",
+     "result": "none"
+    },
+    {
+     "pmid": "34336907",
+     "who": "Clark 2021, 9 men, salts",
+     "result": "none"
+    },
+    {
+     "pmid": "33646860",
+     "who": "McCarthy 2021, 19 trained adults",
+     "result": "none"
+    },
+    {
+     "pmid": "38612966",
+     "who": "Quinones 2024, 9 men, 20 km and 5 km",
+     "result": "none"
+    },
+    {
+     "pmid": "38051034",
+     "who": "Waldman 2024, 12 trained women, 10 km",
+     "result": "none"
+    },
+    {
+     "pmid": "42514457",
+     "who": "Carpenter 2026, 9 men on a keto diet",
+     "result": "none"
+    },
+    {
+     "pmid": "43248543",
+     "who": "Hübert 2026, 8 cyclists, butanediol",
+     "result": "none"
+    },
+    {
+     "pmid": "29944604",
+     "who": "Evans 2018, 11 team-sport athletes",
+     "result": "none"
+    },
+    {
+     "pmid": "37565450",
+     "who": "Brady 2024, 11 runners",
+     "result": "none"
+    },
+    {
+     "pmid": "39999362",
+     "who": "Brady 2025, 18 runners",
+     "result": "none"
+    },
+    {
+     "pmid": "41962970",
+     "who": "Martyn 2026, 8 cyclists, with high carbs",
+     "result": "none"
+    },
+    {
+     "pmid": "40443044",
+     "who": "Crabtree 2025, 12 active adults",
+     "result": "none"
+    },
+    {
+     "pmid": "30984015",
+     "who": "Dearlove 2019, 12 athletes",
+     "result": "none"
+    },
+    {
+     "pmid": "38320460",
+     "who": "Valenzuela 2024, 7 healthy adults",
+     "result": "none"
+    },
+    {
+     "pmid": "35180190",
+     "who": "Waldman 2022, 14 firefighters",
+     "result": "none"
+    },
+    {
+     "pmid": "39290617",
+     "who": "Miyatsu 2024, 34 soldiers mountaineering",
+     "result": "none"
+    },
+    {
+     "pmid": "40794305",
+     "who": "Clarke 2025, 13 men, second run of the day",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Rodger 2017, 12 cyclists, salts (doi 10.28985/171231.jsc.05)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Vitti 2025, 18 adults, half with type 2 diabetes (doi 10.1016/j.scispo.2025.02.008)",
+     "result": "none"
+    },
+    {
+     "pmid": "27475046",
+     "who": "Cox 2016, 8 athletes, 30-minute test, fasted",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42460838",
+     "who": "Lints 2026, 17 people in the heat, both drinks with caffeine",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37751902",
+     "who": "Ramos-Campo 2024, 28 pros, first test better, later one not",
+     "result": "split"
+    },
+    {
+     "pmid": "35487576",
+     "who": "Peacock 2022, 9 rugby players, long efforts better, sprints not",
+     "result": "split"
+    },
+    {
+     "pmid": "41757674",
+     "who": "Robberechts 2026, 28 men, 8 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36714318",
+     "who": "Hiroux 2022, 32 women dieting, 4 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31039280",
+     "who": "Poffé 2019, 18 men, 3 weeks of overload, one of two tests better",
+     "result": "split"
+    },
+    {
+     "pmid": "43074837",
+     "who": "Lauriks 2026, 18 cyclists, 6 weeks at altitude",
+     "result": "none"
+    },
+    {
+     "pmid": "42658808",
+     "who": "Engelbrecht 2026, 18 cyclists, 8 race days",
+     "result": "none"
+    },
+    {
+     "pmid": "41773904",
+     "who": "Prins 2026, 18 runners, 31 days",
+     "result": "none"
+    },
+    {
+     "pmid": "33111587",
+     "who": "Jo 2022, 32 runners, salts, 10 days",
+     "result": "none"
+    },
+    {
+     "pmid": "40523225",
+     "who": "Tominec 2025, 33 adults, 3 days at altitude",
+     "result": "none"
+    },
+    {
+     "pmid": "39809236",
+     "who": "Stalmans 2025, 11 men, one night",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "power-output",
+   "claim": "Power Output",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 10,
+   "studies_basis": "Counted by hand: 10 placebo-controlled trials that measured jumps, short all-out sprints or peak muscle power. Left out: a salt product mixed with caffeine and amino acids, and a student conference report on grip strength that also found nothing.",
+   "participants": 146,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "7 of 10 trials found no difference, 2 were split and 1 found ketones held people back. None was a clear win.",
+   "safety_label": null,
+   "effect_number": "Repeated 15-second bike sprints: 715 watts with salts, 714 with placebo (15 men). All-out sprint after a race: 59 against 58 seconds (12 cyclists).",
+   "real_life": "Your jump, your sprint and your top bike power stay where they were.",
+   "groups": [
+    {
+     "group": "Older men",
+     "finding": "12 men aged 65 to 85 had better peak power in a small shin-muscle test. 12 young men had none."
+    },
+    {
+     "group": "Jumping",
+     "finding": "No change in 20 active adults on 50 g of an ester. They kept 8% faster force in one pulling test an hour later, but not a higher jump."
+    }
+   ],
+   "dose": "11 g of salts, or 50 to 75 g of an ester",
+   "duration": "One session, except one 6-week trial",
+   "plain_english": "Don't expect more pop. Jumps and sprints came out the same with ketones or placebo. One small study saw a boost in men over 65, in a single shin muscle, and nobody has repeated it.",
+   "sources": [
+    {
+     "pmid": "29451991",
+     "doi": "10.1139/apnm-2017-0724",
+     "title": "Exogenous ketone salts do not improve cognitive responses after a high-intensity exercise protocol in healthy college-aged males.",
+     "first_author": "Waldman HS",
+     "year": 2018,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were no significant differences among Wingate power output between treatments",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42294671",
+     "doi": "10.1519/JSC.0000000000005564",
+     "title": "Exogenous Ketones Preserve Rate of Force Development in Young Adults.",
+     "first_author": "Stoner JT",
+     "year": 2026,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CMJ performance was not influenced by either consuming condition.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35487576",
+     "doi": "10.1123/ijsnem.2021-0346",
+     "title": "Ketone Monoester Ingestion Alters Metabolism and Simulated Rugby Performance in Professional Players.",
+     "first_author": "Peacock OJ",
+     "year": 2022,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mean time to complete the sprint and power-based performance tests were not different between trials.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32407242",
+     "doi": "10.1152/japplphysiol.00092.2020",
+     "title": "Exogenous ketosis impacts neither performance nor muscle glycogen breakdown in prolonged endurance exercise.",
+     "first_author": "Poffé C",
+     "year": 2020,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "time-to-exhaustion in the SPRINT (KE: 59 ± 16; CON: 58 ± 17 s; P = 0.66) were similar between conditions",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36214993",
+     "doi": "10.1007/s40279-022-01756-2",
+     "title": "Exogenous Ketone Supplements in Athletic Contexts: Past, Present, and Future.",
+     "first_author": "Evans M",
+     "year": 2022,
+     "journal": "Sports Med",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Average power output (W): KS: 715.4 ± 93.5 PLA: 713.8 ± 92.5",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial found more peak power in older men, and one found faster force in a pulling test an hour after the drink.",
+   "counter_sources": [
+    {
+     "pmid": "41644499",
+     "doi": "10.1111/apha.70161",
+     "title": "Ketone Monoester Increases Skeletal Muscle Power and Energy Turnover in Older but Not Young Men Without Affecting Metabolic Economy: A Controlled, Double Blind, Cross-Over Trial.",
+     "first_author": "Andersen OE",
+     "year": 2026,
+     "journal": "Acta Physiol (Oxf)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In the older group, ketones improved peak power and increased both muscle relative decline in peak power and contraction-induced pH decline.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "29451991",
+     "who": "Waldman 2018, 15 men, salts, bike sprints",
+     "result": "none"
+    },
+    {
+     "pmid": "35487576",
+     "who": "Peacock 2022, 9 rugby players, sprints and power",
+     "result": "none"
+    },
+    {
+     "pmid": "29944604",
+     "who": "Evans 2018, 11 team-sport athletes, 15 m sprints",
+     "result": "none"
+    },
+    {
+     "pmid": "32407242",
+     "who": "Poffé 2020, 12 cyclists, sprint after a race",
+     "result": "none"
+    },
+    {
+     "pmid": "33196605",
+     "who": "Poffé 2021, 14 cyclists, all-out sprint",
+     "result": "none"
+    },
+    {
+     "pmid": "32735112",
+     "who": "Poffé 2021, 9 cyclists, all-out sprint",
+     "result": "none"
+    },
+    {
+     "pmid": "34668436",
+     "who": "Poffé 2021, 14 cyclists, low oxygen",
+     "result": "none"
+    },
+    {
+     "pmid": "42294671",
+     "who": "Stoner 2026, 20 adults, jumps no, speed of force yes",
+     "result": "split"
+    },
+    {
+     "pmid": "41644499",
+     "who": "Andersen 2026, 24 men, older yes, young no",
+     "result": "split"
+    },
+    {
+     "pmid": "43074837",
+     "who": "Lauriks 2026, 18 cyclists, repeated sprints, 6 weeks",
+     "result": "worse"
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 33,
+   "studies_basis": "Counted by hand: 33 placebo-controlled trials of ketone esters, salts or butanediol with thinking tests. The people total leaves out 3 trials whose summaries give no number. Left out: MCT oil, people with dementia, and conference reports. The combined figure comes from a 2026 review.",
+   "participants": 927,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "A review that combined trials found a small gain with esters, but the trials disagree: 9 clearly helped, 10 helped on some tests only and 14 found nothing.",
+   "safety_label": null,
+   "effect_number": "Ketone esters: standardized effect 0.37 (0.14 to 0.60) in the 2026 review, which counts as small. All ketone products, including MCT oil: 0.29 (0.16 to 0.41), 29 comparisons, 1,117 people.",
+   "real_life": "In one trial, 14 adults with obesity got about 3 more answers right on a timed symbol test after 14 days.",
+   "groups": [
+    {
+     "group": "Low oxygen",
+     "finding": "Split. In severe low oxygen, people got about 7 more answers a minute than on placebo. Three other low-oxygen trials found nothing."
+    },
+    {
+     "group": "After hard exercise",
+     "finding": "Split. Reactions stayed quick in 18 runners during a 100 km race attempt, while the placebo group slowed. Combined, the exercise trials show no clear gain."
+    },
+    {
+     "group": "Short on sleep",
+     "finding": "32 adults on half their usual sleep did 8% better in a shooting simulator."
+    },
+    {
+     "group": "Ketone salts",
+     "finding": "Two trials in college-aged men found nothing."
+    },
+    {
+     "group": "Older adults",
+     "finding": "No change in 23 people over 65 after 12 weeks at 25 g a day. In 18 older men, a single drink sped up reactions but not memory."
+    }
+   ],
+   "dose": "Mostly 25 to 50 g of an ester",
+   "duration": "One drink in most trials, up to 12 weeks",
+   "plain_english": "Some people think a little faster for an hour or two after a ketone ester, mainly when they're tired or short on oxygen. It's not reliable. Plenty of trials found nothing, and several of the people behind the main review have ties to ketone companies.",
+   "sources": [
+    {
+     "pmid": "42063954",
+     "doi": "10.3389/fnut.2026.1802531",
+     "title": "The effect of exogenous ketone bodies on cognition across health and disease: a systematic review and meta-analysis.",
+     "first_author": "Bonnechère B",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "EK supplementation was associated with a statistically significant improvement in cognitive performance compared with placebo",
+     "funding_or_coi": "One author has equity in HVMN and options in BHB Therapeutics, which sell ketones; two worked for Component Health, which sells a ketone ester."
+    },
+    {
+     "pmid": "34605026",
+     "doi": "10.1113/JP281988",
+     "title": "Short-term ketone monoester supplementation improves cerebral blood flow and cognition in obesity: A randomized cross-over trial.",
+     "first_author": "Walsh JJ",
+     "year": 2021,
+     "journal": "J Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "DSST performance significantly improved following ketone supplementation (+2.7 correct responses)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39190580",
+     "doi": "10.1113/EP091794",
+     "title": "Ketone monoester attenuates declines in cognitive performance and oxygen saturation during acute severe hypoxic exposure under resting conditions.",
+     "first_author": "McClure TS",
+     "year": 2024,
+     "journal": "Exp Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "were attenuated with KME leading to 6.8 (95% CL: 1.0, 12.6) more correct responses per minute compared to PLA (P = 0.018)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37141424",
+     "doi": "10.1152/japplphysiol.00791.2022",
+     "title": "Exogenous ketosis increases circulating dopamine concentration and maintains mental alertness in ultra-endurance exercise.",
+     "first_author": "Poffé C",
+     "year": 2023,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "KE increases circulating dopamine concentration and improves mental alertness",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42753265",
+     "doi": "10.1093/milmed/usag429",
+     "title": "Supplementation With Ketogenic Precursors Enhances Virtual Reality Shooting Performance During Sleep Restriction: A Randomized, Placebo-Controlled, Crossover Trial.",
+     "first_author": "Buga A",
+     "year": 2026,
+     "journal": "Mil Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A transient state of nutritional ketosis enhanced virtual reality shooting performance both before and after short-term sleep restriction.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42263845",
+     "doi": "10.1016/j.metabol.2026.156672",
+     "title": "The effects of acute ketone monoester supplementation on brain insulin responsiveness and cognitive performance: Results of a randomized, double-blind, placebo-controlled crossover trial in older men with overweight.",
+     "first_author": "Nijssen KMR",
+     "year": 2026,
+     "journal": "Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "accompanied by modest improvements in attention and psychomotor speed in older men with overweight",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "14 of 33 trials found no benefit, including two of ketone salts, a 12-week trial in older adults and one in people with type 2 diabetes.",
+   "counter_sources": [
+    {
+     "pmid": "31751935",
+     "doi": "10.1123/ijsnem.2019-0122",
+     "title": "Exogenous Ketone Salts Do Not Improve Cognitive Performance During a Dual-Stress Challenge.",
+     "first_author": "Waldman HS",
+     "year": 2020,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "this study suggests that KSs are not effective aids for enhancing cognitive performance during a DSC",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41313689",
+     "doi": "10.1016/j.tjfa.2025.100106",
+     "title": "Exploratory functional and quality of life outcomes with daily consumption of the ketone ester bis-octanoyl (R)-1,3-butanediol in healthy older adults: a randomized, parallel arm, double-blind, placebo-controlled study.",
+     "first_author": "Stubbs BJ",
+     "year": 2025,
+     "journal": "J Frailty Aging",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no statistically significant longitudinal differences between groups in exploratory functional, activity-based or quality of life outcomes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39804761",
+     "doi": "10.1152/ajpcell.00867.2024",
+     "title": "Effect of exogenous β-hydroxybutyrate on BDNF signaling, cognition, and amyloid precursor protein processing in humans with T2D and insulin-resistant rodents.",
+     "first_author": "Baranowski BJ",
+     "year": 2025,
+     "journal": "Am J Physiol Cell Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no effects of ketone supplementation on plasma BDNF or cognition.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "39418669",
+     "who": "Yu 2025, 40 young adults",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39190580",
+     "who": "McClure 2024, severe low oxygen",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34503629",
+     "who": "Coleman 2021, 11 people, low oxygen",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34605026",
+     "who": "Walsh 2021, 14 adults with obesity, 14 days",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42429835",
+     "who": "Roca 2026, 25 adults, mentally tired",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37141424",
+     "who": "Poffé 2023, 18 ultra runners",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42753265",
+     "who": "Buga 2026, 32 adults short on sleep",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38051034",
+     "who": "Waldman 2024, 12 trained women after exercise",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41773904",
+     "who": "Prins 2026, 18 runners, 31 days",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29944604",
+     "who": "Evans 2018, 11 team-sport athletes",
+     "result": "split"
+    },
+    {
+     "pmid": "36297060",
+     "who": "Quinones 2022, 9 men, soccer test",
+     "result": "split"
+    },
+    {
+     "pmid": "40040390",
+     "who": "Graybeal 2025, 20 adults",
+     "result": "split"
+    },
+    {
+     "pmid": "42560222",
+     "who": "McClure 2026, 16 men, low oxygen",
+     "result": "split"
+    },
+    {
+     "pmid": "42263845",
+     "who": "Nijssen 2026, 18 older men",
+     "result": "split"
+    },
+    {
+     "pmid": "42460838",
+     "who": "Lints 2026, 17 people in the heat",
+     "result": "split"
+    },
+    {
+     "pmid": "39867559",
+     "who": "Nishioka 2024, 40 Japanese adults",
+     "result": "split"
+    },
+    {
+     "pmid": "41852147",
+     "who": "Miyatsu 2026, 318 soldiers, parachute training",
+     "result": "split"
+    },
+    {
+     "pmid": "39575959",
+     "who": "Morozova 2024, 86 patients with fatigue, salts",
+     "result": "split"
+    },
+    {
+     "pmid": "36248655",
+     "who": "Kackley 2022, 25 dieters on keto, salts",
+     "result": "split"
+    },
+    {
+     "pmid": "31730565",
+     "who": "Evans 2019, 8 runners",
+     "result": "none"
+    },
+    {
+     "pmid": "31751935",
+     "who": "Waldman 2020, 16 men, salts",
+     "result": "none"
+    },
+    {
+     "pmid": "29451991",
+     "who": "Waldman 2018, 15 men, salts",
+     "result": "none"
+    },
+    {
+     "pmid": "39190570",
+     "who": "McClure 2024, 16 people, loaded march in low oxygen",
+     "result": "none"
+    },
+    {
+     "pmid": "39804761",
+     "who": "Baranowski 2025, adults with type 2 diabetes",
+     "result": "none"
+    },
+    {
+     "pmid": "41779434",
+     "who": "Vermaerke 2026, 12 men, low oxygen",
+     "result": "none"
+    },
+    {
+     "pmid": "42852530",
+     "who": "Engelbrecht 2026, 18 mountain bikers, butanediol",
+     "result": "none"
+    },
+    {
+     "pmid": "42658808",
+     "who": "Engelbrecht 2026, 18 cyclists, 8 days",
+     "result": "none"
+    },
+    {
+     "pmid": "41313689",
+     "who": "Stubbs 2025, 23 older adults, 12 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "34966291",
+     "who": "Prins 2021, 15 runners",
+     "result": "none"
+    },
+    {
+     "pmid": "40315254",
+     "who": "Stalmans 2025, 13 men at simulated altitude",
+     "result": "none"
+    },
+    {
+     "pmid": "39290617",
+     "who": "Miyatsu 2024, 34 soldiers",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Waldman 2023, women, low dose (doi 10.1007/s41465-023-00275-w)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Mosquera-Lopez 2025, 9 men, one of many tests better (doi 10.1007/s41465-025-00341-5)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "appetite",
+   "claim": "Appetite",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 8,
+   "studies_basis": "Counted by hand: 8 placebo- or sugar-controlled trials that asked people how hungry they felt or measured what they ate. One summary gives no number of people, so the total is slightly low.",
+   "participants": 96,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "3 of 8 small trials found less hunger, 4 found no change and 1 found it only in healthier people. When researchers measured food eaten, the total didn't clearly drop.",
+   "safety_label": null,
+   "effect_number": "Hunger was about 50% lower 1.5 to 4 hours after an ester than after sugar in 15 adults. Food eaten after exercise: 964 calories with ketones, 997 with sugar in 13 adults.",
+   "real_life": "You may feel less hungry for a couple of hours. That hasn't turned into eating clearly less.",
+   "groups": [
+    {
+     "group": "Metabolic syndrome, prediabetes or type 2 diabetes",
+     "finding": "No change in hunger in three small trials."
+    },
+    {
+     "group": "Ketone salts",
+     "finding": "No effect in 8 adults on 39 g over a day."
+    }
+   ],
+   "dose": "25 to 65 g of an ester",
+   "duration": "One drink, followed for a few hours",
+   "plain_english": "A strong ketone drink can take the edge off hunger for a few hours. It worked in some small trials and not in others. The drink has calories too, and nobody has shown it makes you eat clearly less over a day.",
+   "sources": [
+    {
+     "pmid": "29105987",
+     "doi": "10.1002/oby.22051",
+     "title": "A Ketone Ester Drink Lowers Human Ghrelin and Appetite.",
+     "first_author": "Stubbs BJ",
+     "year": 2018,
+     "journal": "Obesity (Silver Spring)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "reported hunger and desire to eat were also significantly suppressed 1.5 hours after consumption of KE, compared with consumption of DEXT",
+     "funding_or_coi": "Two authors were ketone patent inventors; one directed and one worked for TdeltaS, which supplied the ester."
+    },
+    {
+     "pmid": "32407242",
+     "doi": "10.1152/japplphysiol.00092.2020",
+     "title": "Exogenous ketosis impacts neither performance nor muscle glycogen breakdown in prolonged endurance exercise.",
+     "first_author": "Poffé C",
+     "year": 2020,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "KE ingestion decreased the perception of hunger",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40040390",
+     "doi": "10.1080/19390211.2025.2473371",
+     "title": "Effects of Ketone Ester Supplementation on Cognition and Appetite in Individuals with and Without Metabolic syndrome: A Randomized Trial.",
+     "first_author": "Graybeal AJ",
+     "year": 2025,
+     "journal": "J Diet Suppl",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "markers of subjective appetite (p ≤ .048) only decreased in the non-MetS group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Okada 2020, Liu 2023, Oliveira 2024 and Hägele 2023 found no change in hunger.",
+   "counter_sources": [
+    {
+     "pmid": "33553236",
+     "doi": "10.3389/fnut.2020.626480",
+     "title": "Exogenous Ketones Lower Post-exercise Acyl-Ghrelin and GLP-1 but Do Not Impact Ad libitum Energy Intake.",
+     "first_author": "Okada TE",
+     "year": 2020,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "it does not appear that KE acutely alters energy intake during the post-exercise period in healthy adults",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36565045",
+     "doi": "10.1002/mnfr.202200615",
+     "title": "Effect of d-β-Hydroxybutyrate-(R)-1,3 Butanediol on Appetite Regulation in People with Prediabetes.",
+     "first_author": "Liu Y",
+     "year": 2023,
+     "journal": "Mol Nutr Food Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Acute ketosis consistently does not affect both objective and subjective parameters of appetite regulation in prediabetes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38830266",
+     "doi": "10.1139/apnm-2023-0568",
+     "title": "Acute effect of an exogenous ketone monoester supplement on appetite and food intake in adults with type 2 diabetes.",
+     "first_author": "Oliveira B",
+     "year": 2024,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "acute KME ingestion did not significantly alter appetite scores",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37202059",
+     "doi": "10.1016/j.clnesp.2023.03.025",
+     "title": "Impact of one-day fasting, ketogenic diet or exogenous ketones on control of energy balance in healthy participants.",
+     "first_author": "Hägele FA",
+     "year": 2023,
+     "journal": "Clin Nutr ESPEN",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No differences between the interventions were found for subjective appetite ratings (all p > 0.05).",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "29105987",
+     "who": "Stubbs 2018, 15 adults, against sugar",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33852195",
+     "who": "Vestergaard 2021, 10 young men",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32407242",
+     "who": "Poffé 2020, 12 cyclists after a race",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40040390",
+     "who": "Graybeal 2025, 20 adults, half of them only",
+     "result": "split"
+    },
+    {
+     "pmid": "33553236",
+     "who": "Okada 2020, 13 adults after exercise",
+     "result": "none"
+    },
+    {
+     "pmid": "36565045",
+     "who": "Liu 2023, 18 adults with prediabetes",
+     "result": "none"
+    },
+    {
+     "pmid": "38830266",
+     "who": "Oliveira 2024, adults with type 2 diabetes",
+     "result": "none"
+    },
+    {
+     "pmid": "37202059",
+     "who": "Hägele 2023, 8 adults, salts",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 43,
+   "studies_basis": "The 43 trials and 586 people in a 2022 review, nearly all of a single drink. We checked the week-to-month trials ourselves, one by one.",
+   "participants": 586,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "One drink lowers blood sugar for a few hours in trial after trial. Taken daily for weeks, it hasn't reliably improved long-term blood sugar.",
+   "safety_label": null,
+   "effect_number": "About 8.5 mg/dL lower than placebo after a drink (range 6.5 to 10.3), in a 2022 review.",
+   "real_life": "That's a dip for a few hours, not a lower number at your next checkup.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes, one drink",
+     "finding": "Blood sugar after a meal rose 36% less with 30 g of an ester and 22% less with salts."
+    },
+    {
+     "group": "Type 2 diabetes, 14 days",
+     "finding": "No change in average blood sugar."
+    },
+    {
+     "group": "Type 2 diabetes, 90 days",
+     "finding": "Glucose sensors read lower, but 40% of the ketone group quit, against 10% on placebo."
+    },
+    {
+     "group": "Obesity, 14 days",
+     "finding": "24-hour blood sugar was about 8% lower in 14 people who drank an ester before meals."
+    },
+    {
+     "group": "Healthy or overweight adults, 8 to 12 weeks",
+     "finding": "No change in fasting blood sugar with 3 g a day of BHB for 12 weeks, or 10 g a day of salts for 8 weeks."
+    }
+   ],
+   "dose": "Mostly 10 to 50 g of an ester, 15 to 30 minutes before a meal",
+   "duration": "A few hours in most trials, up to 90 days",
+   "plain_english": "Ketone drinks pull blood sugar down for a few hours, esters more than salts. That part is well tested. What's missing is proof that it adds up. Trials lasting weeks are small and disagree, so don't use this in place of diabetes treatment.",
+   "sources": [
+    {
+     "pmid": "35380602",
+     "doi": "10.1093/advances/nmac036",
+     "title": "Effects of Exogenous Ketone Supplementation on Blood Glucose: A Systematic Review and Meta-analysis.",
+     "first_author": "Falkenhain K",
+     "year": 2022,
+     "journal": "Adv Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "decreased mean blood glucose (MD = -0.54 mM; 95% CI: -0.68, -0.40 mM; P < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41315088",
+     "doi": "10.1007/s00125-025-06614-0",
+     "title": "Ketone supplementation dose-dependently lowers postprandial blood glucose, lipid and ghrelin levels in individuals with type 2 diabetes: a randomised crossover study.",
+     "first_author": "Bangshaab M",
+     "year": 2026,
+     "journal": "Diabetologia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "KE dose-dependently lowered the iAUC of glucose, with the strongest effect when ingested 30 min or 60 min before the OGTT",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33367782",
+     "doi": "10.1210/clinem/dgaa925",
+     "title": "14-Day Ketone Supplementation Lowers Glucose and Improves Vascular Function in Obesity: A Randomized Crossover Trial.",
+     "first_author": "Walsh JJ",
+     "year": 2021,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "14 days of premeal KME supplementation improves glucose control, enhances vascular function, and may reduce cellular inflammation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40525864",
+     "doi": "10.1080/27697061.2025.2518116",
+     "title": "Examining the Feasibility of Prolonged Beta-Hydroxybutyrate-Containing Supplement Drink Consumption in Adults with Type 2 Diabetes: A Randomized Controlled Pilot Trial.",
+     "first_author": "Marcotte-Chénard A",
+     "year": 2025,
+     "journal": "J Am Nutr Assoc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was a relatively high drop-out rate in the ketone (8 participants, 40%) compared to the placebo (2 participants, 10%) group, mostly related to GI symptoms and unpleasant supplement taste",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 14-day trial in type 2 diabetes, a 12-week trial of BHB and an 8-week trial of salts found no lasting change.",
+   "counter_sources": [
+    {
+     "pmid": "37991451",
+     "doi": "10.1152/ajpendo.00332.2023",
+     "title": "The effect of acute and 14-day exogenous ketone supplementation on glycemic control in adults with type 2 diabetes: two randomized controlled trials.",
+     "first_author": "Falkenhain K",
+     "year": 2024,
+     "journal": "Am J Physiol Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences in the primary outcomes of plasma glucose concentration (acutely) or serum fructosamine (glycemic control across 14 days) between conditions.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37121721",
+     "doi": "10.3177/jnsv.69.121",
+     "title": "Daily Intake of D-β-Hydroxybutyric Acid (D-BHB) Reduces Body Fat in Japanese Adult Participants: A Randomized, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Katsuya S",
+     "year": 2023,
+     "journal": "J Nutr Sci Vitaminol (Tokyo)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Blood parameters and body condition showed no significant differences between the two groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41305632",
+     "doi": "10.3390/nu17223582",
+     "title": "Effect of Exogenous Ketones as an Adjunct to Low-Calorie Diet on Metabolic Markers.",
+     "first_author": "Roeth EJ",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "HOMA-IR, and uric acid remained stable",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "recovery",
+   "claim": "Recovery",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Counted by hand: 7 placebo-controlled trials that measured strength, performance or readiness after hard exercise. Trials that only measured muscle fuel stores are described in the groups.",
+   "participants": 112,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "6 of 7 trials found no faster recovery. A 2026 review of 16 studies also found little benefit.",
+   "safety_label": null,
+   "effect_number": "Muscle soreness in a 2026 review: standardized effect 0.39 (range -0.29 to 1.07), no clear difference.",
+   "real_life": "Two days after a brutal leg workout, strength was down just as much with ketones as without.",
+   "groups": [
+    {
+     "group": "Three weeks of extreme training",
+     "finding": "18 men tripled their training. Those on an ester after each session and before bed handled 15% more work in week 3. It hasn't been repeated in a real or simulated race."
+    },
+    {
+     "group": "Refilling muscle fuel",
+     "finding": "No better in 8 or 9 men who drank ketones after exercise. One trial saw 50% more, but only with sugar dripped into a vein."
+    },
+    {
+     "group": "8-day races",
+     "finding": "No benefit in 18 mountain bikers on Ketone-IQ or 18 cyclists on an ester."
+    }
+   ],
+   "dose": "25 to 80 g of an ester a day after exercise",
+   "duration": "Hours to 3 weeks",
+   "plain_english": "Recovery is the newer sales pitch, and it isn't holding up. Strength came back no faster, and two trials in 8-day races found nothing. One study of brutal overtraining looked good, but most people never train like that.",
+   "sources": [
+    {
+     "pmid": "42958814",
+     "doi": "10.1080/02640414.2026.2750608",
+     "title": "Effects of exogenous ketones on post-exercise recovery: A systematic review and meta-analysis.",
+     "first_author": "Bomans S",
+     "year": 2026,
+     "journal": "J Sports Sci",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "current evidence suggests limited benefits of exogenous ketones for post-exercise recovery and is largely restricted to physically active male adults",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33364251",
+     "doi": "10.3389/fnut.2020.607299",
+     "title": "Ketone Monoester Supplementation Does Not Expedite the Recovery of Indices of Muscle Damage After Eccentric Exercise.",
+     "first_author": "Martin-Arrowsmith PW",
+     "year": 2020,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "does not enhance the recovery of muscle performance or reduce muscle soreness following eccentric exercise in moderately active, healthy young adults",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42852530",
+     "doi": "10.1002/ejsc.70260",
+     "title": "Post-Exercise R-1,3-Butanediol did not Improve Markers of Fatigue or Recovery During a Multi-Stage Mountain Bike Race.",
+     "first_author": "Engelbrecht L",
+     "year": 2026,
+     "journal": "Eur J Sport Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the modest ketosis achieved with BDO was not effective under real-world racing conditions",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42658808",
+     "doi": "10.1249/MSS.0000000000004119",
+     "title": "Ketone Ester Intake Did Not Improve Performance, Neither Cognitive Function or Sleep, During an 8-d Simulated Cycling Race.",
+     "first_author": "Engelbrecht L",
+     "year": 2026,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no clear benefit of KE on improved post-exercise recovery, sleep, cognitive function, or endurance performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40794305",
+     "doi": "10.1007/s00394-025-03784-w",
+     "title": "Ketone ester ingestion increases exogenous carbohydrate storage and lowers glycemia during post-exercise recovery: a randomised crossover trial.",
+     "first_author": "Clarke L",
+     "year": 2025,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no evidence for differences in time-to-exhaustion during the second run",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One 3-week overload trial found ketone users handled more training. One trial with a sugar drip found faster refilling of muscle fuel.",
+   "counter_sources": [
+    {
+     "pmid": "31039280",
+     "doi": "10.1113/JP277831",
+     "title": "Ketone ester supplementation blunts overreaching symptoms during endurance training overload.",
+     "first_author": "Poffé C",
+     "year": 2019,
+     "journal": "J Physiol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Sustainable training load in week 3 as well as power output in the final 30 min of a 2-h standardized endurance session were 15% higher in KE than in CON",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28398950",
+     "doi": "10.1249/MSS.0000000000001292",
+     "title": "A Ketone Ester Drink Increases Postexercise Muscle Glycogen Synthesis in Humans.",
+     "first_author": "Holdsworth DA",
+     "year": 2017,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "12 well-trained male athletes completed a randomized, three-arm, blinded crossover recovery study",
+     "funding_or_coi": "Lead scientists at Oxford held ketone patents or worked for TdeltaS, which sells this ester."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "36114653",
+     "who": "Jameson 2022, 16 adults, 3 days",
+     "result": "none"
+    },
+    {
+     "pmid": "33364251",
+     "who": "Martin-Arrowsmith 2020, 20 adults",
+     "result": "none"
+    },
+    {
+     "pmid": "38612966",
+     "who": "Quinones 2024, 9 men, time trials 4 hours later",
+     "result": "none"
+    },
+    {
+     "pmid": "40794305",
+     "who": "Clarke 2025, 13 men, second run 4 hours later",
+     "result": "none"
+    },
+    {
+     "pmid": "42852530",
+     "who": "Engelbrecht 2026, 18 mountain bikers, 8-day race",
+     "result": "none"
+    },
+    {
+     "pmid": "42658808",
+     "who": "Engelbrecht 2026, 18 cyclists, 8 race days",
+     "result": "none"
+    },
+    {
+     "pmid": "31039280",
+     "who": "Poffé 2019, 18 men, 3 weeks of overload",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: 5 placebo-controlled trials of at least 4 weeks that weighed people.",
+   "participants": 162,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "None of the 5 trials found clearly more weight loss than placebo.",
+   "safety_label": null,
+   "effect_number": "Women on a diet lost 7.1 lb with an ester and 8.4 lb with placebo in 4 weeks. Adults on a diet lost 6.7 lb with salts and 3.3 lb with placebo in 8 weeks, which wasn't a clear difference.",
+   "real_life": "The diet did the work in these trials, not the drink.",
+   "groups": [
+    {
+     "group": "Already on a keto diet",
+     "finding": "Adding about 24 g of salts a day for 6 weeks made no difference in 25 people."
+    }
+   ],
+   "dose": "3 to 60 g a day",
+   "duration": "4 to 12 weeks",
+   "plain_english": "Being in ketosis from a drink isn't the same as burning your own fat. In every trial that weighed people, ketones did no clearly better than placebo.",
+   "sources": [
+    {
+     "pmid": "36714318",
+     "doi": "10.3389/fphys.2022.1063956",
+     "title": "Effect of increased protein intake and exogenous ketosis on body composition, energy expenditure and exercise capacity during a hypocaloric diet in recreational female athletes.",
+     "first_author": "Hiroux C",
+     "year": 2022,
+     "journal": "Front Physiol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The drop in fat mass was similar between treatments",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33869263",
+     "doi": "10.3389/fnut.2021.618520",
+     "title": "The Effects of a 6-Week Controlled, Hypocaloric Ketogenic Diet, With and Without Exogenous Ketone Salts, on Body Composition Responses.",
+     "first_author": "Buga A",
+     "year": 2021,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "but no group differences between the two KDs or with the LFD",
+     "funding_or_coi": "Funded by Metagenics; two authors worked there."
+    },
+    {
+     "pmid": "41305632",
+     "doi": "10.3390/nu17223582",
+     "title": "Effect of Exogenous Ketones as an Adjunct to Low-Calorie Diet on Metabolic Markers.",
+     "first_author": "Roeth EJ",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Group × time interactions were not significant for these body composition variables (p > 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43119525",
+     "doi": "10.1016/j.ajcnut.2026.101547",
+     "title": "(R)-1,3-butanediol (S)-lactate ester improves insulin sensitivity, modulates appetite hormones, and reduces urea excretion: a randomized controlled crossover trial in adults with obesity.",
+     "first_author": "Kjær SK",
+     "year": 2026,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Body weight was not affected by interventions, but participants increased their fat mass (P = 0.021).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37121721",
+     "doi": "10.3177/jnsv.69.121",
+     "title": "Daily Intake of D-β-Hydroxybutyric Acid (D-BHB) Reduces Body Fat in Japanese Adult Participants: A Randomized, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Katsuya S",
+     "year": 2023,
+     "journal": "J Nutr Sci Vitaminol (Tokyo)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "visceral fat at 12 wk significantly decreased by 9.0 cm^2^ (p=0.037)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: exogenous ketones or ketone ester or ketone salts or beta-hydroxybutyrate with body weight, weight loss or body composition, in randomized trials. One 8-week trial leaned toward ketones without a clear difference.",
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "36714318",
+     "who": "Hiroux 2022, 32 women dieting, ester, 4 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "33869263",
+     "who": "Buga 2021, 25 adults on a keto diet, salts, 6 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "37121721",
+     "who": "Katsuya 2023, 44 adults, 12 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "41305632",
+     "who": "Roeth 2025, 51 adults dieting, salts, 8 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "43119525",
+     "who": "Kjær 2026, 10 adults with obesity, 4 weeks",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: the same 5 placebo-controlled trials, all of which measured body fat.",
+   "participants": 162,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "3 of 5 trials found no difference, 1 found more fat, and 1 found a little less deep belly fat with no change overall.",
+   "safety_label": null,
+   "effect_number": "Adults on a diet lost 4.3 lb of fat with salts and 1.8 lb with placebo in 8 weeks, not a clear difference. Women on a diet lost about 5.7 lb in every group.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Belly fat",
+     "finding": "44 Japanese adults took about 3 g a day or placebo for 12 weeks. Deep belly fat ended a little lower with ketones, but weight and overall fat didn't differ."
+    }
+   ],
+   "dose": "3 to 60 g a day",
+   "duration": "4 to 12 weeks",
+   "plain_english": "Ketone powders are often sold as fat burners. The trials don't back that up. A ketone drink is extra fuel, and in 10 adults with obesity, 4 weeks of one version added some fat.",
+   "sources": [
+    {
+     "pmid": "36714318",
+     "doi": "10.3389/fphys.2022.1063956",
+     "title": "Effect of increased protein intake and exogenous ketosis on body composition, energy expenditure and exercise capacity during a hypocaloric diet in recreational female athletes.",
+     "first_author": "Hiroux C",
+     "year": 2022,
+     "journal": "Front Physiol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The drop in fat mass was similar between treatments",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33869263",
+     "doi": "10.3389/fnut.2021.618520",
+     "title": "The Effects of a 6-Week Controlled, Hypocaloric Ketogenic Diet, With and Without Exogenous Ketone Salts, on Body Composition Responses.",
+     "first_author": "Buga A",
+     "year": 2021,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "but no group differences between the two KDs or with the LFD",
+     "funding_or_coi": "Funded by Metagenics; two authors worked there."
+    },
+    {
+     "pmid": "41305632",
+     "doi": "10.3390/nu17223582",
+     "title": "Effect of Exogenous Ketones as an Adjunct to Low-Calorie Diet on Metabolic Markers.",
+     "first_author": "Roeth EJ",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Group × time interactions were not significant for these body composition variables (p > 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43119525",
+     "doi": "10.1016/j.ajcnut.2026.101547",
+     "title": "(R)-1,3-butanediol (S)-lactate ester improves insulin sensitivity, modulates appetite hormones, and reduces urea excretion: a randomized controlled crossover trial in adults with obesity.",
+     "first_author": "Kjær SK",
+     "year": 2026,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Body weight was not affected by interventions, but participants increased their fat mass (P = 0.021).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One 12-week trial found less deep belly fat with about 3 g a day. A correction to the paper was published later, and we couldn't open it.",
+   "counter_sources": [
+    {
+     "pmid": "37121721",
+     "doi": "10.3177/jnsv.69.121",
+     "title": "Daily Intake of D-β-Hydroxybutyric Acid (D-BHB) Reduces Body Fat in Japanese Adult Participants: A Randomized, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Katsuya S",
+     "year": 2023,
+     "journal": "J Nutr Sci Vitaminol (Tokyo)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "visceral fat at 12 wk significantly decreased by 9.0 cm^2^ (p=0.037)",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "36714318",
+     "who": "Hiroux 2022, 32 women dieting, 4 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "33869263",
+     "who": "Buga 2021, 25 adults on a keto diet, 6 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "41305632",
+     "who": "Roeth 2025, 51 adults dieting, 8 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "37121721",
+     "who": "Katsuya 2023, 44 adults, less belly fat only",
+     "result": "split"
+    },
+    {
+     "pmid": "43119525",
+     "who": "Kjær 2026, 10 adults with obesity, 4 weeks",
+     "result": "worse"
+    }
+   ]
+  },
+  {
+   "id": "sleep-quality",
+   "claim": "Sleep Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: 5 placebo-controlled trials that tracked sleep.",
+   "participants": 89,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "1 small trial found better sleep, 1 found more deep sleep only, and 3 found nothing.",
+   "safety_label": null,
+   "effect_number": "After two hard sessions in a day, sleep efficiency was 94.5% with an ester and 91.5% with placebo in 10 cyclists. That was about 17 minutes more sleep.",
+   "real_life": "The 10 cyclists didn't notice: they rated their sleep the same either way.",
+   "groups": [
+    {
+     "group": "Everyday sleepers",
+     "finding": "Nobody has tested ketones for ordinary poor sleep. These were athletes, people at altitude or people kept short on sleep."
+    }
+   ],
+   "dose": "25 g of an ester after exercise and again 30 minutes before bed",
+   "duration": "One night to 8 days",
+   "plain_english": "One small lab study found that cyclists slept a bit better after a punishing day. Two longer trials during 8-day races found nothing. There's no reason to buy it for sleep yet.",
+   "sources": [
+    {
+     "pmid": "37259248",
+     "doi": "10.1249/MSS.0000000000003231",
+     "title": "Exogenous Ketosis Improves Sleep Efficiency and Counteracts the Decline in REM Sleep after Strenuous Exercise.",
+     "first_author": "Robberechts R",
+     "year": 2023,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "KE improved sleep efficiency by 3%",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42753265",
+     "doi": "10.1093/milmed/usag429",
+     "title": "Supplementation With Ketogenic Precursors Enhances Virtual Reality Shooting Performance During Sleep Restriction: A Randomized, Placebo-Controlled, Crossover Trial.",
+     "first_author": "Buga A",
+     "year": 2026,
+     "journal": "Mil Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "augmented the time spent in deep sleep 13% relative to the placebo (P = .042)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Three trials found no effect on sleep.",
+   "counter_sources": [
+    {
+     "pmid": "39809236",
+     "doi": "10.1249/MSS.0000000000003604",
+     "title": "A Single Night in Hypoxia Either with or without Ketone Ester Ingestion Reduces Sleep Quality without Impacting Next-Day Exercise Performance.",
+     "first_author": "Stalmans M",
+     "year": 2025,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "this did not translate into improved sleep or next-day exercise performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42658808",
+     "doi": "10.1249/MSS.0000000000004119",
+     "title": "Ketone Ester Intake Did Not Improve Performance, Neither Cognitive Function or Sleep, During an 8-d Simulated Cycling Race.",
+     "first_author": "Engelbrecht L",
+     "year": 2026,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no clear benefit of KE on improved post-exercise recovery, sleep, cognitive function, or endurance performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42852530",
+     "doi": "10.1002/ejsc.70260",
+     "title": "Post-Exercise R-1,3-Butanediol did not Improve Markers of Fatigue or Recovery During a Multi-Stage Mountain Bike Race.",
+     "first_author": "Engelbrecht L",
+     "year": 2026,
+     "journal": "Eur J Sport Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BDO did not alter any of these effects compared with placebo.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "37259248",
+     "who": "Robberechts 2023, 10 cyclists after hard training",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42753265",
+     "who": "Buga 2026, 32 adults on half their sleep, more deep sleep",
+     "result": "split"
+    },
+    {
+     "pmid": "39809236",
+     "who": "Stalmans 2025, 11 men, one night at altitude",
+     "result": "none"
+    },
+    {
+     "pmid": "42658808",
+     "who": "Engelbrecht 2026, 18 cyclists, 8 race days",
+     "result": "none"
+    },
+    {
+     "pmid": "42852530",
+     "who": "Engelbrecht 2026, 18 mountain bikers, 8-day race",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 10,
+   "studies_basis": "The 10 studies (4 of a single dose, 6 of repeated use) in a review searched in January 2023. Not all were randomized. Newer trials are in the groups and the other side.",
+   "participants": 187,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "A review of 10 studies found no change in either number.",
+   "safety_label": null,
+   "effect_number": "Top number: standardized effect -0.14 (range -0.40 to 0.11). Bottom number: -0.12 (range -0.30 to 0.05). Neither is a clear change.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Healthy young adults",
+     "finding": "No change at rest or under stress in 19 people."
+    }
+   ],
+   "dose": "Varied",
+   "duration": "One dose to several weeks",
+   "plain_english": "Ketones don't seem to move blood pressure either way. Salts can still bring a lot of sodium, so check the label if your doctor has you watching salt.",
+   "sources": [
+    {
+     "pmid": "38145410",
+     "doi": "10.1080/19390211.2023.2289961",
+     "title": "Effect of Acute and Chronic Ingestion of Exogenous Ketone Supplements on Blood Pressure: A Systematic Review and Meta-Analysis.",
+     "first_author": "Marcotte-Chénard A",
+     "year": 2024,
+     "journal": "J Diet Suppl",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "acute or prolonged ingestion of ketone supplements does not seem to modulate BP",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41047637",
+     "doi": "10.14814/phy2.70584",
+     "title": "Effects of acute ketone monoester ingestion on heart rate, blood pressure and muscle sympathetic nerve activity at rest and stress in healthy adults.",
+     "first_author": "Seto E",
+     "year": 2025,
+     "journal": "Physiol Rep",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "acute KME ingestion did not modulate neuro-cardiovascular measures at rest or during stress in healthy young adults",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2026 trial of 34 people at altitude found lower morning blood pressure with ketones.",
+   "counter_sources": [
+    {
+     "pmid": "42709151",
+     "doi": "10.1007/s00421-026-06426-z",
+     "title": "Intermittent exogenous ketosis does not reduce acute mountain sickness during early terrestrial high-altitude acclimatization.",
+     "first_author": "Tominec D",
+     "year": 2026,
+     "journal": "Eur J Appl Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "KE ingestion increased daytime cardiac output and lowered morning blood pressure in IEK",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "migraines",
+   "claim": "Migraines",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: the only placebo-controlled trial we found.",
+   "participants": 41,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "There's only one trial, and it found no clear benefit.",
+   "safety_label": null,
+   "effect_number": "1.1 fewer migraine days in a month than placebo (range 5.1 fewer to 2.9 more).",
+   "real_life": null,
+   "groups": [],
+   "dose": "18 g a day of BHB salts",
+   "duration": "12 weeks",
+   "plain_english": "A keto diet is what got researchers interested. Swapping the diet for a powder didn't clearly cut migraine days in the one trial that tried it.",
+   "sources": [
+    {
+     "pmid": "34541914",
+     "doi": "10.1177/03331024211043792",
+     "title": "Efficacy and safety of exogenous beta-hydroxybutyrate for preventive treatment in episodic migraine: A single-centred, randomised, placebo-controlled, double-blind crossover trial.",
+     "first_author": "Putananickal N",
+     "year": 2022,
+     "journal": "Cephalalgia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The selected dose of supplemented exogenous DL-beta-hydroxybutyrate did not demonstrate efficacy in episodic migraineurs.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: ketone or beta-hydroxybutyrate supplements with migraine or headache, in randomized trials",
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "34541914",
+     "who": "Putananickal 2022, 41 people, 12 weeks",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "heart-rate",
+   "claim": "Heart Rate",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 10,
+   "studies_basis": "The 10 studies in a review searched in January 2023, which looked at resting heart rate. Not all were randomized. Newer trials are in the groups.",
+   "participants": 187,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Across the review the rise wasn't clear, but it grew with the dose, and newer trials with 50 g saw a real jump. It passed within hours and nobody was reported harmed.",
+   "safety_label": "Rises with bigger doses",
+   "effect_number": "Resting heart rate: standardized effect 0.17 (range -0.14 to 0.47), larger at higher doses. In one 50 g trial it rose 13 beats a minute, against 4 on placebo.",
+   "real_life": "Your watch may show a higher number for a couple of hours. Stop and get help if you also feel faint or have chest pain.",
+   "groups": [
+    {
+     "group": "Lower doses",
+     "finding": "No change in 19 young adults at about 0.18 g per lb, or 33 g for a 180 lb person."
+    },
+    {
+     "group": "During exercise",
+     "finding": "19 trained adults had a higher heart rate at the same pace, and no better result."
+    }
+   ],
+   "dose": "Mostly at 50 g or more",
+   "duration": "A few hours",
+   "plain_english": "A big ketone drink can make your heart beat faster for a while, at rest and during exercise. It looks harmless in healthy people. If you have a heart condition, ask your doctor first.",
+   "sources": [
+    {
+     "pmid": "38145410",
+     "doi": "10.1080/19390211.2023.2289961",
+     "title": "Effect of Acute and Chronic Ingestion of Exogenous Ketone Supplements on Blood Pressure: A Systematic Review and Meta-Analysis.",
+     "first_author": "Marcotte-Chénard A",
+     "year": 2024,
+     "journal": "J Diet Suppl",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "suggesting that higher supplement doses lead to a higher resting heart rate",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42294671",
+     "doi": "10.1519/JSC.0000000000005564",
+     "title": "Exogenous Ketones Preserve Rate of Force Development in Young Adults.",
+     "first_author": "Stoner JT",
+     "year": 2026,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "elevated heart rate (13.3 vs. 3.6 bpm; p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33646860",
+     "doi": "10.1139/apnm-2020-0999",
+     "title": "Increased cardiorespiratory stress during submaximal cycling after ketone monoester ingestion in endurance-trained adults.",
+     "first_author": "McCarthy DG",
+     "year": 2021,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "acute ingestion of a relatively large KE bolus dose increased markers of cardiorespiratory stress during submaximal exercise in endurance-trained participants",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A trial of 19 healthy young adults found no change in heart rate.",
+   "counter_sources": [
+    {
+     "pmid": "41047637",
+     "doi": "10.14814/phy2.70584",
+     "title": "Effects of acute ketone monoester ingestion on heart rate, blood pressure and muscle sympathetic nerve activity at rest and stress in healthy adults.",
+     "first_author": "Seto E",
+     "year": 2025,
+     "journal": "Physiol Rep",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "acute KME ingestion did not modulate neuro-cardiovascular measures at rest or during stress in healthy young adults",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "There's no proven dose, because no benefit is firm yet. Studies mostly used 25 to 50 g of a ketone ester at a time. Salt studies used roughly 10 to 25 g. If you try it, start small: stomach trouble goes up with the dose.",
+  "timing": "Blood ketones peak within about an hour and are back to normal in 3 to 4 hours. Try it on a training day first, never for the first time on race day.",
+  "with_food": "Food blunts it. A meal beforehand cut the peak in blood ketones by a third in 16 people.",
+  "sources": [
+   {
+    "pmid": "29163194",
+    "doi": "10.3389/fphys.2017.00848",
+    "title": "On the Metabolism of Exogenous Ketones in Humans.",
+    "first_author": "Stubbs BJ",
+    "year": 2017,
+    "journal": "Front Physiol",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Food lowered blood D-βHB C_max_ by 33% (Fed 2.2 mM, Fasted 3.3 mM, P < 0.001)",
+    "funding_or_coi": "Lead scientists at Oxford held ketone patents or worked for TdeltaS, which sells this ester."
+   },
+   {
+    "pmid": "32407242",
+    "doi": "10.1152/japplphysiol.00092.2020",
+    "title": "Exogenous ketosis impacts neither performance nor muscle glycogen breakdown in prolonged endurance exercise.",
+    "first_author": "Poffé C",
+    "year": 2020,
+    "journal": "J Appl Physiol (1985)",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "KE intake transiently increased blood d-β-hydroxybutyrate to ~3 mM",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31034254",
+    "doi": "10.1123/ijsnem.2019-0014",
+    "title": "Gastrointestinal Effects of Exogenous Ketone Drinks are Infrequent, Mild, and Vary According to Ketone Compound and Dose.",
+    "first_author": "Stubbs BJ",
+    "year": 2019,
+    "journal": "Int J Sport Nutr Exerc Metab",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "exogenous ketone drinks cause mild gastrointestinal symptoms that depend on time, the type and amount of compound consumed, and exercise",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Ketone esters",
+   "what_we_know": "The strongest kind, and the one most good studies used. The same amount raised blood ketones almost 3 times as high as salts (2.8 against 1.0). They're known for tasting bad.",
+   "sources": [
+    {
+     "pmid": "29163194",
+     "doi": "10.3389/fphys.2017.00848",
+     "title": "On the Metabolism of Exogenous Ketones in Humans.",
+     "first_author": "Stubbs BJ",
+     "year": 2017,
+     "journal": "Front Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Food lowered blood D-βHB C_max_ by 33% (Fed 2.2 mM, Fasted 3.3 mM, P < 0.001)",
+     "funding_or_coi": "Lead scientists at Oxford held ketone patents or worked for TdeltaS, which sells this ester."
+    },
+    {
+     "pmid": "36847287",
+     "doi": "10.1080/19390211.2023.2179152",
+     "title": "The Effect of Novel Exogenous Ketone Supplements on Blood Beta-Hydroxybutyrate and Glucose.",
+     "first_author": "Falkenhain K",
+     "year": 2024,
+     "journal": "J Diet Suppl",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "peak β-OHB (p < 0.001) differed between conditions with highest values seen in the ketone monoester condition",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Ketone salts (BHB salts)",
+   "what_we_know": "Usually sold as powders. BHB is bound to sodium, calcium or other minerals. Most are half a mirror-image form your body handles differently, so ketones rise less. One product tested had about 1,900 mg of sodium in each serving. European reviewers looked at one brand's salts in 2022 and said their safety hadn't been shown, because the company's data were too poor.",
+   "sources": [
+    {
+     "pmid": "36214993",
+     "doi": "10.1007/s40279-022-01756-2",
+     "title": "Exogenous Ketone Supplements in Athletic Contexts: Past, Present, and Future.",
+     "first_author": "Evans M",
+     "year": 2022,
+     "journal": "Sports Med",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "currently, most commercially available ingestible KS are a racemic mixture of R-βHB and S-βHB enantiomers of βHB",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33869263",
+     "doi": "10.3389/fnut.2021.618520",
+     "title": "The Effects of a 6-Week Controlled, Hypocaloric Ketogenic Diet, With and Without Exogenous Ketone Salts, on Body Composition Responses.",
+     "first_author": "Buga A",
+     "year": 2021,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "One KS serving contained 11.8 g BHB, 1,874 mg sodium, 570 mg calcium, and 57 mg magnesium.",
+     "funding_or_coi": "Funded by Metagenics; two authors worked there."
+    },
+    {
+     "pmid": "36254193",
+     "doi": "10.2903/j.efsa.2022.7449",
+     "title": "Safety of β-hydroxybutyrate salts as a novel food pursuant to Regulation (EU) 2015/2283.",
+     "first_author": "EFSA NDA Panel",
+     "year": 2022,
+     "journal": "EFSA J",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The Panel concludes that the safety of the NF has not been established.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "1,3-butanediol drinks",
+   "what_we_know": "Your liver turns this alcohol-type compound into ketones, more slowly and to a lower level than an ester. Ketone-IQ is one. It didn't help cyclists in a 40 km test or an 8-day race.",
+   "sources": [
+    {
+     "pmid": "36847287",
+     "doi": "10.1080/19390211.2023.2179152",
+     "title": "The Effect of Novel Exogenous Ketone Supplements on Blood Beta-Hydroxybutyrate and Glucose.",
+     "first_author": "Falkenhain K",
+     "year": 2024,
+     "journal": "J Diet Suppl",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "peak β-OHB (p < 0.001) differed between conditions with highest values seen in the ketone monoester condition",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43248543",
+     "doi": "10.1155/jnme/5568884",
+     "title": "Effects of R-1,3-Butanediol in Combination With Medium-Chain Triglycerides (MCTs) or Caffeine on Ketogenesis and Cycling Performance (BiKe Study): A Randomized Controlled Minimally Invasive Study.",
+     "first_author": "Hübert V",
+     "year": 2026,
+     "journal": "J Nutr Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "did not significantly improve cycling performance (secondary, exploratory outcome)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42852530",
+     "doi": "10.1002/ejsc.70260",
+     "title": "Post-Exercise R-1,3-Butanediol did not Improve Markers of Fatigue or Recovery During a Multi-Stage Mountain Bike Race.",
+     "first_author": "Engelbrecht L",
+     "year": 2026,
+     "journal": "Eur J Sport Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the modest ketosis achieved with BDO was not effective under real-world racing conditions",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "MCT oil",
+   "what_we_know": "This isn't a ketone. It's a fat your liver can turn into ketones, and it raises them less than an ester. We left it out of the grades here.",
+   "sources": [
+    {
+     "pmid": "41097203",
+     "doi": "10.3390/nu17193125",
+     "title": "Clinical Benefits of Exogenous Ketosis in Adults with Disease: A Systematic Review.",
+     "first_author": "Mohib O",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "MCTs are not exogenous ketone supplements per se",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "No official upper limit exists that we could find. The longest placebo-controlled trials gave 25 g a day of an ester for 12 weeks to 30 older adults and 30 g a day for 90 days to 40 people with type 2 diabetes. Nobody has tested years of use.",
+  "side_effects": "Nausea, stomach cramps, burping and diarrhea are the usual ones. They're mostly mild, and worse with big doses of salts. One pro cyclist dropped out of a study after long vomiting and dizziness. In a 90-day trial, 40% of the ketone group quit, mostly over stomach trouble and taste. A big dose also makes your blood slightly more acidic, raises your heart rate and cuts blood flow to the brain by roughly 10% to 19% for a while. Healthy people in the trials came through that fine.",
+  "interactions": "Diabetes pills called SGLT2 inhibitors (such as Farxiga, Jardiance and Invokana) can cause ketoacidosis, a dangerous acid buildup, even with normal blood sugar. Adding ketones on top hasn't been properly tested, so ask your doctor first. Ketones also lower blood sugar for a few hours, which matters if you take insulin or other diabetes medicine. In 10 people, a ketone drink before alcohol lowered their breath alcohol reading. Never use it to feel or seem sober enough to drive.",
+  "talk_to_clinician_first": "Don't take ketones without your doctor's OK if you have type 1 diabetes, use insulin or have ever had ketoacidosis. Ketones from a drink would also muddy a home ketone test. Get emergency help if you have diabetes and get belly pain, vomiting, fast breathing or confusion. Ask first if you have heart, kidney or liver disease, or have been told to limit salt. Pregnant or breastfeeding: leave it out, because trials shut these women out and we found no safety research. Tested athletes: a 2017 study said the World Anti-Doping Agency doesn't ban ketones. Check the current list, and pick a batch tested for sport.",
+  "sources": [
+   {
+    "pmid": "39137624",
+    "doi": "10.1016/j.jnha.2024.100329",
+    "title": "Daily consumption of ketone ester, bis-octanoyl (R)-1,3-butanediol, is safe and tolerable in healthy older adults in a randomized, parallel arm, double-blind, placebo-controlled, pilot study.",
+    "first_author": "Stubbs BJ",
+    "year": 2024,
+    "journal": "J Nutr Health Aging",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "This KE was safe and well-tolerated in this study of healthy older adults.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40525864",
+    "doi": "10.1080/27697061.2025.2518116",
+    "title": "Examining the Feasibility of Prolonged Beta-Hydroxybutyrate-Containing Supplement Drink Consumption in Adults with Type 2 Diabetes: A Randomized Controlled Pilot Trial.",
+    "first_author": "Marcotte-Chénard A",
+    "year": 2025,
+    "journal": "J Am Nutr Assoc",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "mostly related to GI symptoms and unpleasant supplement taste",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31034254",
+    "doi": "10.1123/ijsnem.2019-0014",
+    "title": "Gastrointestinal Effects of Exogenous Ketone Drinks are Infrequent, Mild, and Vary According to Ketone Compound and Dose.",
+    "first_author": "Stubbs BJ",
+    "year": 2019,
+    "journal": "Int J Sport Nutr Exerc Metab",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "exogenous ketone drinks cause mild gastrointestinal symptoms that depend on time, the type and amount of compound consumed, and exercise",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29109686",
+    "doi": "10.3389/fphys.2017.00806",
+    "title": "Ketone Diester Ingestion Impairs Time-Trial Performance in Professional Cyclists.",
+    "first_author": "Leckey JJ",
+    "year": 2017,
+    "journal": "Front Physiol",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "ketone supplements are not considered a prohibited substance by the World Anti-Doping Agency",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28099783",
+    "doi": "10.1002/dmrr.2886",
+    "title": "Ketosis and diabetic ketoacidosis in response to SGLT2 inhibitors: Basic mechanisms and therapeutic perspectives.",
+    "first_author": "Qiu H",
+    "year": 2017,
+    "journal": "Diabetes Metab Res Rev",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The US Food and Drug Administration recently warned that SGLT2 inhibitors may result in euglycemic ketoacidosis.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34277987",
+    "doi": "10.1002/edm2.264",
+    "title": "Exogenous ketosis in patients with type 2 diabetes: Safety, tolerability and effect on glycaemic control.",
+    "first_author": "Soto-Mota A",
+    "year": 2021,
+    "journal": "Endocrinol Diabetes Metab",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Adverse reactions were mild and infrequent, including mild nausea, headache, and gastric discomfort following fewer than 0.5% of the drinks.",
+    "funding_or_coi": "Paid for by TdeltaS, which makes the ester; one author directs the company."
+   },
+   {
+    "pmid": "40349325",
+    "doi": "10.1113/JP287320",
+    "title": "Acute ketone monoester ingestion lowers resting cerebral blood flow: a randomized cross-over trial.",
+    "first_author": "Rourke AJ",
+    "year": 2026,
+    "journal": "J Physiol",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "it is currently unknown how acute KME ingestion impacts resting CBF",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38315678",
+    "doi": "10.1093/ijnp/pyae009",
+    "title": "Ketone Supplementation Dampens Subjective and Objective Responses to Alcohol: Evidence From a Preclinical Rat Study and a Randomized, Cross-Over Trial in Healthy Volunteers.",
+    "first_author": "Li X",
+    "year": 2024,
+    "journal": "Int J Neuropsychopharmacol",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "the intake of KS before alcohol significantly blunted breath alcohol concentration and BAL",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40040390",
+    "doi": "10.1080/19390211.2025.2473371",
+    "title": "Effects of Ketone Ester Supplementation on Cognition and Appetite in Individuals with and Without Metabolic syndrome: A Randomized Trial.",
+    "first_author": "Graybeal AJ",
+    "year": 2025,
+    "journal": "J Diet Suppl",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "being pregnant, planning to become pregnant, or breastfeeding or lactating",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "A ketone drink puts you in fat-burning mode",
+   "reality": "It puts ketones in your blood, which isn't the same as making them from your own fat. Your body burns the drink first. In 5 trials, nobody lost clearly more weight than on placebo.",
+   "sources": [
+    {
+     "pmid": "41305632",
+     "doi": "10.3390/nu17223582",
+     "title": "Effect of Exogenous Ketones as an Adjunct to Low-Calorie Diet on Metabolic Markers.",
+     "first_author": "Roeth EJ",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Group × time interactions were not significant for these body composition variables (p > 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36714318",
+     "doi": "10.3389/fphys.2022.1063956",
+     "title": "Effect of increased protein intake and exogenous ketosis on body composition, energy expenditure and exercise capacity during a hypocaloric diet in recreational female athletes.",
+     "first_author": "Hiroux C",
+     "year": 2022,
+     "journal": "Front Physiol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The drop in fat mass was similar between treatments",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Pro cyclists use ketones, so they must work",
+   "reality": "Pros have been tested. 10 of them were 2% slower over about 19 miles after a ketone drink, and most trials in trained riders found no gain. One trial in 28 pros did find 3% more power early in a ride, with baking soda taken alongside, and it was gone later that day.",
+   "sources": [
+    {
+     "pmid": "29109686",
+     "doi": "10.3389/fphys.2017.00806",
+     "title": "Ketone Diester Ingestion Impairs Time-Trial Performance in Professional Cyclists.",
+     "first_author": "Leckey JJ",
+     "year": 2017,
+     "journal": "Front Physiol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Pre-exercise ingestion of the diester resulted in a 2 ± 1% impairment in TT performance that was associated with gut discomfort and higher perception of effort.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37751902",
+     "doi": "10.1123/ijsnem.2023-0078",
+     "title": "Effects of Ketone Monoester and Bicarbonate Co-Ingestion on Cycling Performance in WorldTour Cyclists.",
+     "first_author": "Ramos-Campo DJ",
+     "year": 2024,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "enhanced 8-min TT cycling performance (3.1%) in WorldTour cyclists",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Higher ketones mean better performance",
+   "reality": "A review of 16 studies looked for that and found no link between dose and results. In one trial the bigger dose lowered peak power while the smaller one didn't.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.3390/nu18244216",
+     "title": "Effects of Acute Exogenous Ketone or Ketone Precursor Supplementation on Exercise Performance in Healthy Adults: A Systematic Review and Meta-Analysis",
+     "first_author": "Jiao Y",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Acute ketone supplementation showed no clear average TT or TTE benefit in mostly male cycling trials, but low-certainty evidence does not establish equivalence or definitive ineffectiveness.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39186729",
+     "doi": "10.1249/MSS.0000000000003532",
+     "title": "Acute Ketone Monoester Supplementation Does Not Change Exercise Efficiency during Incremental Cycling in Trained Individuals.",
+     "first_author": "Bone J",
+     "year": 2025,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "increased markers of cardiorespiratory stress during submaximal incremental cycling and reduced PPO",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Altitude Sickness",
+   "why": "Two placebo-controlled trials disagree: 14 men in a low-oxygen room lasted longer with an ester (PMID 39323395), but 34 people at 3,375 m got sick just as often (PMID 42709151)."
+  }
+ ],
+ "unsure": [
+  "The full text of the December 2026 performance review (doi 10.3390/nu18244216) could not be opened because mdpi.com is blocked here; abstract only.",
+  "The correction to Katsuya 2023 (PMID 37940581) and the erratum to Nijssen 2026 (PMID 42456615) have no abstract and could not be read.",
+  "FDA pages, UCI and NIH ODS could not be opened, so no US safety letter or cycling federation position is quoted.",
+  "Vestergaard 2021 is counted as less hunger from its title and conclusion; the scores are not in the abstract.",
+  "Blood Glucose: an expert might want a D, since weeks-long trials are mostly null, or a B for the single-drink effect alone.",
+  "Cox 2016: size of the performance study (8 athletes) and the result come from a 2022 review and later full texts, not the abstract."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "(exogenous ketone(s) OR ketone ester OR monoester OR salt OR supplement OR exogenous ketosis OR ketone drink) AND (randomized OR placebo OR crossover)",
+   "results": "253, all titles read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "same ketone terms AND (meta-analysis OR systematic review OR position stand OR umbrella)",
+   "results": "31, all titles read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(ketone bodies OR beta-hydroxybutyrate OR 1,3-butanediol OR acetoacetate diester) AND (ingestion OR supplementation OR drink) AND (exercise OR performance OR cognition OR appetite OR sleep) AND randomized controlled trial",
+   "results": "238, first 200 titles read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "title words hydroxybutyrate, butanediol, ketone, acetoacetate or ketosis AND oral AND (placebo OR randomized)",
+   "results": "288, all titles read"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "10 wordings together: ketone ester, salts, butanediol, brands, performance, cognition, sleep, appetite",
+   "results": "408, first 200 titles read"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "reference list of the December 2026 performance review",
+   "results": "66, all titles read; one new trial (Vitti 2025)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ketone supplement or ketone ester or 1,3-butanediol AND (case report OR ketoacidosis OR poisoning OR overdose OR pregnancy)",
+   "results": "887, first 60 read; no case report of harm from a ketone supplement"
+  },
+  {
+   "tool": "PubMed",
+   "query": "SGLT2 inhibitor AND (ketone ester OR exogenous ketone OR ketone supplementation)",
+   "results": "24"
+  },
+  {
+   "tool": "PubMed",
+   "query": "type 1 diabetes AND (ketone ester OR ketone supplement OR exogenous ketones OR ketone monoester)",
+   "results": "32"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "EFSA, FDA GRAS, UCI and WADA pages on ketone supplements",
+   "results": "EFSA 2022 opinion opened through PubMed; FDA and UCI pages blocked"
+  },
+  {
+   "tool": "Retraction Watch file",
+   "query": "keto",
+   "results": "no trial used here"
+  }
+ ]
+}
