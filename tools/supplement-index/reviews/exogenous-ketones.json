@@ -1,12 +1,12 @@
 {
  "slug": "exogenous-ketones",
  "reviewed": "2026-12-31",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Ketone drinks raise blood ketones but won't make me faster, stronger or leaner. An ester might sharpen thinking briefly, the evidence is split, and I should talk to a doctor first if I have diabetes or take an SGLT2 drug.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 16,
@@ -14,7 +14,7 @@
   },
   {
    "claim": "Power Output",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 8,
@@ -22,15 +22,15 @@
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 27,
-   "why_if_different": ""
+   "why_if_different": "Same letter. I had 'mixed' and the page has 'small', which the ester-only pooled figure (0.37, 0.14 to 0.60) supports."
   },
   {
    "claim": "Appetite",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 8,
@@ -38,15 +38,15 @@
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 33,
-   "why_if_different": ""
+   "why_if_different": "Same letter. I had 'small' held at C, the page has 'mixed', for the same reason: one drink works for hours, weeks of use are unproven."
   },
   {
    "claim": "Recovery",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 16,
@@ -54,7 +54,7 @@
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 5,
@@ -62,7 +62,7 @@
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 5,
@@ -70,15 +70,15 @@
   },
   {
    "claim": "Sleep Quality",
-   "ours": null,
+   "ours": "C",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 6,
-   "why_if_different": ""
+   "why_if_different": "I counted a 5-man subgroup paper as a sixth trial and called two thirds null. It is not a separate trial. With 5 trials, 3 found nothing, 1 helped and 1 was split, which is mixed, so C is right."
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 10,
@@ -86,7 +86,7 @@
   },
   {
    "claim": "Migraines",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
@@ -94,14 +94,135 @@
   },
   {
    "claim": "Heart Rate",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "small rise after a dose, not settled",
    "my_studies": 10,
    "why_if_different": ""
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Cognition: studies, participants, counted_trials, why, counter_evidence",
+   "problem": "A placebo-controlled trial with a thinking test is missing: McClure 2025, 20 adults at rest, an ester and a salt, no difference. McClure 2024 is counted as 23 men, but 7 did not finish and 16 were analyzed. The count is 34 trials (15 null) and 981 people, not 33 (14 null) and 968. The grade stays C.",
+   "fix": "Add the trial as 'none', change 23 to 16, and update every place that says 33, 14 or 968.",
+   "evidence_pmids": [
+    "40035490",
+    "39190580"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Cognition, group [Ketone salts], and counter_evidence",
+   "problem": "It says two salt trials found nothing. The row's own list has two more salt trials that helped on some tests (Morozova 2024, Kackley 2022), and McClure 2025 also gave a salt and found nothing. A reader is told salts are simply null when the count is 3 null and 2 split.",
+   "fix": "Report all five salt trials in the group line.",
+   "evidence_pmids": [
+    "40035490",
+    "39575959",
+    "36248655"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Dose and safety: talk_to_clinician_first and interactions",
+   "problem": "The strongest line (don't take without your doctor's OK) names type 1 diabetes, insulin and past ketoacidosis but not SGLT2 drugs, which appear only in the interactions note. These drugs are also given for heart failure, so some readers on them don't have diabetes, and the emergency advice speaks only to people with diabetes. There is no advice to stop when ill, dehydrated or fasting for a procedure. No cited source links ketone products to the type 1 warning.",
+   "fix": "Put SGLT2 drugs in the strongest line whatever they are taken for, add the sick-day and procedure advice, extend the emergency line, and cite the 2025 heart failure review, which says this directly.",
+   "evidence_pmids": [
+    "40043832",
+    "40139871"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Blood Glucose: group [Type 2 diabetes, one drink] and why",
+   "problem": "It says one drink lowers blood sugar 'in trial after trial', and the type 2 group shows only the trial where it worked. Falkenhain 2024, already cited on this row for its 14-day arm, also tested one ester drink in type 2 diabetes on an empty stomach and found no drop.",
+   "fix": "Add the single-drink null result beside the 36% result.",
+   "evidence_pmids": [
+    "37991451",
+    "41315088"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Blood Glucose: studies_basis",
+   "problem": "43 trials reads as 43 controlled trials. In that review 22 of 58 comparisons were not randomized, and only 33 comparisons could be set against a comparator. The 8.5 mg/dL figure comes from those 33.",
+   "fix": "Say so in the basis line.",
+   "evidence_pmids": [
+    "35380602"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Dose and safety: anti-doping line",
+   "problem": "It rests on a 2017 cycling paper. It is honest about that and tells athletes to check the list, but a new list starts on January 1, 2027. The WADA page came back empty and the USADA, UCI and Cyclingnews pages were blocked, so I could not confirm the current status or the UCI's October 2025 advice against ketones, which search results describe.",
+   "fix": "Someone with open web access should open the 2027 list and the UCI statement, then date the line. Until then keep the wording as it is.",
+   "evidence_pmids": [
+    "29109686"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "copy summary",
+   "problem": "The listing says 'Ketone drinks may sharpen thinking'. The page credits esters only: salts were mostly null and butanediol was null in a race trial.",
+   "fix": "Say 'Ketone esters'.",
+   "evidence_pmids": [
+    "42063954",
+    "31751935",
+    "42852530"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Body Fat verdict and groups",
+   "problem": "The fat gain came from a drink that delivers lactate as well as ketones, tested against a placebo with no calories. 'One version' hides that. The abstract also doesn't state the size of the gain.",
+   "fix": "Name it as a combined lactate and ketone drink.",
+   "evidence_pmids": [
+    "43119525"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "Cognition source McClure 2024, funding_or_coi",
+   "problem": "Blank, but the paper declares that one author held stock in ketone companies, including the one whose product was tested.",
+   "fix": "Fill the field.",
+   "evidence_pmids": [
+    "39190580"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Power Output source Evans 2022, type",
+   "problem": "Listed as a systematic review. PubMed lists it as a review, not a systematic one.",
+   "fix": "Use 'other'.",
+   "evidence_pmids": [
+    "36214993"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Endurance: studies_basis",
+   "problem": "It says 'in healthy people', but the list counts Vitti 2025, labelled half with type 2 diabetes.",
+   "fix": "Say 'mostly healthy people'.",
+   "evidence_pmids": []
+  }
+ ],
  "examine": [],
- "overall": {}
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }

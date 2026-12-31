@@ -14,7 +14,7 @@
    "effect": "large",
    "direction": "improves",
    "studies": 11,
-   "studies_basis": "Counted by hand: randomized trials with a control group that measured NAD+ in blood and reported how the groups compared, or a rise in the NMN group of a placebo-controlled trial. 10 rose, 1 didn't. Three Pencina trials and Igarashi 2026 were read as abstracts. Left out: Katayoshi 2023 (NAD+ was too low to measure in its samples) and Nakajima 2025 (its abstract gives no comparison with placebo). Yi 2023, Kuerec 2024 and Kuerec 2026 are the same trial, counted once. The number of people in Igarashi 2026 isn't in its abstract, so there's no total.",
+   "studies_basis": "Counted by hand: randomized trials with a control group that measured NAD+ in blood and reported how the groups compared, or a rise in the NMN group of a placebo-controlled trial. 10 rose, 1 didn't. Pencina 2023 (J Gerontol), Morifuji 2024 and Igarashi 2026 were read as abstracts. Left out: Katayoshi 2023 (NAD+ was too low to measure in its samples) and Nakajima 2025 (its abstract gives no comparison with placebo). Yi 2023, Kuerec 2024 and Kuerec 2026 are the same trial, counted once. The number of people in Igarashi 2026 isn't in its abstract, so there's no total.",
    "counted_trials": [
     {
      "pmid": "41540253",
@@ -84,7 +84,7 @@
    "groups": [
     {
      "group": "Inside muscle",
-     "finding": "In 25 women with prediabetes, 10 weeks of NMN raised NAD+ in blood cells but not in muscle."
+     "finding": "In 25 women with prediabetes, 10 weeks of NMN raised NAD+ in blood cells but not in muscle. In 30 overweight adults, 4 weeks at 2,000 mg a day didn't raise it in muscle either."
     },
     {
      "group": "Higher doses",
@@ -101,7 +101,7 @@
    ],
    "dose": "250 to 2,000 mg a day",
    "duration": "2 to 24 weeks",
-   "plain_english": "NMN does raise NAD+ in your blood. It's the one thing it does reliably. But that's a lab number, not a benefit: a higher level hasn't clearly led to more strength, energy or endurance. In the one trial here that looked inside muscle, NAD+ didn't go up at all.",
+   "plain_english": "NMN does raise NAD+ in your blood. It's the one thing it does reliably. But that's a lab number, not a benefit: a higher level hasn't clearly led to more strength, energy or endurance. In both trials here that looked inside muscle, NAD+ didn't clearly go up.",
    "sources": [
     {
      "pmid": "41540253",
@@ -162,6 +162,18 @@
      "read": "full_text",
      "finding_quote": "Basal NAD+ content in PBMCs increased after 10 weeks of NMN treatment, but did not change after placebo treatment",
      "funding_or_coi": "NMN supplied by Oriental Yeast."
+    },
+    {
+     "pmid": "36740954",
+     "doi": "10.1210/clinem/dgad027",
+     "title": "Nicotinamide Adenine Dinucleotide Augmentation in Overweight or Obese Middle-Aged and Older Adults: A Physiologic Study.",
+     "first_author": "Pencina KM",
+     "year": 2023,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NAD levels in the skeletal muscle did not change significantly from baseline.",
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
     }
    ],
    "counter_evidence": "One 60-day trial of 66 people found the rise wasn't clearly bigger than on placebo. And a higher level doesn't necessarily bring a health benefit.",
@@ -200,7 +212,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 4,
-   "studies_basis": "Counted by hand: placebo-controlled trials that measured aerobic fitness or running performance. Six-minute walk tests are counted under Physical Function. Two of the four were read as abstracts (Nishimura 2025, Pencina 2023). The number of runners in Nishimura 2025 isn't in its abstract, so there's no total. Abe 2026 also found no exercise benefit but its authors don't call it a confirmed randomized trial, so it's left out.",
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured aerobic fitness or running performance. Six-minute walk tests are counted under Physical Function. Nishimura 2025 was read as an abstract. The number of runners in Nishimura 2025 isn't in its abstract, so there's no total. Abe 2026 also found no exercise benefit but its authors don't call it a confirmed randomized trial, so it's left out.",
    "counted_trials": [
     {
      "pmid": "34238308",
@@ -294,9 +306,9 @@
      "year": 2023,
      "journal": "J Clin Endocrinol Metab",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Changes in muscle strength, muscle fatigability, aerobic capacity, and stair-climbing power did not differ significantly between groups.",
-     "funding_or_coi": "Tested MIB-626, a product of Metro International Biotech."
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
     }
    ],
    "counter_evidence": "A 2026 review that pooled fitness tests and walking tests found a gain at medium and high doses.",
@@ -323,7 +335,7 @@
    "effect": "mixed",
    "direction": "neutral",
    "studies": 8,
-   "studies_basis": "Counted by hand: placebo-controlled trials that measured walking, getting out of a chair, stairs or balance. 1 found a clear benefit, 3 are split and 4 found none. Morifuji 2024, Akasaka 2023, Pencina 2023 and Igarashi 2026 were read as abstracts, with some of their numbers taken from Prokopidis 2025. The number of people in Igarashi 2026 isn't in its abstract, so there's no total.",
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured walking, getting out of a chair, stairs or balance. 1 found a clear benefit, 3 are split and 4 found none. Morifuji 2024, Akasaka 2023 and Igarashi 2026 were read as abstracts, with some of their numbers taken from Prokopidis 2025. The number of people in Igarashi 2026 isn't in its abstract, so there's no total.",
    "counted_trials": [
     {
      "pmid": "36482258",
@@ -373,7 +385,7 @@
    "grade_override": null,
    "grade_reason": "4 of 8 trials found nothing, 3 found a gain on one test but not others, and 1 found a big gain. That one was paid for by two NMN makers. One review sees slightly faster walking and another sees none.",
    "safety_label": null,
-   "effect_number": "Walking speed -0.01 m/s (95% CI -0.08 to 0.06; 4 comparisons) and five chair stands -0.21 s (-0.70 to 0.29; 2 comparisons), Prokopidis 2025. Against: walking speed SMD 0.34 (0.03 to 0.66), Wang 2025. Six-minute walk at 60 days, Yi 2023: placebo 325 to 330 m, 900 mg 323 to 480 m. Huang 2022: p = 0.38.",
+   "effect_number": "Walking speed -0.01 m/s (95% CI -0.08 to 0.06; 4 trials) and five chair stands -0.21 s (-0.70 to 0.29; 2 trials), Prokopidis 2025. Against: walking speed SMD 0.34 (0.03 to 0.66), Wang 2025. Six-minute walk at 60 days, Yi 2023: placebo 325 to 330 m, 900 mg 323 to 480 m. Huang 2022: p = 0.38.",
    "real_life": "In adults over 60, one review put the change in walking speed at close to zero.",
    "groups": [
     {
@@ -477,8 +489,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 6,
-   "studies_basis": "Counted by hand: placebo-controlled trials that tested grip, leg or chest strength. 5 found no benefit and 1 is split (left hand better, right hand not). Igarashi 2026 also found no gain in physical performance, but its abstract doesn't name the tests, so it's counted only under Physical Function.",
+   "studies": 7,
+   "studies_basis": "Counted by hand: placebo-controlled trials that tested grip, leg or chest strength. 6 found no benefit and 1 is split (left hand better, right hand not). The grip result of Morifuji 2024 comes from Prokopidis 2025: 0.8 kg weaker than placebo, and that could be chance (95% CI -4.56 to 2.96). Igarashi 2026 also found no gain in physical performance, but its abstract doesn't name the tests, so it's counted only under Physical Function.",
    "counted_trials": [
     {
      "pmid": "33888596",
@@ -509,21 +521,26 @@
      "pmid": "34238308",
      "who": "Liao 2021",
      "result": "none"
+    },
+    {
+     "pmid": "38789831",
+     "who": "Morifuji 2024 (from a review)",
+     "result": "none"
     }
    ],
-   "participants": 267,
+   "participants": 327,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "5 of 6 trials found nothing, and the pooled grip result is close to zero. The sixth found a gain in the left hand but not the right.",
+   "grade_reason": "6 of 7 trials found nothing, and the pooled grip result is close to zero. The seventh found a gain in the left hand but not the right.",
    "safety_label": null,
-   "effect_number": "Grip +0.61 kg (95% CI -0.89 to 2.10; 5 comparisons), Prokopidis 2025. All strength tests: SMD 0.18 (-0.06 to 0.43), Gao 2026. Pencina 2023, 2,000 mg a day: chest press max p = 0.35, leg press max p = 0.07, leg press reps to failure worse than placebo (p = 0.02).",
+   "effect_number": "Grip +0.61 kg (95% CI -0.89 to 2.10; 5 trials), Prokopidis 2025. All strength tests: SMD 0.18 (-0.06 to 0.43), Gao 2026. Pencina 2023, 2,000 mg a day: chest press max p = 0.35, leg press max p = 0.07 (as given in Prokopidis 2025). Reps to failure: no clear difference on either lift.",
    "real_life": "Grip strength in older adults differed from placebo by about 1.3 lb, and that gap could easily be chance.",
    "groups": [
     {
      "group": "Chest press and leg press",
-     "finding": "In 30 overweight adults aged 45 and up, 4 weeks at 2,000 mg a day didn't raise their max on either lift. Leg press reps to failure came out worse than on placebo."
+     "finding": "In 30 overweight adults aged 45 and up, 4 weeks at 2,000 mg a day didn't clearly raise their max on either lift, or how many reps they could do."
     },
     {
      "group": "Recreational runners",
@@ -566,9 +583,9 @@
      "year": 2023,
      "journal": "J Clin Endocrinol Metab",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Changes in muscle strength, muscle fatigability, aerobic capacity, and stair-climbing power did not differ significantly between groups.",
-     "funding_or_coi": "Tested MIB-626, a product of Metro International Biotech."
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
     }
    ],
    "counter_evidence": "One small trial in healthy older men found a stronger left-hand grip after 12 weeks. The right hand didn't change, and the authors tested many outcomes.",
@@ -594,8 +611,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 5,
-   "studies_basis": "Counted by hand: placebo-controlled trials that measured lean mass or muscle size. 4 found no difference. In Pencina 2023, thigh muscle fell slightly against placebo (from Prokopidis 2025). Fukamizu 2022 reports body composition only as unchanged, so it isn't counted.",
+   "studies": 6,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured lean mass or muscle size. 5 found no difference. In Pencina 2023, thigh muscle fell slightly against placebo. Prokopidis 2025 lists muscle mass among the things Akasaka 2023 measured, and that trial's abstract reports no difference in any of its extra measures. Morifuji 2024 measured it too, but we only saw it inside the pooled result, so it isn't counted. Fukamizu 2022 reports body composition only as unchanged, so it isn't counted.",
    "counted_trials": [
     {
      "pmid": "35927255",
@@ -621,16 +638,21 @@
      "pmid": "36740954",
      "who": "Pencina 2023 (JCEM)",
      "result": "worse"
+    },
+    {
+     "pmid": "36443648",
+     "who": "Akasaka 2023 (from a review)",
+     "result": "none"
     }
    ],
-   "participants": 175,
+   "participants": 189,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "None of the 5 trials found more muscle, and one found slightly less in the thighs. The pooled result leans the wrong way but could be zero.",
+   "grade_reason": "None of the 6 trials found more muscle, and one found slightly less in the thighs. The pooled result leans the wrong way but could be zero.",
    "safety_label": null,
-   "effect_number": "Skeletal muscle index -0.42 kg/m² (95% CI -0.99 to 0.14; 3 comparisons), Prokopidis 2025. Thigh muscle fell slightly against placebo, p < 0.01 (Pencina 2023).",
+   "effect_number": "Skeletal muscle index -0.42 kg/m² (95% CI -0.99 to 0.14; 3 trials), Prokopidis 2025. Thigh muscle fell slightly against placebo, p = 0.001, a change the authors call clinically insignificant (Pencina 2023).",
    "real_life": "Runners who trained for 6 weeks on NMN ended up with the same body composition as runners who trained on placebo.",
    "groups": [
     {
@@ -639,8 +661,8 @@
     }
    ],
    "dose": "250 to 2,000 mg a day",
-   "duration": "4 to 12 weeks",
-   "plain_english": "NMN won't help you build muscle. Five small trials found no extra lean mass, and none of them put people on a lifting program. One tiny study even hints it could blunt part of how muscle adapts to hard sets.",
+   "duration": "4 to 24 weeks",
+   "plain_english": "NMN won't help you build muscle. Six small trials found no extra lean mass, and none of them put people on a lifting program. One tiny study even hints it could blunt part of how muscle adapts to hard sets.",
    "sources": [
     {
      "pmid": "40275690",
@@ -689,6 +711,18 @@
      "read": "full_text",
      "finding_quote": "may also suppress mitochondrial replenishment from phagocytes to repairing myofibers",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "36740954",
+     "doi": "10.1210/clinem/dgad027",
+     "title": "Nicotinamide Adenine Dinucleotide Augmentation in Overweight or Obese Middle-Aged and Older Adults: A Physiologic Study.",
+     "first_author": "Pencina KM",
+     "year": 2023,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NMN treatment was associated with a small, clinically insignificant, decrease in thigh muscle mass",
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
     }
    ],
    "counter_evidence": "In one trial of 30 healthy adults, the change in lean mass leaned toward NMN, but the gap wasn't clear.",
@@ -715,7 +749,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 6,
-   "studies_basis": "Counted by hand: placebo-controlled trials that measured insulin sensitivity with a clamp, a fasting blood score or another test. 1 found a benefit and 5 didn't. Pencina 2023 was read as an abstract.",
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured insulin sensitivity with a clamp, a fasting blood score or another test. 1 found a benefit and 5 didn't.",
    "counted_trials": [
     {
      "pmid": "33888596",
@@ -755,7 +789,7 @@
    "grade_override": null,
    "grade_reason": "5 of 6 trials found no change, and two reviews found no clear effect. The one win is a careful trial, but only in women with prediabetes.",
    "safety_label": null,
-   "effect_number": "HOMA-IR -0.22 (95% CI -0.55 to 0.11; 3 trials, 160 people), Yang 2026. An earlier review: 0.27 lower (-0.01 to 0.55; 3 studies), Chen 2024. Yoshino 2021: muscle insulin sensitivity up 25 ± 7% on NMN, unchanged on placebo.",
+   "effect_number": "HOMA-IR -0.22 (95% CI -0.55 to 0.11; 3 trials, 160 people), Yang 2026. An earlier review: 0.27 lower (-0.01 to 0.55; 3 studies), Chen 2024. Pencina 2023: 0.05 higher (0.49 lower to 0.59 higher). Yoshino 2021: muscle insulin sensitivity up 25 ± 7% on NMN, unchanged on placebo.",
    "real_life": null,
    "groups": [
     {
@@ -803,9 +837,9 @@
      "year": 2023,
      "journal": "J Clin Endocrinol Metab",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Insulin sensitivity and hepatic and intra-abdominal fat did not change in either group.",
-     "funding_or_coi": "Tested MIB-626, a product of Metro International Biotech."
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
     }
    ],
    "counter_evidence": "The best-known positive trial found better muscle insulin sensitivity in women with prediabetes.",
@@ -831,8 +865,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 6,
-   "studies_basis": "Counted by hand: placebo-controlled trials we could confirm on fasting blood sugar. All 6 found no difference. Gao 2026 (112 people with type 2 diabetes) reports an improvement, but its abstract doesn't say whether NMN beat placebo, so it isn't counted. The pooled number is from Yang 2026.",
+   "studies": 7,
+   "studies_basis": "Counted by hand: placebo-controlled trials we could confirm on fasting blood sugar. All 7 found no difference. Gao 2026 (112 people with type 2 diabetes) reports an improvement, but its abstract doesn't say whether NMN beat placebo, so it isn't counted. The pooled number is from Yang 2026.",
    "counted_trials": [
     {
      "pmid": "35821806",
@@ -863,16 +897,21 @@
      "pmid": "36797393",
      "who": "Katayoshi 2023",
      "result": "none"
+    },
+    {
+     "pmid": "36740954",
+     "who": "Pencina 2023 (JCEM)",
+     "result": "none"
     }
    ],
-   "participants": 230,
+   "participants": 260,
    "consistency": "high",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "All 6 trials we could confirm found no change in fasting blood sugar, and the pooled result is close to zero.",
+   "grade_reason": "All 7 trials we could confirm found no change in fasting blood sugar, and the pooled result is close to zero.",
    "safety_label": null,
-   "effect_number": "Fasting glucose +0.73 mg/dL (95% CI -1.36 to 2.82); HbA1c +0.03 points (-0.04 to 0.10), Yang 2026.",
+   "effect_number": "Fasting glucose +0.73 mg/dL (95% CI -1.36 to 2.82); HbA1c +0.03 points (-0.04 to 0.10), Yang 2026. Pencina 2023, 2,000 mg a day: +3.86 mg/dL (-2.91 to 10.64).",
    "real_life": "The average difference was less than 1 mg/dL, far too small to matter.",
    "groups": [
     {
@@ -880,7 +919,7 @@
      "finding": "One new trial of 112 people on 300 mg a day for 60 days says fasting sugar and glucose tolerance improved. We could only read the summary, which doesn't say how they compared with placebo."
     }
    ],
-   "dose": "250 to 1,250 mg a day",
+   "dose": "250 to 2,000 mg a day",
    "duration": "4 to 12 weeks",
    "plain_english": "NMN hasn't lowered blood sugar in trials of mostly healthy adults. One new trial hints it might help people with type 2 diabetes, but we need to see the full numbers. It's no replacement for diabetes medicine.",
    "sources": [
@@ -907,6 +946,18 @@
      "read": "abstract",
      "finding_quote": "most of the clinically relevant outcomes were not significantly different between NMN supplementation and control group",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "36740954",
+     "doi": "10.1210/clinem/dgad027",
+     "title": "Nicotinamide Adenine Dinucleotide Augmentation in Overweight or Obese Middle-Aged and Older Adults: A Physiologic Study.",
+     "first_author": "Pencina KM",
+     "year": 2023,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "MIB-626 treatment did not significantly affect fasting glucose, insulin, adiponectin, and leptin levels.",
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
     }
    ],
    "counter_evidence": "A 2026 trial in people with type 2 diabetes reports lower fasting sugar on NMN.",
@@ -1029,12 +1080,12 @@
    "grade_override": null,
    "grade_reason": "Only one trial asked people how tired they felt, and overall they were no less tired than on placebo.",
    "safety_label": null,
-   "effect_number": "Kim 2022: total fatigue score, no difference between groups, p = 0.19 (NMN in the afternoon 45.7 to 41.8, placebo in the afternoon 44.8 to 39.5). Drowsiness subscore: interaction p = 0.02. All NAD boosters pooled: SMD -0.15 (95% CI -0.33 to 0.03), Gao 2026.",
-   "real_life": "Tiredness scores fell by about 4 points on afternoon NMN and by about 5 on afternoon placebo.",
+   "effect_number": "Kim 2022: total fatigue score, no difference between groups, p = 0.19 (NMN in the evening 45.7 to 41.8, placebo in the evening 44.8 to 39.5). Drowsiness subscore: interaction p = 0.02. All NAD boosters pooled: SMD -0.15 (95% CI -0.33 to 0.03), Gao 2026.",
+   "real_life": "Tiredness scores fell by about 4 points on evening NMN and by about 5 on evening placebo.",
    "groups": [
     {
      "group": "Drowsiness",
-     "finding": "One part of the score, drowsiness, did differ between groups. But it also improved on afternoon placebo, so it's a weak hint at best."
+     "finding": "One part of the score, drowsiness, did differ between groups. But it also improved on evening placebo, so it's a weak hint at best."
     }
    ],
    "dose": "250 mg a day",
@@ -1174,7 +1225,7 @@
    "grade_override": null,
    "grade_reason": "Graded on the top number, which didn't clearly move in two 2026 reviews. The bottom number fell by about 2 points, which is small.",
    "safety_label": null,
-   "effect_number": "Top number -1.58 mmHg (95% CI -3.69 to 0.53), bottom number -2.15 (-3.68 to -0.61), Zhang 2026. Yang 2026: -0.89 (-3.83 to 2.05) and -2.43 (-4.21 to -0.66).",
+   "effect_number": "Top number -1.58 mmHg (95% CI -3.69 to 0.53), bottom number -2.15 (-3.68 to -0.61), Zhang 2026. Without its two trials at high risk of bias, top number -2.73 (-5.11 to -0.35). Yang 2026: -0.89 (-3.83 to 2.05) and -2.43 (-4.21 to -0.66).",
    "real_life": "If you start at 125 over 80, expect something like 124 over 78. You wouldn't notice.",
    "groups": [
     {
@@ -1215,7 +1266,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The bottom number did fall by a small, clear amount, and the review authors call it a signal worth testing in people at higher risk.",
+   "counter_evidence": "The bottom number did fall by a small, clear amount. And when one review left out its two weakest trials, the top number fell by a clear 2.7 points. The authors call it a signal worth testing in people at higher risk.",
    "counter_sources": [
     {
      "pmid": "42514320",
@@ -1362,12 +1413,12 @@
    "grade_override": null,
    "grade_reason": "7 of 8 trials found no drop, and a 2026 review found no effect overall. The exception used the highest dose, 2,000 mg a day.",
    "safety_label": null,
-   "effect_number": "No clear pooled effect (Yang 2026, low certainty). Pencina 2023, 1,000 mg twice a day for 28 days: -18.73 mg/dL (95% CI -31.85 to -5.60). Yi 2023, day 60: 146 mg/dL on 900 mg vs 119 on placebo, p = 0.02 (at the start: 133 vs 114, p = 0.10); 300 mg p = 0.82, 600 mg p = 0.29.",
+   "effect_number": "No clear pooled effect (Yang 2026, low certainty). Pencina 2023, 1,000 mg twice a day for 28 days: -18.73 mg/dL (95% CI -31.85 to -5.60), but it started at 121 mg/dL on NMN vs 95 on placebo. Yi 2023, day 60: 146 mg/dL on 900 mg vs 119 on placebo, p = 0.02 (at the start: 133 vs 114, p = 0.10); 300 mg p = 0.82, 600 mg p = 0.29.",
    "real_life": null,
    "groups": [
     {
      "group": "Very high doses",
-     "finding": "In 30 overweight adults, 2,000 mg a day for 4 weeks lowered LDL by about 19 mg/dL. We found no trial that repeated it."
+     "finding": "In 30 overweight adults, 2,000 mg a day for 4 weeks lowered LDL by about 19 mg/dL more than placebo. But the NMN group started much higher, at 121 against 95, so the gap may partly come from that. We found no trial that repeated it."
     },
     {
      "group": "The largest trial",
@@ -1376,7 +1427,7 @@
    ],
    "dose": "250 to 2,000 mg a day",
    "duration": "4 to 12 weeks",
-   "plain_english": "At normal doses NMN doesn't lower LDL, the \"bad\" cholesterol. One small trial at 2,000 mg a day did see a real drop, but seven others didn't. It's worth a bigger trial, not a purchase.",
+   "plain_english": "At normal doses NMN doesn't lower LDL, the \"bad\" cholesterol. One small trial at 2,000 mg a day did see a drop, but that group started with higher LDL, and seven other trials found none. It's worth a bigger trial, not a purchase.",
    "sources": [
     {
      "pmid": "42514320",
@@ -1403,7 +1454,7 @@
      "funding_or_coi": "NMN supplied by Mitsubishi Corporation Life Sciences."
     }
    ],
-   "counter_evidence": "One trial at 2,000 mg a day found a clear drop in LDL.",
+   "counter_evidence": "One trial at 2,000 mg a day found a clear drop in LDL, though the two groups started at different levels.",
    "counter_sources": [
     {
      "pmid": "36740954",
@@ -1413,9 +1464,9 @@
      "year": 2023,
      "journal": "J Clin Endocrinol Metab",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "reduced total LDL and non-HDL cholesterol, body weight, and diastolic blood pressure",
-     "funding_or_coi": "Tested MIB-626, a product of Metro International Biotech."
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
     }
    ]
   },
@@ -1602,9 +1653,9 @@
      "year": 2023,
      "journal": "J Clin Endocrinol Metab",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Body weight (difference -1.9 [-3.3, -0.5] kg, P = .008)",
-     "funding_or_coi": "Tested MIB-626, a product of Metro International Biotech."
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
     }
    ]
   },
@@ -1616,7 +1667,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 1,
-   "studies_basis": "Counted by hand: randomized placebo-controlled trials of NMN that tested thinking or memory. We found one. Abe 2026 also found no benefit at 3,000 mg a day, but its authors don't call it a confirmed randomized trial, so it isn't counted.",
+   "studies_basis": "Counted by hand: randomized placebo-controlled trials of NMN that tested thinking or memory. We found one. It enrolled 42 men, but only 20 had usable results at 12 weeks, because the supplier mixed up the pills of the other 22. Abe 2026 also found no benefit at 3,000 mg a day, but its authors don't call it a confirmed randomized trial, so it isn't counted.",
    "counted_trials": [
     {
      "pmid": "35927255",
@@ -1629,9 +1680,9 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only one small trial tested it, and it used two quick screening tests rather than a full check of memory or focus.",
+   "grade_reason": "Only one trial tested it, with 20 men at the end, and it used two quick screening tests rather than a full check of memory or focus.",
    "safety_label": null,
-   "effect_number": "Igarashi 2022: no difference on two screening tests (MMSE-J and MoCA-J) after 12 weeks.",
+   "effect_number": "Igarashi 2022: no difference on two screening tests (MMSE-J and MoCA-J) after 12 weeks, in 20 men.",
    "real_life": null,
    "groups": [],
    "dose": "250 mg a day",
@@ -1707,7 +1758,7 @@
      "year": 2026,
      "journal": "Drug Des Devel Ther",
      "type": "other",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "nicotinamide mononucleotide (NMN), and nicotinamide riboside (NR) did not show significant differences in median lifespan compared to placebo",
      "funding_or_coi": "Authors work for Seragon, which makes the rival product tested."
     },
@@ -1845,7 +1896,7 @@
    ],
    "dose": "No tested dose in people",
    "duration": "No tested length in people",
-   "plain_english": "Your body breaks down spare NMN into two leftovers called 2PY and 4PY. In one study, heart patients with more of them had more heart attacks, strokes and deaths. A later study of people taking nicotinamide, a similar vitamin, found no extra risk. Nobody has checked NMN itself. If you have heart or kidney disease, ask your doctor before taking it.",
+   "plain_english": "Your body breaks down spare NMN into two leftovers called 2PY and 4PY. In one study, people having their hearts checked who had more of them went on to have more heart attacks, strokes and deaths. A later study of people taking nicotinamide, a similar vitamin, found no extra risk. Nobody has checked NMN itself. If you have heart or kidney disease, ask your doctor before taking it.",
    "sources": [
     {
      "pmid": "38374343",
@@ -1975,7 +2026,7 @@
      "year": 2026,
      "journal": "Sci Rep",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "no significant differences were found for the blood concentrations of NMN, NAM, or NAD⁺ between methods",
      "funding_or_coi": null
     }
@@ -2219,7 +2270,7 @@
      "year": 2026,
      "journal": "Drug Des Devel Ther",
      "type": "other",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "did not show significant differences in median lifespan compared to placebo",
      "funding_or_coi": "Authors work for Seragon, which makes the rival product tested."
     }
@@ -2296,10 +2347,11 @@
  "unsure": [
   "SAFETY, settled in review: 2PY and 4PY have their own Heart Disease row, graded Unclear. Never measured for NMN, and the human evidence conflicts (Ferrell 2024 against; Wheless 2025 and Salem 2025 on nicotinamide reassuring). Not Caution, because the rubric says missing research is not a warning. L-Carnitine is Caution for a similar marker (TMAO), but there a trial measured arteries. A 2025 conference abstract on the same question (Lee, 10.1016/j.jid.2025.06.325) and a published letter criticizing Salem 2025 (PMID 42705349) could not be read. Ferrell 2024 has a publisher correction (PMID 38448791) with no abstract; not read.",
   "SAFETY: cancer. Mouse evidence conflicts (Nakazzi 2026 against, Kane 2024 preprint reassuring). An AACR 2025 abstract (10.1158/1538-7445.am2025-4168) also reports more UV skin tumors in mice; it is not on the page because we saw only a conference abstract. Graded Unclear.",
+  "SAFETY: Pencina 2025, 42 people in the hospital with COVID-19 and kidney injury, 2,000 mg a day for 14 days: mild or moderate heart and circulation problems in 5 of 25 on NMN and 1 of 17 on placebo. Serious problems were 7 and 7. Very ill patients and tiny numbers, so it isn't on the page and doesn't change Heart Disease from Unclear.",
   "SAFETY: the exact NIH upper limit for niacin (35 mg a day, for flushing) was seen only in a search summary because ods.od.nih.gov refused the page. It isn't on the page. NMN isn't known to cause the flush, but nobody states how the US limit applies to it.",
   "US legal status: the page rests on the EFSA 2026 opinion (PMID 42125559), which reports the FDA 2022 position and the 2025 change. That the FDA does not approve supplements was read on fda.gov (Questions and Answers on Dietary Supplements). Left off the page because no source could be opened: a lawsuit to undo the change, Niagen v. FDA, 1:26-cv-00309, which search summaries say survived a motion to dismiss on 2026-11-19. Re-check before going public.",
-  "Read as abstracts only: Wheless 2025 and Salem 2025 (heart row), Igarashi 2026 (nature.com blocked), Nishimura 2025 and Nakajima 2025 (jstage.jst.go.jp blocked), Morifuji 2024 and Pencina 2023 (PMC gave no full text), Pencina 2025, Akasaka 2023, Gao 2026 diabetes trial, Wang 2025, Zhang J 2025, Gallagher 2026, Trętowicz 2026, Nakazzi 2026, Kane 2024. Sample sizes for Igarashi 2026 and Nishimura 2025 are not in their abstracts.",
-  "Pencina 2023 strength and thigh-muscle results come from Prokopidis 2025, not the paper itself.",
+  "Read as abstracts only: Wheless 2025 and Salem 2025 (heart row), Igarashi 2026 (nature.com blocked), Nishimura 2025 and Nakajima 2025 (jstage.jst.go.jp blocked), Morifuji 2024 and Pencina 2023 in J Gerontol (no full text), Akasaka 2023, Gao 2026 diabetes trial, Wang 2025, Zhang J 2025, Gallagher 2026, Trętowicz 2026, Nakazzi 2026, Kane 2024. Sample sizes for Igarashi 2026 and Nishimura 2025 are not in their abstracts.",
+  "Muscle Strength: Prokopidis 2025 says leg press reps to failure favored placebo in Pencina 2023 (p = 0.02). The paper itself, now read in full, says reps rose slightly more on NMN and no difference was significant. The page follows the paper. The two max-lift p values come from the review.",
   "Gao 2026 (PMID 43240593): 112 people with type 2 diabetes. If the full paper shows NMN beat placebo, add it to Blood Glucose as a benefit. The grade would stay a D.",
   "Endurance: the Gao 2026 network review finds a benefit at 600 mg and up. It pools six-minute walk tests (including Yi 2023) with fitness tests. An expert could argue for a C, mixed.",
   "Physical Function: Kim 2022 is marked split. The five-chair-stand test differed across its four groups (p = 0.04), but every group improved.",
@@ -2308,7 +2360,8 @@
   "Sport rules: a search summary says NMN isn't named on the 2026 banned list and that large IV drips may break infusion rules. The list itself wasn't opened, so the page says nothing about it.",
   "Igarashi 2026 reports small lipid and body composition changes that did not hold after correcting for many tests. The abstract gives no direction or numbers, so it is not counted under LDL, Triglycerides, Body Weight or Muscle Mass.",
   "Yi 2023 also ran a random blood sugar test, but its results table has no after-treatment value, so it is not counted under Blood Glucose.",
-  "Retractions: the reviewer compared the citations with Retraction Watch on 2026-12-31 and found no hit; PubMed shows no retraction notice."
+  "Retractions: the reviewer compared the citations with Retraction Watch on 2026-12-31 and found no hit; PubMed shows no retraction notice.",
+  "Blood Pressure: the main pooled top number isn't clear in either 2026 review, so none and D. Without two trials at high risk of bias, Zhang 2026 finds a clear 2.73-point drop, and the bottom number falls clearly in both reviews. An expert could argue for a C."
  ],
  "search_log": [
   {
