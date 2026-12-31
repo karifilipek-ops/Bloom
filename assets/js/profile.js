@@ -274,7 +274,7 @@
   function homeView() {
     var d = D();
     var h = '<section class="mb-hero" id="mb-hero"><h1 class="sr-only" tabindex="-1">Your profile</h1><div class="mb-roomslot"></div>' +
-      '<a class="mb-name" href="/profile/character/" aria-label="' + esc(name()) + ': edit profile"><span>' + esc(name()) + "</span>" + M.lic("pen", 20, "pf-namepen") + "</a></section>";
+      '<a class="mb-name" href="/profile/character/"><span class="pf-nametext">' + esc(name()) + '</span><span class="pf-editchar">' + M.lic("pen", 20, "pf-namepen") + "<span>Edit character</span></span></a></section>";
     h += weightCard();
     h += bodyAt("weight");
 
@@ -282,7 +282,7 @@
     // P12): the targets come first, the measured numbers after them
     var cols = goalCols(d);
     h += '<div class="mb-sechead"><h2 class="mb-sec">Current goals</h2>' + (cols.some(function (c) { return c.on; }) ? '<a class="pf-headlink" href="/profile/?view=goals">Edit &rsaquo;</a>' : "") + "</div>";
-    h += '<div class="mb-list pf-goalrow">' + cols.map(function (c) {
+    h += '<div class="mb-list pf-goalrow mb-night">' + cols.map(function (c) {
       return '<a class="pf-gcol' + (c.on ? "" : " pf-gset") + '" href="' + c.url + '" data-hl="' + c.hl + '">' + '<span class="pf-gk">' + c.label + "</span>" +
         (c.on ? '<span class="pf-gv' + (c.range ? " pf-grange" : "") + '">' + esc(c.value) + '</span><span class="pf-gu">' + esc(c.unit) + "</span>"
               : '<span class="pf-gv pf-plus" aria-hidden="true">+</span><span class="pf-gu">Set goal</span>') + "</a>";
@@ -317,20 +317,22 @@
   // with a trend, today's confirmation names the scale weight.
   function weightCard() {
     var tr = trendNow(), today = S.find(P.todayISO()), n = S.entries.length;
-    var h = '<section class="mb-card mb-wcard" id="mb-wcard" data-hl="s:weight">';
+    // its title stands outside the panel, like Current goals' and Your stats' (Tony, 2026-12-31)
+    var h = '<div class="mb-sechead"><h2 class="mb-sec">Weight trend</h2>' + (tr ? '<a class="pf-headlink" href="/trending-weight-tracker/" data-grow="1">30 days &rsaquo;</a>'
+      : n ? '<a class="pf-headlink" href="/trending-weight-tracker/?view=logbook">Logbook &rsaquo;</a>' : "") + "</div>" +
+      '<section class="mb-card mb-wcard mb-night" id="mb-wcard" data-hl="s:weight">';
     if (tr) {
       var pw = tr.perWeek, pace = tr.stale ? "—" : pw == null ? "Pace after a week of weigh-ins" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week");
-      h += '<div class="mb-kline"><h2 class="mb-k">Weight trend</h2><a href="/trending-weight-tracker/" data-grow="1">30 days &rsaquo;</a></div>' +
+      h +=
         // its name is its visible text (the number, unit and pace), with a few hidden words around it
         '<a class="mb-wtop" href="/trending-weight-tracker/" data-grow="1" style="color:inherit;text-decoration:none"><span class="sr-only">Weight trend </span><div class="mb-wnum"><div class="mb-big">' + one(tr.value) + "<small>" + tr.unit + '</small></div><div class="mb-pace">' + esc(pace) + '</div></div><span class="sr-only">. Open the weight tracker</span>' + spark(tr.series, tr.dates) + "</a>" +
         (tr.stale ? '<p class="mb-note pf-wnote">' + esc(LAST_WEIGHIN_AGO(tr.daysSince)) + "</p>" : "");
     } else if (n) {
       var l = S.entries[n - 1], lu = weightUnit();
-      h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2><a href="/trending-weight-tracker/?view=logbook">Logbook &rsaquo;</a></div>' +
-        '<div class="mb-big pf-wlast">' + one(inUnit(l.weight, l.unit, lu)) + "<small>" + esc(lu) + "</small></div>" +
+      h += '<div class="mb-big pf-wlast">' + one(inUnit(l.weight, l.unit, lu)) + "<small>" + esc(lu) + "</small></div>" +
         '<p class="mb-note pf-wnote">' + (n === 2 ? "Log one more day to see your trend." : "Log a few more days to see your trend.") + "</p>";
     } else {
-      h += '<div class="mb-kline"><h2 class="mb-k">Weight</h2></div><p class="pf-wfirst">Your first weigh-in</p><p class="mb-note pf-wnote">Log a few days to see your trend.</p>';
+      h += '<p class="pf-wfirst">Your first weigh-in</p><p class="mb-note pf-wnote">Log a few days to see your trend.</p>';
     }
     if (today) h += '<div class="mb-logged">' + I.tick + "<span>" + (tr ? esc(one(inUnit(today.weight, today.unit, tr.unit)) + " " + tr.unit) + " logged today" : "Logged today") + '</span><button type="button" data-act="log" data-date="' + today.date + '">Edit</button></div>';
     else h += '<button type="button" class="mb-btn" data-act="log"' + (n ? "" : ' data-mode="first"') + ">+ " + (n ? "Log today&rsquo;s weight" : "Log my first weight") + "</button>";
@@ -599,7 +601,7 @@
     return '<h1 class="mb-title">Settings</h1><div class="mb-setrow"><div class="mb-setav"></div>' +
       '<div><div style="font-family:var(--vt-native);font-size:24px;letter-spacing:.04em">' + esc(name()) + '</div><div class="mb-note" id="pf-signedin" style="margin:2px 0 0;font-size:18px;overflow-wrap:anywhere">' + esc(how) + "</div></div></div>" +
       '<h2 class="mb-sec">Profile</h2><div class="mb-list">' +
-      '<a class="mb-row" href="/profile/character/">' + M.lic("pen", 26) + '<span class="mb-rl">Edit profile</span>' + I.chev + "</a>" +
+      '<a class="mb-row" href="/profile/character/">' + M.lic("pen", 26) + '<span class="mb-rl">Edit character</span>' + I.chev + "</a>" +
       '<a class="mb-row" href="/profile/?view=goals">' + M.lic("target", 26) + '<span class="mb-rl">Current goals</span>' + I.chev + "</a>" +
       '<div class="mb-row" style="cursor:default">' + M.lic("weight", 26) + '<span class="mb-rl" id="mb-units-l">Weight units</span>' +
       '<div class="mb-seg mb-small" role="group" aria-labelledby="mb-units-l"><button type="button" data-unit="lb" aria-pressed="' + (wu === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (wu === "kg") + '">kg</button></div></div></div>' +

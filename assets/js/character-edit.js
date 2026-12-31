@@ -64,11 +64,11 @@
     if (window.BMMembers) window.BMMembers.shell(A, { tab: "profile", back: "/profile/" });
     if (state === "loading") return P.loading(root);
     if (state === "error") {
-      root.innerHTML = '<div class="pf-box pf-center">' + P.srH1("Edit profile") + '<p>Couldn&rsquo;t load your character.</p><p><button type="button" class="btn pf-btn" data-act="reload">Try again</button></p></div>';
+      root.innerHTML = '<div class="pf-box pf-center">' + P.srH1("Edit character") + '<p>Couldn&rsquo;t load your character.</p><p><button type="button" class="btn pf-btn" data-act="reload">Try again</button></p></div>';
       return;
     }
     var def = C.defs[spec.id];
-    var html = '<h1 class="pf-title mb-title">Edit profile</h1>' +
+    var html = '<h1 class="pf-title mb-title">Edit character</h1>' +
       (restored ? '<div class="mb-logged pf-restore" role="status"><span>' + COPY.restored + '</span><button type="button" data-act="discard">' + COPY.discard + "</button></div>" : "") +
       '<div class="pf-stage" id="pf-avatar"></div>' +
       '<label class="pf-label" for="pf-name">Display name</label>' +

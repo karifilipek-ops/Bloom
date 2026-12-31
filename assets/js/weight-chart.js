@@ -213,6 +213,7 @@
     ticks.forEach(function (i, k) {
       el("line", { x1: X(i), x2: X(i), y1: padT, y2: H - padB, class: "wc-grid wc-vgrid" }, grid);
       var a = ticks.length === 1 ? "middle" : k === 0 ? "start" : k === ticks.length - 1 ? "end" : "middle";
+      if (fu && !k && X(todayI) - X(0) < tickLabel(0).length * 7 + 26) return;      // a small phone: the first date would run into Today
       el("text", { x: X(i), y: H - 8, class: "wc-label", "text-anchor": a }, gx).textContent = tickLabel(i);
     });
 
@@ -268,10 +269,10 @@
           // put it where the line isn't: the nearer point beside it, ahead of the line on the outer side; the far
           // point behind it, on the inner side (going down: 7d above-right, 30d below-left)
           var bb = t.getBBox(), cw = bb.width + 14, ch = bb.height + 6, far = m.days >= F;
-          var cx = far ? x - 8 - cw / 2 : x + 8 + cw / 2;
+          var cx = far ? x - 12 - cw / 2 : x + 8 + cw / 2;
           var cy = (below !== far) ? y - 10 - ch / 2 : y + 10 + ch / 2;
-          cx = Math.max(padL + cw / 2, Math.min(W - 2 - cw / 2, cx));
-          cy = Math.max(padT + ch / 2, Math.min(H - padB - ch / 2, cy));
+          cx = Math.max(padL + cw / 2, Math.min(W - padR - 4 - cw / 2, cx));
+          cy = Math.max(padT + 5 + ch / 2, Math.min(H - padB - 5 - ch / 2, cy));
           t.setAttribute("x", cx); t.setAttribute("y", cy + bb.height / 2 - 4);
           var r = el("rect", { x: cx - cw / 2, y: cy - ch / 2, width: cw, height: ch, rx: 7, class: "wc-chipbg" });
           g.insertBefore(r, t);
