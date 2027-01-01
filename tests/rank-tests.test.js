@@ -211,7 +211,7 @@ for (const t of T.TESTS) for (const r of Object.values(refs[t.id]).filter((x) =>
   ok(off * 112 < 0.5 && Math.abs(ex.you - want.you) < 0.002 && Math.abs(ex.mode - want.mode) < 0.002 && ex.ticks.length === want.ticks.length && ex.ticks.every((x, i) => x[1] === want.ticks[i][1] && Math.abs(x[0] - want.ticks[i][0]) < 0.002), "the example's graph is the real one, " + (off * 112).toFixed(2) + "px off; EXAMPLE should be " + JSON.stringify(want));
   const html = fs.readFileSync(path.join(ROOT, "where-do-you-rank/index.html"), "utf8"), word = (id) => (new RegExp('id="' + id + '">(.*?)</span>').exec(html) || [])[1].replace(/<[^>]+>/g, ""), best = T.best(t, k);
   eq([word("rk-eg-n"), word("rk-eg-u"), word("rk-eg-w"), word("rk-eg-p"), word("rk-eg-c").toUpperCase()].join("|"), ["225", "lb", best.word, best.share, T.caption(t, k).replace(/<[^>]+>/g, "").toUpperCase()].join("|"), "and so are its words");
-  ok(html.includes("a 225 lb bench press is " + best.word.toLowerCase() + " " + best.share + ", " + T.caption(t, k).toLowerCase().replace(/<[^>]+>/g, "") + "."), "and what a screen reader says");
+  ok(html.includes("a 225 lb one-rep max bench press is " + best.word.toLowerCase() + " " + best.share + ", " + T.caption(t, k).toLowerCase().replace(/<[^>]+>/g, "") + "."), "and what a screen reader says");
 }
 
 // The public data files carry no working notes.

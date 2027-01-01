@@ -104,7 +104,7 @@ async function ruler(id, opt = {}) {
 
 // The card on the tool's home: a whole example result, then their own last one (Jan 2027).
 const card = (p) => p.evaluate(() => { const q = (s) => document.querySelector("#rk-eg " + s), e = document.getElementById("rk-eg"); return { name: q(".rk-k").textContent, score: q("#rk-eg-n").textContent + q("#rk-eg-u").textContent, share: q("#rk-eg-w").textContent + " " + q("#rk-eg-p").textContent, line: q(".rk-cap").textContent, marks: [...document.querySelectorAll("#rk-demo .rk-marks text")].map((n) => n.textContent).join(), said: e.getAttribute("aria-label"), private: e.classList.contains("ph-no-capture") }; });
-const whole = (c) => [c.name, c.score, c.share, c.line, c.marks].join("|"), EXAMPLE = "Example: Bench Press|225lb|Top 18%|Better than 82% of men who lift|YOU";
+const whole = (c) => [c.name, c.score, c.share, c.line, c.marks].join("|"), EXAMPLE = "Example: Bench Press \u00b7 1RM|225lb|Top 18%|Better than 82% of men who lift|YOU";
 async function theirs(width) {      // an example stayed over real results (Dec 2026)
   const result = (p) => p.evaluate(() => [document.getElementById("rk-score").value + (getComputedStyle(document.getElementById("rk-score-u")).display === "none" ? "" : document.getElementById("rk-score-u").textContent), document.getElementById("rk-best-k").textContent + " " + document.getElementById("rk-pct").textContent, document.getElementById("rk-cap").textContent].join("|"));
   // Everything on the card, on one line each, the score clear of the share, and YOU inside the drawing.
