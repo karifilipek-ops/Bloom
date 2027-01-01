@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -72,7 +72,7 @@ jobs:
       PGPASSWORD: postgres
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -111,7 +111,7 @@ jobs:
         shard: [members, weight, flows, tools, site, photos, habits, pages, launch]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -187,7 +187,7 @@ jobs:
       # The photo fix-to-test map (tests/photos-coverage.json) against every job's logs. Like every step after the gate
       # step above, it runs only when that step passed (no needed job failed or was cancelled): a red suite is already
       # reported by its own job, and its missing or FAIL lines would only repeat here.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Photo coverage map (every fix id has a passing named check, or a recorded deferral)
