@@ -38,7 +38,7 @@ const MAIN = {
   "/": [28, 461130], "/calorie-calculator-tdee/": [24, 733204], "/protein-calculator-1/": [24, 714006],
   "/fiber-calculator/": [24, 512742], "/vo2-max-calculator/": [16, 459934], "/1-rep-max-calculator/": [24, 553708],
   "/muscle-gain-potential-calculator/": [20, 531248], "/how-long-should-i-diet-calculator/": [16, 452202],
-  "/where-do-you-rank/": [38, 843564],
+  "/where-do-you-rank/": [39, 846000],            // one more: its own icon over its title, like every tool (Tony, 1 Jan 2027)
   "/supplement-research-index/": [28, 1295011],   // most of it is the first listed supplements' research files (ten then, seven since Protein Powder became three), fetched once the page is idle
 };
 // The budget: main plus what a branch adds on purpose. No new request on any of these pages, and 62 KB (it was one request and 56 KB while

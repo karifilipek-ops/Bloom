@@ -201,6 +201,19 @@ for (const t of T.TESTS) for (const r of Object.values(refs[t.id]).filter((x) =>
   ok(h(ax.lo) < 0.0211 && h(ax.hi) < 0.0211 && ax.ticks.length >= 3 && ax.ticks.length <= 8 && ax.ticks.every((k) => k.value >= 0 && k.value >= ax.lo && k.value <= ax.hi), r.id + " " + u + " axis: " + h(ax.lo).toFixed(3) + " " + h(ax.hi).toFixed(3) + " " + ax.ticks.map((k) => k.label).join(" "));
 }
 
+// The example on the tool's home is a real result: a 225 lb bench press vs lifters. Its hill and words are written down, so the
+// page needn't load the data to draw it; new data fails here with the numbers to put in rank-chart.js and index.html.
+{
+  const win = {}; new Function("window", "document", fs.readFileSync(path.join(ROOT, "assets/js/rank-chart.js"), "utf8"))(win, {});
+  const t = B.bench_press, r = T.pickGroup(t, refs[t.id], { sex: "m", among: t.crowd }), ax = T.axis(t, r, "lb", [225]), bell = r.bell(), ex = win.RankChart.EXAMPLE, k = T.rank(r, 225, "lb");
+  const at = (f) => bell.height(E.convert(ax.value(f), "lb", r.unit)), want = { you: +ax.at(225).toFixed(4), mode: +ax.at(E.convert(bell.mode, r.unit, "lb")).toFixed(4), ticks: ax.ticks.map((x) => [+ax.at(x.value).toFixed(4), x.label]), hill: Array.from({ length: 41 }, (_, i) => +at(i / 40).toFixed(4)) };
+  let off = 0; for (let i = 0; i <= 420; i++) off = Math.max(off, Math.abs(win.RankChart.smoothly(ex.hill, i / 420) - at(i / 420)));
+  ok(off * 112 < 0.5 && Math.abs(ex.you - want.you) < 0.002 && Math.abs(ex.mode - want.mode) < 0.002 && ex.ticks.length === want.ticks.length && ex.ticks.every((x, i) => x[1] === want.ticks[i][1] && Math.abs(x[0] - want.ticks[i][0]) < 0.002), "the example's graph is the real one, " + (off * 112).toFixed(2) + "px off; EXAMPLE should be " + JSON.stringify(want));
+  const html = fs.readFileSync(path.join(ROOT, "where-do-you-rank/index.html"), "utf8"), word = (id) => (new RegExp('id="' + id + '">(.*?)</span>').exec(html) || [])[1].replace(/<[^>]+>/g, ""), best = T.best(t, k);
+  eq([word("rk-eg-n"), word("rk-eg-u"), word("rk-eg-w"), word("rk-eg-p"), word("rk-eg-c").toUpperCase()].join("|"), ["225", "lb", best.word, best.share, T.caption(t, k).replace(/<[^>]+>/g, "").toUpperCase()].join("|"), "and so are its words");
+  ok(html.includes("a 225 lb bench press is " + best.word.toLowerCase() + " " + best.share + ", " + T.caption(t, k).toLowerCase().replace(/<[^>]+>/g, "") + "."), "and what a screen reader says");
+}
+
 // The public data files carry no working notes.
 const raw = JSON.stringify(docs);
 ["commercial_reuse", "status_reason", "small_group_note", "Do not launch", "recruitment"].forEach((w) => ok(!raw.includes(w), "public data has no " + w));

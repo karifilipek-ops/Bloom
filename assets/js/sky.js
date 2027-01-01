@@ -35,7 +35,7 @@
   // (0 on the home page, 1 on a calculator) worked out from each star's fixed place, so it can never add up.
   var GAIN = QUIET ? [0.085, 0.4, 0.86] : [.06, .13, .22], FOCUS = [.5, .24];
   var RISE = [5, 25, 68];
-  var DEPTH_TO = document.querySelector("body.clean main.wrap > header.hero.sm > img.px, body.clean main.wrap > .rk-hero, body.sx") ? 1 : 0;
+  var DEPTH_TO = document.querySelector("body.clean main.wrap > header.hero.sm > img.px, body.sx") ? 1 : 0;
   // 0 ms is a valid timeline timestamp on the first paint. Only null means idle.
   var depth = DEPTH_TO, dAnim = null, dArmed = null;
   function tick() { return document.timeline && document.timeline.currentTime != null ? document.timeline.currentTime : performance.now(); }   // the page's animation clock: the icon's lift runs on it too
@@ -272,7 +272,7 @@
   function draw(t) {
     var g = T ? T.cx : cx, sy = window.scrollY || 0;
     if (T) {
-      g.fillStyle = T.bg; g.fillRect(0, 0, T.w, T.h);
+      if (T.bg) { g.fillStyle = T.bg; g.fillRect(0, 0, T.w, T.h); } else g.clearRect(0, 0, T.w, T.h);
       holes = T.holes;                                        // keep stars off the window's own text
     } else {
       cx.fillStyle = gridPat || "rgb(" + BG + ")";
@@ -414,7 +414,7 @@
   // ---------- night windows ----------
   // The site's dark boxes are windows onto the same sky at night: each gets its own canvas, painted with the stars that
   // sit behind it on screen right now. So the stars keep their place while the box scrolls over them, as the page sky does.
-  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .mb-night:not(.mb-grow *), .mb-grow, .mb-ruler, .pf-statlist, .rk-hero, .hb-game, .hb-device, .dial, .orm-night, .lvl-card, .tbl-night, .sx-rank-card, .sx-compare-panel, .sx-data, .sx-dirlist";
+  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .mb-night:not(.mb-grow *), .mb-grow, .mb-ruler, .pf-statlist, .wt-trend:not(.mb-grow *), .wt-trend:not(.mb-grow *) .wt-foot, .rk-eg, .hb-game, .hb-device, .dial, .orm-night, .lvl-card, .tbl-night, .sx-rank-card, .sx-compare-panel, .sx-data, .sx-dirlist";
   // Longer than a screen: one canvas, a screen high at most, that stays in view as they go by. It holds one dot per CSS pixel:
   // the stars look the same and a phone paints it nine times faster. (.sx-dirlist: a list of dark buttons, sx.css.)
   var TALL = ".tbl-night, .sx-compare-panel, .sx-data, .sx-dirlist";
@@ -440,8 +440,9 @@
           el.appendChild(hold);
         }
         hold.appendChild(c);
-        c.__cx = c.getContext("2d", { alpha: false });
-        c.__bg = el.matches(".dial, .mb-ruler, .orm-night, .lvl-card, .tbl-night") ? cs.backgroundColor : "rgb(" + NIGHT.bg + ")";      // the panels of the rulers' own shade keep it
+        var glass = el.matches(".wt-trend, .wt-foot");      // only the stars: on a trip this card's ground is the moving surface (handoff.js)
+        c.__cx = c.getContext("2d", { alpha: glass });
+        c.__bg = glass ? "" : el.matches(".dial, .mb-ruler, .orm-night, .lvl-card, .tbl-night") ? cs.backgroundColor : "rgb(" + NIGHT.bg + ")";      // the panels of the rulers' own shade keep it
       }
       if (!el.__skyPane || el.__skyPane.c !== c) el.__skyPane = { el: el, c: c, k: tall ? 1 : 0, w: 0, h: 0, x: -1, y: -1, rel: null };
       return el.__skyPane;
@@ -451,7 +452,7 @@
   // where the box's own text sits, so no star lands on a letter (a wide berth round numbers: a star beside one is a
   // decimal point, or Profile's "+")
   function paneHoles(p, r) {
-    var far = p.el.matches(".dial, .mb-ruler, .lvl-card") ? 24 : p.el.matches(".mb-night, .pf-statlist") ? 20 : p.el.matches(".tbl-night") ? 14 : 0, tall = far / 4, out = [], w = document.createTreeWalker(p.el, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
+    var far = p.el.matches(".dial, .mb-ruler, .lvl-card") ? 24 : p.el.matches(".mb-night, .pf-statlist, .wt-trend, .wt-foot") ? 20 : p.el.matches(".tbl-night") ? 14 : 0, tall = far / 4, out = [], w = document.createTreeWalker(p.el, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
     while ((n = w.nextNode())) {
       if (!/\S/.test(n.nodeValue)) continue;
       rg.selectNodeContents(n);

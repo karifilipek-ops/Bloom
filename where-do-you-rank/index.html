@@ -43,11 +43,17 @@
   (function(b){try{if((history.state||{}).rk&&sessionStorage.getItem("bm.answers:"+location.pathname)&&!localStorage.getItem("bm.resume")){b.classList.add("rk-wait");setTimeout(function(){b.classList.remove("rk-wait")},4000)}}catch(e){}})(document.body)</script>
   <main class="wrap">
     <!-- 1. The tool's home: the example card, then the tests. Written out here, exactly as rank.js draws it: the trip from the site's home page measures both before the scripts have run (tests/page-trips.browser.js) -->
-    <header class="hero sm rk-hero ph-no-capture" id="rk-hero"><div class="rk-hero-in">
+    <header class="hero sm" id="rk-hero">
+      <img class="px" src="/assets/icons/where-do-you-rank.svg" alt="" width="64" height="64">
       <h1 id="rk-title" tabindex="-1">Where Do You Rank?</h1>
-      <p id="rk-lede">Find out how many people you beat.</p>
-      <div class="rk-demo" id="rk-demo" role="img" aria-label="An example, not your result: a bell curve with a mark on its right side that says you, top 11%."></div>
-    </div></header>
+    </header>
+    <p class="lede" id="rk-lede">Find out how many people you beat.</p>
+    <!-- a real bench press result, drawn the way a result is (rank-chart.js, landing()). rank.js puts their own here once they have one. -->
+    <div class="rk-eg ph-no-capture" id="rk-eg" role="img" aria-label="An example, not your result: a 225 lb bench press is top 18%, better than 82% of men who lift.">
+      <div class="rk-top"><div><span class="rk-k" id="rk-eg-k">Example: Bench Press</span><span class="rk-fig"><span id="rk-eg-n">225</span><span class="rk-su" id="rk-eg-u">lb</span></span></div><div class="rk-best"><span class="rk-k" id="rk-eg-w">Top</span><span class="rk-pct" id="rk-eg-p">18%</span></div></div>
+      <div class="rk-demo" id="rk-demo"></div>
+      <p class="rk-cap"><span id="rk-eg-c">Better than <b>82%</b> of men who lift</span></p>
+    </div>
     <form class="calc split" id="form" novalidate>
       <!-- the same tests in the same order on both screens: roomy on the home, compact above a result (rank.css) -->
       <section class="calc-sec" id="rk-picker" aria-labelledby="sec-pick">

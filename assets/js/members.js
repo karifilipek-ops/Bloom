@@ -876,7 +876,7 @@
   // panel is night, Weight's chart card is white)
   function edgeOf(card) {
     var cs = getComputedStyle(footOf(card) || card), m = /^(rgba?\([^)]*\)) 0px (\d+(?:\.\d+)?)px/.exec(cs.boxShadow) || [0, "rgb(201,203,230)", 4];
-    var bg = cs.backgroundColor; bg = bg === "transparent" || /, ?0\)$/.test(bg) ? [255, 255, 255] : rgb(bg);   // the growing chart's foot paints its white as a picture
+    var bg = cs.backgroundColor; bg = rgb(bg === "transparent" || /, ?0\)$/.test(bg) ? getComputedStyle(card, "::before").backgroundColor : bg);   // the growing chart's foot paints its ground as a picture: the body's is the same
     return { bg: bg, c: rgb(cs.borderBottomColor), y: +m[2], lip: rgb(m[1]) };
   }
   function ease5(t) { t = Math.max(0, Math.min(1, t)); return t * t * t * (10 + t * (-15 + 6 * t)); }
@@ -1034,7 +1034,7 @@
     if (r.edge && r.edgeTo) {
       var E = r.edge, F = r.edgeTo, tone = function (p, q) { return p.map(function (v, i) { return Math.round(lerp(v, q[i], k)); }); };
       var B = E.bg || [255, 255, 255], G = F.bg || B;
-      // night to white (Profile's panel, Weight's card) turns quickly, after the old words have gone and before the new
+      // a night card turning white, or back, does it quickly, after the old words have gone and before the new
       // ones come: no numbers on the grey between the two
       if (String(B) !== String(G)) { r.old.style.opacity = String(1 - ease3(ms / 260)); k = Math.min(1, Math.max(0, (ms - TURN_A) / (TURN_B - TURN_A))); k = k * k * (3 - 2 * k); }
       var sky = r.ov.querySelector(".mb-grow > .sky-pane");
@@ -1062,7 +1062,7 @@
       }
       x.el.style.opacity = x.at == null ? "0" : String(ease3((ms - x.at) / 500));
     });
-    if (window.__BM_GROW_LOG) window.__BM_GROW_LOG.push({ ms: Math.round(ms), match: r.match, turn: k, box: box, pts: cur.line ? [cur.line.pts[0], cur.line.pts[cur.line.pts.length - 1]] : null, old: +r.old.style.opacity, nu: +r.nu.style.opacity });   // tests only
+    if (window.__BM_GROW_LOG) window.__BM_GROW_LOG.push({ ms: Math.round(ms), match: r.match, turn: k, bg: cur.edge && cur.edge.bg, box: box, pts: cur.line ? [cur.line.pts[0], cur.line.pts[cur.line.pts.length - 1]] : null, old: +r.old.style.opacity, nu: +r.nu.style.opacity });   // tests only
   }
   function finish() {
     var r = run; if (!r || r.done) return;

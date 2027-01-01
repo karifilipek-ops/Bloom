@@ -355,8 +355,8 @@ const dbRules = { weight_log: (row, op) => {
     for (const [name, s] of [["into Weight", "/trending-weight-tracker/"], ["back to Profile", "/profile/"]]) {
       await go(s); await sleep(1700);
       const log = await p.evaluate(() => window.__BM_GROW_LOG), r = await p.evaluate(real), L = log[log.length - 1];
-      const grey = log.filter((x) => x.turn > 0.1 && x.turn < 0.9);
-      ok(grey.length > 0 && grey.every((x) => x.old <= 0.15 && x.nu <= 0.15), "the card turns between night and white with no words on it (" + grey.length + " frames, words at most " + Math.max(0, ...grey.map((x) => Math.max(x.old, x.nu))).toFixed(2) + ")");
+      const both = log.filter((x) => x.old > 0.05 && x.nu > 0.05), light = log.filter((x) => x.bg && Math.max(...x.bg) > 60);
+      ok(log.length > 10 && !both.length && !light.length, name + ": a night card all the way, its old words gone before the new ones come (" + log.length + " frames, " + light.length + " light, " + both.length + " with both)");
       const dl = Math.max(Math.abs(L.pts[0][1] - r.a[0]), Math.abs(L.pts[0][2] - r.a[1]), Math.abs(L.pts[1][1] - r.z[0]), Math.abs(L.pts[1][2] - r.z[1]));
       const db = Math.max(Math.abs(L.box.x - r.box[0]), Math.abs(L.box.y - r.box[1]), Math.abs(L.box.w - r.box[2]), Math.abs(L.box.h - r.box[3]));
       ok(L.match && dl < 0.5 && db < 0.5, name + ": the same 30 days, line ends on the real chart (" + dl.toFixed(2) + " px), frame on the real card (" + db.toFixed(2) + " px)");
@@ -436,7 +436,7 @@ const dbRules = { weight_log: (row, op) => {
       const edge = (e) => { const c = getComputedStyle(e); return [c.borderLeftColor, c.borderLeftWidth, c.borderBottomLeftRadius, c.boxShadow].join(" "); };
       return { order: l.sort((a, b) => a[1] - b[1]).map((x) => x[0]).join(), foot: edge(at(".wt-foot")), predict: edge(at(".wt-predict")), night: getComputedStyle(at(".mb-msc")).backgroundColor, nightP: getComputedStyle(at(".wt-predict")).backgroundColor, ms: edge(at(".mb-msc")), stars: !!at(".mb-msc .sky-pane") && !!at(".wt-predict .sky-pane") }; });
     ok(od.order === "trend,milestone,predictions,logbook", "Weight: the trend, the next milestone, predictions, then the logbook (" + od.order + ")");
-    ok(/^rgb\(214, 216, 236\) 1px 17px rgb\(201, 203, 230\) 0px 4px 0px/.test(od.foot), "Weight: the chart has the standard card's soft edge and lip (" + od.foot + ")");
+    ok(/^rgb\(29, 27, 46\) 1px 17px rgb\(140, 128, 220\) 0px 6px 0px/.test(od.foot), "Weight: the chart is a night panel with the lavender lip (" + od.foot + ")");
     ok(od.night === "rgb(29, 27, 46)" && od.nightP === od.night && od.ms === od.predict && od.stars, "Weight: the next milestone and the predictions are one night panel, with its stars (" + od.predict + ")");
     // the lines go right across, over the fill and under the data, for every range and in the predictions
     const lines = () => p.evaluate(() => ["#wt-chart", ".wt-predict .wt-chart"].map((q) => { const h = document.querySelector(q), all = [...h.querySelectorAll("*")], ix = (s) => all.map((e, i) => (e.matches(s) ? i : -1)).filter((i) => i >= 0);
@@ -577,9 +577,9 @@ const dbRules = { weight_log: (row, op) => {
       const drag = async (from, by) => {
         sh = []; await c.send("Page.startScreencast", { format: "jpeg", quality: 90, everyNthFrame: 1 }); await sleep(150);
         await T("touchStart", from); const all = []; for (let i = 1; i <= 60; i++) { all.push(T("touchMove", from + by * i / 60)); await sleep(10); } await Promise.all(all); await T("touchEnd"); await sleep(400); await c.send("Page.stopScreencast");
-        // the height of the trend's end dot in each frame: the middle of its purple in a 3 px column
+        // the height of the trend's end dot in each frame: the middle of its cyan in a 3 px column
         const ys = await rd.evaluate(async ([l, x, y]) => { const out = []; for (const d of l) { const im = new Image(); im.src = "data:image/jpeg;base64," + d; await im.decode(); const k = im.width / 390, cv = document.createElement("canvas"); cv.width = 3; cv.height = im.height; const g = cv.getContext("2d"); g.drawImage(im, -Math.round(x * k) + 1, 0);
-          const px = g.getImageData(0, 0, 3, im.height).data; let n = 0, sum = 0; for (let r = Math.round((y - 80) * k); r < (y + 40) * k; r++) for (let q = 0; q < 3; q++) { const o = (r * 3 + q) * 4, w = Math.max(0, 110 - Math.abs(px[o] - 132) - Math.abs(px[o + 1] - 103) - Math.abs(px[o + 2] - 212)); n += w; sum += w * r; } out.push(sum / n / k); } return out; }, [sh.sort((u, v) => u[0] - v[0]).map((x) => x[1]), end[0], end[1]]);
+          const px = g.getImageData(0, 0, 3, im.height).data; let n = 0, sum = 0; for (let r = Math.round((y - 80) * k); r < (y + 40) * k; r++) for (let q = 0; q < 3; q++) { const o = (r * 3 + q) * 4, w = Math.max(0, 110 - Math.abs(px[o] - 131) - Math.abs(px[o + 1] - 229) - Math.abs(px[o + 2] - 246)); n += w; sum += w * r; } out.push(sum / n / k); } return out; }, [sh.sort((u, v) => u[0] - v[0]).map((x) => x[1]), end[0], end[1]]);
         const st = ys.slice(1).map((v, i) => (v - ys[i]) * Math.sign(by)), back = Math.max(0, ...st.map((v) => -v));
         return { frames: st.filter((v) => Math.abs(v) > 0.2).length, moved: Math.abs(ys[ys.length - 1] - ys[0]), back };
       };

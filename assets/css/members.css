@@ -332,11 +332,9 @@ html.mb-on .wt-member .mb-wtcard .wt-th { display: none; }
 .mb-pen { width: 48px; height: 48px; border: 0; background: none; color: var(--mb-ink); cursor: pointer; padding: 0; display: inline-grid; place-items: center; }
 .mb-pen img { width: 22px; height: 22px; }   /* the line pen.svg (P12 icon family) in the logbook's 48 px Edit button */
 html.mb-on .wt-member .mb-wtcard .wt-st b, .wt-example .wt-st b { font-size: 28px; }
-html.mb-on .wt-member .mb-wtcard .wt-st:first-child b, .wt-example .wt-st:first-child b { color: #1d1b2e; }
 .wt-example .wt-th { display: none; }
 .mb-exhead { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--mb-edge); }
 .mb-small { font-family: var(--vt-native); font-size: 18px; color: var(--mb-muted); letter-spacing: .03em; }
-.wc-under { fill: #ece9fb; }
 .mb-wtcard .wt-li:nth-child(3), .wt-example .wt-li:nth-child(3) { display: none; }
 
 /* ---------- calculator results: the Save control (mockups 10, 11, 16, 17), members beta only ---------- */
@@ -370,9 +368,8 @@ dialog.mb-sheet { --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d
 .mb-grow-old, .mb-grow-new { position: absolute; left: 0; top: 0; }
 .mb-grow-old > *, .mb-grow-new > * { border-color: transparent !important; box-shadow: none !important; background: none !important; margin: -1px 0 0 -1px !important; }
 /* the Weight card in two pieces (weight-chart.js, slide()): in the frame both are clear, and the foot is where it was */
-.mb-growlayer { --wt-purple: #8467d4; }                                          /* the legend's marks, outside .tracker */
 .mb-growlayer .wt-grows::before { display: none; }
-.mb-growlayer .wc-plotbg { fill: rgba(127, 120, 247, .065) !important; }          /* the same tint, see-through: the moving fill is behind it */
+.mb-growlayer .wc-plotbg { fill: rgba(188, 178, 246, .02) !important; }          /* the same tint, see-through: the moving fill is behind it */
 .mb-growlayer .wc-pin { position: relative !important; top: var(--wt-g, 0px) !important; }
 .mb-growlayer .wc-fit { animation: none; }                                       /* a copy keeps the size it was taken at */
 .mb-growlayer .wt-foot { position: relative !important; top: var(--wt-g, 0px) !important; background: none !important; border-color: transparent !important; box-shadow: none !important; }
@@ -425,11 +422,8 @@ html.mb-on .wt-member .mb-wtcard .wt-st b, .wt-example .wt-st b { font-size: 32p
 .mb-wtcard .wt-st b small, .wt-example .wt-st b small { font-size: 18px; }
 .mb-wtcard .wt-chart, .wt-example .wt-chart { margin-top: 8px; }
 .mb-wtcard .wt-legend, .wt-example .wt-legend { margin-top: 6px; font-size: 18px; }
-.mb-wtcard .wc-tip-dot, .wt-example .wc-tip-dot { fill: #a99be6; }
-.mb-wtcard .wc-branch, .wt-example .wc-branch { stroke: #c4baf0; stroke-width: 1.2; opacity: 1; }
-.mb-wtcard .wc-grid:not(.wc-vgrid), .wt-example .wc-grid:not(.wc-vgrid) { stroke: #dcd5f1; }
+.mb-wtcard .wc-branch, .wt-example .wc-branch { stroke-width: 1.2; }
 .mb-wtcard .wc-vgrid, .wt-example .wc-vgrid { display: none; }
-.mb-wtcard .wc-plotbg, .wt-example .wc-plotbg { fill: #f7f6fe; }
 .mb-wtcard .wt-l-branch, .wt-example .wt-l-branch { opacity: .7; }
 /* the way into the Logbook: one row on the site's white list card, so it reads as tappable (Tony's iPhone test);
    a 48 px row keeps the card above the tabs on a 390 x 844 phone */

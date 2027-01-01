@@ -80,19 +80,19 @@
   function endTrip() { clearStartMark(); root.classList.remove("bm-a", "bm-a-in", "bm-a-back", "bm-a-sri", "bm-a-sx"); TRIP = null; }
 
   function home() { return document.querySelector("main.home > .panel"); }
-  // "Where Do You Rank?" has a dark card where the others have an icon and a title: the whole card is its header piece.
-  // On one of its results there is no header piece. The What If panel, which stands about where the home page's own panel
+  // "Where Do You Rank?" has a dark card with an example under its title: one more line of its header.
+  // On one of its results there is none of that. The What If panel, which stands about where the home page's own panel
   // does, becomes the surface: the panel of tests at the top would have to cross the whole home page to get there.
-  // The Supplement Research Index is built the same way: its graph's card is the header piece, and the box under it (the
-  // directory, or one supplement's results) is the surface. While it is still opening an address, there is nothing to carry.
+  // The Supplement Research Index is built the same way: icon, title, line and its graph's card, and the box under it (the
+  // directory) is the surface. On one supplement the graph's card is the header piece and the box of results is the surface. While it is still opening an address, there is nothing to carry.
   function sx() { return document.querySelector("body.sx"); }
   function sxOn(sel) { return [].filter.call(document.querySelectorAll("body.sx main " + sel), function (n) { return n.offsetParent; })[0] || null; }
   function head() {
-    if (sx()) return root.classList.contains("sx-wait") ? null : sxOn(".sx-rank-card");
-    var h = document.querySelector("body.clean main.wrap > header.hero.sm > img.px") || document.querySelector("body.clean main.wrap > .rk-hero") || document.querySelector("main.wrap > .tracker > .pf-box");
-    return h && h.matches(".rk-hero") && !h.offsetParent ? document.querySelector(".rk-if") : h;
+    if (sx()) return root.classList.contains("sx-wait") ? null : sxOn(".sx-titleblock > img") || sxOn(".sx-rank-card");
+    var h = document.querySelector("body.clean main.wrap > header.hero.sm > img.px") || document.querySelector("main.wrap > .tracker > .pf-box");
+    return h && !h.offsetParent && document.querySelector(".rk-if") || h;
   }
-  function drifts(h) { return !h.matches(".rk-hero, .rk-if, .pf-box, .sx-rank-card"); }      // an icon floats; a card doesn't
+  function drifts(h) { return !h.matches(".rk-if, .pf-box, .sx-rank-card"); }      // an icon floats; a card doesn't
   // The Trending Weight Tracker signed out: its first card is the surface, on the way home from either of its screens (the
   // example, or weigh-ins kept on this device). On the way in only the example is sure to be there: everyone else gets another screen
   // there (a member's Weight tab, weigh-ins kept on this device, an app's browser with its sign-in box first), drawn once
@@ -183,7 +183,7 @@
     if (h) setTimeout(function () { [].forEach.call(h.querySelectorAll("img.ic"), function (img) { var c = cropOf(img); if (c) new Image().src = img.src.replace(/[^/]+$/, c.head); }); }, 600);
   });
 
-  // The tracker's card has its own white, edge and lip, not the calculators' panel: the surface turns into it on the way.
+  // The tracker's card has its own night colour, edge and lip, not the calculators' panel: the surface turns into it on the way.
   // While its chart grows with the scroll (.wt-grows, weight-tracker.css) the card itself is see-through and two pieces draw
   // it: the body (its ::before) and the foot, which has the lip. `more` is how far the foot has slid out below the card's box.
   function cardLook(h) {
@@ -204,7 +204,7 @@
   var named = [];
   function nm(el, name) { if (!el) return; el.style.viewTransitionName = name; el.style.viewTransitionClass = "bma"; named.push(el); }
   function unnameAll() { named.forEach(function (el) { el.style.viewTransitionName = ""; el.style.viewTransitionClass = ""; }); named = [];
-    var c = document.querySelector(".wt-ride"); if (c) c.classList.remove("wt-ride"); }
+    var c = document.querySelector(".wt-ride"); if (c) c.classList.remove("wt-ride", "wt-bare"); }
   // The star and text float inside a stationary h1. Measure their shared offset at capture.
   function homeFloatY() {
     var word = document.querySelector("main.home > .brand > h1 > span");
@@ -252,7 +252,8 @@
     if (!sf || !h) return false;
     nm(h, iconName); nm(sf, "bm-surface");
     [].filter.call(sf.children, function (c) { return c.offsetParent; }).forEach(function (c, i) { nm(c, "bm-f" + i); });
-    nm(sxOn(".sx-titleblock") || sxOn(".sx-profile-intro"), "bm-title");
+    if (h.matches("img")) { nm(sxOn(".sx-titleblock > h1"), "bm-title"); nm(sxOn(".sx-titleblock > p"), "bm-lede"); nm(sxOn(".sx-rank-card"), "bm-lede2"); }
+    else nm(sxOn(".sx-profile-intro"), "bm-title");
     nm(document.querySelector(".site-header .brand-mark"), "brand");
     return true;
   }
@@ -265,7 +266,7 @@
   function calcParts(h, iconName) {
     if (sx()) return sxParts(h, iconName);
     if (h && h.matches(".pf-box")) {
-      nm(h, "bm-surface"); if (h.matches(".wt-grows")) h.style.setProperty("--wt-more", cardLook(h).more + "px"); h.classList.add("wt-ride");      // the surface draws the card's edge and lip now (weight-tracker.css)
+      nm(h, "bm-surface"); if (h.matches(".wt-grows")) h.style.setProperty("--wt-more", cardLook(h).more + "px"); h.classList.add("wt-ride"); h.classList.toggle("wt-bare", !h.querySelector(".sky-pane"));      // wt-bare: no stars yet, they fade in after. The surface draws the edge and lip now (weight-tracker.css)
       [].forEach.call(h.children, function (c, i) { if (c.offsetParent) nm(c, "bm-f" + i); });
       nm(document.querySelector(".tracker > .wt-head > img"), "bm-hicon");
       nm(document.querySelector(".tracker > .wt-head > h1"), "bm-title");
@@ -282,7 +283,7 @@
     [].forEach.call(sec.children, function (c, i) { if (c.offsetParent) nm(c, "bm-f" + i); });
     nm(document.querySelector("body.clean main.wrap > .hero.sm > h1"), "bm-title");
     nm(document.querySelector("body.clean main.wrap > .lede"), "bm-lede");
-    nm(document.querySelector("body.clean main.wrap > .lede-sub"), "bm-lede2");
+    nm(document.querySelector("body.clean main.wrap > :is(.lede-sub, .rk-eg)"), "bm-lede2");
     nm(document.querySelector(".site-header .brand-mark"), "brand");
     nm(document.querySelector(".site-header .nav"), "navtab");
     return true;
@@ -495,9 +496,9 @@
     var mix = function (a, b, t) { return "color-mix(in srgb, " + b + " " + (t * 100).toFixed(1) + "%, " + a + ")"; };
     play("bm-surface", function (r) { var k = { transform: tr(r.panel.left, r.panel.top), width: px(r.panel.width), height: px(r.panel.height),
       borderRadius: px(18 - 2 * r.surface), boxShadow: "0 " + px(5 * (1 - r.surface)) + " 0 var(--panel-lip)" };
-      if (card) {
-        k.backgroundColor = mix("var(--panel)", card.bg, r.surface); k.borderColor = mix("var(--panel-edge)", card.edge, r.surface); k.borderWidth = px(1 + (card.w - 1) * r.surface);
-        k.borderRadius = px(18 + (card.r - 18) * r.surface); k.boxShadow = "0 " + px(5 + (card.drop - 5) * r.surface) + " 0 " + mix("var(--panel-lip)", card.lip, r.surface);
+      if (card) {                                       // dark only as its own contents come: no tiles on grey
+        k.backgroundColor = mix("var(--panel)", card.bg, r.fields); k.borderColor = mix("var(--panel-edge)", card.edge, r.fields); k.borderWidth = px(1 + (card.w - 1) * r.surface);
+        k.borderRadius = px(18 + (card.r - 18) * r.surface); k.boxShadow = "0 " + px(5 + (card.drop - 5) * r.surface) + " 0 " + mix("var(--panel-lip)", card.lip, r.fields);
       }
       if (look) {
         var q = look.one ? r.fields : r.surface;         // one supplement's box is dark: it has turned light by the time the tiles come, which would look muddy on grey
@@ -608,11 +609,11 @@
     var beside = look && Math.abs(calcPanel.top - headB.top) < 40;
     ["bm-hicon", "bm-title", "bm-lede", "bm-lede2"].forEach(function (n) {
       var R = rest(n); if (!R) return;
-      var wide = (n === "bm-hicon" || card && n === "bm-lede2") && R.width > calcPanel.width - 40 && Math.abs(R.left + R.width / 2 - calcPanel.left - calcPanel.width / 2) < 40;      // (lede2: the tracker's "Saved on this device" box. On a wide screen the Index has its graph beside the surface, not behind it)
+      var wide = (n === "bm-hicon" || n === "bm-lede2") && R.width > calcPanel.width - 40 && Math.abs(R.left + R.width / 2 - calcPanel.left - calcPanel.width / 2) < 40;      // (lede2: the tracker's "Saved on this device" box, the rank tool's example. On a wide screen the Index has its graph beside the surface, not behind it)
       play(n, function (r) {
         var t = at(r), y = R.top + dist * (1 - M.smooth((t - .24) / (.87 - .24)));
         var k = { transform: tr(R.left, y), opacity: String(M.smooth(beside && n === "bm-title" ? (t - .43) / .27 : look && look.one ? (t - .5) / .3 : (t - .25) / (.56 - .25))) }, side = Math.max(0, r.panel.left - R.left, R.left + R.width - r.panel.left - r.panel.width);
-        if (wide) k.clipPath = "inset(-20px " + px(side + Math.min(5, side)) + ")";      // a card as wide as the surface must not stick out of its sides while it is behind it
+        if (wide) k.clipPath = "inset(-20px " + px(side + Math.min(5, side) + Math.max(0, 18 - Math.max(0, r.panel.top - y))) + ")";      // a card as wide as the surface must not stick out of its sides while it is behind it, nor show in its rounded corners
         return k;
       });
     });

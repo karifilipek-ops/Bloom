@@ -7,7 +7,7 @@
   var B = window.Bloom, E = window.BodymathRank, T = window.RankTests, Chart = window.RankChart;
   var $ = function (id) { return document.getElementById(id); };
   var calm = matchMedia("(prefers-reduced-motion: reduce)"), EASE = "cubic-bezier(.22, 1, .36, 1)";      // the site's own curve
-  var body = document.body, form = $("form"), picker = $("rk-picker"), entry = $("rk-entry"), results = $("results"), hero = $("rk-hero"), root = document.documentElement;
+  var body = document.body, form = $("form"), picker = $("rk-picker"), entry = $("rk-entry"), results = $("results"), hero = $("rk-hero"), lede = $("rk-lede"), eg = $("rk-eg"), root = document.documentElement;
 
   // ---------- what the visitor has told us ----------
   // Shared details stay put while they switch tests. A quantity keeps the text and unit it was typed in, so
@@ -149,7 +149,7 @@
       if (view === "home" && s) { own(s); fill(s); picked = s.test.cat; draw("results"); window.scrollTo(0, 0); }
       else { if (view === "home" && here().rk === "results") history.replaceState({ rk: "home", rkDepth: here().rkDepth || 0 }, ""); if (!shown && done[k.last]) { own(done[k.last]); drawDemo(); } drawPicker(); }
       body.classList.remove("rk-wait");
-      if (late && !calm.matches && form.animate) [hero, picker, results, document.querySelector(".site-header .nav"), document.querySelector(".site-footer")].forEach(function (n) { if (n && n.offsetParent) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); });
+      if (late && !calm.matches && form.animate) [hero, lede, eg, picker, results, document.querySelector(".site-header .nav"), document.querySelector(".site-footer")].forEach(function (n) { if (n && n.offsetParent) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); });
     }
     setTimeout(show, 3000);          // no connection: the tool's home, as on a first visit
     Promise.all(k.done.map(function (d) {
@@ -245,7 +245,7 @@
   // (340 ms). The wordmark stays where it is, and so does the picker from one result to the next.
   function draw(to) {
     view = to; body.dataset.view = to;
-    hero.hidden = to !== "home"; results.hidden = to !== "results";
+    hero.hidden = lede.hidden = eg.hidden = to !== "home"; results.hidden = to !== "results";
     if (to === "results") render(); else drawDemo();      // drawn once they have a width
     drawPicker();
     if (window.bmSkyMeasure) window.bmSkyMeasure();
@@ -263,7 +263,7 @@
     settle(); turnNow();
     var same = view === to, head = document.querySelector(".site-header"), nav = document.querySelector(".site-header .nav"), acct = document.querySelector(".bm-acct.in"), foot = document.querySelector(".site-footer");
     var still = quiet || instant || calm.matches || !form.animate || document.hidden, seen = function (n) { return n && n.getBoundingClientRect().bottom > 24; };
-    var held = [], fades = same ? [results] : [nav, hero, picker, results, foot].filter(Boolean), outs = [];
+    var held = [], fades = same ? [results] : [nav, hero, lede, eg, picker, results, foot].filter(Boolean), outs = [];
     root.classList.remove("nav-in");      // the page's own arrival animation has had its turn
     if (s) { own(s); if (same && !still) pickCategory(s.test.cat); else picked = s.test.cat; }
     function change() {
@@ -285,7 +285,7 @@
       fades.forEach(function (n) {
         if (!n.offsetParent) return;
         n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
-        if (n === hero || n === picker || n === results) n.animate([{ transform: "translateY(12px)" }, { transform: "none" }], { duration: 340, easing: EASE });
+        if (n === hero || n === lede || n === eg || n === picker || n === results) n.animate([{ transform: "translateY(12px)" }, { transform: "none" }], { duration: 340, easing: EASE });
       });
       held.forEach(function (k) { var by = k.y - k.n.getBoundingClientRect().top; if (Math.abs(by) > 0.4) k.n.animate([{ transform: "translateY(" + by + "px)" }, { transform: "none" }], { duration: 340, easing: EASE }); });
       if (after) after(170);
@@ -813,7 +813,7 @@
     el.style.setProperty("--n", Math.max(2, el.value.length));
     if (el !== $("rk-score")) return;
     el.style.setProperty("--len", el.value.length || 1);
-    var top = document.querySelector(".rk-top"), num = el.closest(".rk-num"), size = 36, room = $("rk-chart").clientWidth - 30;
+    var top = el.closest(".rk-top"), num = el.closest(".rk-num"), size = 36, room = $("rk-chart").clientWidth - 30;
     if (room <= 0) return;
     for (;; size -= 2) { top.style.setProperty("--size", size + "px"); if (size <= 24 || (num.offsetWidth + 16 + top.lastElementChild.offsetWidth <= room && parseFloat(getComputedStyle(el).fontSize) <= 72)) return; }      // 72: as tall as the field holds, for a phone set to very large text
   }
@@ -1377,28 +1377,31 @@
   // ---------- the example on the tool's home ----------
   // It draws itself the way a result does, once, when the tool opens. It is a picture, not a result: nothing else knows about it.
   // Once they have a result, the last one they looked at is there instead: "YOU, TOP 11%" read as their own (Dec 2026).
-  var demo = $("rk-demo"), lede = $("rk-lede"), demoPlan = null, demoRun = null, sample = { line: lede.textContent, said: demo.getAttribute("aria-label") };
+  var demo = $("rk-demo"), demoPlan = null, demoRun = null, egParts = ["rk-eg-k", "rk-eg-n", "rk-eg-u", "rk-eg-w", "rk-eg-p", "rk-eg-c"].map($), sample = { html: egParts.map(function (n) { return n.innerHTML; }), said: eg.getAttribute("aria-label") };
   function drawDemo() {
     demoRun = null; if (!demo.clientWidth) return;
     var s = shown;
     if (s) {
-      var b = T.best(s.test, s.now), which = s.test.name + (s.test.crowd ? " vs " + (s.among || "gen pop") : "");
-      lede.textContent = "Your " + which;
-      demo.setAttribute("aria-label", "Your last result, " + which + ": a bell curve with a mark that says you, " + b.word.toLowerCase() + " " + b.share + ".");
-      demo.innerHTML = Chart.svg(demoPlan = Chart.yours(Chart.plan(model(false), demo.clientWidth), (b.word + " " + b.share).toUpperCase()), "rk0");
-      return;
+      var b = T.best(s.test, s.now), bits = sharing(T.caption(s.test, s.now)), n = T.show(s.test, s.score, s.unit);
+      ["Your " + s.test.name, n, s.test.kind === "ffmi" ? "" : T.suffix(s.test, s.unit, s.score), b.word, b.share, ""].forEach(function (t, i) { egParts[i].textContent = t; });
+      bits.forEach(function (bit, i) { egParts[5].appendChild(i === 1 ? el("b", bit) : document.createTextNode(bit)); });
+      eg.setAttribute("aria-label", "Your last result, " + s.test.name + ", " + T.full(s.test, s.score, s.unit) + ": " + T.phrase(s.test, s.now) + ".");
+      demo.innerHTML = Chart.svg(demoPlan = Chart.home(model(false), demo.clientWidth), "rk0");
+    } else {
+      egParts.forEach(function (n, i) { n.innerHTML = sample.html[i]; }); eg.setAttribute("aria-label", sample.said);
+      demo.innerHTML = Chart.svg(demoPlan = Chart.landing(demo.clientWidth), "rk0");
     }
-    lede.textContent = sample.line; demo.setAttribute("aria-label", sample.said);
-    demo.innerHTML = Chart.svg(demoPlan = Chart.landing(demo.clientWidth), "rk0");
+    oneLine(egParts[5], 16.5);
   }
+  function demoAt(ms) { Chart.frame(demo, demoPlan, ms); demo.querySelectorAll(".rk-tick").forEach(function (n) { n.setAttribute("opacity", Math.min(1, ms / 340)); }); }
   function playDemo(wait) {        // the example only: their own result had its reveal when it arrived
     if (calm.matches || !demoPlan || shown || (kept && kept.done.length)) return;
-    var run = demoRun = {}, start = 0; Chart.frame(demo, demoPlan, 0);
+    var run = demoRun = {}, start = 0; demoAt(0);
     requestAnimationFrame(function tick(at) {
       if (run !== demoRun) return;
       start = start || at; var ms = Math.max(0, at - start - wait);
       if (ms >= Chart.LONG || calm.matches) return drawDemo();
-      Chart.frame(demo, demoPlan, ms); requestAnimationFrame(tick);
+      demoAt(ms); requestAnimationFrame(tick);
     });
     setTimeout(function () { if (run === demoRun) drawDemo(); }, wait + 3000);      // a hidden tab draws no frames
   }
@@ -1407,7 +1410,7 @@
   // ---------- start ----------
   drawPicker(); drawDemo(); bringBack();
   // after the page has faded in, or as the card arrives from the home page
-  if (root.classList.contains("loading")) { if (!calm.matches && !(kept && kept.done.length)) Chart.frame(demo, demoPlan, 0); document.addEventListener("bloom:shown", function () { playDemo(250); }, { once: true }); }
+  if (root.classList.contains("loading")) { if (!calm.matches && !(kept && kept.done.length)) demoAt(0); document.addEventListener("bloom:shown", function () { playDemo(250); }, { once: true }); }
   else playDemo(root.classList.contains("nav-in") ? 700 : 520);
   var idle = window.requestIdleCallback || function (f) { setTimeout(f, 400); };
   idle(function () { load("bench_press").catch(function () {}); T.TESTS.forEach(function (t) { new Image().src = t.icon; }); });
