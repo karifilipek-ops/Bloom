@@ -72,7 +72,7 @@ jobs:
       group: ops-watch-checks-${{ matrix.target }}
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           sparse-checkout: assets/js/auth.js
@@ -339,7 +339,7 @@ jobs:
             if [ "$SECONDS" -ge "$deadline" ]; then skip "the Vercel deployment of $GITHUB_SHA was not ready within the wait (last status: $state)"; fi
             sleep "$interval"
           done
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: github.event_name != 'push' || steps.vercel.outputs.ready == 'true'
         with:
           persist-credentials: false
