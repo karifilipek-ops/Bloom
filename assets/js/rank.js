@@ -966,7 +966,7 @@
   function paintChart(you, from, part) {
     var w = chart.clientWidth, m; if (!w || !shown) return;
     m = model(true); if (you != null) { m.you = you; if (atHome(shown)) m.what = you; }      // a What If nobody has moved goes with YOU
-    at = m.you; if (from) { m.from = from; m.part = part; }
+    at = m.you; if (part != null) m.slide = part; if (from) { m.from = from; m.part = part; }
     slip.on = false; whatAt = shown.what;
     chart.innerHTML = Chart.svg(drawn = Chart.plan(m, w));
     if (playing) showFrame();

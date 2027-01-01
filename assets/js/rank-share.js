@@ -12,8 +12,8 @@
   };
   // y: where each line of words stands (its baseline). turn: the angle of the card's shading. chart: top and foot of the curve.
   var LOOK = {
-    sticker: { w: 1080, h: 1080, corner: 48, turn: 154, mid: 0.32, end: 0.8, chart: [480, 714], title: [126, 71, 1], head: [283, 144], value: [419, 85, 62], stem: 448, half: 15.5, ticks: [779, 55], line: [869, 65], logo: [1001, 66] },
-    story: { w: 1080, h: 1920, corner: 0, turn: 164, mid: 0.36, end: 0.9, chart: [876, 1176], title: [405, 77, 3], head: [592, 169], value: [817, 92, 66], stem: 844, half: 15, ticks: [1241, 55], line: [1397, 65], logo: [1592, 73] }
+    sticker: { w: 1080, h: 1080, corner: 48, turn: 154, mid: 0.32, end: 0.8, chart: [480, 714], title: [126, 71, 1], head: [283, 144], value: [419, 85, 62], stem: 448, dot: 16.5, ticks: [779, 55], line: [869, 65], logo: [1001, 66] },
+    story: { w: 1080, h: 1920, corner: 0, turn: 164, mid: 0.36, end: 0.9, chart: [876, 1176], title: [405, 77, 3], head: [592, 169], value: [817, 92, 66], stem: 844, dot: 16.5, ticks: [1241, 55], line: [1397, 65], logo: [1592, 73] }
   };
   var ZOOM = 2.8, WHITE = "#ffffff", PALE = "#d9d5ee", CYAN = "#83e5f6", LAV = "#bcb2f6", SHADOW = "#51497f", LILAC = "#8077c4";
   function font(px) { return px + 'px "VT323 Native", "VT323", monospace'; }
@@ -64,7 +64,7 @@
     // the curve, split at YOU
     var plan = root.RankChart.plan(d.model, W / ZOOM, { base: 37.7 + (k.chart[1] - k.chart[0]) / ZOOM, inset: 72 / ZOOM });
     var down = k.chart[0] - 37.7 * ZOOM;
-    g.save(); g.translate(0, down); g.scale(ZOOM, ZOOM); root.RankChart.paint(g, plan, (k.stem - down) / ZOOM, k.half / ZOOM); g.restore();
+    g.save(); g.translate(0, down); g.scale(ZOOM, ZOOM); root.RankChart.paint(g, plan, (k.stem - down) / ZOOM, k.dot / ZOOM); g.restore();
     // the scale under it: the numbers at either end stay inside the curve's own width
     plan.ticks.forEach(function (t) { var w = wide(t.label, k.ticks[1]); text(t.label, Math.max(72, Math.min(W - 72 - w, t.x * ZOOM - w / 2)), k.ticks[0], k.ticks[1], PALE); });
     // their result, over its own line

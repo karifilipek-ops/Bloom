@@ -13,12 +13,13 @@
   var TOP = 37.7, FLOOR = 149.7, EDGE = 19;                   // px, from the approved Category Tabs design at 390 wide, with the hill 40px taller (Tony, 28 Dec 2026)
   var CHAR = 5.85;                                            // width of one character of the What If label (14.5px VT323)
 
-  var STEM = 23;                                              // where YOU's line starts, under the word
+  var DOT = 5.5;                                              // YOU is a round point on the curve, with its line down to the scale and the word in the scale's own row (Tony, 1 Jan 2027)
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   // m: { ref, ax, unitToStored(v), you, what, whatText, from, part }   what may be null (the shared image shows the real
-  // result only). from: another plan the curve is on its way from, and part (0 to 1) how far it has come.
+  // result only). from: another plan the curve is on its way from, and part (0 to 1) how far it has come. slide: the same
+  // for YOU on its way to a new place, with or without another curve.
   // frame: { base, inset } for a picture with its own proportions (the share cards; card: it stands in a card on the page).
   function plan(m, width, frame) {
     var INSET = frame ? frame.inset : EDGE, BASE = frame ? frame.base : FLOOR, HEIGHT = BASE + 23.3, L = INSET, R = width - INSET, W = R - L, ax = m.ax, bell = m.ref.bell(), n = 420;      
@@ -50,26 +51,30 @@
     var you = mark(m.you);
     you.label = clamp(you.x, 15, width - 15);
     out.you = you;
+    // YOU stands among the scale's numbers, and one it would touch gives way to it. At rest a number is there or not; while
+    // YOU slides, one fades as the word comes past, so nothing blinks. The share cards have no word YOU and keep every number.
+    var soft = m.slide == null ? 0 : 32 * m.slide * (1 - m.slide);
+    out.ticks.forEach(function (t) { var gap = Math.abs(t.x - you.label) - t.label.length * 6.3 / 2 - 10 - 9; t.seen *= soft > 0.5 ? clamp(0.5 + gap / soft, 0, 1) : gap >= 0 ? 1 : 0; });
     if (m.what != null) { out.what = ghost(out, at(m.what), m.whatText); }
     return out;
   }
 
   // The What If: a diamond on the curve with its label above it, both moving in one continuous line as the slider does.
   // `x` is where on the chart it stands. The label sits straight above the diamond, clear of the curve below it, and steps
-  // aside for YOU: it waits beside YOU's line until the diamond has passed, and only then changes `side` (rank.js fades
+  // aside for YOU: it waits beside YOU's point until the diamond has passed, and only then changes `side` (rank.js fades
   // it out and in). `was` is the side it is on now: within a few pixels of YOU it stays there, so a finger resting on the
   // spot doesn't send it back and forth.
   function ghost(p, x, text, was) {
     var y = heightAt(p.line, x), len = text.length * CHAR, half = len / 2, you = p.you, clear = half + 20;
     // Two scores a few pixels apart would draw one mark on top of the other. Neither may move, so the diamond shrinks as
-    // it nears YOU's square and is gone when it is inside it: the label still says where the What If is.
-    var near = Math.max(Math.abs(x - you.x), Math.abs(y - you.y)), r = near < 7.6 ? 0 : Math.min(5, near - 7.2);
+    // it nears YOU's point and is gone when it is inside it: the label still says where the What If is.
+    var near = Math.hypot(x - you.x, y - you.y), r = near < 7.6 ? 0 : Math.min(5, near - 7.2);
     var edge = 5, lo = half + edge, hi = p.width - half - edge, side = was || (x >= you.x ? 1 : -1);
     if (side > 0 ? you.x + clear > hi : you.x - clear < lo) {
-      // Little room between YOU and the edge of the card: low on the curve the label fits beside the line itself, under the
-      // word YOU. Otherwise it goes to the other side.
+      // Little room between YOU and the edge of the card: the label stands closer in, just past YOU's point. With no room
+      // for that either it goes to the other side.
       var snug = half + 6, at = you.x + side * snug, fits = side > 0 ? at <= hi : at >= lo;
-      if (fits && settle({ x: x, y: y, r: r, c: at, len: len }, p).box.t > 22) clear = snug; else side = -side;
+      if (fits) clear = snug; else side = -side;
     }
     var c = clamp(x, lo, hi); c = clamp(side > 0 ? Math.max(c, you.x + clear) : Math.min(c, you.x - clear), lo, hi);
     return settle({ x: x, y: y, r: r, side: side, c: c, text: text, len: len }, p);
@@ -80,16 +85,16 @@
     // label rises over it at a steady pace instead of hopping.
     var half = w.len / 2, y = w.y - 25;
     p.line.forEach(function (q) { y = Math.min(y, q[1] - 13 + 2.6 * Math.max(0, Math.abs(q[0] - w.c) - half - 3), q[1] - 25 + 2.6 * Math.abs(q[0] - w.x)); });
+    y = Math.min(y, p.you.y - 16 + 2.6 * Math.max(0, Math.abs(p.you.x - w.c) - half - 8));      // and of YOU's point, when it has to stand close beside it
     w.ly = Math.max(10, y);
     w.base = p.base;
     w.box = { a: w.c - half, b: w.c + half, t: w.ly - 7.5, u: w.ly + 6 }; w.textX = w.box.a; w.textY = w.ly + 4.4;
     var foot = clamp(w.x, w.c - Math.max(0, half - 8), w.c + Math.max(0, half - 8));
-    // It starts at the diamond's tip, or at the edge of YOU's square while the What If is inside it.
-    var from = [w.x, w.y - w.r - 1.5], to = [foot, w.ly + 8.5], n = 0, inside = function (q) { return Math.abs(q[0] - p.you.x) < 8 && Math.abs(q[1] - p.you.y) < 8; }, at = from;
+    // It starts at the diamond's tip, or at the edge of YOU's point while the What If is inside it.
+    var from = [w.x, w.y - w.r - 1.5], to = [foot, w.ly + 8.5], n = 0, inside = function (q) { return Math.hypot(q[0] - p.you.x, q[1] - p.you.y) < 8.5; }, at = from;
     while (n < 40 && inside(at)) { n++; at = [from[0] + (to[0] - from[0]) * n / 40, from[1] + (to[1] - from[1]) * n / 40]; }
     w.leader = [at, to];
-    // Sliding from one side of YOU to the other near the top of the card, the label passes the word YOU: it fades there so the two are never read as one.
-    w.seen = w.box.t > 22 ? 1 : clamp(1 + Math.max(w.box.a - p.you.label - 10.5, p.you.label - 10.5 - w.box.b) / 10, 0, 1);
+    w.seen = 1;                      // rank.js fades it from one side of YOU to the other
     w.drop = clamp((p.base - w.y - 13) / 12, 0, 1) * (w.r / 5);                          // the dashes down to the scale fade as the curve comes down
     return w;
   }
@@ -98,7 +103,7 @@
       ".rk-drop": { d: "M" + w.x.toFixed(2) + " " + (w.y + 9).toFixed(2) + "V" + Math.max(w.y + 9, w.base).toFixed(2), "stroke-opacity": w.drop.toFixed(3) },
       ".rk-lead": { d: "M" + w.leader.map(function (q) { return q[0].toFixed(2) + " " + q[1].toFixed(2); }).join("L"), "stroke-opacity": (w.lead === 0 ? 0 : w.seen).toFixed(3) },
       ".rk-dia": { d: "M" + w.x.toFixed(2) + " " + (w.y - w.r).toFixed(2) + "l" + w.r + " " + w.r + "l" + -w.r + " " + w.r + "l" + -w.r + " " + -w.r + "Z", "stroke-opacity": w.r > 0.4 ? 1 : 0 },
-      ".rk-whatl": { x: w.textX.toFixed(2), y: w.textY.toFixed(2), opacity: w.seen.toFixed(3) }      // the whole label, with its dark outline: that would cut into the word YOU
+      ".rk-whatl": { x: w.textX.toFixed(2), y: w.textY.toFixed(2), opacity: w.seen.toFixed(3) }      // the whole label, with its dark outline
     };
   }
   function attrs(o) { return Object.keys(o).map(function (k) { return " " + k + '="' + o[k] + '"'; }).join(""); }
@@ -134,13 +139,13 @@
 
   function svg(p, id) {      // id: for a second chart on the page
     var s = open(p) + hill(p, id || "rk", [{ color: C.curve, look: LEFT, x: 0, w: p.you.x }, { color: C.rest, look: RIGHT, x: p.you.x, w: p.width - p.you.x }]);
-    p.ticks.forEach(function (t) { s += '<text class="rk-tick" x="' + t.x + '" y="' + (p.base + 18.6) + '" text-anchor="middle"' + (t.seen < 1 ? ' fill-opacity="' + t.seen.toFixed(3) + '"' : "") + ">" + esc(t.label) + "</text>"; });
+    p.ticks.forEach(function (t) { if (t.seen > 0) s += '<text class="rk-tick" x="' + t.x + '" y="' + (p.base + 18.6) + '" text-anchor="middle"' + (t.seen < 1 ? ' fill-opacity="' + t.seen.toFixed(3) + '"' : "") + ">" + esc(t.label) + "</text>"; });
     s += '<g class="rk-marks">';
     var w = p.what, g = w && ghostParts(w), gg = '<g class="rk-ghost">';
     if (w) s += gg + '<path class="rk-drop"' + attrs(g[".rk-drop"]) + ' stroke="' + C.what + '" stroke-width="1.7" stroke-dasharray="4 3"/></g>';
-    s += '<path class="rk-stem" d="M' + p.you.x + " " + STEM + "V" + p.base + '" stroke="' + C.you + '" stroke-width="2"/>' +
-      '<rect x="' + (p.you.x - 5) + '" y="' + (p.you.y - 5) + '" width="10" height="10" fill="' + C.you + '" stroke="' + C.card + '" stroke-width="2" paint-order="stroke" class="rk-sq"/>' +
-      '<text class="rk-youl" x="' + p.you.label + '" y="' + (STEM - 5.8) + '" text-anchor="middle">YOU</text>';
+    s += '<path class="rk-stem" d="M' + p.you.x + " " + p.you.y + "V" + p.base + '" stroke="' + C.you + '" stroke-width="2"/>' +
+      '<circle cx="' + p.you.x + '" cy="' + p.you.y + '" r="' + DOT + '" fill="' + C.you + '" stroke="' + C.card + '" stroke-width="2" paint-order="stroke" class="rk-dot"/>' +
+      '<text class="rk-youl" x="' + p.you.label + '" y="' + (p.base + 18.6) + '" text-anchor="middle">YOU</text>';
     if (w) s += gg + '<path class="rk-lead"' + attrs(g[".rk-lead"]) + ' fill="none" stroke="' + C.what + '" stroke-width="1.5" stroke-dasharray="4 2.6"/>' +
       '<path class="rk-dia"' + attrs(g[".rk-dia"]) + ' fill="' + C.card + '" stroke="' + C.what + '" stroke-width="1.9"/>' +
       '<text class="rk-whatl"' + attrs(g[".rk-whatl"]) + ">" + esc(w.text) + "</text></g>";
@@ -172,7 +177,7 @@
   //   180-1300   YOU glides along the curve, with the bright side attached to it
   //   120-1208   the first digit of their result rolls; the last starts 92 ms after it
   //   1000-1400  the unit beside it (lb or kg) fades in where it stands
-  //   1125-1400  YOU's line, its label, the line under the curve and the What If settle
+  //   1125-1400  the word YOU, the line under the curve and the What If settle
   var LONG = 1400;
   function smooth(n) { return n * n * (3 - 2 * n); }
   function part(ms, a, b) { return clamp((ms - a) / (b - a), 0, 1); }
@@ -238,16 +243,16 @@
   function frame(el, p, ms) {
     function set(sel, attrs) { el.querySelectorAll(sel).forEach(function (n) { for (var k in attrs) n.setAttribute(k, attrs[k]); }); }
     var lift = 0.006 + 0.994 * (1 - Math.pow(1 - ease(ms, 0, 600), 1.45)), d = path(p, lift), tall = (p.base - p.top) * lift, shade = ease(ms, 60, 580);
-    var x = p.L + (p.you.x - p.L) * walk(p, glide(part(ms, 180, LONG - 100))), y = p.base - (p.base - (x === p.you.x ? p.you.y : heightAt(p.line, x))) * lift, stem = STEM;
-    var mark = ease(ms, LONG - 275, LONG - 55), you = ease(ms, LONG - 190, LONG - 35);
+    var x = p.L + (p.you.x - p.L) * walk(p, glide(part(ms, 180, LONG - 100))), y = p.base - (p.base - (x === p.you.x ? p.you.y : heightAt(p.line, x))) * lift;
+    var you = ease(ms, LONG - 190, LONG - 35);
     set(".rk-line", { d: d, opacity: 0.32 + 0.68 * ease(ms, 0, 340) });
     set(".rk-area", { d: d + "L" + p.line[p.line.length - 1][0].toFixed(2) + " " + p.base + "L" + p.line[0][0].toFixed(2) + " " + p.base + "Z" });
     set(".rk-shade", { opacity: shade });
     set(".rk-tone", { y: p.base - tall, height: tall });
     if (el.querySelector(".rk-side1")) { set(".rk-side0", { width: x }); set(".rk-side1", { x: x, width: p.width - x }); }      // the split travels with YOU
-    set(".rk-stem", { d: "M" + x + " " + (y + (stem - y) * mark) + "V" + p.base, opacity: ease(ms, 200, 440) });
-    set(".rk-sq", { x: x - 5, y: y - 5, opacity: ease(ms, 140, 290) });
-    // The What If comes off YOU's mark last: its line grows out of the square, then its number is there.
+    set(".rk-stem", { d: "M" + x + " " + y + "V" + p.base, opacity: ease(ms, 200, 440) });
+    set(".rk-dot", { cx: x, cy: y, opacity: ease(ms, 140, 290) });
+    // The What If comes off YOU's mark last: its line grows out of the point, then its number is there.
     set(".rk-ghost", { opacity: ease(ms, LONG - 190, LONG - 90) });
     if (p.what) {
       var a = p.what.leader[0], b = p.what.leader[1], out = ease(ms, LONG - 190, LONG - 20);
@@ -266,9 +271,9 @@
     return { show: show, opacity: 0.48 + 0.52 * ease(ms, 100, 450), shadow: ease(ms, LONG - 390 + late, LONG - 192 + late) };
   }
 
-  // The same plan on a canvas, at (0, 0) in the plan's own px: the hill, YOU's line from `stem` down, and its square.
+  // The same plan on a canvas, at (0, 0) in the plan's own px: the hill, YOU's line from `stem` down, and its point, `dot` in radius.
   // The caller scales and moves the context, and writes the words.
-  function paint(g, p, stem, half) {
+  function paint(g, p, stem, dot) {
     function stroke(d, color, w, seen) { g.save(); g.globalAlpha = seen; g.strokeStyle = color; g.lineWidth = w; g.lineJoin = "round"; g.stroke(new Path2D(d)); g.restore(); }
     p.guides.forEach(function (y) { stroke("M" + p.L + " " + y + "H" + p.R, "#cfc8f5", 0.75, 0.16); });
     [[LEFT, C.curve, 0, p.you.x], [RIGHT, C.rest, p.you.x, p.width - p.you.x]].forEach(function (k) {
@@ -281,8 +286,7 @@
       g.restore(); stroke(p.curve, k[1], 2.5, k[0].line); g.restore();
     });
     stroke("M" + p.you.x + " " + stem + "V" + p.base, C.you, 2.1, 1);
-    g.fillStyle = C.card; g.fillRect(p.you.x - half - 2.1, p.you.y - half - 2.1, 2 * half + 4.2, 2 * half + 4.2);
-    g.fillStyle = C.you; g.fillRect(p.you.x - half, p.you.y - half, 2 * half, 2 * half);
+    [[C.card, dot + 2.1], [C.you, dot]].forEach(function (k) { g.fillStyle = k[0]; g.beginPath(); g.arc(p.you.x, p.you.y, k[1], 0, 2 * Math.PI); g.fill(); });
   }
 
   root.RankChart = { plan: plan, svg: svg, landing: landing, home: home, EXAMPLE: EXAMPLE, smoothly: smoothly, ghost: ghost, moveGhost: moveGhost, frame: frame, roll: roll, LONG: LONG, paint: paint, COLORS: C };

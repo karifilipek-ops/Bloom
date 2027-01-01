@@ -197,7 +197,7 @@ html body.clean.rank main #rk-score {
 html body.clean.rank main .rk-best { flex: none; margin: 0; text-align: right; }
 body.rank .rk-best .rk-k { margin-left: auto; margin-right: -.08em; }
 body.rank .rk-pct { position: relative; display: block; width: fit-content; margin-left: auto; color: #fff; font-family: var(--f-type); font-size: var(--size, 36px); line-height: 44px; height: 44px; letter-spacing: 0; white-space: nowrap; text-shadow: .05em .05em 0 #8077c4; }
-body.rank .rk-pct::after { content: ""; position: absolute; left: 1px; right: 0; bottom: 2px; border-bottom: 2px dotted #8077c4; }      /* midway between the figures and the word YOU, which stands under them on a very strong result */
+body.rank .rk-pct::after { content: ""; position: absolute; left: 1px; right: 0; bottom: 2px; border-bottom: 2px dotted #8077c4; }
 body.rank #rk-pct, body.rank .rk-lay i { display: flex; align-items: center; height: 44px; }      /* so the rolling figures lie exactly on the real ones, at any text size */
 /* their number: a tap changes it */
 body.rank .rk-num { position: relative; display: inline-flex; align-items: baseline; border-radius: 6px; cursor: text; }
@@ -209,7 +209,7 @@ body.rank .rk-chart { position: relative; height: 173px; margin-top: -3px; point
 body.rank .rk-chart svg { display: block; overflow: visible; }
 body.rank :is(.rk-chart, .rk-demo) text { font-family: var(--f-type); }
 body.rank .rk-tick { font-size: 15.5px; fill: #d9d5ee; }
-body.rank .rk-youl { font-size: 16px; letter-spacing: .02em; fill: var(--rk-you); }
+body.rank .rk-youl { font-size: 15.5px; letter-spacing: .02em; fill: var(--rk-you); }
 /* The What If starts on YOU and comes out of it. */
 body.rank .rk-whatl { font-size: 14.5px; fill: var(--rk-what); paint-order: stroke; stroke: #1f1d34; stroke-width: 3px; }
 html body.clean.rank main .rk-cap { margin: 2px 12px 0 16px; color: #ece9fa; font-family: var(--f-type); font-size: 16.5px; line-height: 20px; letter-spacing: 0; text-align: left; text-transform: uppercase; white-space: nowrap; }

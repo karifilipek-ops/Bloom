@@ -1,12 +1,12 @@
 /**
  * Bodymath — Crest. Self-contained Canvas 2D animation. No dependencies.
- * <canvas id="crest" aria-hidden="true" style="display:block;width:100%;aspect-ratio:428/66"></canvas>
+ * <canvas id="crest" aria-hidden="true" style="display:block;width:100%;aspect-ratio:428/82"></canvas>
  * import {mountCrest} from './crest.mjs'
  * const control = mountCrest(document.getElementById('crest'))
  * control.replay() // optional, for an intentional replay
  * control.destroy() // when leaving the page
  */
-const W=428, H=66;
+const W=428, H=82;
 export const duration = 1.9;
 const LEFT = 36, END = 277.75, MID = 214, BASE = 57.5;
 const START = 0.16, UP = 0.54, DOWN = 0.85;
@@ -51,23 +51,12 @@ function markerAt(t) {
   return LEFT + (a + (distance-arc[a])/(arc[b]-arc[a]))/4;
 }
 
-const starPath = [-1,-7,1,-7,1,-3,3,-3,3,-1,7,-1,7,1,3,1,3,3,1,3,1,7,-1,7,-1,3,-3,3,-3,1,-7,1,-7,-1,-3,-1,-3,-3,-1,-3];
-function mark(c,x,y,size,colour) {
-  c.save();
-  c.translate(x,y);
-  c.scale(size,size);
-  c.fillStyle = colour;
-  c.beginPath();
-  for (let i=0;i<starPath.length;i+=2) c.lineTo(starPath[i],starPath[i+1]);
-  c.closePath();
-  c.strokeStyle = '#e8eaf6';
-  c.lineJoin = 'miter';
-  c.lineWidth = 1.7;
-  c.stroke();
-  c.fill();
-  c.fillStyle='#fff';
-  c.fillRect(-1,-1,2,2);
-  c.restore();
+// YOU: a round point on the curve, its line down to the baseline and the word under it, as on "Where Do You Rank?" (Tony, 1 Jan 2027).
+const YOU = '#644cb2', FONT = '16px "VT323 Native", "VT323", monospace';
+function point(c,x,y) {
+  c.beginPath();c.arc(x,y,4.8,0,2*Math.PI);
+  c.strokeStyle='#e8eaf6';c.lineWidth=3;c.stroke();
+  c.fillStyle=YOU;c.fill();
 }
 
 // Time in seconds. Use paintFrame(ctx, duration) to render the resting artwork.
@@ -128,17 +117,18 @@ export function paintFrame(c,t,w=c.canvas.width,h=c.canvas.height) {
   c.globalAlpha=enter;
   curve(left,right,quiet,1.5);
   curve(left,x1,accent,1.86);
-  c.globalAlpha=.84*flow(t,.76,1.78);
-  c.setLineDash([1.8,2.7]);c.lineCap='butt';
-  line(x1,base,x1,y(x1),'#806ace',1.2);
-  c.setLineDash([]);
+  c.globalAlpha=flow(t,.76,1.78);
+  c.lineCap='butt';
+  line(x1,base+.75,x1,y(x1),YOU,1.5);
+  c.font=FONT;c.textAlign='center';c.fillStyle=YOU;
+  c.fillText('YOU',x1,base+16);
   c.globalAlpha=dotOpacity;
-  mark(c,x1,y(x1),1.135,'#644cb2');
+  point(c,x1,y(x1));
   c.restore();
 }
 
 /**
- * Attach to a dedicated transparent canvas with CSS aspect-ratio 428 / 66.
+ * Attach to a dedicated transparent canvas with CSS aspect-ratio 428 / 82.
  * Plays once and stays still. Call destroy() when removing the canvas.
  */
 export function mountCrest(canvas, { autoplay = true, onFrame = null } = {}) {
@@ -242,6 +232,8 @@ export function mountCrest(canvas, { autoplay = true, onFrame = null } = {}) {
   document.addEventListener('visibilitychange', visibility);
   resize();
   render();
+  // Drawn before its font is here (straight from another page), the word is drawn again once it is.
+  if (document.fonts && !document.fonts.check(FONT)) document.fonts.load(FONT).then(() => { if (!dead) render(); }, () => {});
   if (media.matches) seek(duration);
   else if (autoplay) play();
   return { play, pause, seek, replay, setRate, destroy };
