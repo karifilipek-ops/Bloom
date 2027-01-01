@@ -208,7 +208,7 @@ ${homeGraph(sel)}
  // the calculators' own two-way choice (Male / Female): .seg in the site's day.css
  const kinds = S => `<div class="seg sx-kinds" id="sx-kinds" role="group" aria-label="Browse by"${S.q.trim() ? ' hidden' : ''}>${tab('mode:supplements', 'Supplements', S.mode === 'supplements')}${tab('mode:goals', 'Goals', S.mode === 'goals')}</div>`
  const footer = `${infoLink('How grades work')}<span>For education only</span>`
- const home = (S, before) => `<div class="sx-titleblock" data-step="1"><h1 id="sx-title" tabindex="-1">Supplement Research Index</h1></div>
+ const home = (S, before) => `<div class="sx-titleblock" data-step="1"><img class="px" src="/assets/icons/supplement-research.svg" alt="" width="64" height="64"><h1 id="sx-title" tabindex="-1">Supplement Research Index</h1><p class="sx-lede">See which supplements actually work.</p></div>
 <div class="sx-combined-layout"><div class="sx-overview" id="sx-overview" data-step="2">${homePlot(S.plot, before)}</div>
 <div class="sx-island sx-main-island" id="sx-dir" data-step="3">${searchBox('sx-q', S.q)}${kinds(S)}<div id="sx-choices">${choices(S)}</div></div></div><footer data-step="4">${footer}</footer>`
 

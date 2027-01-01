@@ -466,7 +466,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     // established: day(4) has no weigh-in (the seed skips it); day(3) and day(5) have one
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/?view=logbook"); await sleep(2600);
-    const d3 = day(3), d4 = day(4), d5 = day(5), lab = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    const d3 = day(3), d4 = day(4), d5 = day(5), lab = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", Object.assign({ month: "short", day: "numeric" }, iso.slice(0, 4) === day(0).slice(0, 4) ? {} : { year: "numeric" }));
     ok(!rowsFor(m.db, d4).length && rowsFor(m.db, d3).length === 1 && rowsFor(m.db, d5).length === 1, "seed: " + d4 + " empty, " + d3 + " and " + d5 + " logged");
     await p.locator(`.mb-pen[data-date="${d3}"]`).click(); await p.waitForSelector(SH + " form"); await sleep(450);
     await p.fill(SH + " input[name=date]", d4); await sleep(200);
@@ -515,7 +515,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   const trendLb = model.trend / LBK, perDayLb = model.weeklyRate / 7 / LBK;
   const gapSeed = (goal) => () => { const s = SEEDS.empty(); s.weight_log = gapRows(); if (goal) Object.assign(s.profiles[0], goal); return s; };
   const num = (t) => parseFloat(String(t).replace(/[^0-9.\-]/g, ""));
-  const lab = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const lab = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", Object.assign({ month: "short", day: "numeric" }, iso.slice(0, 4) === day(0).slice(0, 4) ? {} : { year: "numeric" }));
   const pageLab = (p, iso) => p.evaluate((d) => window.BMProfile.day(new Date(d + "T12:00:00"), false), iso);   // the page's dayLabel
   const isoPlus = (iso, k) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + k); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const predRows = (p) => p.$$eval(".wt-predlist li", (li) => li.map((x) => ({ name: (x.querySelector("span") || x).firstChild.textContent.trim(), v: (x.querySelector("span b") || {}).textContent || "",
@@ -1004,10 +1004,10 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     ok(await p.locator(".wt-predwhen").count() > 0, "predictions with dates on the member Weight tab");
     await is(p, ".wt-predwhen", "color", "#ffffff", "how long it takes, white on the night panel");
     await is(p, ".wt-predwhen small", "color", "#cfc8f5", "the dates, quiet lavender on the night panel");
-    await is(p, ".wt-trend .wc-label", "fill", DUSK, "trend chart labels (was #6d6787)");
+    await is(p, ".wt-trend .wc-label", "fill", "#cfc8f5", "trend chart labels on the night panel");
     await is(p, ".wt-predict .wc-label", "fill", "#cfc8f5", "predictions chart labels on the night panel");
     await is(p, ".wc-chipday", "fill", "#cfc8f5", "the 7d / 30d chip days on the night panel");
-    await is(p, "html.mb-on .wt-member .mb-wtcard .wt-st:first-child b", "color", INK, "the big Trend number (was #6e5eae)");
+    await is(p, "html.mb-on .wt-member .mb-wtcard .wt-st:first-child b", "color", "#ffffff", "the big Trend number, white on the night panel");
     ok(await probe(p, '<svg><text class="wp-label">Today</text></svg>', ".wp-label", "fill") === DUSK, "the projection chart's labels: .wp-label fill " + DUSK);
     await m.ctx.close();
   });
@@ -1034,11 +1034,11 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
     await is(p, ".wt-head .wt-lede", "color", DUSK, "the line under the tool's name, as on every calculator");
     await is(p, ".wt-caption", "color", INK, "landing caption (was purple #8467d4)");
-    await is(p, ".wt-example .wt-st:first-child b", "color", INK, "landing example's Trend number (was #6e5eae)");
-    await is(p, ".wt-example .wc-label", "fill", DUSK, "landing chart labels");
+    await is(p, ".wt-example .wt-st:first-child b", "color", "#ffffff", "landing example's Trend number, white on the night panel");
+    await is(p, ".wt-example .wc-label", "fill", "#cfc8f5", "landing chart labels on the night panel");
     const sel = ".wt-trend .wt-ranges button[aria-pressed='true']";
-    await is(p, sel, "backgroundColor", "#ffffff", "selected range: the site's white tab"); await is(p, sel, "color", INK, "selected range text (was white)");
-    await is(p, ".wt-trend .wt-ranges button[aria-pressed='false']", "color", DUSK, "an unselected range");
+    await is(p, sel, "backgroundColor", "#bcb2f6", "selected range: a lavender tab on the night strip"); await is(p, sel, "color", INK, "selected range text (was white)");
+    await is(p, ".wt-trend .wt-ranges button[aria-pressed='false']", "color", "#cfc8f5", "an unselected range");
     ok(await probe(p, '<p class="wt-extag">Example</p>', ".wt-extag", "color") === INK, "the plain landing's example tag: .wt-extag " + INK + " (was #8467d4)");
     ok(await probe(p, '<p class="wt-ctanote"><button class="pf-link">Sign in</button></p>', ".wt-ctanote .pf-link", "color") === INK, "the CTA note link: .wt-ctanote .pf-link " + INK + " (was #8467d4)");
     ok(await probe(p, '<p class="wt-toward">x</p>', ".wt-toward", "color") === INK, ".wt-toward text is ink (was #8c80dc)");
@@ -1207,13 +1207,13 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
       const f = await p.evaluate(() => { const e = document.activeElement; if (!e || !e.closest("#tracker") || e.matches("#wt-file")) return null;
         const cs = getComputedStyle(e); let bg = "rgb(255, 255, 255)";
         for (let n = e.parentElement; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (c && c !== "transparent" && !/, 0\)$/.test(c)) { bg = c; break; } }
-        return { name: e.tagName.toLowerCase() + " '" + (e.innerText || e.value || e.getAttribute("aria-label") || "").trim().slice(0, 24) + "'", style: cs.outlineStyle, w: parseFloat(cs.outlineWidth), c: cs.outlineColor, bg }; });
+        return { name: e.tagName.toLowerCase() + " '" + (e.innerText || e.value || e.getAttribute("aria-label") || "").trim().slice(0, 24) + "'", style: cs.outlineStyle, w: parseFloat(cs.outlineWidth), c: cs.outlineColor, bg, night: !!e.closest(".wt-trend, .mb-night") }; });
       if (!f) continue;
       seen.push(f.name);
       const c = toHex(f.c), r = cr(c, toHex(f.bg));
-      if (f.style === "none" || f.w < 2 || c !== MIDNIGHT || r < 3) bad.push(f.name + " " + f.style + " " + f.w + "px " + c + " on " + toHex(f.bg) + " " + r.toFixed(2) + ":1");
+      if (f.style === "none" || f.w < 2 || c !== (f.night ? "#bcb2f6" : MIDNIGHT) || r < 3) bad.push(f.name + " " + f.style + " " + f.w + "px " + c + " on " + toHex(f.bg) + " " + r.toFixed(2) + ":1");
     }
-    ok(seen.length >= 4 && !bad.length, what + ": " + seen.length + " focus stops in the tracker, each a >= 2px Midnight Ink ring at >= 3:1" + (bad.length ? "; failing: " + bad.slice(0, 6).join(" | ") : ""));
+    ok(seen.length >= 4 && !bad.length, what + ": " + seen.length + " focus stops in the tracker, each a >= 2px ring at >= 3:1, Midnight Ink, or lavender on a night panel" + (bad.length ? "; failing: " + bad.slice(0, 6).join(" | ") : ""));
   };
   await step(async () => {
     const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
@@ -1292,7 +1292,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
     await colourIs(p, ".mb-tab:not([aria-current='page'])", A3F.DUSK, "tab labels (was #5b5875)");
     await colourIs(p, ".mb-tab[aria-current='page']", A3F.INK, "the current tab stays Midnight Ink");
-    await colourIs(p, "html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='false']", A3F.DUSK, "unselected range buttons (--mb-muted, was #5d5a78)");
+    await colourIs(p, "html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='false']", "#cfc8f5", "unselected range buttons on the night strip");
     ok(await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--mb-muted").trim().toLowerCase()) === A3F.DUSK, "html.mb-on --mb-muted is Dusk Ink (was #5d5a78)");
     for (const s of ["bm-save bm-beta", "mb-mytools", "mb-invite"]) ok(await muted(p, s) === A3F.DUSK, "." + s.replace(" ", ".") + " --mb-muted is Dusk Ink (was #5d5a78)");
     ok(await probeIn(p, "main", '<p class="mb-ok">Saved</p>', ".mb-ok") === A3F.INK, ".mb-ok text is Midnight Ink (was --mb-good #6e5eae)");
@@ -1335,6 +1335,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   // Delete entry in Flare Red is one of A3f's approved colours, a destructive action rather than an error message
   const COLOUR_EXC = [{ sel: ".mb-link.mb-danger", colours: ["#c42b3c"], why: "A3f: Delete in Flare Red" },
     { sel: ".mb-night", colours: ["#ffffff", "#e3defa", "#cfc8f5", "#ff9385"], why: "Next milestone and Predictions on the night panel (Tony, 2026-12-30 and 31): the calculators' dark result text (day.css); axe checks its contrast" },
+    { sel: ".wt-trend", colours: ["#ffffff", "#cfc8f5", "#ff9385"], why: "the trend card is a night panel in every state (Tony, 1 Jan 2027)" },
     { sel: ".mb-ruler", colours: ["#fcfbff", "#c9c8e5", "#83e5f6", "#77779c"], why: "the weight ruler (Tony, Dec 2026): Where Do You Rank's night panel and its colours; its numbers fade towards the sides, and the weight itself is never faded" }];
   const STORAGE23 = ["@storage"];
   const hkRoute = (m) => m.ctx.route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace('HK_LINK = ""', 'HK_LINK = "https://www.icloud.com/shortcuts/test"') }); });
@@ -1499,12 +1500,12 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     const x = await selEdge(p, sel), e = hex26(x.edge), g = hex26(x.bg), r = cr26(e, g);
     ok(r >= 3 && hex26(x.fill) === "#bcb2f6" && hex26(x.text) === "#1d1b2e", what + ": Starlight Lavender with Midnight Ink text, its edge " + e + " on " + g + " at " + r.toFixed(2) + ":1 (>= 3:1)");
   };
-  // the range tabs are the site's tab strip (Tony, 2026-12-31: no black line round the chosen one): white with a lip on
-  // Orbit Track, no edge, and the rest flat in it
+  // the range tabs are the site's tab strip (Tony, 2026-12-31: no black line round the chosen one), on a night
+  // panel since Jan 2027: a lavender tab with a lip on a dark strip, no edge, and the rest flat in it
   const tabOk = async (p, scope, what) => {
     const x = await p.evaluate((s) => { const st = document.querySelector(s + " .wt-ranges"), on = st.querySelector("[aria-pressed=true]"), off = st.querySelector("[aria-pressed=false]"), c = getComputedStyle(on), o = getComputedStyle(off);
       return { strip: getComputedStyle(st).backgroundColor, fill: c.backgroundColor, text: c.color, border: c.borderTopWidth, lip: c.boxShadow, offFill: o.backgroundColor, offBorder: o.borderTopWidth, h: on.getBoundingClientRect().height, px: parseFloat(c.fontSize) }; }, scope);
-    ok(hex26(x.strip) === "#e3e6f4" && hex26(x.fill) === "#ffffff" && hex26(x.text) === "#1d1b2e" && x.border === "0px" && x.offBorder === "0px" && /0px 2px 0px/.test(x.lip) && /, 0\)$/.test(x.offFill) && x.h >= 48 && x.px >= 18, what + ": a white tab on the strip, no line round it (" + JSON.stringify(x) + ")");
+    ok(hex26(x.strip) === "#2b2947" && hex26(x.fill) === "#bcb2f6" && hex26(x.text) === "#1d1b2e" && x.border === "0px" && x.offBorder === "0px" && /0px 2px 0px/.test(x.lip) && /, 0\)$/.test(x.offFill) && x.h >= 48 && x.px >= 18, what + ": a lavender tab on the night strip, no line round it (" + JSON.stringify(x) + ")");
   };
   await step(async () => {
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;

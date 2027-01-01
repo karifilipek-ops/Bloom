@@ -372,11 +372,11 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-extag { display: inline-block; margin: 0 0 8px; padding: 2px 10px; border-radius: 999px; background: #ece6fb; color: #1d1b2e; font-family: var(--vt); font-size: 17px; letter-spacing: 0; text-transform: uppercase; }
 .wt-why h2 { margin-bottom: 4px; }
 .wt-points { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
-.wt-points li { position: relative; padding-left: 30px; font-family: var(--vt); font-size: 19px; line-height: 1.45; color: var(--ink-soft); }
+.wt-points li { position: relative; padding-left: 34px; font-family: var(--vt); font-size: 19px; line-height: 1.45; color: var(--ink-soft); }
 .wt-points li b { color: var(--text); font-weight: 400; }
-.wt-points li::before { content: ""; position: absolute; left: 2px; top: 3px; width: 16px; height: 16px; border-radius: 5px; background: var(--wt-purple-fill, #cbbcf2);
-  box-shadow: inset 0 0 0 1.5px var(--wt-purple, #8467d4); }
-.wt-points li::after { content: ""; position: absolute; left: 7px; top: 6px; width: 5px; height: 8px; border: solid var(--wt-purple, #8467d4); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+/* the site's check: the violet round one on "logged today" (members.js), centred on the first line */
+.wt-points li::before { content: ""; position: absolute; left: 0; top: calc((1.45em - 22px) / 2 - 1px); width: 22px; height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='13' fill='%236e5eae'/%3E%3Cpath d='M7.5 13.5l3.8 3.8 7.4-8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
 .wt-hook, .wt-head .wt-intro, .wt-ctanote { text-wrap: balance; }
 .wt-ctanote { line-height: 1.45; }
 .wt-ctanote .pf-link { text-transform: none; letter-spacing: 0; font-family: var(--vt); font-size: 19px; color: #1d1b2e; }
@@ -392,7 +392,7 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 
 /* v16: the page's cards are the site's standard card (white, a soft edge, a soft lip), signed in or not */
 .tracker { --wt-edge: #d6d8ec; --wt-lip: #c9cbe6; }
-.tracker .pf-box { border: 1px solid var(--wt-edge); border-radius: 17px; box-shadow: 0 4px 0 var(--wt-lip); }
+.tracker .pf-box { border: 1px solid var(--wt-edge); border-radius: 17px; box-shadow: 0 var(--wt-drop, 4px) 0 var(--wt-lip); }
 .wt-rest { display: grid; grid-template-columns: minmax(0, 1fr); gap: inherit; }
 .tracker > .wt-below { gap: 18px; }
 .wt-slide, .wt-member .wt-rest { display: flow-root; }
@@ -408,11 +408,11 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-grows .wt-foot { position: sticky; z-index: 1; box-sizing: border-box; margin: 0 calc(-1 * (var(--wt-px) + var(--wt-bw))); padding: 0 var(--wt-px) var(--wt-pb);
   background: linear-gradient(var(--paper, #fff), var(--paper, #fff)) 0 12px / 100% 100% no-repeat,   /* clear of the lowest weight label */
     linear-gradient(var(--paper, #fff), var(--paper, #fff)) calc(var(--wt-px) + var(--wt-gut)) 0 / 100% 12px no-repeat;
-  border: solid var(--wt-edge); border-width: 0 var(--wt-bw) var(--wt-bw); border-radius: 0 0 17px 17px; box-shadow: 0 4px 0 var(--wt-lip); }
+  border: solid var(--wt-edge); border-width: 0 var(--wt-bw) var(--wt-bw); border-radius: 0 0 17px 17px; box-shadow: 0 var(--wt-drop, 4px) 0 var(--wt-lip); }
 /* on the trip to and from the home page (handoff.js) the moving surface is the card: its edge and lip are drawn there, once.
    The body stands in for them, down to where the foot has slid (--wt-more), while the page being left is still on screen. */
-.wt-grows.wt-ride .wt-foot { border-color: transparent; box-shadow: none; background-clip: content-box; }
-.wt-trend.wt-grows.wt-ride::before { bottom: calc(-1 * var(--wt-bw) - var(--wt-more, 0px)); border-bottom: var(--wt-bw) solid var(--wt-edge); border-radius: 17px; box-shadow: 0 4px 0 var(--wt-lip); }
+.wt-grows.wt-ride .wt-foot { border-color: transparent; box-shadow: none; background: none; }
+.wt-trend.wt-grows.wt-ride::before { bottom: calc(-1 * var(--wt-bw) - var(--wt-more, 0px)); border-bottom: var(--wt-bw) solid var(--wt-edge); border-radius: 17px; box-shadow: 0 var(--wt-drop, 4px) 0 var(--wt-lip); }
 .wt-below.wt-grows > .wt-rest { position: sticky; }
 .wt-grows .wc-pin { position: sticky; }
 .wc-fit { height: 100%; transform-origin: 0 100%; }
@@ -422,6 +422,43 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 }
 @keyframes wt-grow { from { transform: scaleY(var(--wt-k)); } to { transform: scaleY(1); } }
 .wt-foot .wc-dates { display: block; overflow: visible; }
+
+/* The trend card is a night panel, like the Predictions card under it and Profile's Weight trend (members.css, .mb-night):
+   sky.js paints its stars. Everything above reads these colours, so the card is dark in all its states: the signed-out
+   example, weigh-ins kept on this device, and a member's. */
+.wt-trend { --paper: #1d1b2e; --text: #fff; --ink-soft: #cfc8f5; --muted: #cfc8f5; --dim: #cfc8f5; --line: rgba(255, 255, 255, .16); --mb-ink: #fff; --mb-muted: #cfc8f5; --mb-edge: rgba(255, 255, 255, .16);
+  --wt-edge: #1d1b2e; --wt-lip: var(--accent-lip, #8c80dc); --wt-drop: 6px; --wt-lav-row: #33304f; --wt-purple: #83e5f6; --wt-purple-fill: #83e5f6; --wt-coral-fill: #ff9385; --wt-daily: #bcb2f6; --tabs: #2b2947; color: #fff; }
+.tracker .wt-trend { background: var(--paper); }
+html body .tracker .wt-trend h2 { color: #fff; text-shadow: none; }
+.wt-trend .pf-link { color: #fff; }
+.wt-trend .wt-foot { position: relative; isolation: isolate; }
+.wt-grows .wt-foot { position: sticky; }
+.wt-trend .wc-grid:not(.wc-vgrid) { stroke: #403e59; }
+.wt-trend .wc-vgrid { stroke: #353450; }
+.wt-trend .wc-fine { stroke: #2b2a44; }
+.wt-trend .wc-plotbg { fill: #201e33; }
+.wt-trend .wc-band { fill: #26243c; }
+.wt-trend .wc-under { fill: #2a3c52; }
+.wt-trend .wc-label { fill: #cfc8f5; }
+.wt-trend .wc-startbg { fill: #2b2947; stroke: #6a6494; }
+.wt-trend .wc-branch { stroke: var(--wt-daily); opacity: .5; }
+.wt-trend .wc-tip-dot { fill: var(--wt-daily); }
+.wt-trend .wt-l-branch, .wt-trend .wt-l-branch::before { background: var(--wt-daily); }
+.wt-trend .wt-l-fill { opacity: .4; }
+.wt-trend .wt-extag { background: #33304f; color: #fff; }
+.wt-trend .wt-ranges button { color: #cfc8f5; }
+.wt-trend .wt-ranges button[aria-pressed="true"] { background: #bcb2f6; color: #1d1b2e; box-shadow: 0 2px 0 #8c80dc; }
+html:not(.mb-on) .tracker .wt-trend :is(a, button):focus-visible, html.mb-on body #tracker .wt-trend :is(a, button):focus-visible { outline-color: #bcb2f6; }
+.wt-trend .wt-ranges button[aria-pressed="true"]:focus-visible { outline-offset: 2px; }
+.wt-trend .wc-tip { max-width: none; width: max-content; background: #2b2947; border: 1.5px solid #6a6494; box-shadow: 0 3px 0 #12111f; }
+/* While the chart grows the card is two pieces, and so is its night sky: one window for the body and one for the foot,
+   each cut to its piece (the foot's first 12px stay clear beside the plot, for the lowest weight's label). */
+.wt-trend:not(.wt-grows) .wt-foot > .sky-pane { display: none !important; }
+.wt-trend.wt-grows > .sky-pane { height: calc(100% + 2 * var(--wt-bw) - 24px) !important; border-radius: 17px 17px 0 0 !important; }
+.wt-trend .sky-pane { transition: opacity .6s ease-out; }
+.wt-trend.wt-bare .sky-pane { opacity: 0; transition: none; }
+@media (prefers-reduced-motion: reduce) { .wt-trend .sky-pane { transition: none; } }
+.wt-grows .wt-foot > .sky-pane { clip-path: polygon(0 12px, calc(var(--wt-px) + var(--wt-gut)) 12px, calc(var(--wt-px) + var(--wt-gut)) 0, 100% 0, 100% 100%, 0 100%); }
 /* Safari measures a picture's words again for every frame it moves (a dozen labels made the tab slide stutter), unless told not to; the letters look the same */
 .wt-chart svg text, .wt-foot svg text { text-rendering: optimizeSpeed; }
 

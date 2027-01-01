@@ -544,9 +544,9 @@
       m.rows.forEach(function (e) {
         var d = dayOf(e.date), note = (e.tags || []).map(function (t) { return C.tags[t] || t; }).concat(e.note ? [e.note] : []).join(" · ");
         var open = ui.openRow === e.date, cls = (firstRow ? " latest" : "") + (open ? " open" : "");
-        firstRow = false;
+        firstRow = false;                              // no year on a row, not even last year's: the month's heading has it
         h += '<tr class="wt-row' + cls + '"><td><button type="button" class="wt-daybtn" data-act="row" data-date="' + e.date + '" aria-expanded="' + open + '">' +
-          esc(dayLabel(e.date)) + (note ? '<span class="wt-hasnote" aria-label="' + esc(C.hasNote) + '" title="' + esc(note) + '">✎</span>' : "") + "</button></td>" +
+          esc(new Date(e.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })) + (note ? '<span class="wt-hasnote" aria-label="' + esc(C.hasNote) + '" title="' + esc(note) + '">✎</span>' : "") + "</button></td>" +
           "<td>" + esc(fmtW(goalUnitConv(e.weight, e.unit))) + '</td><td class="wt-trendcell">' + (d ? esc(fmtKg(d.filtered)) : "") + "</td></tr>";
         if (open) {
           h += '<tr class="wt-ask"><td colspan="3">' + (note ? '<p class="wt-fullnote">' + esc(note) + "</p>" : "") +

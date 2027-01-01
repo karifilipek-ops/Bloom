@@ -2,8 +2,8 @@
 // the page and paint() draws the same plan on a canvas (the share cards), so the two can't disagree.
 // The curve is the group's bell() in rank-engine.js, and both markers sit on it. It is split at YOU: cyan to the left,
 // lavender to the right, whatever the test, and the What If never moves the split (Tony's "Cyan split", Dec 2026).
-// landing() is the example on the tool's home screen, and yours() takes its place there once they have a result. Both are
-// plans for svg() too, in a box of their own (home()), so the home and a result are one drawing (Tony, 29 Dec 2026).
+// landing() is the example on the tool's home screen, and home() draws their own result there once they have one. Both are
+// this same plan, so the home and a result are one drawing (Tony, 29 Dec 2026; a real bench press since 1 Jan 2027).
 (function (root) {
   "use strict";
 
@@ -19,7 +19,7 @@
 
   // m: { ref, ax, unitToStored(v), you, what, whatText, from, part }   what may be null (the shared image shows the real
   // result only). from: another plan the curve is on its way from, and part (0 to 1) how far it has come.
-  // frame: { base, inset } for a picture with its own proportions (the share cards).
+  // frame: { base, inset } for a picture with its own proportions (the share cards; card: it stands in a card on the page).
   function plan(m, width, frame) {
     var INSET = frame ? frame.inset : EDGE, BASE = frame ? frame.base : FLOOR, HEIGHT = BASE + 23.3, L = INSET, R = width - INSET, W = R - L, ax = m.ax, bell = m.ref.bell(), n = 420;      
     function at(v) {                 // on the way from another plan the scale itself slides, so every mark keeps its order
@@ -41,7 +41,7 @@
     var before = m.from ? m.from.ticks : [], late = m.from ? clamp((m.part - 0.35) / 0.65, 0, 1) : 1;
     function same(list, t) { return list.filter(function (o) { return o.label === t.label; })[0]; }
     // A long number at the very end ("1:00:00") stops short of the card's edge. The share cards see to their own.
-    function under(t) { var half = t.label.length * 6.3 / 2 + 8; return frame ? at(t.value) : clamp(at(t.value), half, width - half); }
+    function under(t) { var half = t.label.length * 6.3 / 2 + 8; return frame && !frame.card ? at(t.value) : clamp(at(t.value), half, width - half); }
     out.ticks = ax.ticks.map(function (t) { var o = same(before, t); return { x: under(t), value: t.value, label: t.label, seen: o ? o.seen + (1 - o.seen) * m.part : late }; });
     before.forEach(function (t) { var o = t.seen * (1 - m.part / 0.35); if (o > 0 && !same(ax.ticks, t)) out.ticks.push({ x: under(t), value: t.value, label: t.label, seen: o }); });
     function mark(v) { var x = at(v); return { x: x, y: m.from ? heightAt(line, x) : y(bell.height(m.unitToStored(v))) }; }
@@ -64,7 +64,7 @@
     // Two scores a few pixels apart would draw one mark on top of the other. Neither may move, so the diamond shrinks as
     // it nears YOU's square and is gone when it is inside it: the label still says where the What If is.
     var near = Math.max(Math.abs(x - you.x), Math.abs(y - you.y)), r = near < 7.6 ? 0 : Math.min(5, near - 7.2);
-    var edge = p.edge || 5, lo = half + edge, hi = p.width - half - edge, side = was || (x >= you.x ? 1 : -1);
+    var edge = 5, lo = half + edge, hi = p.width - half - edge, side = was || (x >= you.x ? 1 : -1);
     if (side > 0 ? you.x + clear > hi : you.x - clear < lo) {
       // Little room between YOU and the edge of the card: low on the curve the label fits beside the line itself, under the
       // word YOU. Otherwise it goes to the other side.
@@ -138,9 +138,9 @@
     s += '<g class="rk-marks">';
     var w = p.what, g = w && ghostParts(w), gg = '<g class="rk-ghost">';
     if (w) s += gg + '<path class="rk-drop"' + attrs(g[".rk-drop"]) + ' stroke="' + C.what + '" stroke-width="1.7" stroke-dasharray="4 3"/></g>';
-    s += '<path class="rk-stem" d="M' + p.you.x + " " + (p.stem || STEM) + "V" + p.base + '" stroke="' + C.you + '" stroke-width="2"/>' +
+    s += '<path class="rk-stem" d="M' + p.you.x + " " + STEM + "V" + p.base + '" stroke="' + C.you + '" stroke-width="2"/>' +
       '<rect x="' + (p.you.x - 5) + '" y="' + (p.you.y - 5) + '" width="10" height="10" fill="' + C.you + '" stroke="' + C.card + '" stroke-width="2" paint-order="stroke" class="rk-sq"/>' +
-      '<text class="rk-youl" x="' + p.you.label + '" y="' + ((p.stem || STEM) - 5.8) + '" text-anchor="middle">YOU</text>';
+      '<text class="rk-youl" x="' + p.you.label + '" y="' + (STEM - 5.8) + '" text-anchor="middle">YOU</text>';
     if (w) s += gg + '<path class="rk-lead"' + attrs(g[".rk-lead"]) + ' fill="none" stroke="' + C.what + '" stroke-width="1.5" stroke-dasharray="4 2.6"/>' +
       '<path class="rk-dia"' + attrs(g[".rk-dia"]) + ' fill="' + C.card + '" stroke="' + C.what + '" stroke-width="1.9"/>' +
       '<text class="rk-whatl"' + attrs(g[".rk-whatl"]) + ">" + esc(w.text) + "</text></g>";
@@ -148,32 +148,23 @@
   }
 
   // ---------- the graph on the tool's home screen ----------
-  // The home card's box: 362px wide in the approved design; on a wider card only the hill gets wider. No scale under it.
-  var HOME = { inset: 16.8, top: 32.4, base: 151.8, stem: 21 };
-  function home(line, you, width, text) {
-    var d = line.map(function (q, i) { return (i ? "L" : "M") + q[0].toFixed(2) + " " + q[1].toFixed(2); }).join(""), base = HOME.base;
-    var out = { width: width, height: base + 12.2, top: HOME.top, base: base, stem: HOME.stem, edge: 13, L: HOME.inset, R: width - HOME.inset, line: line, curve: d, area: d + "L" + line[line.length - 1][0].toFixed(2) + " " + base + "L" + line[0][0].toFixed(2) + " " + base + "Z", ticks: [], you: you };
-    out.guides = [];      // rank.css draws them, so the card has them before the scripts have run
-    you.label = clamp(you.x, out.L + 13, out.R - 13);
-    var w = out.what = ghost(out, you.x, text), on = [0, 1, 2].map(function (i) { return HOME.top + i * (base - HOME.top) / 3; }).filter(function (g) { return Math.abs(g - w.ly) < 6.5; })[0];      // the label a result has on YOU's mark, with the rank in it
-    if (on && on > 28) { var up = w.ly - (on - 6.5); w.ly -= up; w.textY -= up; w.box.t -= up; w.box.u -= up; w.leader[1][1] -= up; }      // never on a grid line: it showed in the gap, "TOP -11%"
-    return out;
+  // The example: a 225 lb bench press among men who lift, exactly as the tool draws it. Baked in, so it is there before any
+  // data has loaded: the hill's height at 41 even steps across the scale, and how far across it each number and the 225 is.
+  // tests/rank-tests.test.js checks it against the real thing, and prints the numbers to put here when the data changes.
+  var EXAMPLE = { you: 0.3999, mode: 0.2485, ticks: [[0.1253, "100"], [0.345, "200"], [0.5647, "300"], [0.7672, "400"], [0.9278, "600"]],
+    hill: [0.02, 0.0572, 0.1264, 0.2315, 0.3678, 0.5222, 0.677, 0.8139, 0.9183, 0.9811, 0.9999, 0.978, 0.9224, 0.8422, 0.7471, 0.6457, 0.545, 0.4502, 0.3647, 0.2902, 0.2271, 0.175, 0.133, 0.0997, 0.0739, 0.0541, 0.0392, 0.0281, 0.02, 0.0137, 0.0086, 0.0049, 0.0025, 0.0011, 0.0004, 0.0001, 0, 0, 0, 0, 0] };
+  function smoothly(h, f) {       // a smooth line through the steps (Catmull-Rom)
+    var n = h.length - 1, p = clamp(f, 0, 1) * n, i = Math.min(n - 1, Math.floor(p)), t = p - i, a = h[Math.max(0, i - 1)], b = h[i], c = h[i + 1], d = h[Math.min(n, i + 2)];
+    return b + t / 2 * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)));
   }
-  // A plain bell with one mark on its way down, and "TOP 11%": where that spot is on such a bell. Nobody's result.
+  function asIs(v) { return v; }
   function landing(width) {
-    var L = HOME.inset, R = width - L, line = [], n = 240;
-    function at(f) { return [L + f * (R - L), HOME.base - Math.exp(-Math.pow((f - 0.438) / 0.1675, 2) / 2) * (HOME.base - HOME.top)]; }
-    for (var i = 0; i <= n; i++) line.push(at(i / n));
-    var you = at(0.647);
-    return home(line, { x: you[0], y: you[1] }, width, "TOP 11%");
+    return home({ ref: { bell: function () { return { mode: EXAMPLE.mode, height: function (f) { return smoothly(EXAMPLE.hill, f); } }; } }, unitToStored: asIs, you: EXAMPLE.you, what: null,
+      ax: { lo: 0, hi: 1, at: asIs, value: asIs, ticks: EXAMPLE.ticks.map(function (t) { return { value: t[0], label: t[1] }; }) } }, width);
   }
-  // Their own result: `p` is its plan, fitted to the same box, and `text` its corner words ("TOP 26%").
-  function yours(p, text) {
-    var L = HOME.inset, R = p.width - L;
-    function fit(q) { return [L + (q[0] - p.L) / (p.R - p.L) * (R - L), HOME.base - (p.base - q[1]) / (p.base - p.top) * (HOME.base - HOME.top)]; }
-    var you = fit([p.you.x, p.you.y]);
-    return home(p.line.map(fit), { x: you[0], y: you[1] }, p.width, text);
-  }
+  // Any result in the home card: the result's own drawing with a hill 32px lower on a phone, so the tests under it are not
+  // pushed off the screen. Its grid is left to rank.css, so the card has it before the scripts have run.
+  function home(m, width) { var p = plan(m, width, { base: width < 500 ? FLOOR - 32 : FLOOR, inset: EDGE, card: true }); p.guides = []; return p; }
 
   // ---------- the reveal: "Rise + Glide" with rolling digits, 1.4 seconds, from Tony's motion reference (Dec 2026) ----------
   // One clock drives all of it:
@@ -247,7 +238,7 @@
   function frame(el, p, ms) {
     function set(sel, attrs) { el.querySelectorAll(sel).forEach(function (n) { for (var k in attrs) n.setAttribute(k, attrs[k]); }); }
     var lift = 0.006 + 0.994 * (1 - Math.pow(1 - ease(ms, 0, 600), 1.45)), d = path(p, lift), tall = (p.base - p.top) * lift, shade = ease(ms, 60, 580);
-    var x = p.L + (p.you.x - p.L) * walk(p, glide(part(ms, 180, LONG - 100))), y = p.base - (p.base - (x === p.you.x ? p.you.y : heightAt(p.line, x))) * lift, stem = p.stem || STEM;
+    var x = p.L + (p.you.x - p.L) * walk(p, glide(part(ms, 180, LONG - 100))), y = p.base - (p.base - (x === p.you.x ? p.you.y : heightAt(p.line, x))) * lift, stem = STEM;
     var mark = ease(ms, LONG - 275, LONG - 55), you = ease(ms, LONG - 190, LONG - 35);
     set(".rk-line", { d: d, opacity: 0.32 + 0.68 * ease(ms, 0, 340) });
     set(".rk-area", { d: d + "L" + p.line[p.line.length - 1][0].toFixed(2) + " " + p.base + "L" + p.line[0][0].toFixed(2) + " " + p.base + "Z" });
@@ -294,5 +285,5 @@
     g.fillStyle = C.you; g.fillRect(p.you.x - half, p.you.y - half, 2 * half, 2 * half);
   }
 
-  root.RankChart = { plan: plan, svg: svg, landing: landing, yours: yours, ghost: ghost, moveGhost: moveGhost, frame: frame, roll: roll, LONG: LONG, paint: paint, COLORS: C };
+  root.RankChart = { plan: plan, svg: svg, landing: landing, home: home, EXAMPLE: EXAMPLE, smoothly: smoothly, ghost: ghost, moveGhost: moveGhost, frame: frame, roll: roll, LONG: LONG, paint: paint, COLORS: C };
 })(window);

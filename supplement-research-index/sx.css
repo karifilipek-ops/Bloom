@@ -112,7 +112,6 @@ html.sx-locked { overflow: hidden; }
 .sx :where(.sx-ui) p { font:1.25rem/1.24 "Bodymath",monospace;color:var(--sx-soft);overflow-wrap:anywhere }
 .sx .sx-titleblock, .sx .sx-profile-intro { text-align:center;margin:0 auto 22px }
 .sx .sx-profile-intro p { margin:8px auto 0;text-wrap:pretty;max-width:46ch }
-.sx .sx-titleblock h1 { font-size:clamp(1.74rem,8.9cqw,2.85rem) }
 .sx .sx-island { background:var(--sx-panel);border:1px solid var(--sx-edge);border-radius:var(--sx-radius);padding:14px;box-shadow:0 3px 0 var(--sx-shade) }
 .sx .sx-main-island { max-width:660px;margin:0 auto }
 .sx .sx-find { display:flex;align-items:center;gap:10px;border-radius:12px;border:1px solid var(--sx-edge);background:var(--sx-paper);padding:0 13px;min-height:50px;color:var(--sx-faint) }
@@ -246,7 +245,6 @@ html.sx-locked { overflow: hidden; }
   .sx .sx-dir-count { display:block }
   .sx .sx-island { padding:18px }
   .sx .sx-profile { max-width:750px;margin:auto }
-  .sx .sx-titleblock { margin-bottom:24px }
   .sx .sx-profile-intro p { font-size:1.35rem }
   .sx .sx-main-island .sx-tabs { margin:15px 0 }
   .sx .sx-mxname { gap:11px;font-size:1.55rem }
@@ -312,8 +310,12 @@ html.sx-locked { overflow: hidden; }
   .sx dialog .sx-matchrow .sx-bodyname { font-size:1.32rem }
   .sx dialog .sx-find input { font-size:1.14rem }
 }
-.sx.sx .sx-titleblock { margin-bottom:15px }
-.sx.sx .sx-titleblock h1 { font-size:clamp(1.58rem,8.25cqw,2.75rem) }
+/* the icon, title and line every tool opens with, in the site's own sizes (day.css, .hero.sm and .lede). The name is long:
+   on a phone it is a little smaller, so it stays on one line. */
+.sx.sx .sx-titleblock { margin:0 auto 18px;padding-top:10px }
+.sx.sx .sx-titleblock .px { display:block;width:auto;height:var(--h-icon-hero);margin:0 auto 9px }
+html body.clean.sx.sx main .sx-titleblock h1 { font:400 min(var(--t-title),8.15cqw)/1 var(--f-type);letter-spacing:var(--tr-title);text-shadow:var(--px-drop) }
+.sx.sx .sx-titleblock .sx-lede { margin:8px auto 0;max-width:340px;font:400 var(--t-desc)/var(--lh-desc) var(--f-type);letter-spacing:var(--tr-desc);color:var(--ink-soft) }
 .sx.sx .sx-main-island { padding:13px;margin-top:20px;width:100% }
 .sx.sx .sx-dir-count { display:block;font:1.12rem "VT323 Native",monospace;color:var(--sx-soft);white-space:nowrap }
 .sx.sx .sx-diritem { grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;min-height:53px;padding:3px 9px 3px 6px }
@@ -429,7 +431,7 @@ html.sx-locked { overflow: hidden; }
   .sx.sx .sx-matrix-guide .sx-ico { display:none }
 }
 @container(min-width:540px) {
-  .sx.sx .sx-titleblock { margin:7px 0 26px }
+  .sx.sx .sx-titleblock { margin-bottom:22px }
   .sx.sx .sx-combined-layout { max-width:615px;margin:auto }
   .sx.sx .sx-rank-card { padding:12px 22px 17px }
   .sx.sx .sx-rank-title h2 { font-size:1.89rem }

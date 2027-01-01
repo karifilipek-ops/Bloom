@@ -37,7 +37,7 @@ addEventListener("pagereveal", (e) => {
     });
     // What sits below the first panel never slides in behind it: on every frame it is at least as far below the panel's bottom edge as it ends up.
     const at = (g) => { const c = getComputedStyle(document.documentElement, "::view-transition-group(" + g + ")"), m = new DOMMatrixReadOnly(c.transform === "none" ? "" : c.transform); return { top: m.f, bottom: m.f + parseFloat(c.height) }; };
-    // The tool's title starts out of sight behind the panel's top edge: while it is still faint it never stands on home's own header. (The Index's stands over its graph, above the panel: the tagline check below is the one for it.)
+    // The tool's title starts out of sight behind the panel's top edge: while it is still faint it never stands on home's own header. (The Index's and the rank tool's stand over a graph, above the panel: the tagline check below is the one for them.)
     const gaps = [], peeks = []; let pg = null;
     const riding = () => document.getAnimations().map((a) => a.effect && a.effect.pseudoElement).filter(Boolean);
     // While the two wordmarks blend, the star and the word of one lie on those of the other; and the page's title and the home
@@ -62,7 +62,7 @@ addEventListener("pagereveal", (e) => {
         pg = pg || (r.map((x) => (x.match(/^::view-transition-group\((page-(?!home\)).+)\)$/) || [])[1]).filter(Boolean))[0];
         const g = pg ? at(pg).top - at("bm-surface").bottom : NaN;
         if (isFinite(g)) gaps.push(Math.round(g));
-        if (r.includes("::view-transition-group(bm-title)") && !document.querySelector("body.sx") && !document.documentElement.classList.contains("bm-a-sx")) { const o = +getComputedStyle(document.documentElement, "::view-transition-group(bm-title)").opacity; if (o > .03 && o < .3) peeks.push(Math.round(at("bm-surface").top - at("bm-title").top)); }
+        if (r.includes("::view-transition-group(bm-title)") && !document.querySelector("body.sx") && !document.documentElement.classList.contains("bm-a-sx") && !(r.includes("::view-transition-group(bm-lede2)") && parseFloat(getComputedStyle(document.documentElement, "::view-transition-group(bm-lede2)").height) > 100)) { const o = +getComputedStyle(document.documentElement, "::view-transition-group(bm-title)").opacity; if (o > .03 && o < .3) peeks.push(Math.round(at("bm-surface").top - at("bm-title").top)); }
       }
       requestAnimationFrame(gap);
     };
@@ -101,7 +101,7 @@ const SOLID = () => addEventListener("pagereveal", (e) => {
   const mine = () => document.getAnimations().filter((a) => a.effect && (/^::view-transition/.test(a.effect.pseudoElement || "") || a.effect.target.closest(".brand-mark, .brand > h1")));
   const check = () => {
     const l = look(), foot = document.querySelector(".wt-trend .wt-foot"); t.frames++; t.ends = [t.ends[0] || l, l];
-    if (l.bg[3] < 255 || Math.min(...l.bg) < 244 || l.edge[3] < 255 || l.w < .9 || l.lip[3] < 255 || l.drop < 3.9 || l.opacity < 1) t.bad.push(JSON.stringify(l));
+    if (l.bg[3] < 255 || l.edge[3] < 255 || l.w < .9 || l.lip[3] < 255 || l.drop < 3.9 || l.opacity < 1) t.bad.push(JSON.stringify(l));
     if (foot && getComputedStyle(foot).boxShadow !== "none") t.bad.push("its lower piece draws a second edge and lip inside it");
   };
   const step = () => {
@@ -155,7 +155,7 @@ const SOLID = () => addEventListener("pagereveal", (e) => {
     seen.forEach(([c, m]) => count(c, m));
   };
   // The tracker's card: in and back by every way there is, from the top and with the chart grown by the scroll.
-  const TRACKER = "/trending-weight-tracker/";
+  const TRACKER = "/trending-weight-tracker/", NOSTARS = ".wt-trend .sky-pane { visibility: hidden !important; }";      // the stars behind the card twinkle and move by themselves
   const card = async (width) => {
     // (a browser of its own: with several pages on the move in one, Chromium now and then leaves a trip's pictures blank, any tool's)
     const own = await chromium.launch(), tag = `${TRACKER}, its card at ${width}px`, ctx = await own.newContext(width < 500 ? { viewport: { width, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true } : { viewport: { width, height: 900 }, deviceScaleFactor: 1 });
@@ -170,16 +170,16 @@ const SOLID = () => addEventListener("pagereveal", (e) => {
     const end = async (what, white) => {      // the surface through the whole trip, and at the card's end of it
       const t = await p.evaluate(() => window.__solid), l = t.ends[white === "last" ? 1 : 0];
       count(t.frames > 25 && !t.bad.length, `${tag}, ${what}: the moving card is opaque, with its edge and its lip, on every frame (${t.frames} frames)\n        ` + t.bad.slice(0, 3).join("\n        "));
-      count(!!l && Math.min(...l.bg) >= 254, `${tag}, ${what}: the moving card is the card's own white where it meets it (${l && l.bg})`);
+      count(!!l && l.bg.every((v, i) => Math.abs(v - [29, 27, 46, 255][i]) <= 2), `${tag}, ${what}: the moving card is the card's own night where it meets it (${l && l.bg})`);
     };
     const into = async (what, go) => {        // held on its last frame, then let go: the real card takes over and nothing changes
       await p.evaluate(() => sessionStorage.setItem("__hold", "999.9")); await go(); await wait(() => window.__solid && window.__solid.held && document.querySelector(".wt-foot"));
-      await p.waitForTimeout(400); const clip = await box(), a = await p.screenshot({ clip });
+      await p.addStyleTag({ content: NOSTARS }); await p.waitForTimeout(400); const clip = await box(), a = await p.screenshot({ clip });
       await end(what, "last"); await p.evaluate(() => window.__go && window.__go()); await wait(() => window.__solid.done); await p.waitForTimeout(500);
       const n = await differ(a, await p.screenshot({ clip })); count(n < 40, `${tag}, ${what}: nothing changes when the real card takes over (${n} pixels do)`);
     };
     const home = async (what, y, go) => {     // held on its first frame: the card is as it stood on the page being left
-      await p.evaluate(() => scrollTo(0, 90)); await p.waitForTimeout(200);      // (a page never scrolled has its chart smoothed another way, in the same place)
+      await p.addStyleTag({ content: NOSTARS }); await p.evaluate(() => scrollTo(0, 90)); await p.waitForTimeout(200);      // (a page never scrolled has its chart smoothed another way, in the same place)
       await p.evaluate((y) => scrollTo(0, y), y); await p.waitForTimeout(500); const clip = await box(), a = await p.screenshot({ clip });
       await p.evaluate(() => {
         sessionStorage.setItem("__hold", "0"); sessionStorage.removeItem("__leaving");
