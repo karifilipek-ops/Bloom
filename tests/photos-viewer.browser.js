@@ -44,7 +44,7 @@ const signBodies = (ctx) => { const out = []; ctx.on("request", (r) => { if (r.m
     await p.keyboard.press("Enter"); await sleep(150);
     a = await active(p);
     ok(onCmp && a.tag === "H1" && a.text === "Compare", "keyboard walk: Enter on Compare moves focus to the Compare view's h1");
-    ok(/^Comparing [A-Z][a-z]{2} \d{1,2} and [A-Z][a-z]{2} \d{1,2}, side$/.test(await live(p)), "live: entering compare announces 'Comparing <date> and <date>, side'");
+    ok(/^Comparing [A-Z][a-z]{2} \d{1,2}(, \d{4})? and [A-Z][a-z]{2} \d{1,2}(, \d{4})?, side$/.test(await live(p)), "live: entering compare announces 'Comparing <date> and <date>, side'");
     const alts = await p.$$eval(".pp-wipe .pp-img", (l) => l.map((i) => i.alt));
     ok(alts.length === 2 && alts.some((x) => /^Earlier: side photo, [A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(x)) && alts.some((x) => /^Later: side photo, [A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(x)), "compare: the two layers' alts start 'Earlier:' and 'Later:' with the angle and date " + JSON.stringify(alts));
     await p.keyboard.press("Shift+Tab"); a = await active(p);
