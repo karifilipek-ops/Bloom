@@ -926,9 +926,9 @@
     if (!drawn || !drawn.what || playing || glide.on) return;
     whatAt = v;
     var was = drawn.what, now = performance.now();
-    // Its label stands on the side the number belongs on: 200 is never written to the right of a 208.
+    // Its label stands on the side the number belongs on: 200 is never written to the right of a 208. On YOU it is where it began.
     // On a test with few steps the marker can be clear of YOU while its number is still theirs: then where it stands decides.
-    var x = drawn.at(v), off = x - drawn.you.x, side = !atHome(shown) ? (shown.what > shown.score) === !shown.axis.reversed ? 1 : -1 : Math.abs(off) > 7.6 ? (off > 0 ? 1 : -1) : was.side;
+    var x = drawn.at(v), off = x - drawn.you.x, side = !atHome(shown) ? (shown.what > shown.score) === !shown.axis.reversed ? 1 : -1 : Math.abs(off) > Chart.NEAR ? (off > 0 ? 1 : -1) : Chart.rest(drawn);
     var w = Chart.ghost(drawn, x, T.full(shown.test, shown.what, shown.unit), side);
     if (w.side !== was.side && !calm.matches) {
       var f = slip.on ? Math.min(1, (now - slip.from) / SLIP) : 1;      // turned round half-way: carry on from this shade
@@ -940,9 +940,9 @@
   function placeWhat(w) {
     var f = Math.min(1, (performance.now() - slip.from) / SLIP), o = slip.old, on = w;
     if (f >= 1) slip.on = false;
-    if (slip.on) {      // on the way out the label stays put while the diamond goes on, so its thin line is gone at once
+    if (slip.on) {      // on the way out the label stays put while the diamond goes on
       on = {}; for (var k in w) on[k] = w[k];
-      if (f < 0.5) { on.text = o.text; on.textX = o.textX; on.textY = o.textY; on.seen = o.seen * (1 - 2 * f); on.lead = 0; } else on.seen *= 2 * f - 1;
+      if (f < 0.5) { on.text = o.text; on.textX = o.textX; on.textY = o.textY; on.seen = o.seen * (1 - 2 * f); } else on.seen *= 2 * f - 1;
     }
     drawn.what = w; Chart.moveGhost(chart, on);
   }
@@ -963,10 +963,10 @@
       if (f < 1) requestAnimationFrame(tick);
     });
   }
-  function paintChart(you, from, part) {
+  function paintChart(you, from, part, side) {      // side: of YOU, where the What If's label is on its way
     var w = chart.clientWidth, m; if (!w || !shown) return;
     m = model(true); if (you != null) { m.you = you; if (atHome(shown)) m.what = you; }      // a What If nobody has moved goes with YOU
-    at = m.you; if (part != null) m.slide = part; if (from) { m.from = from; m.part = part; }
+    at = m.you; if (part != null) { m.slide = part; m.side = side; } if (from) { m.from = from; m.part = part; }
     slip.on = false; whatAt = shown.what;
     chart.innerHTML = Chart.svg(drawn = Chart.plan(m, w));
     if (playing) showFrame();
@@ -1050,18 +1050,21 @@
   // An edited result slides YOU to its new place. The numbers change at once.
   var glide = {};
   function glideFrom(old, curve, thumb) {
-    var s = shown, ax = s.axis, to = s.score, run = glide = {}, start = 0;
+    var s = shown, ax = s.axis, to = s.score, on = glide.on, was = glide.side, run = glide = {}, start = 0;
     if (calm.matches || old < ax.lo || old > ax.hi) return;
     run.on = true;
     var rest = +range.value, slider = range.parentNode;
     function follow(f) { if (curve) { var v = thumb + (rest - thumb) * f; range.value = v; slider.style.setProperty("--p", v.toFixed(4)); } }
-    paintChart(old, curve, 0); follow(0);
+    // The label may have to change sides on the way (over the top of the hill): it glides there with YOU.
+    var m = model(true), will = Chart.plan(m, chart.clientWidth || 300).what.side;
+    if (!on) { m.you = old; if (atHome(s)) m.what = old; was = curve && curve.what ? curve.what.side : Chart.plan(m, chart.clientWidth || 300).what.side; }
+    paintChart(old, curve, 0, run.side = was); follow(0);
     requestAnimationFrame(function tick(now) {
       if (run !== glide) return;
       if (shown !== s || s.axis !== ax || s.score !== to) { run.on = false; return; }
       start = start || now;
       var f = Math.min(1, (now - start) / (curve ? 320 : 180)); f = 1 - Math.pow(1 - f, 3);
-      follow(f); if (f < 1) { paintChart(old + (to - old) * f, curve, f); requestAnimationFrame(tick); } else { run.on = false; paintChart(); }
+      follow(f); if (f < 1) { paintChart(old + (to - old) * f, curve, f, run.side = was + (will - was) * f); requestAnimationFrame(tick); } else { run.on = false; paintChart(); }
     });
   }
   if (window.ResizeObserver) new ResizeObserver(function () { if (shown) { fit($("rk-score")); fitCap(); } paintChart(); }).observe(chart);
