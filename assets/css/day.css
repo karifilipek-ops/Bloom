@@ -1125,9 +1125,9 @@ html body.clean main .bf-guide summary { font-family: var(--f-type); font-size: 
 /* ----- home page: brand, figures, the calculator chooser ----- */
 html body main.home { --gap: 23px; padding-top: max(22px, env(safe-area-inset-top)); }
 html body main.home .brand p { margin-top: 12px; font-size: calc(var(--fs-home) * .478); white-space: nowrap; }   /* runs from the sparkle to the end of ".io" */
-html body main.home > .panel { margin-top: 10px; padding: 22px 18px 14px; }   /* clear of the word YOU under the curve */
+html body main.home > .panel { margin-top: 0; padding: 22px 18px 14px; }   /* the curve above has its own space built in */
 /* The bell curve (crest.mjs): as wide as a phone's screen, 428px at most, and centred past the column's 24px sides. */
-html body main.home .home-crest { --w: min(100% + 48px, 428px); display: block; width: var(--w); height: auto; aspect-ratio: 428 / 82; margin-inline: calc((100% - var(--w)) / 2); pointer-events: none; }
+html body main.home .home-crest { --w: min(100% + 48px, 428px); display: block; width: var(--w); height: auto; aspect-ratio: 428 / 66; margin-inline: calc((100% - var(--w)) / 2); pointer-events: none; }
 /* phones: the wordmark leads, the tagline is a step below it (not its full width), and the curve has air on both sides.
    Visible gaps, letters not boxes: about 18px title to tagline, 25 to the curve, 20 to the panel (tests/home-header.browser.js) */
 @media (max-width: 560px) {

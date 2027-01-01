@@ -1,19 +1,19 @@
 // The curve on "Where Do You Rank?" (/where-do-you-rank/). plan() works out where everything goes; svg() draws it on
 // the page and paint() draws the same plan on a canvas (the share cards), so the two can't disagree.
-// The curve is the group's bell() in rank-engine.js, and both markers sit on it. It is split at YOU: cyan to the left,
-// lavender to the right, whatever the test, and the What If never moves the split (Tony's "Cyan split", Dec 2026).
+// The curve is the group's bell() in rank-engine.js, and both markers sit on it. It is split at YOU: bright Mist to the
+// left, dim lavender to the right, whatever the test, and the What If never moves the split. Only YOU is cyan (Tony, 1 Jan 2027).
 // landing() is the example on the tool's home screen, and home() draws their own result there once they have one. Both are
 // this same plan, so the home and a result are one drawing (Tony, 29 Dec 2026; a real bench press since 1 Jan 2027).
 (function (root) {
   "use strict";
 
-  var C = { card: "#1d1b2e", guide: "#403e59", curve: "#83e5f6", rest: "#bcb2f6", you: "#83e5f6", what: "#ffffff", tick: "#d9d5ee" };
+  var C = { card: "#1d1b2e", guide: "#403e59", curve: "#e0d3ff", rest: "#bcb2f6", you: "#00eaff", what: "#ffffff" };
   // How strong each side is: its line, its fill at the top and at the base, its dots.
-  var LEFT = { line: 1, top: 0.6, base: 0.07, dots: 0.27 }, RIGHT = { line: 0.62, top: 0.1, base: 0.03, dots: 0.13 };
+  var LEFT = { line: 1, top: 0.45, base: 0.0525, dots: 0.27 }, RIGHT = { line: 0.62, top: 0.1, base: 0.03, dots: 0.13 };
   var TOP = 37.7, FLOOR = 149.7, EDGE = 19;                   // px, from the approved Category Tabs design at 390 wide, with the hill 40px taller (Tony, 28 Dec 2026)
   var CHAR = 5.85;                                            // width of one character of the What If label (14.5px VT323)
 
-  var DOT = 5.5;                                              // YOU is a round point on the curve, with its line down to the scale and the word in the scale's own row (Tony, 1 Jan 2027)
+  var DOT = 4;                                                // YOU is a round point on the curve, with its line down to the scale and the word in the scale's own row (Tony, 1 Jan 2027)
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
@@ -91,7 +91,7 @@
     w.box = { a: w.c - half, b: w.c + half, t: w.ly - 7.5, u: w.ly + 6 }; w.textX = w.box.a; w.textY = w.ly + 4.4;
     var foot = clamp(w.x, w.c - Math.max(0, half - 8), w.c + Math.max(0, half - 8));
     // It starts at the diamond's tip, or at the edge of YOU's point while the What If is inside it.
-    var from = [w.x, w.y - w.r - 1.5], to = [foot, w.ly + 8.5], n = 0, inside = function (q) { return Math.hypot(q[0] - p.you.x, q[1] - p.you.y) < 8.5; }, at = from;
+    var from = [w.x, w.y - w.r - 1.5], to = [foot, w.ly + 8.5], n = 0, inside = function (q) { return Math.hypot(q[0] - p.you.x, q[1] - p.you.y) < 6.5; }, at = from;
     while (n < 40 && inside(at)) { n++; at = [from[0] + (to[0] - from[0]) * n / 40, from[1] + (to[1] - from[1]) * n / 40]; }
     w.leader = [at, to];
     w.seen = 1;                      // rank.js fades it from one side of YOU to the other
@@ -143,8 +143,8 @@
     s += '<g class="rk-marks">';
     var w = p.what, g = w && ghostParts(w), gg = '<g class="rk-ghost">';
     if (w) s += gg + '<path class="rk-drop"' + attrs(g[".rk-drop"]) + ' stroke="' + C.what + '" stroke-width="1.7" stroke-dasharray="4 3"/></g>';
-    s += '<path class="rk-stem" d="M' + p.you.x + " " + p.you.y + "V" + p.base + '" stroke="' + C.you + '" stroke-width="2"/>' +
-      '<circle cx="' + p.you.x + '" cy="' + p.you.y + '" r="' + DOT + '" fill="' + C.you + '" stroke="' + C.card + '" stroke-width="2" paint-order="stroke" class="rk-dot"/>' +
+    s += '<path class="rk-stem" d="M' + p.you.x + " " + p.you.y + "V" + p.base + '" stroke="' + C.you + '" stroke-width="1.5"/>' +
+      '<circle cx="' + p.you.x + '" cy="' + p.you.y + '" r="' + DOT + '" fill="' + C.you + '" class="rk-dot"/>' +
       '<text class="rk-youl" x="' + p.you.label + '" y="' + (p.base + 18.6) + '" text-anchor="middle">YOU</text>';
     if (w) s += gg + '<path class="rk-lead"' + attrs(g[".rk-lead"]) + ' fill="none" stroke="' + C.what + '" stroke-width="1.5" stroke-dasharray="4 2.6"/>' +
       '<path class="rk-dia"' + attrs(g[".rk-dia"]) + ' fill="' + C.card + '" stroke="' + C.what + '" stroke-width="1.9"/>' +
@@ -285,8 +285,8 @@
       for (var y = p.base - 4.7; y > p.top; y -= 4.1) for (var x = p.L; x < p.R; x += 4.1) g.fillRect(x, y, 1.45, 1.45);
       g.restore(); stroke(p.curve, k[1], 2.5, k[0].line); g.restore();
     });
-    stroke("M" + p.you.x + " " + stem + "V" + p.base, C.you, 2.1, 1);
-    [[C.card, dot + 2.1], [C.you, dot]].forEach(function (k) { g.fillStyle = k[0]; g.beginPath(); g.arc(p.you.x, p.you.y, k[1], 0, 2 * Math.PI); g.fill(); });
+    stroke("M" + p.you.x + " " + stem + "V" + p.base, C.you, 1.6, 1);
+    g.fillStyle = C.you; g.beginPath(); g.arc(p.you.x, p.you.y, dot, 0, 2 * Math.PI); g.fill();
   }
 
   root.RankChart = { plan: plan, svg: svg, landing: landing, home: home, EXAMPLE: EXAMPLE, smoothly: smoothly, ghost: ghost, moveGhost: moveGhost, frame: frame, roll: roll, LONG: LONG, paint: paint, COLORS: C };

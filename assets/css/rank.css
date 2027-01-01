@@ -6,7 +6,7 @@
 
 /* hidden means hidden, even on elements the site gives a display value */
 body.rank main [hidden], body.rank .site-header [hidden] { display: none !important; }
-html body.clean.rank main { --rk-cyan: #83e5f6; --rk-you: #83e5f6; --rk-what: #fff; --rk-ring: #ccc1ff; }   /* the dark card's own colours */
+html body.clean.rank main { --rk-cyan: #00eaff; --rk-you: #00eaff; --rk-what: #fff; --rk-ring: #ccc1ff; }   /* the dark card's own colours */
 
 html body.clean.rank main.wrap { padding-left: 14px; padding-right: 14px; }
 html body.clean.rank.rk-hush { pointer-events: none; }      /* a double tap, anywhere on the page: see hush() in rank.js */
@@ -208,7 +208,7 @@ body.rank .rk-su:not(:empty) { margin-left: 6px; }
 body.rank .rk-chart { position: relative; height: 173px; margin-top: -3px; pointer-events: none; }
 body.rank .rk-chart svg { display: block; overflow: visible; }
 body.rank :is(.rk-chart, .rk-demo) text { font-family: var(--f-type); }
-body.rank .rk-tick { font-size: 15.5px; fill: #d9d5ee; }
+body.rank .rk-tick { font-size: 15.5px; fill: #8c88ac; }      /* quiet, so YOU stands out among them; still 4.5:1 to read */
 body.rank .rk-youl { font-size: 15.5px; letter-spacing: .02em; fill: var(--rk-you); }
 /* The What If starts on YOU and comes out of it. */
 body.rank .rk-whatl { font-size: 14.5px; fill: var(--rk-what); paint-order: stroke; stroke: #1f1d34; stroke-width: 3px; }
